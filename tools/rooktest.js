@@ -20,15 +20,23 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     if(process.env.FOTO&&w===1280&&niv===6) await p.screenshot({path:process.env.FOTO+'/dashboard.png'});
     // tien vragen beantwoorden via de echte knoppen: eerst een fout, dan goed
     await p.evaluate(()=>startOefen({modus:'slim'})); await p.waitForTimeout(300);
-    for(let k=0;k<30&&await p.evaluate(()=>scherm==='quiz');k++){
-      if(await p.locator('#qknoppen .zekerknop').count()&&await p.locator('.optie').count()){
-        const goed=await p.evaluate(()=>[...document.querySelectorAll('.optie')].findIndex(b=>Q.it.opties[+b.dataset.i]&&Q.it.opties[+b.dataset.i].goed));
-        const n=await p.locator('.optie').count(); await p.locator('.optie').nth(k===0?(goed+1)%n:Math.max(0,goed)).click(); await p.locator('#qknoppen .zekerknop').click(); await p.waitForTimeout(120);
+    const gezien=new Set();
+    for(let k=0;k<40&&await p.evaluate(()=>scherm==='quiz');k++){
+      if(await p.locator('#qknoppen .zekerknop').count()){
+        const vorm=await p.evaluate(()=>Q.it.vorm); gezien.add(vorm);
+        if(vorm==='mc'||vorm==='tik'){
+          const goed=await p.evaluate(()=>[...document.querySelectorAll('.optie')].findIndex(b=>Q.it.opties[+b.dataset.i]&&Q.it.opties[+b.dataset.i].goed));
+          const n=await p.locator('.optie').count(); await p.locator('.optie').nth(k===0?(goed+1)%n:Math.max(0,goed)).click();
+        } else if(vorm==='open') await p.fill('#antw',await p.evaluate(()=>Q.it.antw));
+        else if(vorm==='volgorde'){ const n=await p.evaluate(()=>Q.it.stappen.length); for(let i=0;i<n;i++) await p.locator(`.vstap[data-i="${i}"]`).click() }
+        else if(vorm==='koppel'){ const n=await p.evaluate(()=>Q.it.paren.length); for(let i=0;i<n;i++){ await p.locator(`.kp.links[data-i="${i}"]`).click(); await p.locator(`.kp.rechts[data-i="${i}"]`).click() } }
+        await p.locator('#qknoppen .zekerknop').click(); await p.waitForTimeout(120);
         if(k===0&&process.env.FOTO&&w===1280&&niv===6) await p.screenshot({path:process.env.FOTO+'/uitleg.png'});
+        if(['volgorde','koppel','open'].includes(vorm)&&process.env.FOTO&&w===1280) await p.screenshot({path:process.env.FOTO+'/vorm-'+vorm+'.png'});
       } else { const kn=p.locator('#qknoppen button:visible, #app .voet button:visible'); if(!await kn.count()) break; await kn.last().click(); await p.waitForTimeout(150);
         if(k===3&&process.env.FOTO&&w===1280&&niv===6) await p.screenshot({path:process.env.FOTO+'/vraag.png'}) }
     }
-    const na=await p.evaluate(()=>S.aantal||0); ok(na>=5,tag+': opgaven beantwoord en bewaard ('+na+')');
+    const na=await p.evaluate(()=>S.aantal||0); ok(na>=5,tag+': opgaven beantwoord en bewaard ('+na+', vormen: '+[...gezien].join(', ')+')');
     ok(await breed(),tag+': oefenscherm zonder horizontale scroll');
     for(const d of ['M','D','S','K','A','T']){ await p.evaluate(d=>go('domein',{dom:d}),d); await p.waitForTimeout(120); }
     ok(/Techniek/i.test(await p.locator('#app').innerText()),tag+': domeinpagina’s openen');

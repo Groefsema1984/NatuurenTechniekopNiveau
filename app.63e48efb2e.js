@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f32929756a';
+const BOUW = '63e48efb2e';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1309,6 +1309,372 @@ vragen('T',[
  '4|techniek|Wat doet een transformator?|Hij verandert de spanning van wisselstroom|Hij maakt van gelijkstroom licht|Hij slaat stroom op|Hij meet de stroom|Een oplader zet 230 volt om naar een lage spanning.'
 ]);
 
+// ===== Aanvulling na het naast elkaar leggen van de vragenbank en de definitieve conceptkerndoelen mens en natuur =====
+// (SLO, november 2025, PO kerndoel 29–32 en VO onderbouw kerndoel 29–33). Hier staan de onderwerpen die nog ontbraken:
+// gevaren en noodhulp, relationele en seksuele gezondheid, micro-organismen en biotechnologie, erfelijkheid,
+// reactiesnelheid en circulaire productie, atoombouw, optica (havo/vwo), plaattektoniek, verwering en erosie,
+// en de aard van natuurwetenschap (feit en mening, eerlijk werken, beroepen).
+vragen('M',[
+ // gevaren en noodhulp (VO 29E) en relationele en seksuele gezondheid (PO 31B, VO 32D)
+ '3|gezond|Iemand is gewond en reageert niet. Welk nummer bel je?|112|911|0800|1000|Bij levensgevaar bel je 112.',
+ '3|gezond|Je verbrandt je hand aan heet water. Wat doe je eerst?|Minstens tien minuten koelen met lauw stromend water|Er boter op smeren|Er ijs direct op leggen|Er een pleister op plakken|Koelen met lauw water beperkt de schade.',
+ '3|gezond|Wie kun je bellen als je thuis of op school niet veilig bent of ergens mee zit?|De Kindertelefoon|De brandweer|De dierenambulance|De ANWB|De Kindertelefoon (0800-0432) is gratis en anoniem.',
+ '3|gezond|Wat betekent het dat jouw lichaam van jou is?|Jij beslist wie je mag aanraken, en je mag altijd nee zeggen|Volwassenen beslissen altijd voor jou|Je mag nooit nee zeggen tegen familie|Het betekent niets|Je grenzen aangeven is altijd goed, en je mag erover praten met iemand die je vertrouwt.',
+ '4|gezond|Wat betekent toestemming (consent) in een relatie?|Allebei duidelijk en vrijwillig ja zeggen, en je mag altijd van gedachten veranderen|Als iemand niets zegt, is het goed|Eén keer ja is voor altijd ja|Alleen de oudste beslist|Toestemming is vrijwillig, duidelijk en kan altijd worden ingetrokken.',
+ '4|gezond|Wat beschermt het best tegen soa\'s bij seks?|Een condoom|De pil|Douchen na afloop|Vitamines|De pil voorkomt zwangerschap, maar geen soa\'s.',
+ '4|gezond|Hoe kun je hiv krijgen?|Via onbeschermde seks of bloed van iemand met hiv|Door iemand een hand te geven|Via een muggenbeet|Door uit hetzelfde glas te drinken|Hiv gaat niet over door gewoon contact.',
+ '4|gezond|Iemand stuurt een naaktfoto van een klasgenoot door. Wat klopt?|Dat is grensoverschrijdend en strafbaar; je kunt hulp vragen, bijvoorbeeld bij Helpwanted|Dat mag als het een grap is|Dat mag als de foto al rondgaat|Daar kun je niets aan doen|Zonder toestemming beelden delen is strafbaar.',
+ '4|gezond|Wat doe je als iemand een elektrische schok krijgt en nog vastzit aan het apparaat?|Eerst de stroom uitschakelen, dan pas aanraken, en 112 bellen|De persoon meteen vastpakken|Water over de persoon gooien|Wachten tot het vanzelf ophoudt|Anders krijg je zelf ook een schok.',
+ '4|gezond|Waarom zet je de stroom uit voordat je een stopcontact repareert?|Stroom door je lichaam kan je hart laten stoppen|Om stroom te besparen|Omdat het anders te warm wordt|Dat hoeft niet|230 volt is levensgevaarlijk.'
+]);
+vragen('D',[
+ // micro-organismen, voedselproductie en biotechnologie (PO 31A, VO 32A), erfelijkheid (VO 32B), ecosystemen (VO 33C)
+ '2|dier|Welk klein levend wezen gebruik je om brood te laten rijzen?|Gist|Zout|Zand|Suiker alleen|Gist is een schimmel die gas maakt, waardoor het deeg rijst.',
+ '3|samen|Hoe maak je yoghurt van melk?|Met bacteriën die de melk zuur en dik maken|Door de melk te laten bevriezen|Door er zout in te doen|Door de melk te koken tot hij hard is|Melkzuurbacteriën zetten melksuiker om in melkzuur.',
+ '3|plant|Waarom gebruiken boeren kunstmest of mest?|Planten krijgen extra voedingsstoffen om beter te groeien|Om de insecten te voeren|Om de grond harder te maken|Om de planten te laten slapen|Planten hebben stoffen als stikstof nodig om te groeien.',
+ '4|dier|Wat is biotechnologie?|Organismen of hun onderdelen gebruiken om producten te maken|Robots bouwen|Planten tekenen|Dieren tellen in het bos|Bijvoorbeeld bacteriën die insuline maken.',
+ '4|dier|Hoe heet het als een cel zich in tweeën deelt tot twee gelijke cellen?|Mitose (gewone celdeling)|Bevruchting|Mutatie|Bestuiving|Door celdeling groei je en herstellen wonden.',
+ '4|dier|Waarom lijk je op je ouders?|Je krijgt de helft van je DNA van je moeder en de helft van je vader|Omdat je bij ze woont|Door wat je eet|Dat is toeval|Genen in je DNA erf je van allebei je ouders.',
+ '4|samen|Wat is successie in een ecosysteem?|De geleidelijke verandering van de begroeiing, bijvoorbeeld van kale grond tot bos|Het uitsterven van alle dieren|Een soort voedselketen|Een seizoen|Eerst komen mossen en grassen, later struiken en bomen.',
+ '4|samen|Wat is een dynamisch evenwicht in een ecosysteem?|Aantallen schommelen, maar blijven gemiddeld ongeveer gelijk|Er verandert nooit iets|Alle dieren sterven tegelijk|Er komen steeds meer dieren bij|Meer prooien geven meer roofdieren, die weer minder prooien geven.'
+]);
+vragen('S',[
+ // reactiesnelheid, circulaire productie, atoombouw (VO 31A/B)
+ '3|reactie|Waarom maken we van oude plastic flessen nieuwe flessen?|Dan zijn er minder nieuwe grondstoffen nodig en minder afval|Omdat oud plastic beter is|Omdat plastic gratis is|Dat doen we niet|Zo blijven grondstoffen in de kringloop: circulaire productie.',
+ '4|reactie|Waardoor gaat een reactie meestal sneller?|Een hogere temperatuur|Een lagere temperatuur|Grotere brokken stof|Minder van de beginstof|Deeltjes bewegen sneller en botsen vaker.',
+ '4|reactie|Waarom brandt fijn houtzaagsel sneller dan een blok hout?|Het heeft een veel groter oppervlak dat met zuurstof kan reageren|Zaagsel is van een andere houtsoort|Zaagsel is natter|Een blok is lichter|Hoe kleiner de stukjes, hoe groter het oppervlak.',
+ '4|reactie|Wat doet een katalysator?|Hij versnelt een reactie zonder zelf op te raken|Hij stopt een reactie|Hij maakt een nieuwe stof|Hij koelt de reactie af|In een auto zorgt een katalysator dat schadelijke gassen sneller omgezet worden.',
+ '4|eigen|Uit welke deeltjes bestaat een atoom?|Protonen, neutronen en elektronen|Cellen en weefsels|Moleculen en ionen|Alleen elektronen|In de kern zitten protonen en neutronen, eromheen elektronen.',
+ '4|eigen|Wat bepaalt om welk element het gaat?|Het aantal protonen in de kern|Het aantal elektronen in de buitenste schil|De kleur van het atoom|Het gewicht van het molecuul|Elk element heeft een eigen atoomnummer.'
+]);
+vragen('K',[
+ // optica (havo/vwo 30D), gevaren van elektriciteit, kracht (30B)
+ '4|licht|Wat voor beeld maakt een bolle lens van een verre lamp op een scherm?|Een omgekeerd, scherp beeld in het brandpunt|Een rechtopstaand, vergroot beeld|Helemaal geen beeld|Een beeld achter de lens|Zo werkt ook je oog: het beeld op je netvlies staat op zijn kop.',
+ '4|licht|Waarom zie je een zwart T-shirt als zwart?|Het neemt bijna al het licht op (absorptie)|Het kaatst al het licht terug|Het maakt zelf zwart licht|Het breekt het licht|Een wit shirt kaatst bijna al het licht terug.',
+ '4|licht|Hoe heet het verschijnsel dat een vergrootglas licht bundelt?|Breking van licht in de lens|Terugkaatsing|Absorptie|Verstrooiing|Licht verandert van richting bij de overgang van lucht naar glas.',
+ '4|kracht|Wat is de normaalkracht?|De kracht waarmee een ondergrond terugduwt|De kracht van een magneet|De zwaartekracht op de maan|De kracht van de wind|Een boek op tafel valt niet omdat de tafel terugduwt.',
+ '4|energie|Waarom mag je geen vlieger oplaten bij hoogspanningsleidingen?|Stroom kan via het touw door je lichaam gaan|De vlieger gaat kapot|De draden zijn plakkerig|Het is te winderig|Hoogspanning kan overspringen en is dodelijk.'
+]);
+vragen('A',[
+ // plaattektoniek, verwering, erosie, extreem weer (VO 33A/B, 29E)
+ '3|aarde|Waarom passen Zuid-Amerika en Afrika op de kaart een beetje in elkaar?|Ze zaten vroeger aan elkaar en zijn uit elkaar gedreven|Dat is toeval|Iemand heeft de kaart zo getekend|Door de wind|Continenten liggen op platen die langzaam bewegen.',
+ '4|aarde|Wat is verwering?|Het afbrokkelen van gesteente door water, ijs, temperatuur of planten|Het ontstaan van een vulkaan|Het smelten van gesteente|Het verschuiven van aardplaten|Water dat in spleten bevriest, kan rotsen laten scheuren.',
+ '4|aarde|Wat is erosie?|Het wegvoeren van losgeraakt materiaal door water, wind of ijs|Het vormen van nieuw gesteente|Een aardbeving|Het bevriezen van water|Rivieren voeren zand en klei mee naar zee.',
+ '4|aarde|Wat is plaattektoniek?|De theorie dat de aardkorst uit platen bestaat die bewegen|De studie van borden en schalen|De groei van planten op aarde|Het weer op aarde|Waar platen botsen of uit elkaar gaan, ontstaan bergen, vulkanen en aardbevingen.',
+ '3|weer|Wat doe je bij onweer als je buiten bent?|Niet onder een losse boom gaan staan en zo snel mogelijk naar binnen of in een auto|Onder de hoogste boom schuilen|Gaan zwemmen|Met een paraplu het veld op|Bliksem slaat vaak in hoge punten in.',
+ '4|weer|Wat is code rood van het KNMI?|Een waarschuwing voor zeer gevaarlijk weer, met grote gevolgen|Een melding dat het mooi weer wordt|Een code voor de temperatuur van de zee|Een soort weerkaart|Bij code rood volg je de adviezen en blijf je zo veel mogelijk binnen.'
+]);
+vragen('T',[
+ // aard van natuurwetenschap en techniek, beroepen (PO/VO 29A en 29D)
+ '2|onderzoek|Welke zin is een feit?|Water kookt bij 100 °C|Biologie is het leukste vak|Kikkers zijn eng|Zomer is het mooiste seizoen|Een feit kun je controleren; een mening is wat iemand vindt.',
+ '3|onderzoek|Waarom schrijven onderzoekers precies op hoe ze een proef hebben gedaan?|Zodat anderen de proef kunnen herhalen en controleren|Om het verslag langer te maken|Omdat het verplicht is van de juf|Om de uitkomst geheim te houden|Herhaalbaar en eerlijk werken hoort bij wetenschap.',
+ '3|onderzoek|Wat doet een bioloog?|Bestudeert planten, dieren en andere levende wezens|Repareert auto\'s|Maakt bruggen|Voorspelt alleen het weer|Een bioloog onderzoekt het leven.',
+ '4|onderzoek|Waarom kan wetenschappelijke kennis veranderen?|Nieuw bewijs kan een oud idee verbeteren of weerleggen|Omdat wetenschappers van mening wisselen|Omdat kennis vanzelf veroudert|Dat kan niet|Atoommodellen zijn zo steeds verbeterd.',
+ '4|onderzoek|Een onderzoek naar een frisdrank is betaald door de fabrikant. Waar let je op?|Of het belang van de betaler de uitkomst kan kleuren|Nergens op, het is wetenschap|Alleen op de kleur van het blikje|Of de frisdrank lekker is|Kijk wie het betaalde en of anderen hetzelfde vonden.',
+ '2|techniek|Wie ontwerpt en bouwt bruggen en machines?|Een ingenieur|Een bakker|Een dierenarts|Een kapper|Ingenieurs bedenken technische oplossingen.',
+ '4|techniek|Wat doet een laborant?|Voert proeven en metingen uit in een laboratorium|Bouwt huizen|Verkoopt kleding|Rijdt een vrachtwagen|Laboranten werken bijvoorbeeld in ziekenhuizen en fabrieken.'
+]);
+
+// ===== Meer vraagvormen: koppelen, volgorde en invullen =====
+// Zo is niet elke vraag meerkeuze. De leerdoelen in n9-leerdoelen.js krijgen er een koppel- en volgordevorm bij als er
+// genoeg materiaal is voor hun onderdeel en band; invulvragen worden een eigen leerdoel per onderdeel (vanaf groep 5).
+
+// ---------- koppelen: 'band|domein|onderdeel|links|rechts' (binnen een onderdeel is elk links en elk rechts uniek) ----------
+const KOPPEL = [
+ // Mens
+ '1|M|lichaam|hart|pompt bloed rond','1|M|lichaam|longen|ademen lucht in','1|M|lichaam|maag|verteert je eten','1|M|lichaam|hersenen|denken en onthouden','1|M|lichaam|botten|geven je stevigheid',
+ '3|M|lichaam|nieren|maken urine van afvalstoffen','3|M|lichaam|lever|maakt gal en ruimt gif op','3|M|lichaam|dunne darm|neemt voedingsstoffen op','3|M|lichaam|slokdarm|brengt eten naar de maag','3|M|lichaam|longblaasjes|wisselen zuurstof en koolstofdioxide',
+ '4|M|lichaam|rode bloedcellen|vervoeren zuurstof','4|M|lichaam|witte bloedcellen|bestrijden ziekteverwekkers','4|M|lichaam|bloedplaatjes|laten bloed stollen','4|M|lichaam|celkern|bevat het DNA','4|M|lichaam|celmembraan|grens van de cel',
+ '1|M|zintuig|ogen|zien','1|M|zintuig|oren|horen','1|M|zintuig|neus|ruiken','1|M|zintuig|tong|proeven','1|M|zintuig|huid|voelen',
+ '3|M|zintuig|netvlies|vangt licht op','3|M|zintuig|trommelvlies|trilt mee met geluid','3|M|zintuig|ruggenmerg|verbindt hersenen en zenuwen','3|M|zintuig|pees|maakt een spier vast aan een bot','3|M|zintuig|gewricht|plek waar botten bewegen',
+ '1|M|gezond|tanden poetsen|twee keer per dag','1|M|gezond|handen wassen|na de wc','1|M|gezond|slapen|je lichaam rust uit','1|M|gezond|water drinken|geen suiker','1|M|gezond|buiten spelen|sterke spieren',
+ '3|M|gezond|eiwitten|bouwstof voor spieren','3|M|gezond|koolhydraten|brandstof voor energie','3|M|gezond|vaccinatie|je afweer leert een ziekte herkennen','3|M|gezond|antibiotica|doden bacteriën','3|M|gezond|hormonen|boodschappers in je bloed',
+ '4|M|gezond|insuline|regelt suiker in je bloed','4|M|gezond|adrenaline|maakt je klaar voor actie','4|M|gezond|antistoffen|maken ziekteverwekkers onschadelijk','4|M|gezond|testosteron|geslachtshormoon van jongens','4|M|gezond|oestrogeen|geslachtshormoon van meisjes',
+ // Dieren en planten
+ '1|D|dier|koe|kalf','1|D|dier|paard|veulen','1|D|dier|schaap|lam','1|D|dier|kip|kuiken','1|D|dier|varken|big','1|D|dier|hond|pup',
+ '2|D|dier|kikker|amfibie','2|D|dier|hagedis|reptiel','2|D|dier|walvis|zoogdier','2|D|dier|haai|vis','2|D|dier|pinguïn|vogel','2|D|dier|mier|insect',
+ '4|D|dier|soort|kunnen samen vruchtbare jongen krijgen','4|D|dier|aangeboren gedrag|hoeft niet geleerd te worden','4|D|dier|camouflage|niet opvallen in de omgeving','4|D|dier|warmbloedig|maakt zelf warmte','4|D|dier|koudbloedig|temperatuur hangt af van de omgeving',
+ '1|D|plant|wortel|neemt water op','1|D|plant|blad|vangt licht','1|D|plant|bloem|lokt bijen','1|D|plant|zaadje|wordt een nieuwe plant','1|D|plant|stengel|houdt de plant rechtop',
+ '3|D|plant|bestuiving|stuifmeel op de stamper','3|D|plant|fotosynthese|suiker maken met licht','3|D|plant|ontkieming|zaad begint te groeien','3|D|plant|vrucht|daar zitten de zaden in','3|D|plant|uitloper|nieuwe plant zonder zaad',
+ '4|D|plant|bladgroenkorrel|plek van fotosynthese','4|D|plant|huidmondje|opening voor gassen','4|D|plant|celwand|stevige wand van een plantencel','4|D|plant|zetmeel|opgeslagen glucose','4|D|plant|vaatbundel|vervoert water en voedsel',
+ '1|D|samen|uil|muizen','1|D|samen|koe|gras','1|D|samen|eekhoorn|nootjes','1|D|samen|merel|wormen','1|D|samen|reiger|vissen',
+ '3|D|samen|producent|plant die zelf voedsel maakt','3|D|samen|consument|dier dat andere organismen eet','3|D|samen|reducent|breekt dode resten af','3|D|samen|roofdier|jaagt op andere dieren','3|D|samen|alleseter|eet planten en vlees',
+ '4|D|samen|parasiet|leeft ten koste van een ander','4|D|samen|symbiose|samenleven met voordeel voor allebei','4|D|samen|mutatie|verandering in het DNA','4|D|samen|natuurlijke selectie|best aangepast overleeft vaker','4|D|samen|biodiversiteit|verscheidenheid aan soorten',
+ // Stoffen
+ '1|S|eigen|raam|glas','1|S|eigen|trui|wol','1|S|eigen|tafel|hout','1|S|eigen|sleutel|metaal','1|S|eigen|regenjas|plastic',
+ '3|S|eigen|geleider|laat stroom of warmte goed door','3|S|eigen|isolator|laat stroom of warmte slecht door','3|S|eigen|doorzichtig|laat licht door','3|S|eigen|dichtheid|massa per volume','3|S|eigen|roest|ijzer met water en zuurstof',
+ '4|S|eigen|element|één soort atomen','4|S|eigen|verbinding|twee of meer soorten atomen gebonden','4|S|eigen|legering|mengsel van metalen','4|S|eigen|smeltpunt|van vast naar vloeibaar','4|S|eigen|kookpunt|van vloeibaar naar gas',
+ '2|S|fase|smelten|vast wordt vloeibaar','2|S|fase|stollen|vloeibaar wordt vast','2|S|fase|verdampen|vloeibaar wordt gas','2|S|fase|condenseren|gas wordt vloeibaar','2|S|fase|sublimeren|vast wordt direct gas',
+ '4|S|fase|vaste stof|deeltjes op een vaste plek','4|S|fase|vloeistof|deeltjes schuiven langs elkaar','4|S|fase|gas|deeltjes ver uit elkaar en snel','4|S|fase|oplossing|stof verdeeld in een vloeistof','4|S|fase|verzadigd|er kan niets meer oplossen',
+ '2|S|reactie|zand uit water|filtreren','2|S|reactie|zout uit zout water|indampen','2|S|reactie|ijzer uit zand|magneet','2|S|reactie|stukjes uit sap|zeven','2|S|reactie|vuur doven|zuurstof weghalen',
+ '4|S|reactie|alcohol uit water|destilleren','4|S|reactie|kleurstoffen uit inkt|chromatografie','4|S|reactie|klei uit water|bezinken','4|S|reactie|geur uit lucht|adsorberen aan koolstof','4|S|reactie|olie van water|afschenken',
+ // Krachten en energie
+ '2|K|kracht|zwaartekracht|trekt alles naar beneden','2|K|kracht|wrijving|remt beweging af','2|K|kracht|magnetische kracht|trekt ijzer aan','2|K|kracht|opwaartse kracht|duwt omhoog in water','2|K|kracht|spierkracht|duwen of trekken met je lichaam',
+ '4|K|kracht|newton|eenheid van kracht','4|K|kracht|pascal|eenheid van druk','4|K|kracht|kilogram|eenheid van massa','4|K|kracht|meter per seconde|eenheid van snelheid','4|K|kracht|joule|eenheid van energie',
+ '2|K|licht|spiegel|kaatst licht terug','2|K|licht|schaduw|licht wordt tegengehouden','2|K|licht|echo|teruggekaatst geluid','2|K|licht|prisma|splitst licht in kleuren','2|K|licht|loep|maakt dingen groter',
+ '4|K|licht|hertz|trillingen per seconde','4|K|licht|decibel|hoe hard geluid is','4|K|licht|brandpunt|waar lichtstralen samenkomen','4|K|licht|breking|licht verandert van richting','4|K|licht|terugkaatsing|licht kaatst terug van een spiegel',
+ '2|K|energie|zonnepaneel|licht wordt stroom','2|K|energie|lamp|stroom wordt licht','2|K|energie|windmolen|beweging wordt stroom','2|K|energie|kachel|stroom of gas wordt warmte','2|K|energie|batterij|chemische energie wordt stroom',
+ '4|K|energie|volt|spanning','4|K|energie|ampère|stroomsterkte','4|K|energie|watt|vermogen','4|K|energie|ohm|weerstand','4|K|energie|kilowattuur|energie op je energierekening',
+ // Aarde en heelal
+ '1|A|weer|thermometer|temperatuur','1|A|weer|regenmeter|neerslag','1|A|weer|windvaan|windrichting','1|A|weer|barometer|luchtdruk','1|A|weer|windzak|wind op een vliegveld',
+ '3|A|weer|broeikaseffect|warmte wordt vastgehouden','3|A|weer|klimaat|gemiddeld weer over jaren','3|A|weer|hagel|bevroren regendruppels','3|A|weer|mist|wolk op de grond','3|A|weer|dauw|druppels op het gras in de ochtend',
+ '2|A|aarde|grondwater|water in de bodem','2|A|aarde|dijk|houdt het water tegen','2|A|aarde|riool|voert vies water af','2|A|aarde|recyclen|nieuw van oud materiaal','2|A|aarde|zwerfafval|afval in de natuur',
+ '4|A|aarde|vulkaan|magma komt naar boven','4|A|aarde|aardbeving|aardplaten verschuiven','4|A|aarde|sedimentgesteente|samengeperste lagen','4|A|aarde|grondstof|materiaal uit de natuur','4|A|aarde|circulaire economie|zo weinig mogelijk afval',
+ '2|A|heelal|zon|ster','2|A|heelal|maan|draait om de aarde','2|A|heelal|aarde|planeet waar wij wonen','2|A|heelal|Jupiter|grootste planeet','2|A|heelal|Mars|rode planeet',
+ '4|A|heelal|lichtjaar|afstand die licht in een jaar aflegt','4|A|heelal|Melkweg|ons sterrenstelsel','4|A|heelal|satelliet|draait in een baan om een planeet','4|A|heelal|kernfusie|energiebron van de zon','4|A|heelal|komeet|ijsbal met een staart',
+ // Techniek en onderzoek
+ '2|T|onderzoek|liniaal|lengte','2|T|onderzoek|weegschaal|massa','2|T|onderzoek|thermometer|temperatuur','2|T|onderzoek|stopwatch|tijd','2|T|onderzoek|maatbeker|volume',
+ '3|T|onderzoek|hypothese|verwachting die je kunt toetsen','3|T|onderzoek|conclusie|antwoord op de onderzoeksvraag','3|T|onderzoek|variabele|iets wat kan veranderen','3|T|onderzoek|waarneming|wat je ziet of meet','3|T|onderzoek|controlegroep|daarmee vergelijk je',
+ '2|T|ontwerp|prototype|eerste proefversie','2|T|ontwerp|programma van eisen|waar het ontwerp aan moet voldoen','2|T|ontwerp|testen|kijken of het werkt','2|T|ontwerp|schets|eerste tekening van je idee','2|T|ontwerp|verbeteren|het ontwerp beter maken na de test',
+ '1|T|techniek|schaar|knippen','1|T|techniek|hamer|spijker in hout slaan','1|T|techniek|schroevendraaier|schroef draaien','1|T|techniek|zaag|hout doorzagen','1|T|techniek|lijm|dingen vastplakken',
+ '3|T|techniek|sensor|neemt iets waar','3|T|techniek|motor|maakt beweging','3|T|techniek|dynamo|maakt stroom van beweging','3|T|techniek|tandwiel|brengt draaiing over','3|T|techniek|thermostaat|regelt de temperatuur'
+].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} });
+
+// ---------- volgorde: 'band|domein|onderdeel|vraag|stap > stap > stap' ----------
+const VOLGORDE = [
+ '2|M|lichaam|Zet de weg van je eten in de goede volgorde.|mond > slokdarm > maag > dunne darm > dikke darm',
+ '3|M|lichaam|Zet de weg van de lucht bij het inademen in de goede volgorde.|neus of mond > luchtpijp > longen > longblaasjes',
+ '4|M|lichaam|Zet op volgorde van klein naar groot.|cel > weefsel > orgaan > orgaanstelsel > organisme',
+ '3|M|zintuig|Je vangt een bal. Zet in de goede volgorde.|ogen zien de bal > zenuwen geven het door > hersenen beslissen > spieren bewegen je handen',
+ '4|M|zintuig|Zet de weg van geluid in je oor in de goede volgorde.|oorschelp > gehoorgang > trommelvlies > gehoorbeentjes > slakkenhuis',
+ '1|M|gezond|Zet in de goede volgorde: zo was je je handen.|handen nat maken > zeep erop > goed wrijven > afspoelen > afdrogen',
+ '3|M|gezond|Zet in de goede volgorde: zo groeit een mens.|baby > peuter > kind > puber > volwassene',
+ '1|D|dier|Zet de vlinder in de goede volgorde.|eitje > rups > pop > vlinder',
+ '2|D|dier|Zet de kikker in de goede volgorde.|kikkerdril > kikkervisje > jonge kikker > kikker',
+ '2|D|dier|Zet de kip in de goede volgorde.|ei > kuiken > jonge kip > kip',
+ '1|D|plant|Zet in de goede volgorde: zo groeit een plant.|zaadje > kiemplantje > plantje > plant met bloem',
+ '3|D|plant|Zet in de goede volgorde: van bloem tot nieuwe plant.|bestuiving > bevruchting > zaad in een vrucht > ontkieming',
+ '1|D|samen|Zet de voedselketen in de goede volgorde.|gras > konijn > vos',
+ '2|D|samen|Zet de voedselketen in de goede volgorde.|bladeren > rups > mees > sperwer',
+ '3|D|samen|Zet de voedselketen in de goede volgorde.|alg > watervlo > stekelbaars > reiger',
+ '1|S|fase|Zet in de goede volgorde: van ijs tot waterdamp.|ijs > water > waterdamp',
+ '3|S|reactie|Zout water met zand: zet de stappen om zuiver zout te krijgen in de goede volgorde.|filtreren > het heldere water opvangen > indampen > zoutkristallen over',
+ '2|K|energie|Zet de stroomkring van een zaklamp in de goede volgorde.|batterij > draad > schakelaar > lampje > terug naar de batterij',
+ '4|K|energie|Zet de energieomzetting in een waterkrachtcentrale in de goede volgorde.|hoogte-energie van water > bewegingsenergie > turbine draait > generator maakt elektrische energie',
+ '1|A|weer|Zet de seizoenen in de goede volgorde, te beginnen met de lente.|lente > zomer > herfst > winter',
+ '2|A|aarde|Zet de waterkringloop in de goede volgorde.|water verdampt > waterdamp stijgt op > wolken ontstaan > regen valt > water stroomt naar zee',
+ '2|A|heelal|Zet de planeten in volgorde vanaf de zon.|Mercurius > Venus > Aarde > Mars',
+ '3|A|heelal|Zet de planeten in volgorde vanaf de zon.|Mars > Jupiter > Saturnus > Uranus > Neptunus',
+ '2|T|onderzoek|Zet de stappen van een onderzoek in de goede volgorde.|onderzoeksvraag > verwachting > proef doen > meten en opschrijven > conclusie',
+ '4|T|onderzoek|Zet de stappen van een natuurwetenschappelijk onderzoek in de goede volgorde.|onderzoeksvraag > hypothese > werkplan > uitvoeren en meten > resultaten verwerken > conclusie en discussie',
+ '2|T|ontwerp|Zet de ontwerpcyclus in de goede volgorde.|probleem > eisen > ideeën > ontwerp maken > testen > verbeteren',
+ '1|T|techniek|Zet in de goede volgorde: zo maak je een tosti.|brood pakken > kaas ertussen > in het tostiapparaat > wachten tot hij klaar is'
+].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} });
+
+// ---------- invullen: 'band|domein|onderdeel|vraag|antwoord|ook goed;ook goed|fout;fout;fout|uitleg' ----------
+const INVUL = [
+ '2|M|lichaam|Welk orgaan pompt je bloed rond?|hart|het hart|longen;maag;lever|Je hart is een spier die bloed rondpompt.',
+ '2|M|lichaam|Hoe heten alle botten van je lichaam samen?|skelet|het skelet;geraamte|spieren;ribben;gewricht|Al je botten samen vormen je skelet.',
+ '2|M|lichaam|Met welk orgaan adem je?|longen|de longen;long|nieren;hart;maag|In je longen komt zuurstof in je bloed.',
+ '2|M|lichaam|Hoe heet de plek waar twee botten kunnen bewegen, zoals je knie?|gewricht|een gewricht|pees;spier;wervel|Knie, elleboog en schouder zijn gewrichten.',
+ '4|M|lichaam|Hoe heet de kleinste levende eenheid van je lichaam?|cel|een cel|atoom;orgaan;weefsel|Alles wat leeft, bestaat uit cellen.',
+ '4|M|lichaam|Welke bloedcellen vervoeren zuurstof?|rode bloedcellen|rode|witte bloedcellen;bloedplaatjes;zenuwcellen|Rode bloedcellen bevatten hemoglobine.',
+ '4|M|lichaam|In welk deel van de cel ligt het DNA?|celkern|de celkern;kern|celmembraan;cytoplasma;celwand|De celkern bevat het erfelijk materiaal.',
+ '4|M|lichaam|Welke cellen in je bloed zorgen voor een korstje?|bloedplaatjes|plaatjes|rode bloedcellen;witte bloedcellen;zenuwcellen|Bloedplaatjes laten bloed stollen.',
+ '2|M|zintuig|Met welk zintuig ruik je?|neus|de neus|tong;oor;oog|Je neus is je reukzintuig.',
+ '2|M|zintuig|Wat verbindt een spier met een bot?|pees|een pees|zenuw;ader;gewricht|Een pees is een stevige band.',
+ '2|M|zintuig|Hoe heet een snelle beweging waar je niet over nadenkt?|reflex|een reflex|reactie;spier;gedachte|Je hand terugtrekken van iets heets is een reflex.',
+ '2|M|zintuig|Wat wordt groter in het donker: je pupil of je iris?|pupil|de pupil|iris;lens;netvlies|De pupil wordt groter zodat er meer licht in je oog valt.',
+ '4|M|zintuig|Welk deel van het oog vangt het licht op?|netvlies|het netvlies|lens;iris;hoornvlies|Op het netvlies zitten lichtgevoelige cellen.',
+ '4|M|zintuig|Wat gaat er trillen als geluid je oor binnenkomt?|trommelvlies|het trommelvlies|slakkenhuis;oorschelp;netvlies|Het trommelvlies geeft de trilling door aan de gehoorbeentjes.',
+ '4|M|zintuig|Hoe heet een verandering waarop een zintuig reageert?|prikkel|een prikkel|reflex;signaal;impuls|Licht, geluid en warmte zijn prikkels.',
+ '4|M|zintuig|Wat loopt er door je ruggengraat?|ruggenmerg|het ruggenmerg|bloedvat;slokdarm;luchtpijp|Het ruggenmerg verbindt je hersenen met je zenuwen.',
+ '2|M|gezond|Hoeveel keer per dag poets je je tanden?|2|twee;twee keer;2 keer|1;3;4|Twee keer per dag poetsen voorkomt gaatjes.',
+ '2|M|gezond|Welke stof in tandpasta maakt je tanden sterker?|fluoride|fluor|suiker;zout;kalk|Fluoride helpt tegen gaatjes.',
+ '2|M|gezond|Hoe heet het hulpmiddel om gezond te eten, met vijf vakken?|Schijf van Vijf|de Schijf van Vijf;schijf van 5|voedselpiramide;eetkaart;vijfhoek|De Schijf van Vijf laat zien wat gezond is.',
+ '2|M|gezond|Hoeveel uur per dag moeten kinderen minstens bewegen?|1|een;één;1 uur;een uur|2;3;5|De beweegrichtlijn is minstens een uur per dag.',
+ '4|M|gezond|Welk hormoon regelt de hoeveelheid suiker in je bloed?|insuline|de insuline|adrenaline;testosteron;groeihormoon|Insuline komt uit de alvleesklier.',
+ '4|M|gezond|Welke medicijnen werken tegen bacteriën, maar niet tegen virussen?|antibiotica|antibioticum|vaccins;vitamines;paracetamol|Antibiotica doden bacteriën.',
+ '4|M|gezond|Welk hormoon maakt je hart sneller kloppen bij schrik?|adrenaline|de adrenaline|insuline;melatonine;oestrogeen|Adrenaline maakt je klaar voor actie.',
+ '4|M|gezond|Wat maakt je afweer om ziekteverwekkers onschadelijk te maken?|antistoffen|antilichamen|antibiotica;hormonen;enzymen|Witte bloedcellen maken antistoffen.',
+ '2|D|dier|Hoe heet een jong paard?|veulen|een veulen|kalf;lam;big|Een jong paard is een veulen.',
+ '2|D|dier|Hoe heet een rups als hij zich heeft ingepakt?|pop|een pop|cocon;larve;eitje|In de pop verandert de rups in een vlinder.',
+ '2|D|dier|Hoeveel poten heeft een insect?|6|zes|8;4;10|Insecten hebben zes poten.',
+ '2|D|dier|Waarmee ademt een vis?|kieuwen|met kieuwen|longen;vinnen;schubben|Kieuwen halen zuurstof uit het water.',
+ '4|D|dier|Hoe heet de groep dieren met een vochtige huid die in water beginnen, zoals de kikker?|amfibieën|amfibie;amfibieen|reptielen;vissen;zoogdieren|Amfibieën leven eerst in het water.',
+ '4|D|dier|Hoe heet gedrag dat een dier niet hoeft te leren?|aangeboren gedrag|aangeboren|aangeleerd gedrag;imitatie;instinct leren|Een spin weet vanzelf hoe hij een web maakt.',
+ '4|D|dier|Hoe heet een dier dat zelf warmte maakt?|warmbloedig|een warmbloedig dier|koudbloedig;zoogdier;wisselwarm|Vogels en zoogdieren zijn warmbloedig.',
+ '4|D|dier|Wat hebben gewervelde dieren dat ongewervelde niet hebben?|ruggengraat|een ruggengraat;wervels|schelp;vacht;veren|Gewervelde dieren hebben een ruggengraat.',
+ '2|D|plant|Met welk deel neemt een plant water op?|wortels|wortel;de wortels|bladeren;bloem;stengel|Wortels zuigen water uit de grond.',
+ '2|D|plant|Wat brengen bijen van bloem naar bloem?|stuifmeel|pollen|nectar;honing;water|Stuifmeel zorgt voor bestuiving.',
+ '2|D|plant|Waarin zitten de zaden van een plant?|vrucht|de vrucht;een vrucht|blad;wortel;stengel|In een vrucht zitten zaden.',
+ '2|D|plant|Waarom zijn bladeren groen? Door het ...|bladgroen|chlorofyl|water;zonlicht;suiker|Bladgroen vangt licht op.',
+ '4|D|plant|Hoe heet het proces waarbij een plant met licht suiker maakt?|fotosynthese|de fotosynthese|verbranding;bestuiving;verdamping|Bij fotosynthese ontstaan glucose en zuurstof.',
+ '4|D|plant|Welk gas neemt een plant op voor fotosynthese?|koolstofdioxide|CO2;kooldioxide;co₂|zuurstof;stikstof;waterstof|Planten halen koolstofdioxide uit de lucht.',
+ '4|D|plant|Hoe heten de openingen in een blad voor gassen?|huidmondjes|huidmondje|poriën;nerven;haarwortels|Door huidmondjes gaan gassen in en uit.',
+ '4|D|plant|Als wat slaat een plant glucose op?|zetmeel|als zetmeel|eiwit;vet;suiker|Zetmeel is opgeslagen glucose.',
+ '2|D|samen|Hoe heet een dier dat alleen planten eet?|planteneter|een planteneter;herbivoor|vleeseter;alleseter;roofdier|Een koe is een planteneter.',
+ '2|D|samen|Hoe heet een dier dat planten en vlees eet?|alleseter|een alleseter;omnivoor|planteneter;vleeseter;opruimer|Een varken en een mens zijn alleseters.',
+ '2|D|samen|Welke kleine dieren maken de grond luchtig en eten dode bladeren?|regenwormen|wormen;regenworm|mieren;slakken;mollen|Regenwormen zijn opruimers.',
+ '2|D|samen|Vul aan: gras, konijn, ...|vos|de vos|koe;muis;merel|Een vos eet konijnen.',
+ '4|D|samen|Hoe heten organismen die dode resten afbreken?|reducenten|reducent;afbrekers|producenten;consumenten;parasieten|Bacteriën en schimmels zijn reducenten.',
+ '4|D|samen|Hoe heet een organisme dat ten koste van een ander leeft?|parasiet|een parasiet|symbiont;reducent;producent|Een teek is een parasiet.',
+ '4|D|samen|Hoe heet een verandering in het DNA?|mutatie|een mutatie|selectie;evolutie;bevruchting|Mutaties zorgen voor nieuwe varianten.',
+ '4|D|samen|Welke wetenschapper bedacht de evolutietheorie met natuurlijke selectie?|Darwin|Charles Darwin|Linnaeus;Newton;Mendel|Darwin beschreef natuurlijke selectie.',
+ '2|S|eigen|Van welk materiaal is een raam gemaakt?|glas|van glas|plastic;hout;papier|Glas is doorzichtig.',
+ '2|S|eigen|Wat trekt een magneet aan: ijzer of hout?|ijzer|ijzer.|hout;plastic;glas|Magneten trekken ijzer aan.',
+ '2|S|eigen|Welk materiaal maak je van aardolie?|plastic|kunststof|glas;hout;wol|Plastic wordt van aardolie gemaakt.',
+ '2|S|eigen|Hoe heet een materiaal dat warmte of stroom slecht doorlaat?|isolator|een isolator|geleider;magneet;metaal|Plastic en hout zijn isolatoren.',
+ '4|S|eigen|Water heeft een dichtheid van ... g/cm³|1|1,0;1 g/cm³;1,0 g/cm³|0;10;100|De dichtheid van water is 1,0 g/cm³.',
+ '4|S|eigen|Hoe heet een stof die uit één soort atomen bestaat?|element|een element|verbinding;mengsel;molecuul|Zuurstof en ijzer zijn elementen.',
+ '4|S|eigen|Hoe heet een mengsel van metalen, zoals brons?|legering|een legering|oplossing;verbinding;element|Brons is koper met tin.',
+ '4|S|eigen|Bij welke temperatuur in °C smelt ijs?|0|0 °C;0 graden;nul|100;-10;4|IJs smelt bij 0 °C.',
+ '2|S|fase|Hoe heet het als ijs water wordt?|smelten|het smelt;smelt|stollen;verdampen;condenseren|Door warmte wordt ijs vloeibaar.',
+ '2|S|fase|Hoe heet het als waterdamp weer water wordt?|condenseren|condensatie|verdampen;smelten;stollen|Op een koude spiegel condenseert waterdamp.',
+ '2|S|fase|Bij hoeveel graden Celsius kookt water?|100|100 °C;100 graden;honderd|0;50;37|Water kookt bij 100 °C.',
+ '2|S|fase|Hoe heet het als water een gas wordt?|verdampen|verdamping|condenseren;smelten;stollen|De plas verdwijnt doordat het water verdampt.',
+ '4|S|fase|Hoe heet het als een vaste stof direct een gas wordt?|sublimeren|sublimatie|smelten;verdampen;condenseren|Droogijs sublimeert.',
+ '4|S|fase|Hoe heet een oplossing waarin niets meer kan oplossen?|verzadigd|verzadigde oplossing;een verzadigde oplossing|onverzadigd;geconcentreerd;neutraal|Wat je erbij doet, blijft liggen.',
+ '4|S|fase|Hoe heet het model met kleine bewegende deeltjes?|deeltjesmodel|het deeltjesmodel|atoommodel;celmodel;golfmodel|Met het deeltjesmodel verklaar je fasen.',
+ '4|S|fase|Wat doen de deeltjes van een stof als je hem verwarmt?|sneller bewegen|ze bewegen sneller;bewegen sneller|groter worden;stilstaan;verdwijnen|De deeltjes worden niet groter, ze bewegen sneller.',
+ '2|S|reactie|Met welke methode haal je zand uit water?|filtreren|filter;een filter|indampen;roeren;smelten|Het zand blijft in het filter.',
+ '2|S|reactie|Welk gas heeft vuur nodig om te branden?|zuurstof|de zuurstof|stikstof;koolstofdioxide;helium|Zonder zuurstof dooft het vuur.',
+ '2|S|reactie|Wat ontstaat er als ijzer lang nat wordt?|roest|het roest|kalk;zout;schimmel|Roest is een nieuwe stof.',
+ '2|S|reactie|Wat blijft er over als hout is verbrand?|as|de as|zand;roet;water|Na verbranden blijft as over.',
+ '4|S|reactie|Met welke methode scheid je alcohol en water?|destilleren|destillatie|filtreren;indampen;bezinken|Ze hebben een verschillend kookpunt.',
+ '4|S|reactie|Welk gas ontstaat als azijn en baksoda reageren?|koolstofdioxide|CO2;kooldioxide;co₂|zuurstof;waterstof;stikstof|Het bruist door koolstofdioxide.',
+ '4|S|reactie|Een vloeistof heeft pH 7. Is dat zuur, neutraal of basisch?|neutraal|neutraal.|zuur;basisch;zout|pH 7 is neutraal.',
+ '4|S|reactie|Hoe heet een reactie waarbij één stof uiteenvalt in meer stoffen?|ontleding|ontledingsreactie;een ontledingsreactie|verbranding;oplossing;menging|Water ontleden geeft waterstof en zuurstof.',
+ '2|K|kracht|Welke kracht trekt alles naar de grond?|zwaartekracht|de zwaartekracht|wrijving;magnetisme;spierkracht|De aarde trekt alles aan.',
+ '2|K|kracht|Welke kracht remt een fiets af?|wrijving|wrijvingskracht;de wrijving|zwaartekracht;magneetkracht;opwaartse kracht|Remmen werkt door wrijving.',
+ '2|K|kracht|Welke magneetpool trekt de noordpool aan?|zuidpool|de zuidpool;zuid|noordpool;oostpool;westpool|Ongelijke polen trekken elkaar aan.',
+ '2|K|kracht|Hoe heet een lange stok waarmee je makkelijker iets optilt?|hefboom|een hefboom|katrol;tandwiel;wig|Een hefboom vergroot je kracht.',
+ '4|K|kracht|In welke eenheid meet je kracht?|newton|N;Newton|kilogram;joule;pascal|Kracht meet je in newton.',
+ '4|K|kracht|In welke eenheid meet je druk?|pascal|Pa;Pascal;N/m²|newton;bar;joule|1 Pa = 1 N per m².',
+ '4|K|kracht|Hoe heet het dat een lichaam wil blijven doen wat het deed?|traagheid|de traagheid|zwaartekracht;wrijving;versnelling|Daarom draag je een gordel.',
+ '4|K|kracht|Hoeveel newton is de zwaartekracht op 1 kg ongeveer?|10|10 N;9,8;9,8 N;10 newton|1;100;0,1|Op aarde is dat ongeveer 10 N (9,8 N).',
+ '2|K|licht|Wat ontstaat er achter iets dat licht tegenhoudt?|schaduw|een schaduw|spiegel;regenboog;echo|Een schaduw is een plek waar geen licht komt.',
+ '2|K|licht|Hoe heet geluid dat terugkaatst tegen een muur?|echo|een echo|galm;trilling;toon|In een lege hal hoor je een echo.',
+ '2|K|licht|Wat gaat sneller: licht of geluid?|licht|het licht|geluid;even snel;wind|Daarom zie je eerst de bliksem.',
+ '2|K|licht|Waardoor ontstaat geluid?|trillingen|trilling;door trillingen|licht;warmte;wind|Alle geluid ontstaat door trillingen.',
+ '4|K|licht|In welke eenheid meet je de frequentie van geluid?|hertz|Hz;Hertz|decibel;newton;watt|Frequentie is trillingen per seconde.',
+ '4|K|licht|In welke eenheid meet je hoe hard geluid is?|decibel|dB;Decibel|hertz;watt;joule|Boven 80 dB loop je risico op gehoorschade.',
+ '4|K|licht|Hoe heet het punt waar een bolle lens lichtstralen samenbrengt?|brandpunt|het brandpunt|focus;middelpunt;knooppunt|Daarom kun je met een vergrootglas zonlicht bundelen.',
+ '4|K|licht|Hoe heet het als licht van richting verandert bij een overgang van lucht naar water?|breking|lichtbreking;de breking|terugkaatsing;verstrooiing;buiging|Het rietje in een glas lijkt geknikt.',
+ '2|K|energie|Wat heeft een zaklamp nodig om te branden?|batterij|een batterij;batterijen|magneet;water;zand|De batterij geeft de stroom.',
+ '2|K|energie|Wat maakt een stroomkring open of dicht?|schakelaar|een schakelaar;knop|lampje;batterij;draad|Met een schakelaar zet je iets aan of uit.',
+ '2|K|energie|Welke energiebron raakt nooit op: zon of aardgas?|zon|de zon;zonne-energie|aardgas;steenkool;aardolie|Zon, wind en water zijn duurzaam.',
+ '2|K|energie|Wat maakt een windmolen?|stroom|elektriciteit;elektrische energie|wind;warmte;licht|De wieken draaien een generator.',
+ '4|K|energie|In welke eenheid meet je spanning?|volt|V;Volt|ampère;watt;ohm|Een batterij heeft bijvoorbeeld 1,5 V.',
+ '4|K|energie|In welke eenheid meet je vermogen?|watt|W;Watt|volt;ampère;joule|Een lamp van 10 W.',
+ '4|K|energie|In welke eenheid meet je stroomsterkte?|ampère|A;ampere;Ampère|volt;watt;ohm|Stroomsterkte meet je met een ampèremeter.',
+ '4|K|energie|Hoe heet het deel van de energie dat nuttig wordt gebruikt, in procenten?|rendement|het rendement|vermogen;spanning;verbruik|Rendement = nuttig : totaal x 100%.',
+ '2|A|weer|Waarmee meet je de temperatuur?|thermometer|een thermometer|barometer;regenmeter;windvaan|Een thermometer meet de temperatuur.',
+ '2|A|weer|In welk seizoen vallen de bladeren?|herfst|de herfst;najaar|lente;zomer;winter|In de herfst vallen de bladeren.',
+ '2|A|weer|Hoe heet het gemiddelde weer over vele jaren?|klimaat|het klimaat|weer;seizoen;weerbericht|Nederland heeft een gematigd zeeklimaat.',
+ '2|A|weer|Waaruit bestaan wolken?|waterdruppeltjes|water;druppeltjes;kleine waterdruppeltjes|rook;stof;lucht|Wolken zijn heel kleine druppeltjes of ijskristallen.',
+ '4|A|weer|Hoe heet het effect waarbij gassen warmte bij de aarde vasthouden?|broeikaseffect|het broeikaseffect|ozongat;golfstroom;zeeklimaat|Extra broeikasgassen maken de aarde warmer.',
+ '4|A|weer|Welk instrument meet de luchtdruk?|barometer|een barometer|thermometer;hygrometer;anemometer|Hoge druk betekent vaak mooi weer.',
+ '4|A|weer|Welke warme zeestroom maakt onze winters milder?|Golfstroom|de Golfstroom;golfstroom|Humboldtstroom;Kuroshio;Labradorstroom|De Golfstroom brengt warm water naar het noorden.',
+ '4|A|weer|Welk broeikasgas komt vrij bij het verbranden van aardgas?|koolstofdioxide|CO2;kooldioxide;co₂|zuurstof;stikstof;helium|Bij verbranding ontstaat CO₂.',
+ '2|A|aarde|Hoe heet water dat in de bodem zit?|grondwater|het grondwater|zeewater;regenwater;kraanwater|Regen zakt in de bodem.',
+ '2|A|aarde|Wat beschermt Nederland tegen de zee?|dijken|een dijk;dijk;de dijken|bomen;wegen;sloten|Een groot deel van Nederland ligt onder zeeniveau.',
+ '2|A|aarde|Hoe heet het maken van nieuwe dingen van oud materiaal?|recyclen|recycling;hergebruik|verbranden;weggooien;storten|Van oud papier maak je nieuw papier.',
+ '2|A|aarde|Hoe heet afval dat op straat of in de natuur ligt?|zwerfafval|zwerfvuil|restafval;gft;grofvuil|Zwerfafval komt vaak in de zee terecht.',
+ '4|A|aarde|Hoe heet gesmolten gesteente onder de aardkorst?|magma|het magma|lava;basalt;graniet|Boven de grond heet het lava.',
+ '4|A|aarde|Hoe heet een economie waarin bijna niets afval wordt?|circulaire economie|circulair;kringloopeconomie|lineaire economie;vrije markt;planeconomie|Grondstoffen gaan steeds opnieuw rond.',
+ '4|A|aarde|Welk gesteente ontstaat uit samengeperste lagen zand of schelpen?|sedimentgesteente|sediment|stollingsgesteente;metamorf gesteente;lava|Zandsteen en kalksteen zijn sedimentgesteenten.',
+ '4|A|aarde|Hoe heet de oppervlakte aarde die nodig is voor wat iemand gebruikt?|ecologische voetafdruk|voetafdruk|ecosysteem;biodiversiteit;klimaatzone|Nederlanders hebben een grote voetafdruk.',
+ '2|A|heelal|In hoeveel dagen draait de aarde om de zon?|365|365 dagen;een jaar;1 jaar|24;30;100|Een jaar duurt ongeveer 365 dagen.',
+ '2|A|heelal|Wat is de zon: een ster of een planeet?|ster|een ster|planeet;maan;komeet|De zon is een ster.',
+ '2|A|heelal|Hoeveel planeten heeft ons zonnestelsel?|8|acht|9;7;12|Er zijn acht planeten.',
+ '2|A|heelal|Welke planeet is de grootste?|Jupiter|jupiter|Saturnus;Aarde;Mars|Jupiter is een gasreus.',
+ '4|A|heelal|Hoe heet ons sterrenstelsel?|Melkweg|de Melkweg;melkwegstelsel|Andromeda;zonnestelsel;Orion|De zon is een van de miljarden sterren in de Melkweg.',
+ '4|A|heelal|Hoe heet de afstand die licht in een jaar aflegt?|lichtjaar|een lichtjaar|lichtseconde;parsec;kilometer|Sterren staan lichtjaren ver weg.',
+ '4|A|heelal|Hoe heet het proces waarmee de zon energie maakt?|kernfusie|fusie|kernsplijting;verbranding;fotosynthese|Waterstof wordt helium.',
+ '4|A|heelal|Hoeveel minuten doet zonlicht ongeveer over de reis naar de aarde?|8|8 minuten;acht|1;60;24|De zon staat 150 miljoen km weg.',
+ '2|T|onderzoek|Waarmee meet je hoe zwaar iets is?|weegschaal|een weegschaal|liniaal;thermometer;maatbeker|Een weegschaal meet de massa.',
+ '2|T|onderzoek|Hoeveel dingen verander je in een eerlijke proef?|1|één;een;1 ding|2;3;alles|Je verandert maar één ding.',
+ '2|T|onderzoek|Wat schrijf je op als antwoord op je onderzoeksvraag?|conclusie|de conclusie|verwachting;meting;vraag|In de conclusie geef je antwoord op de vraag.',
+ '2|T|onderzoek|Waarmee kijk je naar kleine diertjes?|loep|een loep;vergrootglas|liniaal;spiegel;bril|Een loep maakt dingen groter.',
+ '4|T|onderzoek|Hoe heet een verwachting die je met een proef toetst?|hypothese|een hypothese|conclusie;variabele;theorie|Bijvoorbeeld: als ... dan ...',
+ '4|T|onderzoek|Hoe heet de variabele die je zelf verandert?|onafhankelijke variabele|onafhankelijke;de onafhankelijke variabele|afhankelijke variabele;controlevariabele;constante|De afhankelijke variabele meet je.',
+ '4|T|onderzoek|Hoe heet de variabele die je meet?|afhankelijke variabele|afhankelijke;de afhankelijke variabele|onafhankelijke variabele;controlevariabele;constante|Die hangt af van wat je verandert.',
+ '4|T|onderzoek|Welke grafiek gebruik je om verandering in de tijd te laten zien?|lijngrafiek|een lijngrafiek;lijndiagram|cirkeldiagram;staafdiagram;tabel|Een lijngrafiek laat verloop zien.',
+ '2|T|ontwerp|Hoe heet een eerste proefversie van een ontwerp?|prototype|een prototype|ontwerp;tekening;product|Met een prototype test je je idee.',
+ '2|T|ontwerp|Welke vorm maakt een brug extra stevig?|driehoek|driehoeken;een driehoek|vierkant;cirkel;rechthoek|Een driehoek vervormt niet makkelijk.',
+ '2|T|ontwerp|Wat doe je na het testen van een ontwerp?|verbeteren|het verbeteren;verbeteren van het ontwerp|weggooien;verkopen;niets|Na testen verbeter je.',
+ '2|T|ontwerp|Hoe heet de lijst met waar je ontwerp aan moet voldoen?|programma van eisen|eisen;eisenlijst|bouwtekening;handleiding;planning|Bijvoorbeeld: de brug moet 1 kg dragen.',
+ '4|T|ontwerp|Hoe heet het afstemmen van een ontwerp op het menselijk lichaam?|ergonomie|ergonomisch|economie;ecologie;esthetiek|Een goede stoel past bij je rug.',
+ '4|T|ontwerp|Hoe heet een kleine nagebouwde versie van een gebouw?|schaalmodel|een schaalmodel;maquette|prototype;bouwtekening;plattegrond|Een schaalmodel van 1 : 100.',
+ '4|T|ontwerp|Hoe heet een ontwerp waarvan je onderdelen los kunt vervangen?|modulair|modulair ontwerp;een modulair ontwerp|circulair;digitaal;compact|Een losse accu kun je vervangen.',
+ '4|T|ontwerp|Hoe heet een tekening met maten waarmee iemand iets kan maken?|technische tekening|een technische tekening;werktekening|schets;schilderij;plattegrond|Met maten kan iedereen hetzelfde bouwen.',
+ '2|T|techniek|Wat brengt bij een fiets de beweging van de trappers naar het wiel?|ketting|de ketting|bel;zadel;stuur|De ketting loopt over tandwielen.',
+ '2|T|techniek|Hoe heet een stappenplan voor een computer?|algoritme|een algoritme|programma;robot;sensor|Een recept is ook een soort algoritme.',
+ '2|T|techniek|Wat neemt iets waar, zoals licht of beweging?|sensor|een sensor|motor;lamp;batterij|Een bewegingssensor zet de lamp aan.',
+ '2|T|techniek|Hoe heten wielen met tanden die elkaar laten draaien?|tandwielen|tandwiel|katrollen;wielen;assen|Tandwielen brengen draaiing over.',
+ '4|T|techniek|Welk apparaat regelt de verwarming op de goede temperatuur?|thermostaat|de thermostaat|thermometer;sensor;radiator|Meten, vergelijken en bijsturen.',
+ '4|T|techniek|Hoe heet het als de uitvoer gemeten wordt om het systeem bij te sturen?|terugkoppeling|feedback|invoer;verwerking;uitvoer|Een cruisecontrol gebruikt terugkoppeling.',
+ '4|T|techniek|Welk apparaat verandert de spanning van wisselstroom?|transformator|een transformator|dynamo;accu;zekering|Een oplader zet 230 V om naar een lage spanning.',
+ '4|T|techniek|Met welke twee cijfers werkt een computer?|0 en 1|1 en 0;nul en een;nul en één|1 en 2;0 en 9;1 en 10|Binair: stroom uit of aan.'
+].map(x=>{ const d=x.split('|'); if(d.length!==8) throw new Error('INVUL: '+x);
+  return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],antw:d[4],alt:d[5]?d[5].split(';'):[],fout:d[6].split(';'),uitleg:d[7]} });
+
+// materiaal voor een leerdoel op niveau n: eigen band en de band eronder (zoals vragenVoor)
+const voorBand = (lijst,dom,sub,n) => { const b=band(n); return lijst.filter(x=>x.dom===dom&&x.sub===sub&&(x.b===b||x.b===b-1)) };
+
+// ===== Rekenen met formules (klas 1–3): dichtheid, snelheid, druk, vermogen en energie =====
+// Elke opgave heeft steeds andere getallen. De leerling ziet eerst een uitgewerkt voorbeeld, vult daarna één stap zelf in
+// en rekent ten slotte zelf (open antwoord, of meerkeuze met de bekende denkfouten als foute opties).
+const RK = x => nl(Math.round(x*100)/100,2);
+const varianten = (x,eenheden) => { const s=RK(x), p=s.replace(',','.'); const o=[s,p]; eenheden.forEach(e=>{ o.push(s+' '+e,s+e,p+' '+e) }); return [...new Set(o)].filter(y=>y!==s) };
+function rekenLD(def){
+  const d=Object.assign({
+    vraag:v=>v.vraag,
+    antw:v=>RK(v.uit),
+    alt:v=>varianten(v.uit,v.eenheden),
+    fouten:v=>v.fout.filter(f=>isFinite(f[0])&&Math.abs(f[0]-v.uit)>1e-6).map(f=>[RK(f[0])+' '+v.eenheden[0],f[1],'formule']),
+    opties:v=>{ const s=new Set([RK(v.uit)]); const o=[[RK(v.uit)+' '+v.eenheden[0],true]];
+      v.fout.forEach(f=>{ const t=RK(f[0]); if(isFinite(f[0])&&f[0]>0&&!s.has(t)&&o.length<4){ s.add(t); o.push([t+' '+v.eenheden[0],false,f[1],'formule']) } });
+      let k=2; while(o.length<4){ const t=RK(v.uit*k); if(!s.has(t)){ s.add(t); o.push([t+' '+v.eenheden[0],false,'Reken de formule nog eens na.','formule']) } k+=1 } return o },
+    stappen:v=>[[`Formule: ${v.formule}`,null],[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: ${RK(v.uit)} ${v.eenheden[0]}`,null]],
+    waarom:v=>({vraag:v.waaromVraag,opties:v.waaromOpties}),
+    goedUitleg:v=>`${v.formule}. ${v.invul} = ${RK(v.uit)} ${v.eenheden[0]}.`
+  },def);
+  return L(d);
+}
+const STOF_D = [['water',1.0],['aluminium',2.7],['ijzer',7.9],['koper',8.9],['ijs',0.92],['eikenhout',0.75],['glas',2.5],['goud',19.3],['olie',0.9],['zilver',10.5]];
+for(let n=9;n<=12;n++){
+  rekenLD({id:`S${n}.rk-dichtheid`,niv:n,dom:'S',sub:'eigen',naam:'Rekenen met dichtheid',
+    uitleg:'Dichtheid = massa : volume (ρ = m : V). Met massa in gram en volume in cm³ krijg je g/cm³. Is de dichtheid kleiner dan die van water (1,0 g/cm³), dan drijft de stof.',
+    gen:r=>{ const [stof,rho]=r.pick(STOF_D); const V=r.pick([10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
+      const soort=n>=11?r.pick(['rho','m','V']):'rho';
+      if(soort==='m') return {uit:m,eenheden:['g','gram'],vraag:`Een blokje ${stof} heeft een volume van <b>${V} cm³</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is de massa?`,
+        formule:'m = ρ x V',invul:`${RK(rho)} x ${V}`,fout:[[rho/V,'Je deelde. Massa = dichtheid x volume.'],[V/rho,'Je deelde het volume door de dichtheid. Vermenigvuldig.'],[rho+V,'Je telde op. Vermenigvuldig.']],
+        waaromVraag:'Waarom vermenigvuldig je hier?',waaromOpties:['Uit ρ = m : V volgt m = ρ x V','Omdat de massa altijd groter is','Omdat je altijd vermenigvuldigt']};
+      if(soort==='V') return {uit:V,eenheden:['cm³','cm3'],vraag:`Een voorwerp van ${stof} heeft een massa van <b>${RK(m)} g</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is het volume?`,
+        formule:'V = m : ρ',invul:`${RK(m)} : ${RK(rho)}`,fout:[[m*rho,'Je vermenigvuldigde. Volume = massa : dichtheid.'],[rho/m,'Je deelde de dichtheid door de massa. Andersom.'],[m-rho,'Je trok af. Deel de massa door de dichtheid.']],
+        waaromVraag:'Waarom deel je de massa door de dichtheid?',waaromOpties:['Uit ρ = m : V volgt V = m : ρ','Omdat volume altijd kleiner is','Omdat delen sneller is']};
+      return {uit:rho,eenheden:['g/cm³','g/cm3'],vraag:`Een blokje heeft een massa van <b>${RK(m)} g</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid?`,
+        formule:'ρ = m : V',invul:`${RK(m)} : ${V}`,fout:[[V/m,'Je deelde het volume door de massa. Het is massa : volume.'],[m*V,'Je vermenigvuldigde. Dichtheid = massa : volume.'],[m-V,'Je trok af. Deel de massa door het volume.']],
+        waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
+  rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
+    uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
+    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=r.pick(['Een fietser','Een auto','Een trein','Een scooter']);
+      if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
+        formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
+        waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
+      return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${RK(t)} uur</b>. Wat is de gemiddelde snelheid?`,
+        formule:'v = s : t',invul:`${RK(s)} : ${RK(t)}`,fout:[[t/s,'Je deelde de tijd door de afstand. Het is afstand : tijd.'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[s-t,'Je trok af. Deel de afstand door de tijd.']],
+        waaromVraag:'Waarom deel je de afstand door de tijd?',waaromOpties:['Snelheid is de afstand per uur','Omdat de afstand groter is','Omdat dat korter is']} } });
+  rekenLD({id:`K${n}.rk-energie`,niv:n,dom:'K',sub:'energie',naam:'Rekenen met vermogen en energie',
+    uitleg:'Energie = vermogen x tijd (E = P x t). Met kilowatt en uur krijg je kilowattuur (kWh). Vermogen = spanning x stroomsterkte (P = U x I), in watt.',
+    gen:r=>{ if(r.ja()){ const U=r.pick([6,12,230]); const I=r.pick([0.5,2,4,5,10]); const P=U*I;
+        return {uit:P,eenheden:['W','watt'],vraag:`Een apparaat werkt op <b>${U} V</b> en er loopt een stroom van <b>${RK(I)} A</b>. Wat is het vermogen?`,
+          formule:'P = U x I',invul:`${U} x ${RK(I)}`,fout:[[U/I,'Je deelde. Vermogen = spanning x stroomsterkte.'],[U+I,'Je telde op. Vermenigvuldig.'],[I/U,'Je deelde de stroom door de spanning.']],
+          waaromVraag:'Welke formule hoort bij vermogen?',waaromOpties:['P = U x I','P = U : I','P = I : U']} }
+      const P=r.pick([0.1,0.5,1,1.5,2,2.5]); const t=r.pick([2,3,4,5,8,10]); const app=r.pick(['Een waterkoker','Een kachel','Een laptop','Een wasmachine']);
+      return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${RK(P)} kW</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij?`,
+        formule:'E = P x t',invul:`${RK(P)} x ${t}`,fout:[[P/t,'Je deelde. Energie = vermogen x tijd.'],[t/P,'Je deelde de tijd door het vermogen.'],[P+t,'Je telde op. Vermenigvuldig.']],
+        waaromVraag:'Waarom vermenigvuldig je vermogen en tijd?',waaromOpties:['Elk uur gebruikt het apparaat P kilowattuur','Omdat energie altijd groot is','Omdat watt en uur hetzelfde zijn']} } });
+  if(n>=10) rekenLD({id:`K${n}.rk-druk`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met druk',
+    uitleg:'Druk = kracht : oppervlakte (p = F : A). Met newton en m² krijg je pascal (Pa); met N en cm² krijg je N/cm².',
+    gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20]); const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
+      return {uit:p,eenheden:['N/cm²','N/cm2'],vraag:`${wat} drukt met een kracht van <b>${F} N</b> op een oppervlakte van <b>${A} cm²</b>. Wat is de druk?`,
+        formule:'p = F : A',invul:`${F} : ${A}`,fout:[[F*A,'Je vermenigvuldigde. Druk = kracht : oppervlakte.'],[A/F,'Je deelde de oppervlakte door de kracht.'],[F-A,'Je trok af. Deel de kracht door de oppervlakte.']],
+        waaromVraag:'Waarom wordt de druk groter als de oppervlakte kleiner wordt?',waaromOpties:['Dezelfde kracht komt op minder cm² terecht','Omdat de kracht groter wordt','Omdat oppervlakte en druk hetzelfde zijn']} } });
+}
+
 // ===== Leerdoelen: per niveau, domein en onderdeel één leerdoel dat kiest uit de vragenbank =====
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
 // De korte uitleg hieronder ziet de leerling bij "Uitleg" en na een fout.
@@ -1335,8 +1701,18 @@ const UITLEG = {
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const pool=vragenVoor(d.id,s.id,n);
   if(!pool.length) continue;
-  MC({id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
-    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg} } });
+  const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
+    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,reeks:vp.length?r.pick(vp):null} } };
+  // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
+  if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:r.shuffle(kp).slice(0,4).map(x=>[x.l,x.r])});
+  // volgorde: een reeks uit het onderdeel
+  if(vp.length) def.volg=v=>({vraag:v.reeks.vraag,delen:v.reeks.delen});
+  MC(def);
+  // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
+  const ip=voorBand(INVUL,d.id,s.id,n);
+  if(n>=3&&ip.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
+    maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt} } });
 }
 
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
@@ -1741,11 +2117,11 @@ function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
-    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&!['sab','koppel','volgorde'].includes(it.vorm)?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&!['sab','koppel','volgorde'].includes(it.vorm)?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;

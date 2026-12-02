@@ -6,50 +6,39 @@ De inhoud volgt het leergebied **mens en natuur** uit de nieuwe kerndoelen van S
 "oriëntatie op jezelf en de wereld" (natuur en techniek) op de basisschool en "mens en natuur" in de onderbouw van het
 voortgezet onderwijs.
 
-**Status van de kerndoelen (stand van wat we konden lezen):** SLO leverde de *definitieve conceptkerndoelen (versie 2025)* voor
-mens en natuur op 21 november 2025 op aan het ministerie van OCW. Ze zijn op dat moment nog niet wettelijk vastgesteld; het
-wetsvoorstel over de nieuwe kerndoelen moest nog door de Kamer. Er is één set voor het primair onderwijs (inclusief so) en één
-set voor de onderbouw vo (inclusief vso), met aanvullende doelen voor klas 3 havo/vwo. De kerndoelen maken geen onderscheid naar
-niveau of leerweg. Controleer bij gebruik de actuele status bij SLO of OCW.
+**Bron:** SLO, *Definitieve conceptkerndoelen mens en natuur, inclusief toelichtingsdocument* (21 november 2025),
+slo.nl/publish/pages/23184/kerndoelen-en-toelichtingsdocument-mens-en-natuur.pdf. De kerndoelen zijn opgeleverd aan OCW, maar
+nog niet vastgelegd in wet- en regelgeving. De PO-set heeft 4 kerndoelen (29–32), de VO-onderbouwset 5 (29–33) met aanvullingen
+voor havo/vwo. De kerndoelen maken geen onderscheid naar niveau of leerweg. Het onderdeel "Te denken valt aan" is niet wettelijk
+en is niet gebruikt.
 
-Bronnen:
-- SLO, *Toelichting conceptkerndoelen mens en natuur* (november 2024): slo.nl/publish/pages/22311/
-- SLO, *Kerndoelen primair onderwijs* (2025): slo.nl/publish/pages/23186/
-- Brief aan de Eerste Kamer over de oplevering van de definitieve conceptkerndoelen (november 2025)
+### Kerndoelen en de app
 
-**Let op:** de volledige tekst van de kerndoelen mens en natuur (hoofdstuk mens en natuur, p. 70–79 van de SLO-publicatie
-voor het po, en de vo-publicatie) kon tijdens het bouwen niet worden ingelezen (de website gaf geen toegang vanuit de
-bouwomgeving). De indeling hieronder is gebaseerd op de toelichting van SLO (structuur, werkwijzen en denkwijzen) en op de
-inhouden die daarin genoemd worden. Voordat de app live gaat, leggen we de vragenbank nog naast de letterlijke kerndoelteksten
-en nummers.
+| Kerndoel (PO / VO) | Doelzinnen | Waar in de app |
+|---|---|---|
+| PO 29 / VO 29 Natuurwetenschappen en technologie | A leefomgeving en beroepen, B denkwijzen, C werkwijzen, D aard van natuurwetenschap, (VO) E gevaren en noodhulp | Techniek en onderzoek (onderzoeken, ontwerpen, beroepen, feit en mening, eerlijk werken), Proefjes, denkvragen over oorzaak en gevolg, systemen en kringlopen in alle domeinen; gevaren en noodhulp in Mens (112, verbranding, stroom) en Aarde (onweer, code rood) |
+| PO 30 / VO 30 Natuurkundige verschijnselen en technische systemen | A technische systemen, B stoffen (PO), C licht, geluid, energie en krachten; VO: B krachten en beweging, C schakelingen en energie, D optica (havo/vwo) | Krachten en energie (krachten, licht en geluid, energie en elektriciteit, rekenen met snelheid, druk, vermogen en energie), Techniek om je heen, lenzen en beeldvorming op niveau 9–12 |
+| VO 31 Scheikundige verschijnselen | A deeltjes, fasen, scheiden, reacties, reactiesnelheid (havo/vwo: atoombouw), B chemische processen en circulariteit | Stoffen en materialen (eigenschappen, fasen en deeltjesmodel, scheiden, reacties, reactiesnelheid, katalysator, circulaire productie, atoombouw, rekenen met dichtheid) |
+| PO 31 / VO 32 Organismen en gezondheid | A bouw en werking (cellen, organen, micro-organismen, voedselproductie, biotechnologie), B voortbestaan (levenscyclus, voortplanting, evolutie; havo/vwo DNA, celdeling), C leefstijl en gezondheid, D relationele en seksuele gezondheid | Mens en gezondheid, Dieren en planten. Relationele en seksuele gezondheid alleen met feitelijke, leeftijdsgeschikte vragen: grenzen en toestemming, soa en hiv (alleen klas 1–3), hulp (Kindertelefoon, Helpwanted) |
+| PO 32 / VO 33 Systeem aarde | A aarde (dag en nacht, seizoenen, getijden, landschap, plaattektoniek, verwering, erosie), B weer, klimaat en water, C ecosystemen (voedselrelaties, kringlopen, successie, evenwicht) | Aarde en heelal, Dieren en planten (samenleven in de natuur) |
 
-### Werkwijzen en denkwijzen (uit de SLO-toelichting)
+### Werkwijzen en denkwijzen
 
-- **Werkwijzen:** onderzoeken, ontwerpen en modelleren. In de app: domein *Techniek en onderzoek* (onderzoeken en proefjes,
-  ontwerpen en maken) en de pagina *Proefjes*.
-- **Denkwijzen:** patronen, oorzaak en gevolg, en systemen. In de app: vragen over voedselwebben en ecosystemen, kringlopen
-  (water, koolstof), regelsystemen (thermostaat, terugkoppeling), en waarom-vragen in alle domeinen.
+- **Werkwijzen:** onderzoeken, ontwerpen en modelleren. In de app: domein *Techniek en onderzoek*, de pagina *Proefjes* en
+  volgordevragen over de stappen van onderzoek en ontwerp.
+- **Denkwijzen:** patronen, oorzaak en gevolg, structuur en functie, schaal, systemen en modellen, kringlopen. In de app:
+  vragen over voedselwebben en ecosystemen, kringlopen (water, koolstof), regelsystemen (thermostaat, terugkoppeling),
+  het deeltjesmodel, en waarom-vragen in alle domeinen.
 
-### Inhouden en de domeinen in de app
+### Vraagvormen
 
-| Inhoud (leergebied mens en natuur) | Domein in de app |
-|---|---|
-| De mens: bouw en werking van het lichaam, gezondheid | Mens en gezondheid |
-| Organismen, planten, ecosystemen, evolutie | Dieren en planten |
-| Materie: stoffen, materialen, faseovergangen, deeltjesmodel, reacties | Stoffen en materialen |
-| Energie, krachten en beweging, licht en geluid, elektriciteit | Krachten en energie |
-| Aarde (weer, klimaat, kringlopen, bodem), heelal, duurzaamheid | Aarde en heelal |
-| Techniek, ontwerpen, onderzoeken, techniek en samenleving | Techniek en onderzoek |
-
-Het leergebied **digitale geletterdheid** (computational thinking) raakt de app alleen zijdelings (algoritmes, sensoren,
-binaire getallen in het onderdeel *Techniek om je heen*).
+Meerkeuze, koppelen, volgorde, zelf invullen (vanaf groep 5) en rekenen met formules (klas 1–3, met eerst een uitgewerkt
+voorbeeld en een invulstap). In groep 3 en 4 eerst tikken, daarna pas typen.
 
 ### Opbouw over de jaren
 
 Elk domein komt op elk niveau terug, een stap dieper. Vragen zijn ingedeeld in vier banden: groep 3–4, groep 5–6, groep 7–8 en
-klas 1–3. Op niveau 1 en 2 (groep 3 en 4) wordt elke vraag automatisch voorgelezen. In klas 1–3 komen modellen en
-eenvoudige berekeningen (dichtheid, snelheid, druk, vermogen, energie, rendement) en de begrippen uit de biologie-, natuurkunde-
-en scheikundemethodes van de onderbouw.
+klas 1–3. Op niveau 1 en 2 (groep 3 en 4) wordt elke vraag automatisch voorgelezen.
 
 De kerndoelen zijn aanbodsdoelen: ze schrijven niet voor wat een kind per groep moet kennen. De verdeling over groepen in deze
 app is daarom een eigen keuze, in lijn met wat gangbare methodes in die groepen behandelen. Op dezelfde manier zijn de

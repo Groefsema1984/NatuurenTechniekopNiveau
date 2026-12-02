@@ -1,7 +1,7 @@
 # Natuur & Techniek op Niveau
 
 Eén adaptieve leerlijn natuur en techniek van **groep 3 tot en met klas 3**, gebouwd op het leergebied mens en natuur van de
-SLO-kerndoelen (definitieve conceptkerndoelen, versie 2025). Een losse app van Op Niveau, met dezelfde motor als Geschiedenis,
+SLO-kerndoelen (definitieve conceptkerndoelen mens en natuur, november 2025; zie VERANTWOORDING.md). Een losse app van Op Niveau, met dezelfde motor als Geschiedenis,
 Taal en Rekenen op Niveau (adaptief oefenen, foutenbank, herhaalplanning, instaptoets, niveautoets, oefentoetsen, docentenscherm,
 ouders, offline wachtrij) en de huisstijl Op Niveau v1 (vakkleur natuur #2E7D32, banner #8FD67E).
 
@@ -30,6 +30,8 @@ Zes domeinen met elk drie onderdelen (achttien in totaal):
 - **Aarde en heelal**: weer en klimaat; aarde, water en duurzaamheid; zon, maan en heelal
 - **Techniek en onderzoek**: onderzoeken en proefjes; ontwerpen en maken; techniek om je heen
 
+Vraagvormen: meerkeuze, koppelen, volgorde, zelf invullen (vanaf groep 5) en rekenen met formules met een uitgewerkt voorbeeld (klas 1–3).
+
 Elke vraag hoort bij een band (groep 3–4, 5–6, 7–8, klas 1–3). Een leerdoel op een niveau kiest uit de eigen band en de band
 eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 
@@ -43,7 +45,7 @@ Extra in deze app:
 ## Bestanden
 
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, gebouwd uit `src/` met `python3 src/build.py` (commit ze samen)
-- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n9-leerdoelen.js` maakt de 216 leerdoelen)
+- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n6x-kerndoelen.js` aanvulling na de kerndoelencheck, `n7-vormen.js` koppelen, volgorde en invullen, `n8-rekenen.js` rekenen met formules, `n9-leerdoelen.js` maakt de 411 leerdoelen)
 - **Natuurkaart en proefjes:** `src/natuurkaart.js`
 - **Huisstijl:** `huisstijl/` en `src/huisstijl-app.css`
 - **Verantwoording kerndoelen en privacy:** [VERANTWOORDING.md](VERANTWOORDING.md)
