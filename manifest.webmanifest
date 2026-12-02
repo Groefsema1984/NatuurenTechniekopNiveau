@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "Natuur & Techniek op Niveau",
-  "short_name": "Geschiedenis",
-  "description": "Adaptief geschiedenis oefenen: tien tijdvakken, Canon van Nederland, begrippen en bronnen, van groep 5 tot klas 3.",
+  "short_name": "Natuur & Techniek",
+  "description": "Adaptief natuur en techniek oefenen: lichaam, dieren en planten, stoffen, krachten en energie, aarde en heelal, techniek. Van groep 3 tot klas 3.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",

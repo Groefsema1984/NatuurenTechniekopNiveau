@@ -1,7 +1,7 @@
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
-   één gedempte vakkleur (geschiedenis #8A4B2A op wit, #E39A6B op nachtblauw). Koppen Montserrat, tekst Lexend. */
-:root{--bg:#F5F6F9;--kaart:#FFFFFF;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--acc:#B8683D;--knop:#8A4B2A;--donker:#0C1D48;--goed:#2E8B57;--fout:#C2453D;
+   één gedempte vakkleur (natuur #2E7D32 op wit, #8FD67E op nachtblauw). Koppen Montserrat, tekst Lexend. */
+:root{--bg:#F5F6F9;--kaart:#FFFFFF;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--acc:#3D9A41;--knop:#2E7D32;--donker:#0C1D48;--goed:#2E8B57;--fout:#C2453D;
   --kop:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:"Lexend",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .topnav{background:linear-gradient(90deg,#0C1D48,#16307A);border-bottom:0;color:#fff}
 .topnav .rij2{border-top:1px solid rgba(255,255,255,.12)}
@@ -9,11 +9,11 @@
 .logo .vak{color:#C9D2EA;border-left-color:rgba(255,255,255,.25)}
 .menu button{color:#E7ECF8}
 .menu button:hover{background:rgba(255,255,255,.1)}
-.menu button.aan{background:#E39A6B;color:#0C1D48}
-.profiel{border-color:#E39A6B;color:#fff}
-.avatar{background:#E39A6B;color:#0C1D48}
+.menu button.aan{background:#8FD67E;color:#0C1D48}
+.profiel{border-color:#8FD67E;color:#fff}
+.avatar{background:#8FD67E;color:#0C1D48}
 .ikoonknop{background:#F28C28;color:#0C1D48}
-body.th-nacht .menu button.aan{background:#E39A6B}
+body.th-nacht .menu button.aan{background:#8FD67E}
 @media (max-width:560px){.logo img{height:32px}}
 
 /* ---------- tijdlijn die volloopt ---------- */
@@ -41,7 +41,7 @@ body.th-nacht .menu button.aan{background:#E39A6B}
 .tllegenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0}
 .tllegenda span{display:inline-flex;align-items:center;gap:6px}
 .tvkop{background:linear-gradient(120deg,#0C1D48,#16307A)}
-.tvkop .eyebrow{color:#E39A6B}
+.tvkop .eyebrow{color:#8FD67E}
 .tlkenmerk{margin:0;padding-left:22px}
 .tlkenmerk li{margin:6px 0}
 .tlvensterlijst{display:grid;gap:10px}
@@ -58,11 +58,11 @@ body.th-nacht .menu button.aan{background:#E39A6B}
 /* paginakoppen: nachtblauw met een zachte gloed in de vakkleur, in plaats van foto's */
 .foto{background:radial-gradient(circle at 85% 20%,rgba(227,154,107,.22),transparent 45%),linear-gradient(120deg,#0C1D48,#16307A)}
 .foto::after{display:none}
-.held .eyebrow,.niveaukop .eyebrow,.paginakop .eyebrow{color:#E39A6B}
+.held .eyebrow,.niveaukop .eyebrow,.paginakop .eyebrow{color:#8FD67E}
 .voettekst{background:linear-gradient(90deg,#0C1D48,#16307A);color:#C9D2EA}
 .voettekst b,.voettekst a{color:#fff}
-.voettekst .o{color:#E39A6B}
+.voettekst .o{color:#8FD67E}
 
-/* geschiedenis: antwoorden zijn vaak hele zinnen, dus geen extra grote letters zoals bij Taal (groep 3-4) */
+/* natuur: antwoorden zijn vaak hele zinnen */
 body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-weight:600;line-height:1.35;justify-content:flex-start;min-height:64px}
 .wrap.smal>.sectie{margin-top:30px}

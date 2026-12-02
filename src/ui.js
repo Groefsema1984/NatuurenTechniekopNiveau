@@ -2,7 +2,7 @@
 // Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
 // foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
 const foto=()=>'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Natuur &amp; Techniek op <span class="o">Niveau</span></b><span>Lichaam, dieren en planten, stoffen, energie, aarde en techniek, adaptief geoefend van groep 3 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -88,7 +88,7 @@ instapIntro(){
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Tijd</b>, <b>Tijdvakken</b>, <b>Canon</b>, <b>Begrippen</b>, <b>Bronnen</b> en <b>Verbanden</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
+   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Mens</b>, <b>Dieren en planten</b>, <b>Stoffen</b>, <b>Krachten en energie</b>, <b>Aarde en heelal</b> en <b>Techniek</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
    <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
@@ -113,7 +113,7 @@ home(){
    <div class="wrap">
    ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de niveautoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
    ${opdrachtKaart()}
-   ${tijdlijnKaart()}
+   ${natuurKaart()}
    <div class="gotdash">
     <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
       ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
@@ -125,7 +125,7 @@ home(){
       ${weekKaart()}
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
-        <button class="verder" onclick="startFit()"><b>Tijdflits · 2 minuten</b><small>Eeuwen, tijdvakken en bronnen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
+        <button class="verder" onclick="startFit()"><b>Natuurflits · 2 minuten</b><small>Korte vragen uit alle domeinen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${planningKaart()}
@@ -155,7 +155,7 @@ niveaus(){
     return `<div class="levelkaart ${dicht?'dicht':''}"><div class="boven"><span>Niveau ${x.n} · ${esc(x.ref)}</span><span>${dip?'🎓':x.n===S.niv?'📍':dicht?'🔒':''}</span></div><h3>${esc(x.titel)}</h3><p>${esc(x.sub)}</p>
      ${dicht?'':`${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(x.n,d.id),d.k)}<b>${domB(x.n,d.id)}%</b></div>`).join('')}`}
      <div class="onder">${dicht?'<span class="zacht">Haal eerst de toets van het niveau ervoor</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'slim',niv:${x.n}})">Oefen dit niveau</button>`}${dip?`<span class="zacht">${dip.score}%</span>`:''}</div></div>` }).join('')}</div>
-   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 8 horen bij groep 5 tot en met 8: daar leer je de hele tijdlijn met de vijftig canonvensters. Niveau 9 tot en met 12 horen bij klas 1 tot en met 3, met de kenmerkende aspecten. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
+   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 8 horen bij groep 3 tot en met 8: daar ontdek je je lichaam, dieren en planten, stoffen, energie, de aarde en techniek. Niveau 9 tot en met 12 horen bij klas 1 tot en met 3: dezelfde domeinen, dieper en met modellen. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
 },
 fouten(){
   const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].t-a[1].t));
@@ -169,7 +169,7 @@ fouten(){
 },
 klasKiezen(){
   return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Natuur & Techniek op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Natuur & Techniek op Niveau loopt van groep 5 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
+   <p>Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
    <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
 },
 account(){
@@ -192,7 +192,7 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx){
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
   SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }

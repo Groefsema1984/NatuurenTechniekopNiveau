@@ -6,26 +6,26 @@ const VP = {
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://taalenrekenenopniveau.nl/',
-  kop: 'Geschiedenis die blijft hangen',
-  intro: 'Natuur & Techniek op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
-  usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
-  domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',
-  niveaus: 'Twaalf niveaus: in groep 5 tot en met 8 de hele tijdlijn met alle canonvensters, in klas 1 tot en met 3 nog eens, dieper en met de kenmerkende aspecten.',
+  kop: 'Ontdekken hoe de wereld werkt',
+  intro: 'Natuur & Techniek op Niveau is een online oefenprogramma voor groep 3 tot en met klas 3. Leerlingen leren over hun lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek, precies op hun eigen niveau en met uitleg bij elke fout. Met proefjes voor thuis en in de klas.',
+  usp: ['Op jouw niveau', 'Van groep 3 tot klas 3', 'Proefjes voor thuis'],
+  domeinen: 'Mens · Dieren en planten · Stoffen · Krachten en energie · Aarde en heelal · Techniek',
+  niveaus: 'Twaalf niveaus: in groep 3 tot en met 8 elk jaar alle zes domeinen een stap verder, in klas 1 tot en met 3 nog eens, dieper en met modellen.',
   kenmerken: [
     ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
-    ['🗺️', 'Een tijdlijn die volloopt', 'Elk tijdvak kleurt in zodra je het beheerst, en elk canonvenster licht op als je het kent. Zo zie je je kennis van de prehistorie tot nu groeien.'],
-    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.'],
-    ['🧭', 'Historisch denken', 'Niet alleen jaartallen: ook bronnen lezen, feit en mening, oorzaak en gevolg, en wat het verleden met nu te maken heeft.']
+    ['🗺️', 'Een natuurkaart die volloopt', 'Elk domein kleurt in zodra je het beheerst, en elk onderdeel licht op als je het kent.'],
+    ['💡', 'Uitleg bij elke fout', 'Bij een fout lees je hoe het zit. De vraag komt later terug, tot je het echt weet.'],
+    ['🔬', 'Proefjes', 'Vijftien veilige proefjes met gewone spullen: verwachting, proef, uitkomst en hoe het komt.']
   ],
   schermen: [
-    ['dashboard', 'Je eigen tijdlijn', 'Tien tijdvakken die inkleuren en vijftig canonvensters die oplichten.'],
-    ['vraag', 'Vragen één voor één', 'Met aanwijzingen, bronnen, ordenen op de tijdlijn en koppelen. Elke vraag kan worden voorgelezen.'],
-    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en leest het verhaal van het venster. De fout komt later terug.'],
-    ['domein', 'Elk tijdvak apart', 'Wat je van het tijdvak moet weten, de canonvensters erbij en oefenen per tijdvak. Zes domeinen: tijd, tijdvakken, canon, begrippen, bronnen en verbanden.']
+    ['dashboard', 'Je eigen natuurkaart', 'Zes domeinen die inkleuren en achttien onderdelen die oplichten.'],
+    ['vraag', 'Vragen één voor één', 'Met uitleg en aanwijzingen. In groep 3 en 4 wordt elke vraag voorgelezen.'],
+    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was. De fout komt later terug.'],
+    ['domein', 'Elk domein apart', 'Per onderdeel zie je hoe ver je bent, en je oefent gericht.']
   ],
   scholenKop: 'Natuur & Techniek op Niveau in de klas',
   startKop: 'Al een account?',
-  scholen: 'Scholen kunnen Natuur & Techniek op Niveau naast hun methode gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke tijdvakken nog wankel zijn. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
+  scholen: 'Scholen kunnen Natuur & Techniek op Niveau naast hun methode gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke onderdelen nog wankel zijn. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
@@ -42,7 +42,7 @@ SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
-    <span class="eyebrow">${esc(VP.app)} · groep 5 tot en met klas 3</span>
+    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met klas 3</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
     <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
@@ -56,7 +56,7 @@ SCHERMEN.welkom = function () {
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">
     <span class="eyebrow vpey">Voor wie?</span>
-    <h2>Van groep 5 tot en met klas 3</h2>
+    <h2>Van groep 3 tot en met klas 3</h2>
     <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
    </div></section>

@@ -5,7 +5,7 @@
    de lesomgeving blijft rustig (wit, lichtgrijs, één gedempte vakkleur).
 
    Gebruik:
-     <html lang="nl" data-vak="topo">          (rekenen|taal|engels|topo|geschiedenis|woordjes)
+     <html lang="nl" data-vak="topo">          (rekenen|taal|engels|topo|geschiedenis|woordjes|natuur)
      <link rel="stylesheet" href="huisstijl/op-niveau.css">
    Paden naar lettertypen zijn relatief aan dit bestand (map fonts/ ernaast).
    ========================================================================== */
@@ -41,6 +41,7 @@
   --on-engels:#6544B8;       --on-engels-banner:#A98BF0;
   --on-topo:#9A6B00;         --on-topo-banner:#F7C948;
   --on-geschiedenis:#8A4B2A; --on-geschiedenis-banner:#E39A6B;
+  --on-natuur:#2E7D32; --on-natuur-banner:#8FD67E;
   --on-woordjes:#2F6FB3;     --on-woordjes-banner:#7FB0E6;
 
   --on-vak:var(--on-oranje); --on-vak-banner:var(--on-oranje); --on-vak-bg:#FDF3EA;
@@ -58,6 +59,7 @@
 [data-vak="engels"]      {--on-vak:var(--on-engels);      --on-vak-banner:var(--on-engels-banner);      --on-vak-bg:#EFEAF8}
 [data-vak="topo"]        {--on-vak:var(--on-topo);        --on-vak-banner:var(--on-topo-banner);        --on-vak-bg:#FAF3E0}
 [data-vak="geschiedenis"]{--on-vak:var(--on-geschiedenis);--on-vak-banner:var(--on-geschiedenis-banner);--on-vak-bg:#F6EDE7}
+[data-vak="natuur"]{--on-vak:var(--on-natuur);--on-vak-banner:var(--on-natuur-banner);--on-vak-bg:#EAF4EA}
 [data-vak="woordjes"]    {--on-vak:var(--on-woordjes);    --on-vak-banner:var(--on-woordjes-banner);    --on-vak-bg:#E9F1FA}
 
 /* Donkere modus van het apparaat: alleen de lesomgeving wordt donker, banners blijven gelijk */

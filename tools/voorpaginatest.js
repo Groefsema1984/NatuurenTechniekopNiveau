@@ -9,7 +9,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(600);
   const t=await p.locator('#app').innerText();
-  ok(/Wat is Natuur & Techniek op Niveau/i.test(t)&&/Van groep 5 tot en met klas 3/.test(t),'voorpagina vertelt wat het is en voor wie');
+  ok(/Wat is Natuur & Techniek op Niveau/i.test(t)&&/Van groep 3 tot en met klas 3/.test(t),'voorpagina vertelt wat het is en voor wie');
   ok(await p.locator('#hId').count()===0&&await p.locator('#wNaam').count()===0,'voorpagina toont geen inlogvelden');
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });

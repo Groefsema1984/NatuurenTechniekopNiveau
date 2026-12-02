@@ -1,13 +1,13 @@
 // ===== Oefentoetsen onder toetsomstandigheden: eindtoets basisschool en toetsen per leerjaar in de onderbouw =====
-// Vaste tijd met klok, geen uitleg of hulp tijdens de toets. De verdeling over de domeinen weegt de kennis van
-// tijdvakken en canon het zwaarst, daarna tijd, begrippen en historisch denken (bronnen en verbanden).
+// Vaste tijd met klok, geen uitleg of hulp tijdens de toets. De
+// zes domeinen wegen ongeveer even zwaar.
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
-  {id:'po',naam:'Eindtoets basisschool · alle tijdvakken',ref:'groep 8',niveaus:[6,7,8],n:30,min:45,voor:'Voor groep 7 en 8',info:'Alle tien tijdvakken en de vijftig canonvensters door elkaar, met vragen over tijd, begrippen, bronnen en verbanden. Zo zie je of je klaar bent voor de brugklas.',
-    verdeling:{T:.15,P:.2,C:.3,B:.15,R:.1,V:.1}},
-  {id:'k1',naam:'Toets klas 1 · prehistorie tot middeleeuwen',ref:'klas 1',niveaus:[9],n:30,min:45,voor:'Voor klas 1',info:'Tijdvak 1 tot en met 4 met de kenmerkende aspecten, de vensters uit die tijd, begrippen en bronnen.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
-  {id:'k2',naam:'Toets klas 2 · de vroegmoderne tijd',ref:'klas 2',niveaus:[10],n:30,min:45,voor:'Voor klas 2',info:'Tijdvak 5 tot en met 7: renaissance, reformatie, de Opstand, de Republiek, absolutisme, verlichting en revoluties.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
-  {id:'k3',naam:'Toets klas 3 · de moderne tijd en alle tijdvakken',ref:'klas 3',niveaus:[11,12],n:30,min:50,voor:'Voor klas 3',info:'Tijdvak 8 tot en met 10 en alle kenmerkende aspecten door elkaar: een goede voorbereiding op de bovenbouw.',verdeling:{T:.1,P:.3,C:.2,B:.15,R:.15,V:.1}},
+  {id:'po',naam:'Eindtoets basisschool · natuur en techniek',ref:'groep 8',niveaus:[6,7,8],n:30,min:40,voor:'Voor groep 7 en 8',info:'Alle zes domeinen door elkaar: je lichaam, dieren en planten, stoffen, krachten en energie, aarde en heelal, en techniek. Zo zie je of je klaar bent voor de brugklas.',
+    verdeling:{M:.17,D:.17,S:.16,K:.17,A:.17,T:.16}},
+  {id:'k1',naam:'Toets klas 1 · biologie, natuurkunde en techniek',ref:'klas 1',niveaus:[9],n:30,min:45,voor:'Voor klas 1',info:'Cellen en organen, fotosynthese, het deeltjesmodel, krachten en een eerlijk onderzoek.',verdeling:{M:.2,D:.2,S:.15,K:.15,A:.15,T:.15}},
+  {id:'k2',naam:'Toets klas 2 · energie en evenwicht',ref:'klas 2',niveaus:[10],n:30,min:45,voor:'Voor klas 2',info:'Voeding en vertering, ecosystemen, reacties, licht en geluid, energie.',verdeling:{M:.17,D:.17,S:.17,K:.17,A:.16,T:.16}},
+  {id:'k3',naam:'Toets klas 3 · alles samen',ref:'klas 3',niveaus:[11,12],n:30,min:50,voor:'Voor klas 3',info:'Alle domeinen door elkaar, met rekenen aan dichtheid, snelheid en energie: een goede voorbereiding op de bovenbouw.',verdeling:{M:.15,D:.15,S:.2,K:.2,A:.15,T:.15}},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
@@ -16,7 +16,7 @@ SCHERMEN.oefentoets=function(){
 };
 // toets volgens de verdeling over de domeinen, met de niveaus door elkaar; liefst toetsopgaven (ld.ctx) en elk leerdoel hooguit één keer
 function maakToetsVolgensWijzer(e,bron){
-  const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] }); per.L+=rest;
+  const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] }); per[DOMEINEN[0].id]+=rest;
   const slots=[]; DOMEINEN.forEach(d=>{ for(let i=0;i<per[d.id];i++) slots.push({dom:d.id,niv:e.niveaus[i%e.niveaus.length]}) });
   const items=[];
   const maak=id=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc','tik','sab'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it };

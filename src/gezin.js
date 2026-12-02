@@ -3,8 +3,10 @@
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
 // van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url = de ouderomgeving (Supabase-project Op Niveau, EU). Leeg maken = in de app niets meer van te zien.
-const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal:'https://taalenrekenenopniveau.nl/account.html' };
-const GEZIN_APP = (typeof APP_NAAM!=='undefined'&&/taal/i.test(APP_NAAM))?'taal':'rekenen';
+// Natuur & Techniek is nog niet gelanceerd: standaard staat de ouderomgeving uit (url leeg). Bij de lancering hier het
+// Supabase-adres invullen. Tests zetten window.GEZIN_URL.
+const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'', portaal:'https://taalenrekenenopniveau.nl/account.html' };
+const GEZIN_APP = 'natuur';
 const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?app='+GEZIN_APP:'';
 const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();
 // Mag dit kind nu oefenen? De server stuurt bij elke opslag mee tot wanneer het abonnement loopt (inclusief coulance).

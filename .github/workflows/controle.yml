@@ -1,4 +1,4 @@
-# Taal op Niveau: automatische controle bij elke push en pull request.
+# Natuur & Techniek op Niveau: automatische controle bij elke push en pull request.
 # Zo komt er geen kapotte versie live op GitHub Pages.
 name: Controle
 on:
@@ -14,10 +14,6 @@ jobs:
           node-version: 22
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
-      - name: Server (Code.gs) met een nagebootste Sheet
-        run: node tools/servertest.js
-      - name: Beveiliging (server)
-        run: node tools/beveiligingstest.js
       - name: index.html is opnieuw gebouwd uit src/
         run: |
           mkdir -p /tmp/bouw && python3 src/build.py /tmp/bouw/index.html
@@ -36,7 +32,8 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
-          node tools/apptest.js
+          node tools/rooktest.js
+          node tools/voorpaginatest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js

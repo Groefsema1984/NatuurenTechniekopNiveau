@@ -1,0 +1,3 @@
+# Natuur & Techniek op Niveau is nog niet gelanceerd: niet indexeren.
+User-agent: *
+Disallow: /

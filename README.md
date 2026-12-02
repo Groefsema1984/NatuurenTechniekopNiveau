@@ -1,51 +1,83 @@
 # Natuur & Techniek op Niveau
 
-Eén adaptieve leerlijn geschiedenis van groep 5 tot en met klas 3, gebouwd op de **tien tijdvakken** en de **Canon van Nederland**
-(50 vensters, versie 2020). Een losse app van Op Niveau, het zusje van Rekenen en Taal op Niveau: dezelfde motor (adaptief oefenen,
-foutenbank, herhaalplanning, instaptoets, niveautoets, docentenscherm, ouders, offline wachtrij) en de huisstijl Op Niveau v1.
+Eén adaptieve leerlijn natuur en techniek van **groep 3 tot en met klas 3**, gebouwd op het leergebied mens en natuur van de
+SLO-kerndoelen (definitieve conceptkerndoelen, versie 2025). Een losse app van Op Niveau, met dezelfde motor als Geschiedenis,
+Taal en Rekenen op Niveau (adaptief oefenen, foutenbank, herhaalplanning, instaptoets, niveautoets, oefentoetsen, docentenscherm,
+ouders, offline wachtrij) en de huisstijl Op Niveau v1 (vakkleur natuur #2E7D32, banner #8FD67E).
 
-Blauwdruk: https://claude.ai/artifact/JwxfbvexTg57DwPJSWTDaM
+**Status: niet live.** Geen domein, geen GitHub Pages, `robots.txt` met `Disallow: /` en `noindex` in de pagina. De koppeling met de
+ouderomgeving staat uit (`GEZIN.url` is leeg in `src/gezin.js`) tot de lancering.
 
-| Niveau | Doelgroep | Inhoud |
+| Niveau | Doelgroep | Voorbeelden |
 |---|---|---|
-| 1–2 | groep 5 | tijdvak 1–3, tijdsbesef (eeuwen, voor/na Christus) |
-| 3–4 | groep 6 | tijdvak 4–5 |
-| 5–6 | groep 7 | tijdvak 6–8 |
-| 7–8 | groep 8 | tijdvak 9–10, niveau 8 = de hele tijdlijn |
-| 9–11 | klas 1–3 | opnieuw door de tijdvakken, nu met de kenmerkende aspecten (SLO onderbouw) |
-| 12 | klas 3 havo/vwo | alle tijdvakken en kenmerkende aspecten door elkaar |
+| 1 | groep 3 | je lichaam en zintuigen, dieren en planten om je heen, het weer (alles wordt voorgelezen) |
+| 2 | groep 4 | groeien, eten en drinken, drijven en zinken, dag en nacht (voorgelezen) |
+| 3 | groep 5 | skelet en spieren, levenscycli, vast en vloeibaar, magneten |
+| 4–5 | groep 6 | organen, voedselketens, licht en schaduw, de stroomkring, een eerlijke proef |
+| 6–7 | groep 7 | bloedsomloop en ademhaling, ecosystemen, oplossen, energie, waterkringloop, zonnestelsel |
+| 8 | groep 8 | puberteit, evolutie, verbranden, elektriciteit, duurzaamheid |
+| 9–11 | klas 1–3 | cellen, fotosynthese, deeltjesmodel, dichtheid, reacties, hefboom, formules voor snelheid en vermogen |
+| 12 | klas 3 havo/vwo | alles door elkaar |
 
 Doel per schooltype: vmbo tot niveau 11, havo en vwo tot niveau 12.
 
-Zes domeinen: **Tijd** (eeuwen, ordenen, rekenen met jaartallen, perioden), **Tijdvakken**, **Canon van Nederland**,
-**Begrippen**, **Bronnen** (inhoud, maker, betrouwbaarheid, feit en mening) en **Verbanden** (oorzaak en gevolg, verandering, toen en nu).
+Zes domeinen met elk drie onderdelen (achttien in totaal):
 
-Het dashboard toont **de tijdlijn die volloopt**: tien balken (één per tijdvak) en een bolletje per canonvenster. Een tijdvak is
-beheerst bij 80%. Vanuit de tijdlijn opent elk tijdvak een eigen scherm met de kenmerken, de kenmerkende aspecten (klas 1–3)
-en de vensters, en kun je per tijdvak oefenen.
+- **Mens en gezondheid**: bouw van je lichaam; zintuigen, zenuwen en bewegen; gezond leven en groeien
+- **Dieren en planten**: dieren; planten; samenleven in de natuur (voedselketens, ecosystemen, evolutie)
+- **Stoffen en materialen**: eigenschappen; vast, vloeibaar en gas; mengen, scheiden en reacties
+- **Krachten en energie**: krachten en bewegen; licht en geluid; energie en elektriciteit
+- **Aarde en heelal**: weer en klimaat; aarde, water en duurzaamheid; zon, maan en heelal
+- **Techniek en onderzoek**: onderzoeken en proefjes; ontwerpen en maken; techniek om je heen
 
-- **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen; de bouw ruimt oude app-bestanden op)
-- **Vragenbank:** `src/inhoud/` (`g0-data.js` tijdvakken, canon en kenmerkende aspecten; `g1-tijd.js`; `g2-tijdvakken-canon.js`; `g3-bronnen-verbanden.js`), 345 leerdoelen
-- **Tijdlijn:** `src/tijdlijn.js`
-- **Huisstijl:** `huisstijl/` (Op Niveau v1) en `src/huisstijl-app.css` (koppelt de app aan de huisstijl)
-- **Server:** `server/Code.gs` (eigen Google Apps Script + eigen Google Sheet, zelfde opzet als Taal op Niveau)
-- **Controle van alle opgaven:** `node tools/controleer.js`
-- **Dekking van tijdvakken, canon en kenmerkende aspecten:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md)
-- **Test van de server zonder Google:** `node tools/servertest.js` en `node tools/beveiligingstest.js`
-- **Test van de app in de browser:** `python3 -m http.server 8765` (in de map van de repo) en dan `node tools/apptest.js` (en installtest, xsstest, contacttest, voorpaginatest)
-- **Automatisch:** deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
+Elke vraag hoort bij een band (groep 3–4, 5–6, 7–8, klas 1–3). Een leerdoel op een niveau kiest uit de eigen band en de band
+eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 
-Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:
-`ENDPOINT=https://script.google.com/macros/s/.../exec python3 src/build.py`, of vul `TON_SERVER` in `src/core.js` in.
+Extra in deze app:
 
-Natuur & Techniek op Niveau gebruikt eigen opslagsleutels (`ntniveau-…`) en een eigen service worker met eigen caches (`nton-…`), zodat
-het naast de andere apps op hetzelfde domein kan draaien zonder dat de apps elkaars gegevens raken.
+- **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
+- **Proefjes**: vijftien veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven.
+- **Natuurflits**: twee minuten korte vragen, vlot en foutloos.
+- **Oefentoetsen**: eindtoets basisschool en een toets per leerjaar in de onderbouw.
 
-## Bronnen
+## Bestanden
 
-- Canon van Nederland (herziene versie 2020), canonvannederland.nl
-- SLO, Tijdvakken en kenmerkende aspecten onderbouw havo/vwo en vmbo
-- Kerndoelen primair onderwijs (52 en 53) en onderbouw vo (36 en 37); de conceptkerndoelen mens en maatschappij (SLO, 2024) als label
+- **App:** `index.html` met de app-code in `app.<bouwcode>.js`, gebouwd uit `src/` met `python3 src/build.py` (commit ze samen)
+- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n9-leerdoelen.js` maakt de 216 leerdoelen)
+- **Natuurkaart en proefjes:** `src/natuurkaart.js`
+- **Huisstijl:** `huisstijl/` en `src/huisstijl-app.css`
+- **Verantwoording kerndoelen en privacy:** [VERANTWOORDING.md](VERANTWOORDING.md)
 
-## Eigendom
-© 2026 Op Niveau. Alle rechten voorbehouden. Zie [LICENSE](LICENSE).
+## Testen
+
+- `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)
+- `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`
+- Deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
+
+Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). Een schoolserver (Google Apps Script) is er nog niet;
+die komt bij de lancering, op dezelfde manier als bij de andere apps.
+
+## Aantal vragen per onderdeel en band
+
+| Domein | Onderdeel | groep 3–4 | groep 5–6 | groep 7–8 | klas 1–3 |
+|---|---|---|---|---|---|
+| Mens en gezondheid | Bouw van je lichaam | 7 | 7 | 7 | 7 |
+| Mens en gezondheid | Zintuigen, zenuwen en bewegen | 6 | 6 | 6 | 6 |
+| Mens en gezondheid | Gezond leven en groeien | 6 | 6 | 6 | 6 |
+| Dieren en planten | Dieren | 7 | 7 | 6 | 6 |
+| Dieren en planten | Planten | 6 | 6 | 6 | 6 |
+| Dieren en planten | Samenleven in de natuur | 6 | 6 | 6 | 6 |
+| Stoffen en materialen | Eigenschappen van stoffen | 6 | 6 | 6 | 6 |
+| Stoffen en materialen | Vast, vloeibaar en gas | 6 | 6 | 6 | 6 |
+| Stoffen en materialen | Mengen, scheiden en reacties | 6 | 6 | 6 | 6 |
+| Krachten en energie | Krachten en bewegen | 6 | 6 | 6 | 6 |
+| Krachten en energie | Licht en geluid | 6 | 6 | 6 | 6 |
+| Krachten en energie | Energie en elektriciteit | 6 | 6 | 6 | 6 |
+| Aarde en heelal | Weer en klimaat | 6 | 6 | 6 | 6 |
+| Aarde en heelal | Aarde, water en duurzaamheid | 6 | 6 | 6 | 6 |
+| Aarde en heelal | Zon, maan en heelal | 6 | 6 | 6 | 6 |
+| Techniek en onderzoek | Onderzoeken en proefjes | 6 | 6 | 6 | 6 |
+| Techniek en onderzoek | Ontwerpen en maken | 6 | 6 | 6 | 6 |
+| Techniek en onderzoek | Techniek om je heen | 6 | 6 | 6 | 6 |
+
+Totaal: 438 vragen.

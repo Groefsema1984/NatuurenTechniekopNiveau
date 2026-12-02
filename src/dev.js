@@ -38,7 +38,7 @@ SCHERMEN.dev=function(){
      <button class="knop" onclick="go('home')">Dashboard van niveau ${n}</button>
      <button class="knop zacht" onclick="devToets()">Niveautoets niveau ${n} starten</button>
      <button class="knop zacht" onclick="devInstap()">Instaptoets starten</button>
-     <button class="knop zacht" onclick="startFit()">Tijdflits</button>
+     <button class="knop zacht" onclick="startFit()">Natuurflits</button>
     </div>
     <label class="label">Groep of klas (bepaalt waar de instaptoets begint)</label>${klasSelect('devKlasSel',S.klas)}
     <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="devKlas($('#devKlasSel').value)">Klas opslaan</button><button class="knop zacht klein" onclick="devReset()">Voortgang wissen</button><button class="knop zacht klein" onclick="devUit()">Ontwikkelaarsmodus verlaten</button>${gsMaster()?'<button class="knop zacht klein" onclick="devVergrendel()">Master-inlog uitzetten op dit apparaat</button>':''}</div></div>
