@@ -35,7 +35,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
-    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=r.pick(['Een fietser','Een auto','Een trein','Een scooter']);
+    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
