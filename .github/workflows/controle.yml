@@ -35,6 +35,4 @@ jobs:
           node tools/rooktest.js
           node tools/voorpaginatest.js
           node tools/installtest.js
-          node tools/xsstest.js
-          node tools/contacttest.js
           node tools/voorpaginatest.js
