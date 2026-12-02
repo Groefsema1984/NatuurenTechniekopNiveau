@@ -1,0 +1,51 @@
+# Natuur & Techniek op Niveau
+
+Eén adaptieve leerlijn geschiedenis van groep 5 tot en met klas 3, gebouwd op de **tien tijdvakken** en de **Canon van Nederland**
+(50 vensters, versie 2020). Een losse app van Op Niveau, het zusje van Rekenen en Taal op Niveau: dezelfde motor (adaptief oefenen,
+foutenbank, herhaalplanning, instaptoets, niveautoets, docentenscherm, ouders, offline wachtrij) en de huisstijl Op Niveau v1.
+
+Blauwdruk: https://claude.ai/artifact/JwxfbvexTg57DwPJSWTDaM
+
+| Niveau | Doelgroep | Inhoud |
+|---|---|---|
+| 1–2 | groep 5 | tijdvak 1–3, tijdsbesef (eeuwen, voor/na Christus) |
+| 3–4 | groep 6 | tijdvak 4–5 |
+| 5–6 | groep 7 | tijdvak 6–8 |
+| 7–8 | groep 8 | tijdvak 9–10, niveau 8 = de hele tijdlijn |
+| 9–11 | klas 1–3 | opnieuw door de tijdvakken, nu met de kenmerkende aspecten (SLO onderbouw) |
+| 12 | klas 3 havo/vwo | alle tijdvakken en kenmerkende aspecten door elkaar |
+
+Doel per schooltype: vmbo tot niveau 11, havo en vwo tot niveau 12.
+
+Zes domeinen: **Tijd** (eeuwen, ordenen, rekenen met jaartallen, perioden), **Tijdvakken**, **Canon van Nederland**,
+**Begrippen**, **Bronnen** (inhoud, maker, betrouwbaarheid, feit en mening) en **Verbanden** (oorzaak en gevolg, verandering, toen en nu).
+
+Het dashboard toont **de tijdlijn die volloopt**: tien balken (één per tijdvak) en een bolletje per canonvenster. Een tijdvak is
+beheerst bij 80%. Vanuit de tijdlijn opent elk tijdvak een eigen scherm met de kenmerken, de kenmerkende aspecten (klas 1–3)
+en de vensters, en kun je per tijdvak oefenen.
+
+- **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen; de bouw ruimt oude app-bestanden op)
+- **Vragenbank:** `src/inhoud/` (`g0-data.js` tijdvakken, canon en kenmerkende aspecten; `g1-tijd.js`; `g2-tijdvakken-canon.js`; `g3-bronnen-verbanden.js`), 345 leerdoelen
+- **Tijdlijn:** `src/tijdlijn.js`
+- **Huisstijl:** `huisstijl/` (Op Niveau v1) en `src/huisstijl-app.css` (koppelt de app aan de huisstijl)
+- **Server:** `server/Code.gs` (eigen Google Apps Script + eigen Google Sheet, zelfde opzet als Taal op Niveau)
+- **Controle van alle opgaven:** `node tools/controleer.js`
+- **Dekking van tijdvakken, canon en kenmerkende aspecten:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md)
+- **Test van de server zonder Google:** `node tools/servertest.js` en `node tools/beveiligingstest.js`
+- **Test van de app in de browser:** `python3 -m http.server 8765` (in de map van de repo) en dan `node tools/apptest.js` (en installtest, xsstest, contacttest, voorpaginatest)
+- **Automatisch:** deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
+
+Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:
+`ENDPOINT=https://script.google.com/macros/s/.../exec python3 src/build.py`, of vul `TON_SERVER` in `src/core.js` in.
+
+Natuur & Techniek op Niveau gebruikt eigen opslagsleutels (`ntniveau-…`) en een eigen service worker met eigen caches (`nton-…`), zodat
+het naast de andere apps op hetzelfde domein kan draaien zonder dat de apps elkaars gegevens raken.
+
+## Bronnen
+
+- Canon van Nederland (herziene versie 2020), canonvannederland.nl
+- SLO, Tijdvakken en kenmerkende aspecten onderbouw havo/vwo en vmbo
+- Kerndoelen primair onderwijs (52 en 53) en onderbouw vo (36 en 37); de conceptkerndoelen mens en maatschappij (SLO, 2024) als label
+
+## Eigendom
+© 2026 Op Niveau. Alle rechten voorbehouden. Zie [LICENSE](LICENSE).
