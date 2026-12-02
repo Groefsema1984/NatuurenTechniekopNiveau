@@ -17,7 +17,7 @@ const domKey = (n,d) => n+'.'+d;
 const telMee = x => !x.sinds || (S&&S.aangemaakt&&S.aangemaakt>=x.sinds) || ldS(x.id).n>0;   // uitbreiding: ongeoefende nieuwe leerdoelen tellen bij oudere accounts nog niet mee
 function domB(n,d){ const l=ldsVan(n,d).filter(telMee); if(!l.length) return 0; return Math.round(l.reduce((s,x)=>s+ldS(x.id).b,0)/l.length) }
 function subB(n,d,sub){ const l=ldsVan(n,d,sub).filter(telMee); if(!l.length) return null; return Math.round(l.reduce((s,x)=>s+ldS(x.id).b,0)/l.length) }
-function nivB(n){ return Math.round(DOMEINEN.reduce((s,d)=>s+domB(n,d.id),0)/4) }
+function nivB(n){ return Math.round(DOMEINEN.reduce((s,d)=>s+domB(n,d.id),0)/DOMEINEN.length) }
 const medaille = b => [...MEDAILLES].reverse().find(m=>b>=m.min)||null;
 function domStatus(n,d){
   if(S.diplomas[n]) return 'beheerst';
@@ -187,6 +187,6 @@ const BADGES = [
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
   {id:'po',e:'🏅',naam:'Klaar voor de brugklas',uit:'Niveautoets van Niveau 8 gehaald: de hele tijdlijn',test:()=>!!S.diplomas[8]},
   {id:'k3',e:'🏅',naam:'Moderne tijd',uit:'Niveautoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},
-  {id:'alle',e:'🏆',naam:'Alle tijdvakken',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
+  {id:'alle',e:'🏆',naam:'Natuurkenner',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }

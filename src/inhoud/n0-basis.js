@@ -1,0 +1,31 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Hulpfuncties voor de vragenbank =====
+// Elke vraag staat als één regel: 'band|onderdeel|vraag|goed|fout|fout|fout|uitleg'.
+// band 1 = groep 3–4 (Niveau 1–2), band 2 = groep 5–6 (Niveau 3–5), band 3 = groep 7–8 (Niveau 6–8),
+// band 4 = onderbouw voortgezet onderwijs (Niveau 9–12). Een leerdoel op niveau n kiest uit zijn eigen band en de
+// band eronder: zo komt de stof van vorig jaar steeds terug (spiraal), maar nooit stof van een hoger niveau.
+const TEKSTEN = [];   // (taal-app: leesteksten) hier niet gebruikt, wel verwacht door de controlescripts
+const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase())); const o=[]; for(const x of r.shuffle(a)){ const k=String(x).toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x) } if(o.length>=n) break } return o };
+// meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg}
+function MC(def){
+  const d=Object.assign({
+    gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
+    vraag:v=>v.vraag,
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',v.tag||def.tag||''])),
+    goedUitleg:v=>v.uitleg||''
+  },def);
+  return L(d);
+}
+const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const band = n => n<=2?1:n<=5?2:n<=8?3:4;
+const BANDNAAM = {1:'groep 3 en 4',2:'groep 5 en 6',3:'groep 7 en 8',4:'klas 1 tot en met 3'};
+// alle vragen van een domein, per onderdeel en band
+const VRAGEN = {};   // VRAGEN[dom] = [{b,sub,vraag,goed,fout,uitleg,dom}]
+function vragen(dom,regels){
+  VRAGEN[dom]=(VRAGEN[dom]||[]).concat(regels.map(x=>{ const d=x.split('|').map(y=>y.trim());
+    if(d.length!==8) throw new Error('Vraag met '+d.length+' delen in '+dom+': '+x);
+    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} }));
+}
+// vragen voor een leerdoel op niveau n: eigen band plus de band eronder (op niveau 1–2 alleen band 1)
+const vragenVoor = (dom,sub,n) => { const b=band(n); return (VRAGEN[dom]||[]).filter(q=>q.sub===sub&&(q.b===b||q.b===b-1)) };
+// een denkfout-categorie per foutief antwoord: zie misconcepties.js (herkend aan de uitleg)

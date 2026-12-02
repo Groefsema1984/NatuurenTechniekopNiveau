@@ -6,9 +6,9 @@ const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek 
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
 const BOUW = '/*BOUW*/';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
-// Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
-// van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
-const GROEPEN = ['groep 5','groep 6','groep 7','groep 8'];
+// Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
+// klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
+const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
 const SCHOOLTYPEN = [{id:'vmbo',jaren:3,start:8,doel:11},{id:'havo',jaren:3,start:8,doel:12},{id:'vwo',jaren:3,start:8,doel:12}];
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
@@ -18,47 +18,47 @@ const KEY = DEV ? 'ntniveau-dev-staat' : 'ntniveau-v1';
 const OUTBOX = 'ntniveau-outbox';
 const IDLE_MS = 90*1000;
 
-// De niveaus volgen de volgorde waarin methodes de tien tijdvakken behandelen: op de basisschool de hele tijdlijn één
-// keer op verhaalniveau (Niveau 1–8, met alle vijftig vensters van de Canon van Nederland), in de onderbouw nog een
-// keer, dieper en met de kenmerkende aspecten (Niveau 9–12). ref = groep of klas waar het niveau bij hoort.
+// Twaalf niveaus, doorlopend van groep 3 tot en met klas 3. Elk niveau heeft dezelfde zes domeinen (de inhouden van
+// het leergebied mens en natuur en techniek); elk domein komt op elk niveau terug, een stap dieper (spiraal).
+// ref = groep of klas waar het niveau bij hoort.
 const NIVEAUS = [
-  {n:1,ref:'Groep 5',titel:'De tijd in beeld',            sub:'Eeuwen en jaartallen, de tijdlijn, jagers en boeren'},
-  {n:2,ref:'Groep 5',titel:'Romeinen en monniken',        sub:'Grieken en Romeinen, monniken en ridders, Karel de Grote'},
-  {n:3,ref:'Groep 6',titel:'Steden en staten',            sub:'Handel, steden en de Hanze, Maria van Bourgondië'},
-  {n:4,ref:'Groep 6',titel:'Ontdekkers en hervormers',    sub:'Erasmus, de Opstand en Willem van Oranje'},
-  {n:5,ref:'Groep 7',titel:'De Gouden Eeuw',              sub:'Regenten en vorsten, VOC en WIC, de slavernij'},
-  {n:6,ref:'Groep 7',titel:'Pruiken, revoluties en stoom', sub:'Patriotten, Napoleon, de Grondwet en de industrie'},
-  {n:7,ref:'Groep 8',titel:'De wereldoorlogen',           sub:'Eerste en Tweede Wereldoorlog, Anne Frank, Indonesië'},
-  {n:8,ref:'Groep 8',titel:'De hele tijdlijn',            sub:'Televisie en computer, alle vijftig canonvensters: klaar voor de brugklas'},
-  {n:9,ref:'Klas 1',titel:'Prehistorie tot middeleeuwen', sub:'Tijdvak 1 tot en met 4 met de kenmerkende aspecten'},
-  {n:10,ref:'Klas 2',titel:'De vroegmoderne tijd',        sub:'Tijdvak 5 tot en met 7: renaissance, Republiek, verlichting'},
-  {n:11,ref:'Klas 3',titel:'De moderne tijd',             sub:'Tijdvak 8 tot en met 10: industrie, oorlog, dekolonisatie'},
-  {n:12,ref:'Klas 3 havo/vwo',titel:'Alle tijdvakken',    sub:'De 49 kenmerkende aspecten door elkaar, periodiseren en redeneren'}
+  {n:1,ref:'Groep 3',titel:'Kijken, voelen en ontdekken', sub:'Je lichaam en zintuigen, dieren en planten om je heen, het weer'},
+  {n:2,ref:'Groep 4',titel:'Wat leeft er en wat niet?',   sub:'Groeien, eten en drinken, drijven en zinken, dag en nacht'},
+  {n:3,ref:'Groep 5',titel:'Vergelijken en ordenen',      sub:'Skelet en spieren, levenscycli, vast en vloeibaar, magneten'},
+  {n:4,ref:'Groep 6',titel:'Hoe werkt het?',              sub:'Organen, voedselketens, licht en schaduw, de stroomkring'},
+  {n:5,ref:'Groep 6',titel:'Eerlijke proefjes',           sub:'Gezond leven, bloemen en zaden, krachten, een eerlijke proef'},
+  {n:6,ref:'Groep 7',titel:'Systemen in de natuur',       sub:'Bloedsomloop en ademhaling, ecosystemen, oplossen, energie'},
+  {n:7,ref:'Groep 7',titel:'Kringlopen',                  sub:'Zenuwen en zintuigen, de waterkringloop, het zonnestelsel'},
+  {n:8,ref:'Groep 8',titel:'Klaar voor de brugklas',      sub:'Puberteit, evolutie, verbranden, elektriciteit en duurzaamheid'},
+  {n:9,ref:'Klas 1',titel:'Cellen en stoffen',            sub:'Cellen en organen, fotosynthese, deeltjesmodel, krachten meten'},
+  {n:10,ref:'Klas 2',titel:'Energie en evenwicht',        sub:'Voeding en vertering, ecosystemen, reacties, licht en geluid'},
+  {n:11,ref:'Klas 3',titel:'Modellen en verbanden',       sub:'Hormonen en afweer, erfelijkheid, schakelingen, klimaat'},
+  {n:12,ref:'Klas 3 havo/vwo',titel:'Alles samen',        sub:'Alle domeinen door elkaar: redeneren met modellen en gegevens'}
 ];
 // Subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau.
-// Tijdvakken, Canon en Begrippen zijn per tijdvak ingedeeld; Tijd, Bronnen en Verbanden per vaardigheid.
-const TV_SUBS = [['tv1','1 Jagers en boeren'],['tv2','2 Grieken en Romeinen'],['tv3','3 Monniken en ridders'],['tv4','4 Steden en staten'],['tv5','5 Ontdekkers en hervormers'],
-  ['tv6','6 Regenten en vorsten'],['tv7','7 Pruiken en revoluties'],['tv8','8 Burgers en stoommachines'],['tv9','9 Wereldoorlogen'],['tv10','10 Televisie en computer']].map(([id,naam])=>({id,naam}));
 const SUBDOMEINEN = {
-  T:[{id:'eeuwen',naam:'Eeuwen en jaartallen'},{id:'ordenen',naam:'Ordenen op de tijdlijn'},{id:'rekenen',naam:'Rekenen met tijd'},{id:'perioden',naam:'Perioden en indelingen'}],
-  P:TV_SUBS, C:TV_SUBS, B:TV_SUBS,
-  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'}],
-  V:[{id:'oorzaak',naam:'Oorzaak en gevolg'},{id:'verandering',naam:'Verandering en continuïteit'},{id:'nu',naam:'Het verleden in het heden'}]
+  M:[{id:'lichaam',naam:'Bouw van je lichaam'},{id:'zintuig',naam:'Zintuigen, zenuwen en bewegen'},{id:'gezond',naam:'Gezond leven en groeien'}],
+  D:[{id:'dier',naam:'Dieren'},{id:'plant',naam:'Planten'},{id:'samen',naam:'Samenleven in de natuur'}],
+  S:[{id:'eigen',naam:'Eigenschappen van stoffen'},{id:'fase',naam:'Vast, vloeibaar en gas'},{id:'reactie',naam:'Mengen, scheiden en reacties'}],
+  K:[{id:'kracht',naam:'Krachten en bewegen'},{id:'licht',naam:'Licht en geluid'},{id:'energie',naam:'Energie en elektriciteit'}],
+  A:[{id:'weer',naam:'Weer en klimaat'},{id:'aarde',naam:'Aarde, water en duurzaamheid'},{id:'heelal',naam:'Zon, maan en heelal'}],
+  T:[{id:'onderzoek',naam:'Onderzoeken en proefjes'},{id:'ontwerp',naam:'Ontwerpen en maken'},{id:'techniek',naam:'Techniek om je heen'}]
 };
-// Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11.
-// Het doelniveau: vmbo Niveau 11, havo en vwo Niveau 12.
-function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return Math.max(1,Math.min(7,2*(+g[1]-5)+1));
-  const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
+// Startniveau van de instaptoets: groep 3 = Niveau 1, groep 4 = 2, groep 5 = 3, groep 6 = 4, groep 7 = 6, groep 8 = 7;
+// klas 1 = 9, klas 2 = 10, klas 3 = 11. Het doelniveau: vmbo Niveau 11, havo en vwo Niveau 12.
+const START_GROEP = {3:1,4:2,5:3,6:4,7:6,8:7};
+function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return START_GROEP[+g[1]]||1;
+  const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 4 }
 function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:12 }
 const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
 function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
 const DOMEINEN = [
-  {id:'T',naam:'Tijd',kort:'Tijd',k:'#1b8fb0',ic:'⏳'},
-  {id:'P',naam:'Tijdvakken',kort:'Tijdvakken',k:'#f08a09',ic:'🏛️'},
-  {id:'C',naam:'Canon van Nederland',kort:'Canon',k:'#d6453d',ic:'🖼️'},
-  {id:'B',naam:'Begrippen',kort:'Begrippen',k:'#3f8f3a',ic:'💬'},
-  {id:'R',naam:'Bronnen',kort:'Bronnen',k:'#7a5bd6',ic:'📜'},
-  {id:'V',naam:'Verbanden',kort:'Verbanden',k:'#b8860b',ic:'🔗'}
+  {id:'M',naam:'Mens en gezondheid',kort:'Mens',k:'#d6453d',ic:'🫀'},
+  {id:'D',naam:'Dieren en planten',kort:'Dieren en planten',k:'#3f8f3a',ic:'🌱'},
+  {id:'S',naam:'Stoffen en materialen',kort:'Stoffen',k:'#7a5bd6',ic:'🧪'},
+  {id:'K',naam:'Krachten en energie',kort:'Krachten en energie',k:'#f08a09',ic:'⚡'},
+  {id:'A',naam:'Aarde en heelal',kort:'Aarde en heelal',k:'#1b8fb0',ic:'🌍'},
+  {id:'T',naam:'Techniek en onderzoek',kort:'Techniek',k:'#b8860b',ic:'🔧'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
