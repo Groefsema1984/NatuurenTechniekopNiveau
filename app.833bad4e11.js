@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '63e48efb2e';
+const BOUW = '833bad4e11';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1276,7 +1276,7 @@ vragen('T',[
  '3|ontwerp|Je ontwerpt een drinkfles voor kleine kinderen. Wat is een belangrijke eis?|Hij moet makkelijk vast te houden zijn en niet breken|Hij moet zo zwaar mogelijk zijn|Hij moet van glas zijn|Hij moet scherpe randen hebben|Een ontwerp past bij de gebruiker.',
  '3|ontwerp|Wat bedoelen we met ergonomie?|Een ontwerp afstemmen op het menselijk lichaam|De kleur van een ontwerp|Hoe duur iets is|Het recyclen van afval|Een goede stoel past bij je rug.',
  '3|ontwerp|Waarom test je een brug met steeds meer gewicht?|Om te zien hoeveel hij kan dragen voordat hij bezwijkt|Om hem te slopen|Om hem mooier te maken|Omdat het moet|Zo weet je of hij aan de eis voldoet.',
- '4|ontwerp|Wat is levenscyclusanalyse van een product?|Onderzoek naar de milieu-invloed van grondstof tot afval|De houdbaarheid van eten|Een levensverzekering|De prijs per jaar|Zo vergelijk je bijvoorbeeld een plastic en een glazen fles.',
+ '4|ontwerp|Wat is een levenscyclusanalyse van een product?|Onderzoek naar de milieu-invloed van grondstof tot afval|De houdbaarheid van eten|Een levensverzekering|De prijs per jaar|Zo vergelijk je bijvoorbeeld een plastic en een glazen fles.',
  '4|ontwerp|Waarom gebruiken ingenieurs simulaties en computermodellen?|Om ontwerpen te testen voordat ze gebouwd worden|Omdat bouwen niet meer mag|Om de kosten te verhogen|Omdat computers altijd gelijk hebben|Een model is wel een vereenvoudiging: je test daarna ook echt.',
  '4|ontwerp|Wat betekent het als een ontwerp een compromis is?|Je moest kiezen tussen eisen die elkaar tegenwerken|Het ontwerp is mislukt|Alle eisen zijn perfect gehaald|Het ontwerp is gekopieerd|Sterker maakt vaak zwaarder en duurder: je zoekt een balans.',
  '4|ontwerp|Wat doe je met de resultaten van een gebruikerstest?|Je gebruikt ze om het ontwerp aan te passen|Je negeert ze|Je verkoopt ze|Je laat ze geheim|De gebruiker ziet vaak dingen die de ontwerper mist.',
@@ -1650,7 +1650,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
-    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=r.pick(['Een fietser','Een auto','Een trein','Een scooter']);
+    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
