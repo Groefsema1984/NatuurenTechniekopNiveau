@@ -15,7 +15,8 @@ const VP = {
     ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
     ['🗺️', 'Een natuurkaart die volloopt', 'Elk domein kleurt in zodra je het beheerst, en elk onderdeel licht op als je het kent.'],
     ['💡', 'Uitleg bij elke fout', 'Bij een fout lees je hoe het zit. De vraag komt later terug, tot je het echt weet.'],
-    ['🔬', 'Proefjes', 'Vijftien veilige proefjes met gewone spullen: verwachting, proef, uitkomst en hoe het komt.']
+    ['🔬', 'Proefjes', 'Vijftien veilige proefjes met gewone spullen: verwachting, proef, uitkomst en hoe het komt.'],
+    ['🌳', 'Natuur buiten', 'Opdrachten per natuurgebied voor ouders en scholen: een zoekkaart per seizoen, sporen zoeken, luisteren naar de natuur en een natuurdagboek, passend bij de leeftijd.']
   ],
   schermen: [
     ['dashboard', 'Je eigen natuurkaart', 'Zes domeinen die inkleuren en achttien onderdelen die oplichten.'],
