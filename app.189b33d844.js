@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f8f8a60973';
+const BOUW = '189b33d844';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -868,7 +868,7 @@ vragen('M',[
  '1|zintuig|Waarmee ruik je?|Met je neus|Met je oren|Met je ogen|Met je handen|Je neus is je reukzintuig.',
  '1|zintuig|Waarmee hoor je?|Met je oren|Met je neus|Met je tong|Met je voeten|Je oren vangen geluid op.',
  '1|zintuig|Waarmee proef je of iets zoet of zout is?|Met je tong|Met je oren|Met je ogen|Met je haren|Op je tong zitten smaakpapillen.',
- '1|zintuig|Hoeveel zintuigen heb je?|Vijf|Twee|Tien|Honderd|Zien, horen, ruiken, proeven en voelen: vijf zintuigen.',
+ '1|zintuig|Hoeveel zintuigen heb je?|Vijf|Twee|Tien|Honderd|Zien, horen, ruiken, proeven en voelen: dat zijn de vijf bekende zintuigen. Later leer je dat er nog meer zijn, zoals je evenwicht.',
  '1|zintuig|Waarmee voel je of iets warm of koud is?|Met je huid|Met je oren|Met je neus|Met je tanden|In je huid zitten kleine voelers voor warm, koud, aanraking en pijn.',
  '1|zintuig|Waarom knipper je met je ogen?|Om je ogen schoon en nat te houden|Om beter te horen|Om sneller te lopen|Om te ruiken|Knipperen verspreidt traanvocht over je oog.',
  '2|zintuig|Wat doet je pupil in het donker?|Hij wordt groter|Hij wordt kleiner|Hij verdwijnt|Hij wordt rood|In het donker wordt je pupil groter, zodat er meer licht in je oog valt.',
@@ -883,6 +883,7 @@ vragen('M',[
  '3|zintuig|Wat helpt je om je evenwicht te bewaren?|Het evenwichtsorgaan in je binnenoor|Je trommelvlies|Je tong|Je longen|In je binnenoor zitten kanaaltjes met vloeistof die voelen hoe je hoofd beweegt.',
  '3|zintuig|Waarom is een fietshelm belangrijk?|Hij beschermt je hersenen bij een val|Hij houdt je warm|Hij maakt je sneller|Hij helpt je beter te horen|Hersenletsel kan blijvende schade geven. Een helm vangt de klap op.',
  '3|zintuig|Een bal komt op je af en je vangt hem. Wat is de goede volgorde?|Zintuig, zenuw, hersenen, zenuw, spier|Spier, hersenen, zintuig|Hersenen, zintuig, spier|Zenuw, spier, zintuig, hersenen|Je ogen zien de bal, zenuwen geven het door, je hersenen beslissen, en zenuwen sturen je spieren aan.',
+ '4|zintuig|Vaak hoor je dat je vijf zintuigen hebt. Welk zintuig zit niet in dat rijtje?|Je evenwichtszintuig|Je reukzintuig|Je gehoor|Je smaakzintuig|Naast zien, horen, ruiken, proeven en voelen heb je meer zintuigen, zoals je evenwichtszintuig in je binnenoor en het gevoel voor de stand van je spieren en gewrichten.',
  '4|zintuig|Wat is een prikkel?|Een verandering in de omgeving of het lichaam waarop een zintuig reageert|Een zenuwcel|Een spier die samentrekt|Een soort hormoon|Licht, geluid en warmte zijn voorbeelden van prikkels.',
  '4|zintuig|Wat is het verschil tussen een reflex en een bewuste beweging?|Bij een reflex gaat het signaal via het ruggenmerg, niet eerst via je grote hersenen|Een reflex is altijd langzamer|Bij een bewuste beweging gebruik je geen zenuwen|Er is geen verschil|Een reflexboog is korter en daardoor sneller.',
  '4|zintuig|Wat doet de ooglens als je naar iets dichtbij kijkt?|Hij wordt boller|Hij wordt platter|Hij gaat dicht|Hij wordt donkerder|Door de lens boller te maken, stel je scherp op iets dichtbij (accommodatie).',
@@ -1750,7 +1751,7 @@ const REGELKAART = {
   regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
   werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
   leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
+  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
   letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
   afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
   hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
@@ -2141,6 +2142,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
   }
+  try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -2365,7 +2367,7 @@ naRender=function(){
 const SJ_KEY='ntniveau-sjablonen';
 let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
 const sjKey = (ld,vorm) => ld+'|'+vorm;
-const sjGeblokkeerd = k => SJ.blok.includes(k);
+const sjGeblokkeerd = k => (SJ.blok.includes(k)&&!VRIJGEGEVEN.includes(k))||UITGEZET.includes(k);
 // welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
 function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
@@ -2374,7 +2376,7 @@ function sjabloonFilter(ld,vs){
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
@@ -2382,6 +2384,63 @@ function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal'].includes(it.bron)) return;   // die zijn gekozen op zwakte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+}
+
+// ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
+// 1. Onder de feedback staat "Klopt deze vraag niet?". Een melding gaat als event mee met de gewone opslag.
+// 2. De server zet een vraag automatisch uit als twee of meer kinderen hem melden, en een opgavesjabloon als de
+//    cijfers slecht zijn (bijna iedereen fout, vaak overgeslagen, sterke leerlingen fout). De app haalt die lijst op.
+// 3. Elke maand komt er een rapport (kwaliteit/rapporten/ in de repo rekentrainer). Claude kijkt elke twijfelvraag na,
+//    vervangt hem door een betere en zet hem tot die tijd hieronder vast uit.
+// Sleutels: 'leerdoel|vorm' (een hele opgavesjabloon) of 'vq:…' (één vraag, zie vraagCode).
+const UITGEZET = [
+];
+// door de maandcontrole nagekeken en in orde bevonden: niet meer automatisch uitzetten
+const VRIJGEGEVEN = [
+];
+// vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
+function vraagCode(it){
+  const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
+  const t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) }
+  return 'vq:'+(h>>>0).toString(36);
+}
+const GEMELD_KEY=SJ_KEY+'-gemeld';
+let GEMELD=(()=>{ try{ return JSON.parse(localStorage.getItem(GEMELD_KEY)||'[]') }catch(e){ return [] } })();
+function vraagUit(it){ const c=vraagCode(it); return !VRIJGEGEVEN.includes(c)&&(UITGEZET.includes(c)||SJ.blok.includes(c)||GEMELD.includes(c)) }
+// maakItem: een uitgezette vraag niet tonen, maar een andere uit hetzelfde leerdoel
+if(typeof maakItem==='function'){
+  const maakItemOrigineel=maakItem;
+  maakItem=function(ldId,opt={}){
+    let it=maakItemOrigineel(ldId,opt);
+    for(let i=1;i<=12&&vraagUit(it);i++) it=maakItemOrigineel(ldId,Object.assign({},opt,{seed:(opt.seed||it.seed||1)+i*7919}));
+    return it;
+  };
+}
+let MELD=null;
+const MELD_REDENEN=[['antwoord','Het goede antwoord klopt niet'],['meer','Er zijn meer goede antwoorden'],['onduidelijk','De vraag is onduidelijk'],['taal','Er staat een taalfout in']];
+function meldKnop(it,res){
+  MELD=null; const fb=$('#qfb');
+  if(!fb||!it||!S||!S.id||S.demo||demoModus||!serverModus()) return;
+  MELD={it,res};
+  fb.insertAdjacentHTML('beforeend',`<div id="meldVak" style="margin-top:10px"><button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button></div>`);
+}
+function meldOpen(){
+  const vak=$('#meldVak'); if(!vak||!MELD) return;
+  vak.innerHTML=`<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>
+    ${MELD_REDENEN.map(([k,t],i)=>`<label style="display:block;margin-top:8px"><input type="radio" name="meldReden" value="${k}"${i?'':' checked'}> ${t}</label>`).join('')}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
+}
+function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+function meldStuur(){
+  if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
+  const vc=vraagCode(it);
+  event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
+    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+  if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
+  MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
 
 // ===== Gespreide herhaling, zichtbaar voor de leerling =====
