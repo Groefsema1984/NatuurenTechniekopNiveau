@@ -24,11 +24,15 @@ MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
 MORFOLOGIK_RULE_NL_NL | Contact© | Natuur & Techniek op NiveauLichaam, dieren en planten, stoffen, energie, aarde en techniek, adaptief geoefend van groep 3 tot en met klas 3.Contact© 2026 Op Niv
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
+MORFOLOGIK_RULE_NL_NL | Eilandspolder | De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk 
+MORFOLOGIK_RULE_NL_NL | Eilandspolder | Polders rond Alkmaar: de Schermer en de Eilandspolder
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
+MORFOLOGIK_RULE_NL_NL | Noordhollands | Noordhollands Duinreservaat
+MORFOLOGIK_RULE_NL_NL | Noordhollands | PWN (beheerder van het Noordhollands Duinreservaat)
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn

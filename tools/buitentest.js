@@ -1,0 +1,27 @@
+// Natuur buiten (src/natuurbuiten.js): controle van de gebieden en opdrachten.
+// - elk gebied heeft een naam, uitleg voor jong en ouder, zoekitems, eigen opdrachten en bronnen (alleen https-links)
+// - elke opdracht heeft stappen voor de jongste groep en een uitleg; elke leeftijdsgroep krijgt stappen
+// - in elk seizoen is er genoeg voor een zoekkaart van 3×3 (jongsten) en 4×4 (ouder)
+// - anoniem door ontwerp: geen locatie, camera of uploads in de code
+// Gebruik: node tools/buitentest.js
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const bron=fs.readFileSync(path.join(__dirname,'..','src','natuurbuiten.js'),'utf8');
+let fout=0; const ok=(c,t)=>{ if(!c){ fout++; console.log('✗ '+t) } };
+ok(!/geolocation|getCurrentPosition|watchPosition|getUserMedia|FormData|type="file"|type=.file/.test(bron),'geen locatie, camera of uploads');
+const ctx={localStorage:{getItem(){return null},setItem(){}},SCHERMEN:{},S:null,band:n=>n<=2?1:n<=5?2:n<=8?3:4,esc:s=>String(s),JSON,Math,Date,Object,Array,String};
+vm.createContext(ctx);
+vm.runInContext(bron+'\n;globalThis.X={GEBIEDEN,REGIOS,BUITEN_OPDRACHTEN,BUITEN_REGELS,BRON,SEIZOENEN,LEEFTIJDEN,zoekLijst,stapVoor};',ctx);
+const {GEBIEDEN,REGIOS,BUITEN_OPDRACHTEN,BRON,SEIZOENEN,LEEFTIJDEN,zoekLijst,stapVoor}=ctx.X;
+const ids=REGIOS.flatMap(r=>r.gebieden);
+ok(new Set(ids).size===ids.length,'elk gebied staat in één regio');
+for(const id of Object.keys(GEBIEDEN)) ok(ids.includes(id),id+': staat in een regio');
+for(const id of ids){ const g=GEBIEDEN[id]; ok(!!g,id+': gebied bestaat'); if(!g) continue;
+  for(const k of ['naam','soort','plaats','beheer','kort','jong']) ok(typeof g[k]==='string'&&g[k].length>=3,id+': '+k);
+  ok(g.bron.length>=2&&g.bron.every(k=>BRON[k]&&/^https:\/\//.test(BRON[k][1])),id+': bronnen met https');
+  ok(g.eigen.length>=2,id+': minstens twee eigen opdrachten');
+  for(const sz of SEIZOENEN){ const n=zoekLijst(id,sz).length; ok(n>=16,`${id}: zoekkaart ${sz.naam} heeft ${n} items (minstens 16)`) }
+  for(const o of g.eigen.concat(BUITEN_OPDRACHTEN)){ ok(o.stappen[1]&&o.stappen[1].length>=2,id+'/'+o.id+': stappen voor de jongsten'); ok(o.waarom&&o.waarom.length>20,id+'/'+o.id+': uitleg');
+    for(const l of LEEFTIJDEN) ok(stapVoor(o,l.b).length>=2,id+'/'+o.id+': stappen voor '+l.naam) }
+}
+ok(BUITEN_OPDRACHTEN.length>=6,'de creatieve basisopdrachten');
+console.log(fout?`\n${fout} fout(en) in natuur buiten`:`✓ natuur buiten: ${ids.length} gebieden, ${BUITEN_OPDRACHTEN.length} basisopdrachten`); process.exit(fout?1:0);
