@@ -46,6 +46,14 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     await p.locator('button',{hasText:'Bekijk het proefje'}).first().click(); await p.waitForTimeout(150);
     ok(/Hoe komt dat\?/i.test(await p.locator('#app').innerText()),tag+': proefje openklappen');
     ok(await breed(),tag+': proefjes zonder horizontale scroll');
+    await p.evaluate(()=>{ BUITEN={}; go('buiten') }); await p.waitForTimeout(120);
+    ok(/Schoorlse Duinen/.test(await p.locator('#app').innerText()),tag+': natuur buiten, gebieden');
+    await p.evaluate(()=>buitenKies('schermer',3)); await p.waitForTimeout(120);
+    await p.locator('button',{hasText:'Bekijk de opdracht'}).first().click(); await p.waitForTimeout(120);
+    ok(/Hoe zit dat\?/.test(await p.locator('#app').innerText()),tag+': natuur buiten, opdracht openklappen');
+    await p.evaluate(()=>go('buiten',{print:'kaart'})); await p.waitForTimeout(120);
+    ok(await p.locator('.zkvak').count()>=9,tag+': natuur buiten, zoekkaart');
+    ok(await breed(),tag+': natuur buiten zonder horizontale scroll');
     await p.evaluate(()=>startFit()); await p.waitForTimeout(200); ok(await p.locator('#fitOpties .optie').count()>=3,tag+': natuurflits'); await p.evaluate(()=>{ clearInterval(FIT.tik); go('home') });
     await p.evaluate(()=>go('oefentoets')); await p.waitForTimeout(100); await p.evaluate(()=>startOefentoets('po')); await p.waitForTimeout(200);
     ok(await p.evaluate(()=>!!(SES&&SES.items&&SES.items.length>=25)),tag+': oefentoets met '+await p.evaluate(()=>SES&&SES.items?SES.items.length:0)+' opgaven');

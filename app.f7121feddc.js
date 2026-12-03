@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd776344b79';
+const BOUW = 'f7121feddc';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1690,6 +1690,42 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom wordt de druk groter als de oppervlakte kleiner wordt?',waaromOpties:['Dezelfde kracht komt op minder cm² terecht','Omdat de kracht groter wordt','Omdat oppervlakte en druk hetzelfde zijn']} } });
 }
 
+// ===== Natuur buiten: vragen over duin en polder (hoort bij src/natuurbuiten.js) =====
+// Algemene kennis die bij de praktijkopdrachten in de natuurgebieden past: duinen, grazers, weidevogels, polders.
+// In verschillende vormen (meerkeuze, koppelen, volgorde, invullen), zodat het niet alleen meerkeuze is.
+vragen('D',[
+ '1|samen|Wat doe je als je in de natuur wandelt?|Je blijft op het pad|Je plukt bloemen voor thuis|Je rent dieren achterna|Je breekt takken van bomen|Op het pad vertrap je geen planten en stoor je geen dieren.',
+ '1|plant|Welk stug gras groeit op de duinen?|Helm|Riet|Mos|Klaver|Helm houdt het zand van de duinen vast.',
+ '1|dier|Welke vogel heeft een kuifje op zijn kop en woont in de wei?|De kievit|De merel|De meeuw|De duif|Een kievit heeft een kuifje. Hij roept zijn eigen naam: kie-wiet.',
+ '2|samen|Waarom laten natuurbeheerders koeien en paarden grazen in de duinen?|Zodat het duin niet dichtgroeit met gras en struiken|Om melk te maken|Omdat de dieren geen stal hebben|Om de fietspaden te maaien|Grazers houden het duin open. Dan is er plek voor bloemen en vlinders.',
+ '2|plant|Wat doet helm in de duinen?|Het houdt het zand vast met zijn wortels|Het maakt het zand nat|Het jaagt konijnen weg|Het maakt het zand zout|Helm groeit door als het onder het zand raakt en houdt zo het duin bij elkaar.',
+ '2|dier|Waar leggen weidevogels zoals de grutto hun eieren?|Op de grond in het weiland|Hoog in een boom|In een nestkast|In het water|Daarom blijf je in het voorjaar op de weg en ga je niet het weiland in.',
+ '3|samen|Waarom is de grond in het bos donker en het zand op een kaal duin licht?|In het bos vergaan naalden en bladeren tot humus|Het zand in het bos komt uit een fabriek|Op het duin regent het nooit|In het bos schijnt de zon nooit|Humus ontstaat uit vergane plantenresten en maakt de grond donker en vruchtbaar.',
+ '3|samen|Wat betekent het als je veel verschillende waterbeestjes in een sloot vindt?|Het water is waarschijnlijk vrij schoon|Het water is erg vervuild|Het water is zout|Er zwemmen geen vissen|Veel soorten waterbeestjes kunnen alleen in schoon water leven.',
+ '3|dier|Waarom is een struik met doorns, zoals de duindoorn, een goede plek voor een vogelnest?|Rovers zoals katten kunnen er moeilijk bij|De doorns houden het nest warm|Vogels eten de doorns|Er valt nooit regen in|De bessen van de duindoorn zijn in de winter ook voedsel voor vogels.',
+ '4|samen|Waarom laten beheerders op sommige plekken in de duinen het zand weer stuiven?|Kaal zand geeft ruimte aan soorten die van open zand houden|Om de dorpen te bedekken|Omdat helm verboden is|Omdat grazers zand eten|Zo neemt de biodiversiteit toe: soorten van kaal zand krijgen weer een kans.',
+ '4|samen|Wat doet begrazing door grote grazers meestal met de biodiversiteit in de duinen?|Die neemt toe, omdat het duin open blijft|Die neemt altijd af|Die blijft precies gelijk|Die verdwijnt helemaal|Grazers houden snelgroeiende planten kort, waardoor ook kleine soorten licht krijgen.'
+]);
+vragen('A',[
+ '1|aarde|Wat is een polder?|Laag land met een dijk eromheen|Een hoge berg|Een groot bos|Een brede rivier|Uit een polder wordt het water weggepompt, anders loopt hij vol.',
+ '2|aarde|Waarvoor dienden de molens in de polder?|Om het water uit de polder te pompen|Om stroom te maken voor huizen|Om de wind tegen te houden|Om de koeien te voeren|Nu doen gemalen dat meestal. Sommige molens malen nog steeds.',
+ '3|aarde|De Schermer in Noord-Holland was vroeger een meer. Hoe werd het land?|Het water werd met molens weggemalen|Het meer droogde vanzelf op door de zon|Er werd zand in gestort|Het water bevroor en smolt nooit meer|Tussen 1633 en 1635 werd de Schermer drooggemalen. Zo ontstond een droogmakerij.',
+ '4|aarde|Wat is een droogmakerij?|Een polder die vroeger een meer was en is drooggemalen|Een fabriek die kleren droogt|Een duin zonder planten|Een rivier die is opgedroogd door de hitte|Voorbeelden zijn de Schermer en de Beemster.'
+]);
+// koppelen, volgorde en invullen (zelfde opbouw als n7-vormen.js)
+KOPPEL.push(...[
+ '2|D|samen|helm|houdt het duinzand vast','2|D|samen|grazer|houdt het duin open','2|D|samen|duindoorn|struik met oranje bessen','2|D|samen|grutto|weidevogel met een lange snavel','2|D|samen|konijn|graaft holen in het duin',
+ '3|A|aarde|gemaal|pompt water uit de polder','3|A|aarde|ringvaart|kanaal rond een drooggemalen meer','3|A|aarde|veen|grond van vergane planten','3|A|aarde|helderheid|hoe ver je in het water kunt kijken'
+].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} }));
+VOLGORDE.push(...[
+ '3|A|aarde|Zet de stappen bij het droogmaken van een meer in de goede volgorde.|een ringvaart graven en een ringdijk aanleggen > het water met molens wegmalen > sloten graven > het land gebruiken als weiland of akker'
+].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} }));
+INVUL.push(...[
+ '2|D|samen|Hoe heet het stugge gras dat het zand van de duinen vasthoudt?|helm|helmgras|riet;mos;klaver|Helm groeit door als het onder het zand raakt.',
+ '3|A|aarde|Hoe heet laag land waar het water uit wordt gepompt?|polder|een polder;de polder|duin;dijk;delta|Nederland heeft heel veel polders.'
+].map(x=>{ const d=x.split('|'); if(d.length!==8) throw new Error('INVUL: '+x);
+  return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],antw:d[4],alt:d[5]?d[5].split(';'):[],fout:d[6].split(';'),uitleg:d[7]} }));
+
 // ===== Leerdoelen: per niveau, domein en onderdeel één leerdoel dat kiest uit de vragenbank =====
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
 // De korte uitleg hieronder ziet de leerling bij "Uitleg" en na een fout.
@@ -3278,6 +3314,7 @@ SCHERMEN.ouders=function(){
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
    ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:#2E7D32">Samen naar buiten</span><p>Kies een natuurgebied bij u in de buurt en de leeftijd van uw kind. U krijgt opdrachten, een zoekkaart voor dit seizoen en een natuurdagboek om te printen.</p><button class="knop klein" onclick="go('buiten')">🌳 Natuur buiten</button></div>
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
@@ -3553,7 +3590,7 @@ function natuurKaart(){
   return `<div class="kaart tijdlijn"><div class="tlkop"><h3 class="kaartkop">Jouw natuurkaart</h3><span class="zacht klein">Niveau ${n}: ${af} van 6 domeinen beheerst · ${ond} van 18 onderdelen</span></div>
     <div class="tlrijen">${DOMEINEN.map(rij).join('')}</div>
     <p class="tllegenda zacht klein"><span><i class="af"></i>onderdeel beheerst</span><span><i class="bezig"></i>mee bezig</span><span><i class="nog"></i>nog niet geoefend</span>
-    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button></p></div>`;
+    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button></p></div>`;
 }
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.
@@ -3634,6 +3671,261 @@ SCHERMEN.proefjes=function(p){
     ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}</div>${VOET()}`;
 };
 
+// ===== Natuur buiten: praktijkopdrachten per natuurgebied, voor ouders en scholen =====
+// Kies een natuurgebied en een leeftijd; de opdrachten, de zoekkaart en het natuurdagboek passen zich daaraan aan.
+// Anoniem door ontwerp: er wordt alleen een leeftijdsgroep gekozen (geen naam, geen geboortedatum), de app vraagt
+// nooit om de locatie, en het natuurdagboek blijft op papier (er wordt niets geüpload). Alleen het gekozen gebied en
+// de leeftijdsgroep worden op dit apparaat onthouden, zodat je de volgende keer verder kunt.
+// Alle teksten zijn eigen teksten. Bij elk gebied staan links naar de beheerder en naar Waarneming.nl; we nemen
+// geen tekst of beelden van die sites over.
+// Nieuwe regio's en gebieden toevoegen: zet het gebied in GEBIEDEN en het id in de lijst van zijn regio in REGIOS.
+
+const BUITEN_KEY = 'ntniveau-buiten';
+let BUITEN = (()=>{ try{ return JSON.parse(localStorage.getItem(BUITEN_KEY)||'null')||{} }catch(e){ return {} } })();
+const buitenBewaar = () => { try{ localStorage.setItem(BUITEN_KEY,JSON.stringify({g:BUITEN.g||'',b:BUITEN.b||0})) }catch(e){} };
+
+// Leeftijdsgroepen: dezelfde vier banden als de vragenbank (zie n0-basis.js).
+const LEEFTIJDEN = [
+  {b:1, naam:'groep 3 en 4', jaar:'6 tot 8 jaar'},
+  {b:2, naam:'groep 5 en 6', jaar:'8 tot 10 jaar'},
+  {b:3, naam:'groep 7 en 8', jaar:'10 tot 12 jaar'},
+  {b:4, naam:'klas 1 tot en met 3', jaar:'12 tot 15 jaar'}
+];
+// Seizoen uit de datum van het apparaat (geen locatie nodig).
+const SEIZOENEN = [{id:'l',naam:'lente',mnd:[3,4,5]},{id:'z',naam:'zomer',mnd:[6,7,8]},{id:'h',naam:'herfst',mnd:[9,10,11]},{id:'w',naam:'winter',mnd:[12,1,2]}];
+const seizoenNu = (d=new Date()) => SEIZOENEN.find(s=>s.mnd.includes(d.getMonth()+1));
+
+// Bronnen: alleen links, geen overgenomen tekst of beelden.
+const BRON = {
+  sbb:   ['Staatsbosbeheer','https://www.staatsbosbeheer.nl/'],
+  pwn:   ['PWN (beheerder van het Noordhollands Duinreservaat)','https://www.pwn.nl/'],
+  nm:    ['Natuurmonumenten','https://www.natuurmonumenten.nl/'],
+  lnh:   ['Landschap Noord-Holland','https://www.landschapnoordholland.nl/'],
+  wrn:   ['Waarneming.nl (zelf soorten op naam brengen en tellen)','https://waarneming.nl/'],
+  ivn:   ['IVN Natuureducatie (natuuractiviteiten bij jou in de buurt)','https://www.ivn.nl/'],
+  teek:  ['Tekenradar (wat te doen bij een tekenbeet)','https://www.tekenradar.nl/']
+};
+
+// Natuurregio's. Gebieden zonder uitwerking staan er nog niet in; die komen er stap voor stap bij.
+const REGIOS = [
+  {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','schermer']},
+  {id:'zh', naam:'Zuid-Holland', gebieden:[]},
+  {id:'ut', naam:'Utrecht', gebieden:[]},
+  {id:'fl', naam:'Flevoland', gebieden:[]},
+  {id:'gl', naam:'Gelderland', gebieden:[]},
+  {id:'ov', naam:'Overijssel', gebieden:[]},
+  {id:'dr', naam:'Drenthe', gebieden:[]},
+  {id:'gr', naam:'Groningen', gebieden:[]},
+  {id:'fr', naam:'Friesland', gebieden:[]},
+  {id:'ze', naam:'Zeeland', gebieden:[]},
+  {id:'nb', naam:'Noord-Brabant', gebieden:[]},
+  {id:'li', naam:'Limburg', gebieden:[]}
+];
+
+// Zoekkaart: [icoon, wat zoek je, seizoenen (l z h w)]. Algemene dingen die je bijna overal vindt staan in ZOEK_ALGEMEEN.
+const ZOEK_ALGEMEEN = [
+  ['🪶','een veer','lzhw'],['🐾','een pootafdruk','lzhw'],['🕸️','een spinnenweb','lzh'],['🐦','een vogel die zingt','lzhw'],
+  ['🟢','mos op een stam of steen','lzhw'],['🍂','een dood blad','hw'],['🌸','een bloeiende bloem','lz'],['🐞','een kever of lieveheersbeestje','lz'],
+  ['🦋','een vlinder','lz'],['🍄','een paddenstoel','h'],['🐌','een slak of slakkenhuisje','lzh'],['☁️','een wolk met een vorm','lzhw'],
+  ['🗑️','afval dat je opruimt (met handschoen)','lzhw'],['❄️','rijp of ijs','w'],['🪵','een dode boomstam of tak','lzhw']
+];
+
+const GEBIEDEN = {
+  schoorl: {
+    naam:'Schoorlse Duinen', soort:'duinen en bos', plaats:'bij Schoorl en Groet, ten noorden van Alkmaar', beheer:'Staatsbosbeheer', water:false,
+    kort:'Het breedste duingebied van Nederland, met de hoogste duinen. Er is kaal stuifzand, heide en veel naaldbos. Het Klimduin bij Schoorl mag je beklimmen.',
+    jong:'Hier liggen hele hoge zandheuvels: duinen. Er groeien veel dennenbomen en je mag op het Klimduin klimmen.',
+    zoek:[['🌾','helm (stug duingras)','lzhw'],['🌰','een dennenappel','lzhw'],['🌲','een naaldboom','lzhw'],['🟣','bloeiende heide','zh'],
+      ['🕳️','een konijnenhol','lzhw'],['🐜','een mierenhoop','lz'],['⛰️','kaal stuifzand','lzhw'],['〰️','ribbels in het zand door de wind','lzhw'],['🦌','sporen van een ree','lzhw']],
+    eigen:[
+      {id:'zand', ic:'⛰️', titel:'Zand onder je voeten', stappen:{
+        1:['Voel met je hand het zand bovenop het Klimduin. Is het warm of koud? Los of vast?','Voel daarna de grond in het bos.','Wat is het verschil? Vertel het aan elkaar.'],
+        2:['Neem een klein beetje zand van het kale duin op een wit papiertje. Leg het daarna terug.','Doe hetzelfde met grond uit het bos.','Vergelijk de kleur, de korrels en hoe nat het is.','Waarom is de bosgrond donkerder? Bedenk samen een antwoord.'],
+        3:['Vergelijk kaal duinzand met bosgrond: kleur, korrels, geur en vocht.','De bosgrond is donkerder door humus: half vergane naalden en blaadjes.','Zoek een plek waar je de grond van opzij ziet, bijvoorbeeld langs een pad. Zie je lagen?'],
+        4:['Zoek langs een pad een plek waar je de grond van opzij ziet. Graaf niet zelf.','Teken de lagen die je ziet en geef ze een naam: humus, lichter zand, donkerder zand.','Leg uit waarom er bovenop het stuifduin bijna geen humus is.']},
+       waarom:'Op kaal stuifzand groeit bijna niets: de wind blaast het steeds weg. In het bos vallen elk jaar naalden en blaadjes op de grond. Kleine dieren, schimmels en bacteriën breken die af tot humus. Daardoor wordt de grond donker en kunnen er meer planten groeien.'},
+      {id:'wind', ic:'🌬️', titel:'De wind als bouwer', stappen:{
+        1:['Kijk naar het zand. Zie je golfjes of ribbels?','Gooi een klein beetje zand omhoog. Waar waait het naartoe?','Zoek het stugge duingras: helm. Voel aan de sprieten.'],
+        2:['Zoek ribbels in het zand en kijk welke kant ze op lopen.','Bepaal met een handje zand waar de wind vandaan komt.','Kijk naar een pol helm: ligt er rondom meer zand opgehoopt?'],
+        3:['Zoek ribbels in het zand en bepaal de windrichting.','Kijk hoe helm het zand vasthoudt: het groeit gewoon door als het onder het zand raakt.','Waarom hebben mensen hier vroeger helm en dennenbos geplant? Bedenk het samen.'],
+        4:['Bepaal de windrichting met de ribbels en met een kompas of de zon.','Vroeger werd hier helm en naaldbos aangeplant om de dorpen te beschermen tegen opstuivend zand. Tegenwoordig laat de beheerder op sommige plekken het zand juist weer stuiven. Bedenk waarom.','Bespreek: wat is beter voor de natuur, een vastgelegd of een stuivend duin?']},
+       waarom:'De wind blaast zand op en legt het ergens anders weer neer: zo groeien en verschuiven duinen. Helm houdt het zand vast. Stuivend zand geeft ruimte aan planten en dieren die van kaal zand houden, zoals bepaalde insecten en zandhagedissen.'}
+    ],
+    bron:['sbb','wrn','ivn','teek']
+  },
+  nhd: {
+    naam:'Noordhollands Duinreservaat', soort:'duinen, struweel en duinvalleien', plaats:'tussen Bergen en Wijk aan Zee, bij Egmond en Castricum', beheer:'PWN', water:false,
+    kort:'Een groot duingebied langs de kust. Grote grazers zoals Schotse hooglanders houden het open. Er groeien veel doornige struiken, zoals duindoorn, en je vindt er veel soorten vlinders.',
+    jong:'Een groot duingebied langs de zee. Er lopen grote koeien met lange haren: Schotse hooglanders. Er groeien struiken met prikkels en oranje bessen.',
+    zoek:[['🌾','helm (stug duingras)','lzhw'],['🟠','duindoorn met oranje bessen','hw'],['🐂','een grote grazer (van ver!)','lzhw'],['🐇','een konijn of konijnenkeutels','lzhw'],
+      ['🦎','een hagedis op een zonnig plekje','lz'],['🫐','een braamstruik','zh'],['🐚','een schelpje in het duinzand','lzhw'],['🦊','sporen van een vos','lzhw'],['🌳','een boom die scheef staat door de wind','lzhw']],
+    eigen:[
+      {id:'grazers', ic:'🐂', titel:'Wie maait hier het gras?', stappen:{
+        1:['Zoek de grote dieren met lange haren. Blijf ver weg en blijf op het pad.','Wat doen ze? Eten, liggen, lopen?','Wat eten ze? Kijk goed.'],
+        2:['Zoek de grazers. Blijf op het pad en op ruime afstand: minstens 25 meter.','Kijk vijf minuten: wat eten ze, en wat laten ze staan?','Vergelijk een stuk waar ze grazen met een stuk waar ze niet komen.'],
+        3:['Kijk van ruime afstand naar de grazers en schrijf op wat ze eten.','Vergelijk een begraasd stuk met een stuk waar struiken dicht groeien: waar zie je meer bloemen?','Waarom laat de beheerder hier koeien en paarden lopen? Bedenk een antwoord.'],
+        4:['Maak twee proefvlakjes van ongeveer één bij één meter (alleen kijken, niet betreden buiten het pad): een begraasd stuk en een dichtgegroeid stuk.','Tel in elk vlak hoeveel verschillende planten je ziet.','Leg uit hoe begrazing de biodiversiteit beïnvloedt.']},
+       waarom:'Zonder grazers groeien de duinen dicht met gras en struiken. Dan verdwijnen kleine bloemen en de vlinders die daarvan leven. Grote grazers eten het gras en een deel van de struiken. Zo blijft het duin open en is er plek voor veel verschillende soorten.'},
+      {id:'struweel', ic:'🟠', titel:'Een doornig hotel', stappen:{
+        1:['Zoek een struik met prikkels: de duindoorn. Raak hem niet aan.','Zie je oranje bessen? Die zijn voor de vogels. Pluk ze niet.','Hoor je vogels in de struik?'],
+        2:['Zoek een duindoornstruik en kijk er rustig naar van dichtbij, zonder aan te raken.','Welke dieren zie je in of bij de struik? Vogels, insecten, spinnen?','Waarom zijn de doorns handig voor een vogel die er een nest maakt?'],
+        3:['Kijk tien minuten naar een duindoornstruik en noteer elk dier dat je ziet.','Bedenk een voedselketen met de duindoorn erin.','Waarom eten vogels de bessen vooral in de winter?'],
+        4:['Kijk tien minuten naar een duindoornstruik en noteer elk dier dat je ziet of hoort.','Teken een voedselweb met de duindoorn, de bessen, insecten, vogels en een roofdier.','Bespreek: wat gebeurt er als het hele duin dichtgroeit met struiken?']},
+       waarom:'Struiken met doorns zijn een veilige plek voor vogels om te broeden: katten en andere rovers kunnen er moeilijk bij. De bessen zijn in de winter belangrijk voedsel voor vogels, zoals lijsters.'}
+    ],
+    bron:['pwn','wrn','ivn','teek']
+  },
+  schermer: {
+    naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
+    kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
+    jong:'Hier was vroeger een groot meer. Met molens hebben mensen het water weggepompt. Nu zijn er weilanden, sloten, koeien en vogels.',
+    zoek:[['🌀','een molen','lzhw'],['💧','een sloot','lzhw'],['🌿','riet langs het water','lzhw'],['🦆','een eend of meerkoet','lzhw'],
+      ['🦢','een zwaan','lzhw'],['🐦','een kievit (vogel met een kuifje)','lz'],['🪶','een grutto (lange snavel, lange poten)','l'],['🐄','een koe of schaap in de wei','lzh'],
+      ['🐸','kikkerdril of een kikker','l'],['🪿','ganzen in een grote groep','hw'],['🧱','een dijk','lzhw'],['🌼','een paardenbloem of boterbloem','l'],['🧊','ijs op de sloot (niet op lopen!)','w']],
+    eigen:[
+      {id:'polder', ic:'🌀', titel:'Lees de polder', stappen:{
+        1:['Ga op de dijk staan. Ligt het land lager of hoger dan het water?','Zoek een molen. Waar was die vroeger voor?','Tel hoeveel sloten je ziet.'],
+        2:['Ga op de dijk staan en vergelijk de hoogte van het water met het land.','Zoek een molen of een gemaal. Wat doen die met het water?','Teken de polder van bovenaf: dijk, sloten, weilanden, molen.'],
+        3:['Ga op de dijk staan: aan de ene kant de ringvaart, aan de andere kant de polder. Hoeveel lager ligt de polder, denk je?','Volg een sloot met je ogen: waar gaat het water naartoe?','Hoe werd de Schermer tussen 1633 en 1635 droog gemaakt? Zoek het samen op.'],
+        4:['Maak een doorsnede-tekening: ringvaart, dijk, polder, sloot, molen of gemaal.','Waarom moet er in een polder altijd water worden weggepompt?','Veengrond klinkt in als hij droog wordt: de bodem zakt. Bespreek wat dat betekent voor de toekomst van de polder.']},
+       waarom:'Een polder is land dat lager ligt dan het water eromheen. Regen en kwel stromen via de sloten naar een molen of gemaal, en die pompen het water omhoog naar de ringvaart. Zonder pompen loopt de polder weer vol.'},
+      {id:'weidevogels', ic:'🐦', titel:'Weidevogels tellen', alleen:'l', stappen:{
+        1:['Blijf op de weg of het fietspad. Ga nooit het weiland in.','Zoek een vogel met een kuifje op zijn kop: de kievit.','Hoor je hem roepen? Probeer het na te doen.'],
+        2:['Blijf op de weg: in het voorjaar broeden de vogels in het gras.','Tel hoeveel kieviten en grutto\'s je ziet.','Zie je een vogel die luid roept en naar je toe vliegt? Dan ben je dicht bij een nest. Loop rustig verder.'],
+        3:['Kies een vaste plek langs de weg en tel tien minuten alle weidevogels.','Schrijf per soort op hoeveel je er ziet.','Waarom hebben weidevogels nat, laat gemaaid grasland nodig?'],
+        4:['Tel tien minuten weidevogels vanaf een vaste plek langs de weg.','Zet je telling op Waarneming.nl als je ouders dat goed vinden (met een account van een volwassene).','Bespreek waarom het aantal grutto\'s in Nederland is afgenomen en wat boeren en natuurbeheerders eraan doen.']},
+       waarom:'Weidevogels zoals de grutto en de kievit leggen hun eieren op de grond in het weiland. Ze hebben nat grasland nodig met veel insecten en wormen voor de kuikens, en grasland dat pas laat gemaaid wordt.'}
+    ],
+    bron:['sbb','lnh','wrn','ivn','teek']
+  }
+};
+
+// ---------- opdrachten die bij elk gebied passen (de creatieve basis) ----------
+// stappen per leeftijdsgroep; ontbreekt een groep, dan geldt de groep eronder.
+const BUITEN_OPDRACHTEN = [
+  {id:'kaart', ic:'🔎', titel:'Seizoenszoekkaart', stappen:{
+    1:['Print de zoekkaart of neem hem mee op de telefoon.','Zet een kruisje bij alles wat je vindt.','Heb je een hele rij? Roep dan: bingo!'],
+    2:['Print de zoekkaart.','Zet een kruisje bij alles wat je vindt, en schrijf erbij waar je het zag.','Wie heeft als eerste een rij, en wie de hele kaart?'],
+    3:['Print de zoekkaart.','Zet een kruisje bij alles wat je vindt en schrijf de echte naam erbij als je die weet.','Zoek namen die je niet weet thuis op, bijvoorbeeld op Waarneming.nl.']},
+   waarom:'Door gericht te zoeken, zie je veel meer. Elk seizoen staat er iets anders op de kaart, dus elke keer is het een nieuwe tocht.'},
+  {id:'sporen', ic:'🐾', titel:'Sporendetective', stappen:{
+    1:['Zoek pootafdrukken in het zand of de modder.','Hoeveel tenen zie je? Is het een vogel, een hond of iets anders?','Teken het spoor na op papier.'],
+    2:['Zoek sporen: pootafdrukken, uitwerpselen, haren, veren of aangevreten dennenappels.','Teken elk spoor en meet het met een liniaal.','Raad welk dier het was en waarom je dat denkt.'],
+    3:['Zoek minstens drie soorten sporen en teken ze met de maat erbij.','Volg een spoor een stukje (op het pad): liep het dier rustig of rende het?','Zoek thuis op welk dier het was en hoe zeker je bent.'],
+    4:['Zoek sporen en maak van elk spoor een tekening met maten en een beschrijving.','Bedenk per spoor wat het dier deed: eten, lopen, rennen, rusten.','Vergelijk met een sporengids of Waarneming.nl en noteer hoe zeker je determinatie is.']},
+   waarom:'Veel dieren zijn schuw en laten zich overdag niet zien. Hun sporen vertellen wie er was en wat ze deden. Een pootafdruk is het duidelijkst in nat zand, modder of sneeuw.'},
+  {id:'geluid', ic:'👂', titel:'Luisteren in de natuur', stappen:{
+    1:['Ga stil staan en doe je ogen dicht.','Steek een vinger op voor elk geluid dat je hoort.','Welke geluiden komen van dieren, welke van de wind en welke van mensen?'],
+    2:['Ga op een rustige plek staan en luister twee minuten heel stil.','Teken een geluidenkaart: jij in het midden, en elk geluid op de plek waar het vandaan kwam.','Welk geluid was het hardst en welk het zachtst?'],
+    3:['Luister op twee plekken drie minuten, bijvoorbeeld in het bos en op een open stuk.','Maak van elke plek een geluidenkaart.','Op welke plek hoor je meer natuurgeluiden? Hoe komt dat?'],
+    4:['Luister op twee plekken drie minuten en turf natuurgeluiden en geluiden van mensen.','Vergelijk de twee plekken.','Bespreek wat lawaai kan betekenen voor vogels die met zang hun gebied laten horen.']},
+   waarom:'Je oren zijn een goed natuurinstrument. Vogels zingen vooral in het voorjaar en vroeg in de ochtend, om een partner te lokken en hun gebied te laten horen.'},
+  {id:'water', ic:'💧', titel:'Water onderzoeken', water:true, stappen:{
+    1:['Ga altijd met een volwassene naar het water en blijf op de kant.','Schep met een bakje een beetje water en kijk erin. Zie je beestjes bewegen?','Giet het water en de beestjes daarna voorzichtig terug.'],
+    2:['Neem een witte bak, een zeef of schepnetje en een loep mee. Ga met een volwassene en blijf op de kant.','Schep langs de rand, tussen de planten, en doe alles in de bak met wat slootwater.','Tel hoeveel verschillende beestjes je ziet en teken er twee.','Doe alles daarna voorzichtig terug.'],
+    3:['Maak thuis een helderheidsmeter: een wit deksel aan een touw met elke 10 centimeter een knoop.','Laat het deksel vanaf een brug of steiger langzaam zakken (met een volwassene) en tel bij welke knoop je het niet meer ziet.','Schep waterbeestjes en tel hoeveel soorten je vindt.','Doe alles daarna voorzichtig terug.'],
+    4:['Meet de helderheid met een zelfgemaakte meter: een wit deksel aan een touw met knopen om de 10 centimeter.','Schep waterbeestjes en zoek ze op met een zoekkaart of Waarneming.nl.','Herhaal dit in een ander seizoen of bij een andere sloot en vergelijk.','Bespreek: wat zeggen de helderheid en het aantal soorten over de waterkwaliteit?']},
+   waarom:'Hoe meer verschillende waterbeestjes je vindt, hoe gezonder het water meestal is. Troebel water kan komen door veel algen of door modder die opgewoeld is.'},
+  {id:'dagboek', ic:'📓', titel:'Natuurdagboek', stappen:{
+    1:['Neem een schrift en potloden mee.','Teken één ding dat je mooi vond.','Schrijf de datum erbij (je ouder mag helpen).'],
+    2:['Schrijf de datum, het weer en waar je was.','Teken twee dingen die je zag, zo precies mogelijk.','Schrijf erbij wat je hoorde, rook of voelde.'],
+    3:['Gebruik het dagboekblad of een schrift.','Schrijf datum, weer en temperatuur op.','Maak een nauwkeurige tekening van een plant of dier, met pijltjes en namen van de delen.','Schrijf een vraag op die je nog hebt.'],
+    4:['Gebruik het dagboekblad of een schrift.','Noteer datum, weer, temperatuur en windrichting.','Maak een wetenschappelijke tekening met schaal en benoemde delen.','Formuleer een onderzoeksvraag voor je volgende bezoek.']},
+   waarom:'Door te tekenen kijk je veel beter dan door een foto te maken. Het dagboek blijft van jou: op papier, niet online.'},
+  {id:'terug', ic:'🔁', titel:'Wat is er veranderd?', stappen:{
+    1:['Kies een vaste boom of struik die je makkelijk terugvindt.','Teken hem nu.','Kom over een paar weken terug en teken hem opnieuw. Wat is anders?'],
+    2:['Kies een vaste plek: een boom, een struik of een stukje oever.','Teken of beschrijf wat je ziet. Let op bladeren, bloemen, vruchten en dieren.','Kom in een ander seizoen terug en vergelijk.'],
+    3:['Kies een vaste plek die je makkelijk terugvindt.','Noteer elke keer: datum, weer, bladeren, bloemen of vruchten, dieren.','Kom minstens drie keer terug in verschillende seizoenen en maak een overzicht.'],
+    4:['Kies een vaste plek en houd daar een jaar lang een logboek bij.','Noteer telkens dezelfde dingen, zodat je eerlijk kunt vergelijken.','Maak aan het eind een tijdlijn en verklaar de veranderingen met wat je weet over seizoenen.']},
+   waarom:'De natuur verandert de hele tijd. Wie steeds op dezelfde plek kijkt, ziet hoe een boom uitloopt, bloeit, vruchten maakt en zijn blad verliest. Natuuronderzoekers doen precies hetzelfde.'}
+];
+
+// Regels: de natuur en jezelf beschermen. Bij elke regel staat waarom.
+const BUITEN_REGELS = [
+  ['🥾','Blijf op de paden.','Zo vertrap je geen planten en stoor je geen dieren die in het gras of de struiken wonen of broeden.'],
+  ['🌷','Pluk niets en neem niets mee, behalve afval.','Bloemen, bessen en zaden zijn voedsel voor dieren en zorgen voor nieuwe planten.'],
+  ['🐕','Houd de hond aan de lijn.','Een loslopende hond jaagt vogels van hun nest en schrikt dieren op.'],
+  ['🍞','Geef dieren geen eten.','Brood en ander mensenvoedsel is slecht voor dieren.'],
+  ['🐂','Houd afstand van grote grazers en raak wilde dieren niet aan.','Ook rustige dieren kunnen schrikken. Zeker bij jonge dieren in de buurt.'],
+  ['🕷️','Controleer jezelf na afloop op teken.','Draag een lange broek en dichte schoenen. Kijk na de wandeling je hele lichaam na, ook achter je oren en in je knieholtes.'],
+  ['💧','Ga nooit alleen naar het water.','Kinderen gaan altijd met een volwassene naar een sloot, plas of meer, en lopen nooit op ijs als dat niet is toegestaan.'],
+  ['🔥','Kijk vooraf bij de beheerder of het gebied open is.','In het broedseizoen of bij brandgevaar zijn soms paden of delen gesloten.']
+];
+
+// ---------- hulpfuncties ----------
+const buitenBand = () => BUITEN.b || (S&&S.niv?band(S.niv):1);
+const stapVoor = (o,b) => { for(let x=b;x>=1;x--) if(o.stappen[x]) return o.stappen[x]; return [] };
+function zoekLijst(g,sz){ return GEBIEDEN[g].zoek.concat(ZOEK_ALGEMEEN).filter(x=>x[2].includes(sz.id)) }
+function kaartMaat(b){ return b===1?3:4 }   // 3×3 voor de jongsten, anders 4×4 (bij te weinig items kleiner)
+function zoekKaart(g,b,sz){
+  const l=zoekLijst(g,sz); let m=kaartMaat(b); while(m>2&&l.length<m*m) m--;
+  const r=l.slice().sort(()=>Math.random()-.5).slice(0,m*m);
+  return `<div class="zoekkaart" style="grid-template-columns:repeat(${m},minmax(0,1fr))">${r.map(([ic,t])=>`<div class="zkvak"><span class="zkic" aria-hidden="true">${ic}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
+}
+function buitenKies(g,b){ if(g!=null) BUITEN.g=g; if(b!=null) BUITEN.b=+b; buitenBewaar(); go('buiten',{}) }
+
+// ---------- scherm: Natuur buiten ----------
+SCHERMEN.buiten=function(p={}){
+  const b=buitenBand(), sz=seizoenNu(), lft=LEEFTIJDEN.find(x=>x.b===b);
+  const terug=S&&S.niv?`<button class="terug geenprint" onclick="go('home')">← Dashboard</button>`:`<button class="terug geenprint" onclick="go('welkom')">← Terug</button>`;
+  const leeftijdKnoppen=`<div class="buitenkeuze geenprint" role="group" aria-label="Leeftijd">${LEEFTIJDEN.map(x=>`<button class="knop klein${x.b===b?'':' zacht'}" aria-pressed="${x.b===b}" onclick="buitenKies(null,${x.b})">${esc(x.naam)}<small>${esc(x.jaar)}</small></button>`).join('')}</div>`;
+  const g=GEBIEDEN[BUITEN.g]?BUITEN.g:'';
+  if(!g){
+    return `<div class="wrap smal"><div class="top">${terug}<h1>Natuur buiten</h1></div>
+      <p class="zacht">Ga met je kind of je klas de natuur in. Kies een natuurgebied en de leeftijd. Je krijgt opdrachten, een zoekkaart voor dit seizoen en een natuurdagboek dat past bij de leeftijd.</p>
+      <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
+      <h2 class="sectie">Kies een natuurgebied</h2>
+      ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
+      <p class="zacht klein" style="margin-top:16px">We vragen alleen een leeftijdsgroep. De app vraagt niet waar je bent en slaat geen namen op. Het natuurdagboek is op papier.</p></div>${VOET()}`;
+  }
+  const G=GEBIEDEN[g];
+  if(p.print==='kaart') return `<div class="wrap smal printvel"><div class="top geenprint"><button class="terug" onclick="go('buiten')">← Terug</button></div>
+    <h1 style="margin:0">Zoekkaart ${esc(sz.naam)}</h1><p class="zacht">${esc(G.naam)} · ${esc(lft.naam)}. Zet een kruisje bij alles wat je vindt. Pluk niets en blijf op de paden.</p>
+    ${zoekKaart(g,b,sz)}<div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="go('buiten',{print:'kaart'})">Andere kaart</button></div></div>`;
+  if(p.print==='dagboek') return `<div class="wrap smal printvel"><div class="top geenprint"><button class="terug" onclick="go('buiten')">← Terug</button></div>
+    <h1 style="margin:0">Mijn natuurdagboek</h1><p class="zacht">${esc(G.naam)}</p>
+    <div class="dagboek"><p>Datum: ____________________ &nbsp; Weer: ____________________${b>=3?' &nbsp; Temperatuur: ________':''}</p>
+    <div class="tekenvak">Teken hier wat je zag${b>=3?' (met namen van de delen)':''}</div>
+    <p>Wat ik hoorde, rook of voelde:</p><div class="lijnen"></div>
+    ${b>=2?'<p>Wat is er anders dan de vorige keer?</p><div class="lijnen"></div>':''}
+    ${b>=3?'<p>Mijn vraag voor de volgende keer:</p><div class="lijnen kort"></div>':''}</div>
+    <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>`;
+  const opdrachten=G.eigen.concat(BUITEN_OPDRACHTEN.filter(o=>!o.water||G.water));
+  const open=p.id;
+  const kaart=o=>{ const st=stapVoor(o,b); const isOpen=open===o.id;
+    return `<div class="kaart" id="bo-${o.id}" style="margin-top:12px"><h3 style="margin:0 0 6px">${o.ic} ${esc(o.titel)}${o.alleen&&!o.alleen.includes(sz.id)?` <small class="zacht">(vooral in de lente)</small>`:''}</h3>
+      ${isOpen?`<ol class="tlkenmerk">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b>Hoe zit dat?</b> ${esc(o.waarom)}</p>
+        ${o.id==='kaart'?`<button class="knop klein" onclick="go('buiten',{print:'kaart'})">Zoekkaart maken</button> `:''}${o.id==='dagboek'?`<button class="knop klein" onclick="go('buiten',{print:'dagboek'})">Dagboekblad printen</button> `:''}
+        <button class="knop zacht klein geenprint" onclick="go('buiten')">Sluiten</button>`
+       :`<button class="knop klein geenprint" onclick="go('buiten',{id:'${o.id}'})">Bekijk de opdracht</button>`}</div>` };
+  return `<div class="wrap smal"><div class="top"><button class="terug geenprint" onclick="buitenKies('')">← Gebieden</button><h1>${esc(G.naam)}</h1></div>
+    <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>
+    <p>${esc(b===1?G.jong:G.kort)}</p>
+    <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
+    <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
+    <h2 class="sectie">Opdrachten voor ${esc(lft.naam)}</h2>
+    ${opdrachten.map(kaart).join('')}
+    <h2 class="sectie">Natuurregels</h2>
+    <div class="kaart"><ul class="buitenregels">${BUITEN_REGELS.map(([ic,r,w])=>`<li><span aria-hidden="true">${ic}</span> <b>${esc(r)}</b> ${esc(w)}</li>`).join('')}</ul></div>
+    <h2 class="sectie">Meer weten</h2>
+    <div class="kaart"><p class="zacht klein" style="margin-top:0">Kijk voor openingstijden, routes en actuele regels altijd op de site van de beheerder.</p><ul>${G.bron.map(k=>`<li><a href="${BRON[k][1]}" target="_blank" rel="noopener">${esc(BRON[k][0])}</a></li>`).join('')}</ul></div>
+    <div class="voet geenprint" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="startOefen({modus:'domein',dom:'D'})">Oefen dieren en planten</button>
+      <span id="buitenMeld"><button class="knop zacht klein" onclick="buitenMeldOpen()">Klopt hier iets niet?</button></span></div></div>${VOET()}`;
+};
+
+// ---------- "Klopt hier iets niet?" voor een gebied (zelfde route als bij vragen, zie kwaliteit.js) ----------
+const BUITEN_MELD=[['feit','Een feit klopt niet'],['veilig','Een opdracht is niet veilig'],['dicht','Een pad of gebied is gesloten'],['taal','Er staat een taalfout in']];
+function buitenMeldOpen(){
+  const v=$('#buitenMeld'); if(!v) return;
+  v.innerHTML=`<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>${BUITEN_MELD.map(([k,t],i)=>`<label style="display:block;margin-top:8px"><input type="radio" name="bmReden" value="${k}"${i?'':' checked'}> ${t}</label>`).join('')}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="knop klein" onclick="buitenMeldStuur()">Versturen</button><button class="knop zacht klein" onclick="go('buiten')">Annuleren</button></div></div>`;
+}
+function buitenMeldStuur(){
+  const r=document.querySelector('input[name="bmReden"]:checked'), g=BUITEN.g||'';
+  if(S&&S.id) event({t:'melding',vc:'gb:'+g,sj:'buiten|'+g,ld:'buiten',vorm:'gebied',niv:S.niv||0,reden:r?r.value:'feit',vraag:(GEBIEDEN[g]||{}).naam||g,opties:'',juist:'',gegeven:'',goed:false});
+  const v=$('#buitenMeld'); if(v) v.innerHTML=S&&S.id?`<p class="zacht klein">Dank je! We kijken het na.</p>`:`<p class="zacht klein">Dank je! Meld het via Contact onderaan de pagina, dan kijken we het na.</p>`;
+}
+
 // ===== Voorpagina en inlogpagina =====
 // Natuur & Techniek op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
 // Rechtsboven staat de knop Inloggen. Die opent de inlogpagina (#inloggen) met alle manieren om in te loggen.
@@ -3651,7 +3943,8 @@ const VP = {
     ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
     ['🗺️', 'Een natuurkaart die volloopt', 'Elk domein kleurt in zodra je het beheerst, en elk onderdeel licht op als je het kent.'],
     ['💡', 'Uitleg bij elke fout', 'Bij een fout lees je hoe het zit. De vraag komt later terug, tot je het echt weet.'],
-    ['🔬', 'Proefjes', 'Vijftien veilige proefjes met gewone spullen: verwachting, proef, uitkomst en hoe het komt.']
+    ['🔬', 'Proefjes', 'Vijftien veilige proefjes met gewone spullen: verwachting, proef, uitkomst en hoe het komt.'],
+    ['🌳', 'Natuur buiten', 'Opdrachten per natuurgebied voor ouders en scholen: een zoekkaart per seizoen, sporen zoeken, luisteren naar de natuur en een natuurdagboek, passend bij de leeftijd.']
   ],
   schermen: [
     ['dashboard', 'Je eigen natuurkaart', 'Zes domeinen die inkleuren en achttien onderdelen die oplichten.'],

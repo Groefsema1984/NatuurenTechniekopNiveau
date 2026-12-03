@@ -39,6 +39,12 @@ Extra in deze app:
 
 - **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
 - **Proefjes**: vijftien veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven.
+- **Natuur buiten**: praktijkopdrachten per natuurgebied voor ouders en scholen (`src/natuurbuiten.js`). Kies een gebied en een
+  leeftijdsgroep (groep 3–4, 5–6, 7–8, klas 1–3); je krijgt een seizoenszoekkaart om te printen, een sporendetective, luisteren in de
+  natuur, water onderzoeken (bij gebieden met water), een natuurdagboek op papier, een terugkom-opdracht en de natuurregels, plus
+  opdrachten die bij het gebied horen. Eerste regio: Noord-Holland (Schoorlse Duinen, Noordhollands Duinreservaat, polders rond
+  Alkmaar). Anoniem door ontwerp: alleen een leeftijdsgroep, geen locatie, geen uploads. Eigen teksten; alleen links naar beheerders
+  en Waarneming.nl. Vragen over duin en polder staan in `src/inhoud/n8z-buiten.js`. Controle: `node tools/buitentest.js`.
 - **Natuurflits**: twee minuten korte vragen, vlot en foutloos.
 - **Oefentoetsen**: eindtoets basisschool en een toets per leerjaar in de onderbouw.
 
