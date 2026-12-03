@@ -32,6 +32,8 @@ const antwTekst = (ld,v,x=ld.antw?ld.antw(v):'') => String(x);
 // stap in een uitwerking: [tekst, invulwaarde]
 const st = (t,x=null) => [t,x];
 
+// vormen die een jonge leerling zonder typen kan maken
+const TIKVORMEN = ['mc','koppel','volgorde','tik'];
 // welke vraagvormen kan dit leerdoel op trede 3 (zelf doen)?
 function vormen(ld){
   const v=[];
@@ -196,6 +198,7 @@ function nakijk(){
       goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
+      if(!goed&&ld.tikfout&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=5&&alle.some(a=>bijnaGoed(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
