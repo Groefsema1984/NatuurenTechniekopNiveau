@@ -684,7 +684,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 body.th-nacht .vpgrijs{background:var(--kaart)}
 /* Natuur buiten: leeftijdskeuze, zoekkaart, dagboekblad (src/natuurbuiten.js) */
 .buitenkeuze{display:flex;flex-wrap:wrap;gap:8px}.buitenkeuze .knop{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}.buitenkeuze small{font-weight:400;opacity:.8}
-.zoekkaart{display:grid;gap:6px;margin:12px 0}.zkvak{border:2px solid #2E7D32;border-radius:10px;padding:8px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;gap:4px;background:#fff}
+.zoekkaart{display:grid;gap:6px;margin:12px 0}.zkvak{min-width:0;overflow-wrap:anywhere;hyphens:auto;border:2px solid #2E7D32;border-radius:10px;padding:8px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;gap:4px;background:#fff}
 .zkic{font-size:30px;line-height:1}
 .buitenregels{list-style:none;padding:0;margin:0}.buitenregels li{margin:0 0 10px}
 .dagboek .tekenvak{border:2px dashed #999;border-radius:10px;min-height:260px;padding:8px;color:#888;margin:10px 0}
@@ -768,7 +768,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.bc456fad11.js"></script>
+<script src="app.f7121feddc.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

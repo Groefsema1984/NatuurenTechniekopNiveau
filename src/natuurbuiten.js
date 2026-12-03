@@ -187,7 +187,7 @@ function kaartMaat(b){ return b===1?3:4 }   // 3×3 voor de jongsten, anders 4×
 function zoekKaart(g,b,sz){
   const l=zoekLijst(g,sz); let m=kaartMaat(b); while(m>2&&l.length<m*m) m--;
   const r=l.slice().sort(()=>Math.random()-.5).slice(0,m*m);
-  return `<div class="zoekkaart" style="grid-template-columns:repeat(${m},1fr)">${r.map(([ic,t])=>`<div class="zkvak"><span class="zkic" aria-hidden="true">${ic}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
+  return `<div class="zoekkaart" style="grid-template-columns:repeat(${m},minmax(0,1fr))">${r.map(([ic,t])=>`<div class="zkvak"><span class="zkic" aria-hidden="true">${ic}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
 }
 function buitenKies(g,b){ if(g!=null) BUITEN.g=g; if(b!=null) BUITEN.b=+b; buitenBewaar(); go('buiten',{}) }
 
