@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'bfddf9b520';
+const BOUW = '189b33d844';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -312,6 +312,8 @@ const antwTekst = (ld,v,x=ld.antw?ld.antw(v):'') => String(x);
 // stap in een uitwerking: [tekst, invulwaarde]
 const st = (t,x=null) => [t,x];
 
+// vormen die een jonge leerling zonder typen kan maken
+const TIKVORMEN = ['mc','koppel','volgorde','tik'];
 // welke vraagvormen kan dit leerdoel op trede 3 (zelf doen)?
 function vormen(ld){
   const v=[];
@@ -476,6 +478,7 @@ function nakijk(){
       goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
+      if(!goed&&ld.tikfout&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=5&&alle.some(a=>bijnaGoed(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -705,7 +708,16 @@ function volgende(ctx){
   kand.sort((a,b)=>score(b)-score(a));
   return itemVoor(kand[0].id);
 }
-function itemVoor(id){ const x=ldS(id); return maakItem(id,{trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'}) }
+// Afwisselregel: nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
+function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'};
+  let it=maakItem(id,opt);
+  const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
+  if(h&&it.vorm==='mc'&&h.slice(-2).length===2&&h.slice(-2).every(v=>v==='mc')){
+    const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
+    if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
+    for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
+  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  return it }
 
 // ---------- niveau omlaag ----------
 // als op het huidige niveau 24 zelfstandige vragen gemaakt zijn en minder dan 40% goed is, gaat de leerling een niveau terug
@@ -802,6 +814,8 @@ function MC(def){
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',v.tag||def.tag||''])),
     goedUitleg:v=>v.uitleg||''
   },def);
+  // invulvraag: zelf typen (open), met meerkeuze als tikvorm voor jonge leerlingen en in de toets
+  if(def.open){ d.antw=v=>v.open; d.alt=v=>(v.alt||[]).filter(Boolean); d.fouten=v=>v.fout.map(f=>[f,v.fb||'Dat klopt niet. Kijk nog eens naar de uitleg.']); d.tikfout=true }
   return L(d);
 }
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
@@ -2118,7 +2132,7 @@ function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
-    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&!['sab','koppel','volgorde'].includes(it.vorm)?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&(it.vorm==='sab'||Q.spelling)?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&!['sab','koppel','volgorde'].includes(it.vorm)?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';

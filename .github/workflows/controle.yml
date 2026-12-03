@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Afwisseling in vraagvormen (standaardroutine)
+        run: node tools/vormmeting.js
       - name: index.html is opnieuw gebouwd uit src/
         run: |
           mkdir -p /tmp/bouw && python3 src/build.py /tmp/bouw/index.html
