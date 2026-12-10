@@ -46,6 +46,15 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     ok(/Techniek/i.test(await p.locator('#app').innerText()),tag+': domeinpagina’s openen');
     ok(/Kerndoel(en)?: (PO|VO) \d\d[A-E]/.test(await p.locator('#app').innerText()),tag+': domeinpagina toont het kerndoel per onderdeel');
     ok(await breed(),tag+': domeinpagina zonder horizontale scroll');
+    // proefje met onderzoekscyclus: eerst verwachting kiezen, dan de proef, dan pas de uitleg (met de denkfout)
+    await p.evaluate(()=>go('proefjes',{id:'drijf'})); await p.waitForTimeout(150);
+    ok(!/Hoe komt dat\?[\s\S]*dichtheid/.test(await p.locator('#pj-drijf').innerText()),tag+': proefje toont de uitleg niet vóór de proef');
+    await p.locator('#pj-drijf .pjkeus button').first().click(); await p.waitForTimeout(120);
+    await p.locator('text=Ik heb de proef gedaan').click(); await p.waitForTimeout(120);
+    const pjc=await p.locator('#pj-drijf').innerText();
+    ok(/Jij verwachtte:/.test(pjc)&&/dichtheid/.test(pjc)&&/Veel mensen denken/.test(pjc),tag+': proefje: verwachting, uitleg en weerlegging na de proef');
+    ok(await breed(),tag+': proefje zonder horizontale scroll');
+    if(process.env.FOTO&&w===390) await p.locator('#pj-drijf').screenshot({path:process.env.FOTO+'/proefje.png'});
     if(process.env.FOTO&&w===1280&&niv===6){ await p.evaluate(()=>go('domein',{dom:'D'})); await p.waitForTimeout(200); await p.screenshot({path:process.env.FOTO+'/domein.png'}) }
     await p.evaluate(()=>go('proefjes')); await p.waitForTimeout(150);
     const pj=await p.locator('#app').innerText(); ok(/Drijft het of zinkt het/i.test(pj),tag+': proefjespagina');

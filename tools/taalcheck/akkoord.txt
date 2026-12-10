@@ -72,6 +72,7 @@ MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
+MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).

@@ -58,6 +58,8 @@ Extra in deze app:
 - **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in
   vast/vloeibaar/gas, hefboom, voedselketen) bij 28 vragen. Een vraag die begint met `{id}` krijgt `SCHEMA[id]` erbij
   (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
+- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 19 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
+  de proef, en pas daarna de uitleg (met de denkfout als die erbij hoort). Rooktest controleert de volgorde.
 - **Voorlezen met de stem Aoede** (`src/aoede.js`, hetzelfde bestand als in de andere vakken) en een meeloopbalk.
 
 ## Bestanden

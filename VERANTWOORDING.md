@@ -49,6 +49,13 @@ Weerleggende teksten helpen leerlingen beter een denkfout los te laten dan gewon
 ([Schroeder & Kucera, 2022](https://link.springer.com/article/10.1007/s10648-021-09656-z)). De docent ziet per klas welke
 denkfouten het vaakst voorkomen, met een tip voor een korte instructie. Controle: `node tools/denkfouttest.js`.
 
+### Proefjes met een vaste onderzoekscyclus
+
+Elk proefje (19, van groep 3 tot klas 3) volgt dezelfde stappen: onderzoeksvraag, eerst je eigen verwachting kiezen, de proef
+doen, en pas daarna de uitleg, met de vraag of je verwachting klopte. Hoort er een bekende denkfout bij, dan staat de weerlegging
+erbij. Dit is de werkwijze voorspellen, waarnemen, verklaren (White & Gunstone, *Probing Understanding*, 1992) en sluit aan bij de
+werkwijze onderzoeken uit kerndoel 29C. De gekozen verwachting wordt niet bewaard.
+
 ### Opbouw over de jaren
 
 Elk domein komt op elk niveau terug, een stap dieper. Vragen zijn ingedeeld in vier banden: groep 3–4, groep 5–6, groep 7–8 en

@@ -434,3 +434,7 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .todo .introknop{margin:2px 0 8px}
 
 .kdregel{margin:2px 0 6px;line-height:1.35}
+.pjcyclus{display:grid;gap:10px;margin:8px 0 12px}
+.pjstap{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}.pjstap h3{margin:4px 0 6px;font-size:1.05rem}.pjstap p{margin:0 0 8px}
+.pjstap.uit{opacity:.55}.pjnr{width:30px;height:30px;border-radius:50%;background:#2E7D32;color:#fff;display:grid;place-items:center;font-weight:700}
+.pjkeus{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pjdenk{background:#fff8e1;border-left:4px solid #f9a825;padding:8px 10px;border-radius:6px}
