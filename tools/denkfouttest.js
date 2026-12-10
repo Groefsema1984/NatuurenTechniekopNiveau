@@ -1,0 +1,37 @@
+// Denkfoutenlijn (src/inhoud/n8zz-denkfouten.js): controle van de denkfouten en de vragen die ze uitlokken.
+// - elke denkfout heeft een naam, een tip voor de docent en een weerlegging ("Veel mensen denken …, maar …")
+// - elke denkfout komt in minstens vier vragen voor, en elke gekoppelde vraag noemt een bestaande denkfout
+// - in een gemaakte meerkeuzevraag krijgt het foute antwoord de weerlegging als feedback en de denkfout als categorie
+// - de docent ziet de N&T-denkfouten (misconcepties.js), niet die van een ander vak
+// Gebruik: node tools/denkfouttest.js
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const src=path.join(__dirname,'..','src');
+const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
+  window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{},ontsmet:s=>s};
+vm.createContext(ctx);
+const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'misconcepties.js')]);
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.X={LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag};',ctx);
+const {LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag}=ctx.X;
+let fout=0; const ok=(c,t)=>{ if(!c){ fout++; if(fout<60) console.log('✗ '+t) } };
+const telling={}; for(const id in DENKFOUTEN) telling[id]=0;
+for(const dom in VRAGEN) for(const q of VRAGEN[dom]) for(const [f,id] of Object.entries(q.denk||{})){
+  ok(DENKFOUTEN[id],`onbekende denkfout ${id} bij: ${q.vraag}`); ok(q.fout.includes(f),`denkfout-antwoord staat niet bij de foute antwoorden: ${q.vraag}`);
+  if(DENKFOUTEN[id]) telling[id]++ }
+for(const [id,d] of Object.entries(DENKFOUTEN)){
+  ok(d.naam&&d.naam.length>=8,id+': naam'); ok(d.tip&&d.tip.length>=40,id+': tip voor de docent');
+  ok(/^Veel mensen denken /.test(d.weerleg)&&/, maar /.test(d.weerleg),id+': weerlegging in de vorm "Veel mensen denken …, maar …"');
+  ok(telling[id]>=4,`${id}: ${telling[id]} vragen (minstens 4)`);
+  ok(MISCONCEPTIES.some(m=>m.id===id&&m.naam===d.naam),id+': staat in het docentoverzicht');
+}
+ok(!MISCONCEPTIES.some(m=>['dt','kofschip','klankgroep','zinsdeel'].includes(m.id)),'geen denkfouten van een ander vak in het docentoverzicht');
+ok(misTag('',undefined)==='','fout zonder denkfout krijgt geen categorie');
+// in echte opgaven: zoek per denkfout een meerkeuzevraag en controleer feedback en categorie
+const gezien=new Set();
+for(const ld of LDS){ if(!ld.opties||ld.open) continue;
+  for(let s=1;s<=400;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
+    for(const o of it.opties||[]) if(o.tag&&DENKFOUTEN[o.tag]){ gezien.add(o.tag);
+      ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg,ld.id+': feedback is de weerlegging');
+      ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
+for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
+const n=Object.keys(DENKFOUTEN).length, v=Object.values(telling).reduce((a,b)=>a+b,0);
+console.log(fout?`\n${fout} fout(en) in de denkfoutenlijn`:`✓ denkfoutenlijn: ${n} denkfouten, ${v} vragen`); process.exit(fout?1:0);

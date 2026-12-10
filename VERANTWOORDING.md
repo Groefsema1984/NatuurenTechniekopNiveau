@@ -35,6 +35,16 @@ en is niet gebruikt.
 Meerkeuze, koppelen, volgorde, zelf invullen (vanaf groep 5) en rekenen met formules (klas 1–3, met eerst een uitgewerkt
 voorbeeld en een invulstap). In groep 3 en 4 eerst tikken, daarna pas typen.
 
+### Denkfouten en weerleggende uitleg
+
+Bij natuur en techniek hebben kinderen vaak een eigen verklaring die logisch voelt maar niet klopt, zoals "zware dingen vallen
+sneller" of "de maan geeft zelf licht". De app heeft een vaste lijst van 23 van zulke denkfouten (`src/inhoud/n8zz-denkfouten.js`),
+elk met minstens vier vragen waarin de denkfout als fout antwoord staat. Wie dat antwoord kiest, krijgt een weerlegging: de
+denkfout wordt één keer genoemd en direct gevolgd door de juiste uitleg met het waarom ("Veel mensen denken …, maar …").
+Weerleggende teksten helpen leerlingen beter een denkfout los te laten dan gewone uitleg
+([Schroeder & Kucera, 2022](https://link.springer.com/article/10.1007/s10648-021-09656-z)). De docent ziet per klas welke
+denkfouten het vaakst voorkomen, met een tip voor een korte instructie. Controle: `node tools/denkfouttest.js`.
+
 ### Opbouw over de jaren
 
 Elk domein komt op elk niveau terug, een stap dieper. Vragen zijn ingedeeld in vier banden: groep 3–4, groep 5–6, groep 7–8 en
