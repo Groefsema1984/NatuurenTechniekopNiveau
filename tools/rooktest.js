@@ -21,7 +21,10 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     // tien vragen beantwoorden via de echte knoppen: eerst een fout, dan goed
     await p.evaluate(()=>startOefen({modus:'slim'})); await p.waitForTimeout(300);
     const gezien=new Set();
-    for(let k=0;k<40&&await p.evaluate(()=>scherm==='quiz');k++){
+    let intros=0;
+    for(let k=0;k<40&&await p.evaluate(()=>scherm==='quiz'||scherm==='intro');k++){
+      // uitleg vooraf: korte introductie bij een nieuw onderwerp, dan verder met oefenen
+      if(await p.evaluate(()=>scherm==='intro')){ intros++; const tx=await p.locator('#introScherm').innerText(); ok(/Waar gaat het over/.test(tx)&&/Belangrijke woorden/.test(tx),tag+': uitleg vooraf met tekst en woorden'); await p.locator('#introScherm .voet button').first().click(); await p.waitForTimeout(150); continue }
       if(await p.locator('#qknoppen .zekerknop').count()){
         const vorm=await p.evaluate(()=>Q.it.vorm); gezien.add(vorm);
         if(vorm==='mc'||vorm==='tik'){
@@ -36,6 +39,7 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
       } else { const kn=p.locator('#qknoppen button:visible, #app .voet button:visible'); if(!await kn.count()) break; await kn.last().click(); await p.waitForTimeout(150);
         if(k===3&&process.env.FOTO&&w===1280&&niv===6) await p.screenshot({path:process.env.FOTO+'/vraag.png'}) }
     }
+    ok(intros>0,tag+': uitleg vooraf getoond ('+intros+'x)');
     const na=await p.evaluate(()=>S.aantal||0); ok(na>=5,tag+': opgaven beantwoord en bewaard ('+na+', vormen: '+[...gezien].join(', ')+')');
     ok(await breed(),tag+': oefenscherm zonder horizontale scroll');
     for(const d of ['M','D','S','K','A','T']){ await p.evaluate(d=>go('domein',{dom:d}),d); await p.waitForTimeout(120); }

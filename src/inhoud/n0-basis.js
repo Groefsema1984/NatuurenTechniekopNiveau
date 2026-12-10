@@ -31,3 +31,10 @@ function vragen(dom,regels){
 // vragen voor een leerdoel op niveau n: eigen band plus de band eronder (op niveau 1–2 alleen band 1)
 const vragenVoor = (dom,sub,n) => { const b=band(n); return (VRAGEN[dom]||[]).filter(q=>q.sub===sub&&(q.b===b||q.b===b-1)) };
 // een denkfout-categorie per foutief antwoord: zie misconcepties.js (herkend aan de uitleg)
+// Uitleg vooraf (zie intro.js): INTRO['dom.onderdeel'][band] = {tekst:[alinea's], woorden:[[woord, betekenis]]}.
+// intro(dom, onderdeel, band, 'alinea | alinea', 'woord = betekenis; woord = betekenis')
+const INTRO = {};
+function intro(dom,sub,b,tekst,woorden){
+  const k=dom+'.'+sub; INTRO[k]=INTRO[k]||{};
+  INTRO[k][b]={tekst:tekst.split('|').map(x=>x.trim()).filter(Boolean),woorden:(woorden||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{ const i=x.indexOf('='); if(i<0) throw new Error('INTRO-woord zonder =: '+x); return [x.slice(0,i).trim(),x.slice(i+1).trim()] })};
+}

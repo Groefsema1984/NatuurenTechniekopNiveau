@@ -48,3 +48,4 @@ jobs:
           node tools/rooktest.js
           node tools/voorpaginatest.js
           node tools/installtest.js
+          node tools/instaptest.js
