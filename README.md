@@ -47,11 +47,17 @@ Extra in deze app:
   en Waarneming.nl. Vragen over duin en polder staan in `src/inhoud/n8z-buiten.js`. Controle: `node tools/buitentest.js`.
 - **Natuurflits**: twee minuten korte vragen, vlot en foutloos.
 - **Oefentoetsen**: eindtoets basisschool en een toets per leerjaar in de onderbouw.
+- **Uitleg vooraf**: begint een leerling aan een onderwerp in een nieuwe leeftijdsgroep, dan ziet hij eerst een korte introductie
+  (waar gaat het over, belangrijke woorden), 72 in totaal: 18 onderwerpen × 4 leeftijdsgroepen. Hoogstens één per oefenronde; ook terug te
+  lezen op de domeinpagina. Code in `src/intro.js`, teksten in `src/inhoud/n8y-*.js`. Groep 3–4 krijgt de uitleg vanzelf voorgelezen.
+- **Instaptoets met Leer van je fouten**: na de instaptoets klik je elke foute vraag open. In instaptoets en toetsen nooit drie keer
+  meerkeuze achter elkaar en nooit twee keer dezelfde vraag (afspraak voor alle vakken). Controle: `node tools/instaptest.js`.
+- **Voorlezen met de stem Aoede** (`src/aoede.js`, hetzelfde bestand als in de andere vakken) en een meeloopbalk.
 
 ## Bestanden
 
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, gebouwd uit `src/` met `python3 src/build.py` (commit ze samen)
-- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n6x-kerndoelen.js` aanvulling na de kerndoelencheck, `n7-vormen.js` koppelen, volgorde en invullen, `n8-rekenen.js` rekenen met formules, `n9-leerdoelen.js` maakt de 411 leerdoelen)
+- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n6x-kerndoelen.js` aanvulling na de kerndoelencheck, `n7-vormen.js` koppelen, volgorde en invullen, `n8-rekenen.js` rekenen met formules, `n8y-*.js` verdieping per domein met uitleg vooraf en extra vragen (10-12-2026), `n9-leerdoelen.js` maakt de 411 leerdoelen)
 - **Natuurkaart en proefjes:** `src/natuurkaart.js`
 - **Huisstijl:** `huisstijl/` en `src/huisstijl-app.css`
 - **Verantwoording kerndoelen en privacy:** [VERANTWOORDING.md](VERANTWOORDING.md)
@@ -59,7 +65,7 @@ Extra in deze app:
 ## Testen
 
 - `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)
-- `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`
+- `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`, `node tools/instaptest.js`
 - Deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
 
 Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). Een schoolserver (Google Apps Script) is er nog niet;
@@ -69,23 +75,23 @@ die komt bij de lancering, op dezelfde manier als bij de andere apps.
 
 | Domein | Onderdeel | groep 3–4 | groep 5–6 | groep 7–8 | klas 1–3 |
 |---|---|---|---|---|---|
-| Mens en gezondheid | Bouw van je lichaam | 7 | 7 | 7 | 7 |
-| Mens en gezondheid | Zintuigen, zenuwen en bewegen | 6 | 6 | 6 | 6 |
-| Mens en gezondheid | Gezond leven en groeien | 6 | 6 | 6 | 6 |
-| Dieren en planten | Dieren | 7 | 7 | 6 | 6 |
-| Dieren en planten | Planten | 6 | 6 | 6 | 6 |
-| Dieren en planten | Samenleven in de natuur | 6 | 6 | 6 | 6 |
-| Stoffen en materialen | Eigenschappen van stoffen | 6 | 6 | 6 | 6 |
-| Stoffen en materialen | Vast, vloeibaar en gas | 6 | 6 | 6 | 6 |
-| Stoffen en materialen | Mengen, scheiden en reacties | 6 | 6 | 6 | 6 |
-| Krachten en energie | Krachten en bewegen | 6 | 6 | 6 | 6 |
-| Krachten en energie | Licht en geluid | 6 | 6 | 6 | 6 |
-| Krachten en energie | Energie en elektriciteit | 6 | 6 | 6 | 6 |
-| Aarde en heelal | Weer en klimaat | 6 | 6 | 6 | 6 |
-| Aarde en heelal | Aarde, water en duurzaamheid | 6 | 6 | 6 | 6 |
-| Aarde en heelal | Zon, maan en heelal | 6 | 6 | 6 | 6 |
-| Techniek en onderzoek | Onderzoeken en proefjes | 6 | 6 | 6 | 6 |
-| Techniek en onderzoek | Ontwerpen en maken | 6 | 6 | 6 | 6 |
-| Techniek en onderzoek | Techniek om je heen | 6 | 6 | 6 | 6 |
+| Mens en gezondheid | Bouw van je lichaam | 12 | 18 | 18 | 18 |
+| Mens en gezondheid | Zintuigen, zenuwen en bewegen | 11 | 17 | 17 | 18 |
+| Mens en gezondheid | Gezond leven en groeien | 11 | 17 | 21 | 23 |
+| Dieren en planten | Dieren | 13 | 19 | 18 | 18 |
+| Dieren en planten | Planten | 12 | 18 | 18 | 18 |
+| Dieren en planten | Samenleven in de natuur | 12 | 18 | 18 | 18 |
+| Stoffen en materialen | Eigenschappen van stoffen | 12 | 17 | 17 | 16 |
+| Stoffen en materialen | Vast, vloeibaar en gas | 11 | 16 | 17 | 16 |
+| Stoffen en materialen | Mengen, scheiden en reacties | 11 | 16 | 17 | 16 |
+| Krachten en energie | Krachten en bewegen | 12 | 17 | 17 | 16 |
+| Krachten en energie | Licht en geluid | 12 | 17 | 17 | 15 |
+| Krachten en energie | Energie en elektriciteit | 12 | 17 | 17 | 16 |
+| Aarde en heelal | Weer en klimaat | 12 | 17 | 17 | 16 |
+| Aarde en heelal | Aarde, water en duurzaamheid | 12 | 18 | 17 | 16 |
+| Aarde en heelal | Zon, maan en heelal | 12 | 18 | 18 | 16 |
+| Techniek en onderzoek | Onderzoeken en proefjes | 12 | 18 | 18 | 18 |
+| Techniek en onderzoek | Ontwerpen en maken | 12 | 18 | 18 | 18 |
+| Techniek en onderzoek | Techniek om je heen | 12 | 18 | 18 | 18 |
 
-Totaal: 438 vragen.
+Totaal: 831 meerkeuzevragen, 324 invulvragen, 362 koppelparen en 68 volgordevragen. In de tabel: meerkeuze- en invulvragen samen.
