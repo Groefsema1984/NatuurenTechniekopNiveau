@@ -2,6 +2,7 @@
 // - elke denkfout heeft een naam, een tip voor de docent en een weerlegging ("Veel mensen denken …, maar …")
 // - elke denkfout komt in minstens vier vragen voor, en elke gekoppelde vraag noemt een bestaande denkfout
 // - in een gemaakte meerkeuzevraag krijgt het foute antwoord de weerlegging als feedback en de denkfout als categorie
+// - schema's (n8zx-schemas.js): elke '{id}'-vraag verwijst naar een bestaande tekening en die tekening komt mee in de opgave
 // - de docent ziet de N&T-denkfouten (misconcepties.js), niet die van een ander vak
 // Gebruik: node tools/denkfouttest.js
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -10,8 +11,8 @@ const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFi
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{},ontsmet:s=>s};
 vm.createContext(ctx);
 const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'misconcepties.js')]);
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.X={LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag};',ctx);
-const {LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag}=ctx.X;
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.X={LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA};',ctx);
+const {LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA}=ctx.X;
 let fout=0; const ok=(c,t)=>{ if(!c){ fout++; if(fout<60) console.log('✗ '+t) } };
 const telling={}; for(const id in DENKFOUTEN) telling[id]=0;
 for(const dom in VRAGEN) for(const q of VRAGEN[dom]) for(const [f,id] of Object.entries(q.denk||{})){
@@ -33,5 +34,11 @@ for(const ld of LDS){ if(!ld.opties||ld.open) continue;
       ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg,ld.id+': feedback is de weerlegging');
       ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
 for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
+// schema's
+const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema]),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
+for(const id in SCHEMA) ok(schemaVragen.some(q=>q.schema===id),'tekening '+id+' wordt door geen vraag gebruikt');
+ok(Object.values(SCHEMA).every(x=>/aria-label="[^"]{10,}"/.test(x)),'elke tekening heeft een beschrijving (aria-label) voor schermlezers');
+let metFig=0; for(const ld of LDS){ if(!ld.opties||ld.open) continue; for(let s=1;s<=60;s++){ let it; try{ it=maakItem(ld.id,{seed:s*104729+7,vorm:'mc',trede:3}) }catch(e){ break } if(it.fig&&/<svg/.test(it.fig)) metFig++ } }
+ok(metFig>0,'een opgave met schema krijgt de tekening mee');
 const n=Object.keys(DENKFOUTEN).length, v=Object.values(telling).reduce((a,b)=>a+b,0);
-console.log(fout?`\n${fout} fout(en) in de denkfoutenlijn`:`✓ denkfoutenlijn: ${n} denkfouten, ${v} vragen`); process.exit(fout?1:0);
+console.log(fout?`\n${fout} fout(en) in de denkfoutenlijn`:`✓ denkfoutenlijn: ${n} denkfouten, ${v} vragen; ${Object.keys(SCHEMA).length} schema's bij ${schemaVragen.length} vragen`); process.exit(fout?1:0);

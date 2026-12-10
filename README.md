@@ -55,6 +55,9 @@ Extra in deze app:
 - **Denkfoutenlijn**: 23 bekende denkfouten (zoals "zware dingen vallen sneller"), elk in minstens vier vragen. Een fout antwoord
   dat een denkfout is, krijgt een weerlegging ("Veel mensen denken …, maar …"), en de docent ziet de N&T-denkfouten per klas.
   Inhoud in `src/inhoud/n8zz-denkfouten.js`, controle: `node tools/denkfouttest.js`.
+- **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in
+  vast/vloeibaar/gas, hefboom, voedselketen) bij 28 vragen. Een vraag die begint met `{id}` krijgt `SCHEMA[id]` erbij
+  (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
 - **Voorlezen met de stem Aoede** (`src/aoede.js`, hetzelfde bestand als in de andere vakken) en een meeloopbalk.
 
 ## Bestanden
