@@ -44,6 +44,8 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     ok(await breed(),tag+': oefenscherm zonder horizontale scroll');
     for(const d of ['M','D','S','K','A','T']){ await p.evaluate(d=>go('domein',{dom:d}),d); await p.waitForTimeout(120); }
     ok(/Techniek/i.test(await p.locator('#app').innerText()),tag+': domeinpagina’s openen');
+    ok(/Kerndoel(en)?: (PO|VO) \d\d[A-E]/.test(await p.locator('#app').innerText()),tag+': domeinpagina toont het kerndoel per onderdeel');
+    ok(await breed(),tag+': domeinpagina zonder horizontale scroll');
     if(process.env.FOTO&&w===1280&&niv===6){ await p.evaluate(()=>go('domein',{dom:'D'})); await p.waitForTimeout(200); await p.screenshot({path:process.env.FOTO+'/domein.png'}) }
     await p.evaluate(()=>go('proefjes')); await p.waitForTimeout(150);
     const pj=await p.locator('#app').innerText(); ok(/Drijft het of zinkt het/i.test(pj),tag+': proefjespagina');

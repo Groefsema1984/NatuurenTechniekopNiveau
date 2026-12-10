@@ -68,6 +68,7 @@ Extra in deze app:
 ## Testen
 
 - `node tools/denkfouttest.js`: de denkfoutenlijn
+- `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)
 - `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)
 - `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`, `node tools/instaptest.js`
 - Deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)

@@ -22,6 +22,10 @@ en is niet gebruikt.
 | PO 31 / VO 32 Organismen en gezondheid | A bouw en werking (cellen, organen, micro-organismen, voedselproductie, biotechnologie), B voortbestaan (levenscyclus, voortplanting, evolutie; havo/vwo DNA, celdeling), C leefstijl en gezondheid, D relationele en seksuele gezondheid | Mens en gezondheid, Dieren en planten. Relationele en seksuele gezondheid alleen met feitelijke, leeftijdsgeschikte vragen: grenzen en toestemming, soa en hiv (alleen klas 1–3), hulp (Kindertelefoon, Helpwanted) |
 | PO 32 / VO 33 Systeem aarde | A aarde (dag en nacht, seizoenen, getijden, landschap, plaattektoniek, verwering, erosie), B weer, klimaat en water, C ecosystemen (voedselrelaties, kringlopen, successie, evenwicht) | Aarde en heelal, Dieren en planten (samenleven in de natuur) |
 
+Per leerdoel staat de koppeling in `kerndoelen/koppeling.json` (zelfde vorm als bij Rekenen, Taal en Engels), gemaakt met
+`node tools/kerndoelen.js`. Niveau 1–8 krijgt de PO-kerndoelen, niveau 9–12 de VO-kerndoelen. Op de domeinpagina staat bij elk
+onderdeel welk kerndoel en welke doelzin erbij hoort.
+
 ### Werkwijzen en denkwijzen
 
 - **Werkwijzen:** onderzoeken, ontwerpen en modelleren. In de app: domein *Techniek en onderzoek*, de pagina *Proefjes* en
