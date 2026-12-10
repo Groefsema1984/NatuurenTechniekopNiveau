@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'fc9167b796';
+const BOUW = 'bc1b6029f4';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -847,8 +847,9 @@ function MC(def){
   const d=Object.assign({
     gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',v.tag||def.tag||''])),
-    goedUitleg:v=>v.uitleg||''
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,DENKFOUTEN[id].weerleg,id]:[f,false,v.fb||'',v.tag||def.tag||''] })),
+    goedUitleg:v=>v.uitleg||'',
+    fig:v=>v.schema&&SCHEMA[v.schema]||''
   },def);
   // invulvraag: zelf typen (open), met meerkeuze als tikvorm voor jonge leerlingen en in de toets
   if(def.open){ d.antw=v=>v.open; d.alt=v=>(v.alt||[]).filter(Boolean); d.fouten=v=>v.fout.map(f=>[f,v.fb||'Dat klopt niet. Kijk nog eens naar de uitleg.']); d.tikfout=true }
@@ -862,7 +863,21 @@ const VRAGEN = {};   // VRAGEN[dom] = [{b,sub,vraag,goed,fout,uitleg,dom}]
 function vragen(dom,regels){
   VRAGEN[dom]=(VRAGEN[dom]||[]).concat(regels.map(x=>{ const d=x.split('|').map(y=>y.trim());
     if(d.length!==8) throw new Error('Vraag met '+d.length+' delen in '+dom+': '+x);
-    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} }));
+    const sm=d[2].match(/^\{(\w+)\}\s*(.*)$/); if(sm) d[2]=sm[2];
+    const denk={}; const fout=d.slice(4,7).map(f=>{ const m=f.match(/^!(\w+)!(.*)$/); if(!m) return f; denk[m[2]]=m[1]; return m[2] });
+    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout,uitleg:d[7],denk:Object.keys(denk).length?denk:null,schema:sm?sm[1]:null} }));
+}
+// ===== Schema's bij vragen (zie n8zx-schemas.js): een vraag die begint met '{id}' krijgt de tekening SCHEMA[id] erbij =====
+const SCHEMA = {};
+// ===== Denkfouten (zie n8zz-denkfouten.js en misconcepties.js) =====
+// Een fout antwoord dat een bekende denkfout is, schrijf je als '!id!tekst'. Wie dat antwoord kiest, krijgt de weerlegging
+// ("Veel mensen denken …, maar …") en de docent ziet de denkfout in het overzicht.
+const DENKFOUTEN = {};
+function denkfout(id,dom,naam,weerleg,tip){ DENKFOUTEN[id]={id,dom,naam,weerleg,tip} }
+// een bestaande vraag achteraf aan een denkfout koppelen: het foute antwoord 'fout' bij de vraag 'vraag'
+function koppelDenkfout(dom,vraag,fout,id){
+  const q=(VRAGEN[dom]||[]).find(x=>x.vraag===vraag); if(!q||!q.fout.includes(fout)) throw new Error('koppelDenkfout: niet gevonden: '+vraag+' / '+fout);
+  q.denk=Object.assign(q.denk||{},{[fout]:id});
 }
 // vragen voor een leerdoel op niveau n: eigen band plus de band eronder (op niveau 1–2 alleen band 1)
 const vragenVoor = (dom,sub,n) => { const b=band(n); return (VRAGEN[dom]||[]).filter(q=>q.sub===sub&&(q.b===b||q.b===b-1)) };
@@ -2623,6 +2638,329 @@ INVUL.push(...[
 ].map(x=>{ const d=x.split('|'); if(d.length!==8) throw new Error('INVUL: '+x);
   return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],antw:d[4],alt:d[5]?d[5].split(';'):[],fout:d[6].split(';'),uitleg:d[7]} }));
 
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Schema's: eenvoudige tekeningen bij vragen (plant, waterkringloop, stroomkring, dag en nacht, insect, deeltjes,
+// hefboom, voedselketen). Zelf getekend in SVG, zonder externe plaatjes. Een vraag die begint met '{id}' krijgt SCHEMA[id].
+// Letters in een rondje (A, B, C, D) wijzen de delen aan waar de vraag over gaat.
+const SVG_L = (x,y,t) => `<circle cx="${x}" cy="${y}" r="13" fill="#1d3a6e"/><text x="${x}" y="${y+5}" text-anchor="middle" class="op" style="font-size:15px">${t}</text>`;
+const SVG_P = (x1,y1,x2,y2,k='#1d3a6e') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${k}" stroke-width="3" marker-end="url(#pijl)"/>`;
+const SVG_DEFS = `<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a6e"/></marker></defs>`;
+const svg = (w,h,label,binnen) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${SVG_DEFS}${binnen}</svg>`;
+
+SCHEMA.plant = svg(320,250,'Tekening van een plant met vier delen: A, B, C en D',
+  `<rect x="0" y="175" width="320" height="75" fill="#c9a77c"/>
+   <line x1="160" y1="175" x2="160" y2="70" stroke="#3f8f3a" stroke-width="6"/>
+   <ellipse cx="125" cy="125" rx="32" ry="13" fill="#4caf50" transform="rotate(-25 125 125)"/>
+   <ellipse cx="195" cy="110" rx="32" ry="13" fill="#4caf50" transform="rotate(25 195 110)"/>
+   ${[0,72,144,216,288].map(a=>`<ellipse cx="${160+16*Math.cos(a*Math.PI/180)}" cy="${55+16*Math.sin(a*Math.PI/180)}" rx="12" ry="9" fill="#f06292" transform="rotate(${a} ${160+16*Math.cos(a*Math.PI/180)} ${55+16*Math.sin(a*Math.PI/180)})"/>`).join('')}
+   <circle cx="160" cy="55" r="9" fill="#fdd835"/>
+   <path d="M160 175 L140 215 M160 175 L160 225 M160 175 L182 212 M148 198 L132 205 M171 195 L190 200" stroke="#7b5e3b" stroke-width="3" fill="none"/>
+   ${SVG_L(240,45,'A')}<line x1="227" y1="47" x2="180" y2="54" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(60,105,'B')}<line x1="73" y1="108" x2="100" y2="120" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(240,145,'C')}<line x1="227" y1="147" x2="165" y2="150" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(240,215,'D')}<line x1="227" y1="214" x2="186" y2="210" stroke="#1d3a6e" stroke-width="2"/>`);
+
+SCHEMA.water = svg(400,250,'Waterkringloop met zon, zee, wolk, berg en rivier, en vier pijlen A, B, C en D',
+  `<rect x="0" y="0" width="400" height="250" fill="#e8f4fb"/>
+   <circle cx="45" cy="40" r="24" fill="#fdd835"/>
+   <rect x="0" y="195" width="170" height="55" fill="#4fa3d1"/>
+   <path d="M170 250 L170 200 L280 110 L400 190 L400 250 Z" fill="#8d6e63"/>
+   <path d="M282 125 C 260 170, 230 190, 170 205" stroke="#4fa3d1" stroke-width="7" fill="none"/>
+   <g fill="#ffffff" stroke="#9fb4c7" stroke-width="2"><ellipse cx="210" cy="45" rx="45" ry="20"/><ellipse cx="245" cy="38" rx="35" ry="18"/></g>
+   ${SVG_P(90,185,120,85)}${SVG_L(78,130,'A')}
+   ${SVG_P(140,60,170,50)}${SVG_L(150,95,'B')}
+   <g stroke="#2b7bb9" stroke-width="2">${[255,270,285,300].map(x=>`<line x1="${x}" y1="70" x2="${x-6}" y2="95"/>`).join('')}</g>
+   ${SVG_P(320,70,320,108)}${SVG_L(345,85,'C')}
+   ${SVG_P(230,185,190,200)}${SVG_L(240,215,'D')}`);
+
+const KRING = (dicht,label) => svg(360,220,label,
+  `<rect x="40" y="35" width="280" height="150" rx="6" fill="none" stroke="#333" stroke-width="4"/>
+   <rect x="30" y="85" width="20" height="50" fill="#fff"/>
+   <rect x="22" y="92" width="36" height="12" fill="#e53935"/><rect x="22" y="108" width="36" height="22" fill="#424242"/>
+   <text x="68" y="100" style="font-size:14px">+</text><text x="68" y="132" style="font-size:16px">−</text>
+   <rect x="150" y="25" width="60" height="20" fill="#fff"/>
+   <circle cx="150" cy="35" r="5" fill="#333"/><circle cx="210" cy="35" r="5" fill="#333"/>
+   ${dicht?'<line x1="150" y1="35" x2="210" y2="35" stroke="#333" stroke-width="4"/>':'<line x1="150" y1="35" x2="200" y2="8" stroke="#333" stroke-width="4"/>'}
+   <rect x="300" y="85" width="40" height="50" fill="#fff"/>
+   <circle cx="320" cy="110" r="22" fill="${dicht?'#fff59d':'#f5f5f5'}" stroke="#333" stroke-width="3"/>
+   <path d="M306 110 L312 100 L318 118 L324 100 L330 118 L334 110" stroke="#333" stroke-width="2" fill="none"/>
+   ${dicht?'<g stroke="#f9a825" stroke-width="3"><line x1="350" y1="85" x2="358" y2="77"/><line x1="352" y1="110" x2="360" y2="110"/><line x1="350" y1="135" x2="358" y2="143"/></g>':''}
+   <text x="180" y="72" text-anchor="middle" class="zacht" style="font-size:13px">schakelaar</text>
+   <text x="70" y="205" class="zacht" style="font-size:13px">batterij</text><text x="240" y="115" class="zacht" style="font-size:13px">lampje</text>
+   ${dicht?`${SVG_P(250,185,200,185)}${SVG_L(225,205,'A')}`:''}`);
+SCHEMA.kringopen = KRING(false,'Stroomkring met een batterij, een open schakelaar en een lampje');
+SCHEMA.kringdicht = KRING(true,'Stroomkring met een batterij, een gesloten schakelaar en een brandend lampje, en een pijl A in de draad na het lampje');
+
+SCHEMA.dagnacht = svg(400,200,'De zon links en de aarde rechts. De linkerhelft van de aarde is licht, de rechterhelft donker. Punt A ligt aan de lichte kant, punt B aan de donkere kant',
+  `<rect width="400" height="200" fill="#0d1b3d"/>
+   <circle cx="40" cy="100" r="50" fill="#fdd835"/>
+   <g stroke="#fdd835" stroke-width="2" opacity=".8">${[50,80,100,120,150].map(y=>`<line x1="100" y1="${y}" x2="230" y2="${y}"/>`).join('')}</g>
+   <circle cx="290" cy="100" r="60" fill="#1e3a5f"/>
+   <path d="M290 40 A60 60 0 0 0 290 160 Z" fill="#64b5f6"/>
+   <circle cx="250" cy="90" r="5" fill="#fff"/>${SVG_L(250,120,'A')}
+   <circle cx="330" cy="90" r="5" fill="#fff"/>${SVG_L(330,120,'B')}
+   <text x="40" y="180" text-anchor="middle" class="op" style="font-size:14px">zon</text><text x="290" y="185" text-anchor="middle" class="op" style="font-size:14px">aarde</text>`);
+
+SCHEMA.insect = svg(360,200,'Tekening van een insect met drie lichaamsdelen A, B en C en zes poten',
+  `<g stroke="#5d4037" stroke-width="3" fill="none">
+     ${[[150,112,118,150,104,166],[170,114,168,156,160,174],[190,112,218,150,236,164]].map(([x,y,a,b,c,d])=>`<path d="M${x} ${y} L${a} ${b} L${c} ${d}"/><path d="M${x} ${200-y} L${a} ${200-b} L${c} ${200-d}"/>`).join('')}
+     <path d="M95 90 Q80 55 60 45 M95 92 Q75 70 50 68"/></g>
+   <ellipse cx="100" cy="100" rx="22" ry="20" fill="#6d4c41"/>
+   <ellipse cx="170" cy="100" rx="35" ry="22" fill="#795548"/>
+   <ellipse cx="260" cy="100" rx="60" ry="30" fill="#8d6e63"/>
+   ${SVG_L(100,170,'A')}<line x1="100" y1="157" x2="100" y2="121" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(205,170,'B')}<line x1="200" y1="158" x2="180" y2="122" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(300,170,'C')}<line x1="295" y1="157" x2="275" y2="128" stroke="#1d3a6e" stroke-width="2"/>`);
+
+const DEELTJES = (pos) => pos.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#1b8fb0"/>`).join('');
+const DT_VAST=[]; for(let r=0;r<4;r++) for(let k=0;k<5;k++) DT_VAST.push([30+k*16,75+r*16]);
+const DT_VLOEI=[[28,118],[44,124],[60,117],[76,124],[92,119],[36,104],[52,108],[68,103],[86,106],[30,90],[48,92],[72,90],[90,92],[58,78]];
+const DT_GAS=[[30,40],[85,55],[50,90],[95,110],[25,125],[65,130]];
+SCHEMA.fasen = svg(390,180,'Drie bakjes met deeltjes. A: deeltjes dicht op elkaar in vaste rijen. B: deeltjes dicht bij elkaar maar door elkaar. C: weinig deeltjes ver uit elkaar',
+  [[0,DT_VAST,'A'],[130,DT_VLOEI,'B'],[260,DT_GAS,'C']].map(([dx,p,t])=>`<g transform="translate(${dx+10} 0)"><rect x="10" y="20" width="100" height="125" rx="4" fill="#f3f7fb" stroke="#333" stroke-width="3"/>${DEELTJES(p)}</g>${SVG_L(dx+70,165,t)}`).join(''));
+
+SCHEMA.hefboom = svg(400,190,'Een plank op een steuntje. Links ligt een zware steen bij punt A, het steuntje is punt B, rechts duwt een hand bij punt C naar beneden',
+  `<rect x="0" y="160" width="400" height="30" fill="#c9a77c"/>
+   <polygon points="130,160 150,125 170,160" fill="#607d8b"/>
+   <rect x="30" y="115" width="340" height="10" fill="#a1887f" transform="rotate(-4 150 120)"/>
+   <path d="M40 112 Q35 80 70 78 Q100 76 100 108 Z" fill="#757575"/>
+   ${SVG_P(350,40,350,95)}<text x="355" y="35" style="font-size:14px" class="zacht">duwen</text>
+   ${SVG_L(70,50,'A')}${SVG_L(150,180,'B')}${SVG_L(320,60,'C')}`);
+
+SCHEMA.keten = svg(420,120,'Voedselketen: gras, pijl naar konijn, pijl naar vos',
+  `${[['gras','#7cb342',60],['konijn','#bcaaa4',210],['vos','#ff8a65',360]].map(([t,k,x])=>`<rect x="${x-50}" y="35" width="100" height="50" rx="10" fill="${k}"/><text x="${x}" y="66" text-anchor="middle" style="font-size:17px;font-weight:700">${t}</text>`).join('')}
+   ${SVG_P(112,60,155,60)}${SVG_P(262,60,305,60)}`);
+
+vragen('D',[
+ '1|plant|{plant}Met welk deel neemt de plant water op uit de grond?|D, de wortels|A, de bloem|B, het blad|C, de stengel|De wortels zuigen water op uit de grond.',
+ '2|plant|{plant}In welk deel maakt de plant met zonlicht zijn voedsel?|B, het blad|A, de bloem|C, de stengel|!plantvoedsel!D, de wortels|In het groene blad maakt de plant suiker met zonlicht, water en koolstofdioxide.',
+ '2|plant|{plant}Uit welk deel groeien later de zaadjes?|A, de bloem|B, het blad|C, de stengel|D, de wortels|Na de bestuiving groeien uit de bloem vruchten met zaadjes.',
+ '1|plant|{plant}Welk deel brengt het water van de wortels naar boven?|C, de stengel|A, de bloem|B, het blad|D, de grond|Door de stengel gaat het water naar het blad en de bloem.',
+ '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop|C, het achterlijf|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
+ '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht|Vier|Tien|Een insect heeft zes poten.',
+ '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee|Vier|Eén|Kop, borststuk en achterlijf: drie delen.',
+ '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|Eet|Is groter dan|Woont naast|De pijl wijst van het voedsel naar wie het eet.',
+ '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn|De vos|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
+ '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen|Er verandert niets|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
+]);
+vragen('A',[
+ '2|aarde|{water}Wat gebeurt er bij pijl A?|Water uit de zee verdampt|Het regent|Water bevriest|Een rivier stroomt naar zee|Door de warmte van de zon wordt water waterdamp.',
+ '3|aarde|{water}Bij B wordt waterdamp een wolk. Hoe heet dat?|Condenseren|Verdampen|Smelten|!stoomzien!Zo heet het niet, een wolk is gewoon waterdamp|Waterdamp koelt af en wordt kleine waterdruppeltjes: een wolk.',
+ '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Water verdampt|Een wolk ontstaat|De zon schijnt|Uit de wolk valt regen of sneeuw.',
+ '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier|Regen valt in zee|De zee stroomt de berg op|Zo is de kringloop rond: van zee naar wolk, naar land en terug.',
+ '1|heelal|{dagnacht}Is het bij punt A dag of nacht?|Dag|Nacht|Je kunt het niet weten|Het is altijd schemer|De kant van de aarde die naar de zon gekeerd is, heeft dag.',
+ '2|heelal|{dagnacht}Waarom is het bij punt B nacht?|Die kant van de aarde is van de zon af gedraaid|!dagnacht!De zon is naar de andere kant van de aarde gegaan|De zon is uit|Er hangt een wolk voor de zon|De aarde draait om haar as. Wat van de zon af gedraaid is, heeft nacht.',
+ '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Een maand|Een jaar|Een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
+]);
+vragen('K',[
+ '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd|Stroom loopt alleen in een gesloten kring.',
+ '1|energie|{kringdicht}Wat gebeurt er met het lampje als je de schakelaar open zet?|Het gaat uit|Het gaat feller branden|Het blijft branden|Het gaat knipperen|Met een open schakelaar is de kring niet meer gesloten.',
+ '2|energie|{kringdicht}Wat gebeurt er met de stroom bij pijl A, na het lampje?|Die gaat verder terug naar de batterij|!stroomop!Daar is de stroom op|Die gaat de lucht in|Die stroomt terug naar het lampje|De stroom gaat de hele kring rond. Het lampje zet energie om in licht.',
+ '2|energie|{kringopen}Wat moet je doen zodat het lampje gaat branden?|De schakelaar dichtdoen|Een tweede lampje erbij zetten|De batterij omdraaien|Een draad weghalen|Pas als de kring gesloten is, loopt er stroom.',
+]);
+vragen('S',[
+ '3|fase|{fasen}Welk bakje laat de deeltjes van een gas zien?|C|A|B|Geen van de drie|In een gas zitten de deeltjes ver uit elkaar en bewegen ze snel.',
+ '3|fase|{fasen}Welk bakje laat de deeltjes van een vaste stof zien?|A|B|C|Geen van de drie|In een vaste stof zitten de deeltjes dicht op elkaar op een vaste plek.',
+ '4|fase|{fasen}Wat gebeurt er met de deeltjes als een stof van A naar B gaat?|Ze komen los van hun vaste plek: de stof smelt|Ze worden groter|Ze verdwijnen|Ze gaan verder uit elkaar en vliegen weg: de stof verdampt|Bij smelten blijven de deeltjes dicht bij elkaar, maar kunnen ze langs elkaar bewegen.',
+ '4|fase|{fasen}Bij welk bakje kun je de stof het makkelijkst samenpersen?|C|A|B|Bij alle drie even makkelijk|Tussen de deeltjes van een gas zit veel lege ruimte.',
+]);
+vragen('T',[
+ '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last|De kracht|De arm|Een hefboom draait om het draaipunt.',
+ '3|techniek|{hefboom}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand|Precies in het midden|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
+ '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N|25 N|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
+]);
+
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Denkfoutenlijn: bekende denkfouten (misconcepties) bij natuur en techniek =====
+// Elke denkfout heeft een weerlegging: noem de denkfout één keer en geef direct de juiste uitleg met het waarom
+// (weerleggende tekst, zie VERANTWOORDING.md). De docent ziet per klas welke denkfouten het vaakst voorkomen,
+// met een tip voor een korte instructie. Een fout antwoord '!id!tekst' hoort bij denkfout id.
+// tools/denkfouttest.js controleert: elke denkfout heeft minstens vier vragen, en elke vraag noemt een bestaande denkfout.
+
+// ---------- de denkfouten ----------
+denkfout('zwaarvalt','K','Zware dingen vallen sneller',
+ 'Veel mensen denken dat zware dingen sneller vallen, maar zonder lucht vallen alle dingen even snel. Een veer of een blad valt alleen langzamer doordat de lucht het afremt.',
+ 'Laat een boek en een vel papier tegelijk vallen, daarna het papier plat op het boek. Bespreek: wat remt het papier af als het los valt?');
+denkfout('maanlicht','A','De maan geeft zelf licht',
+ 'Veel mensen denken dat de maan zelf licht geeft, maar de maan kaatst het licht van de zon terug. Alleen de zon en andere sterren maken zelf licht.',
+ 'Schijn in een donker lokaal met een zaklamp op een bal. De bal lijkt te stralen, maar geeft zelf geen licht. Vergelijk met de maan.');
+denkfout('seizoenen','A','Seizoenen komen door de afstand tot de zon',
+ 'Veel mensen denken dat het zomer is omdat de aarde dan dichter bij de zon staat, maar seizoenen komen door de scheve aardas. In onze zomer staat de zon hoger en schijnt ze langer. In januari staat de aarde zelfs het dichtst bij de zon.',
+ 'Houd een schuine wereldbol om een lamp heen. Laat zien dat Nederland in de zomer naar de lamp toe helt en de stralen steiler vallen.');
+denkfout('dagnacht','A','De zon draait om de aarde',
+ 'Veel mensen denken dat de zon om de aarde draait en daardoor opkomt en ondergaat, maar de aarde draait in een dag om haar eigen as. Daardoor lijkt de zon te bewegen.',
+ 'Laat een leerling als aarde rondjes om de eigen as draaien naast een lamp. Wanneer ziet de neus de lamp (dag) en wanneer niet (nacht)?');
+denkfout('maanfasen','A','Maanfasen komen door de schaduw van de aarde',
+ 'Veel mensen denken dat de maan van vorm verandert door de schaduw van de aarde, maar we zien elke dag een ander deel van de kant van de maan waar de zon op schijnt. De schaduw van de aarde zie je alleen bij een maansverduistering.',
+ 'Laat leerlingen in een donker lokaal een bal aan een gestrekte arm om hun hoofd heen draaien, met één lamp in de hoek. Wat zie je van de verlichte kant?');
+denkfout('plantvoedsel','D','Een plant haalt zijn voedsel uit de grond',
+ 'Veel mensen denken dat een plant zijn voedsel uit de grond haalt, maar een plant maakt zelf voedsel (suiker) uit water, koolstofdioxide en zonlicht. Uit de grond haalt hij water en een klein beetje mineralen.',
+ 'Vertel over het proefje van Van Helmont: een wilg werd 74 kilo zwaarder, terwijl de grond in de pot bijna niets lichter werd. Waar kwam die massa vandaan?');
+denkfout('waterdier','D','Een dier dat in het water leeft is een vis',
+ 'Veel mensen denken dat een dier dat in het water leeft een vis is, maar je deelt dieren in op hun bouw. Een walvis en een dolfijn ademen met longen en geven hun jongen melk, dus het zijn zoogdieren.',
+ 'Maak samen een tabel met kenmerken (ademen, huid, jongen, melk) en zet de walvis, haai, dolfijn en zeehond erin. Laat de kenmerken beslissen, niet de plek waar het dier leeft.');
+denkfout('spininsect','D','Een spin is een insect',
+ 'Veel mensen denken dat een spin een insect is, maar een spin heeft acht poten en twee lichaamsdelen. Een insect heeft zes poten en drie lichaamsdelen.',
+ 'Laat leerlingen poten en lichaamsdelen tellen op foto\'s van een spin, mier, pissebed en vlieg. Tel samen, en sorteer daarna.');
+denkfout('jaswarm','S','Een jas of deken maakt warmte',
+ 'Veel mensen denken dat een jas of deken zelf warmte maakt, maar een jas maakt geen warmte. Hij houdt de warmte van je lichaam vast, zodat die niet zo snel weglekt.',
+ 'Wikkel een thermometer in een wollen trui en laat hem een uur liggen. Stijgt de temperatuur? Doe daarna hetzelfde met een flesje warm water.');
+denkfout('metaalkoud','S','Metaal is kouder dan hout',
+ 'Veel mensen denken dat metaal in een kamer kouder is dan hout, maar ze zijn even warm. Metaal voert de warmte van je hand veel sneller weg, daarom voelt het kouder.',
+ 'Meet met een thermometer een metalen en een houten voorwerp die al lang in het lokaal liggen. Laat daarna voelen. Waarom voelt het anders, als het even warm is?');
+denkfout('oplossen','S','Opgeloste suiker of zout verdwijnt',
+ 'Veel mensen denken dat suiker of zout verdwijnt als het oplost, maar het is er nog: in hele kleine deeltjes tussen het water. Je proeft het nog, het water weegt meer en als het water verdampt, blijft het over.',
+ 'Weeg een glas water en een schepje zout apart, los het zout op en weeg opnieuw. Laat daarna een schoteltje zout water een paar dagen staan.');
+denkfout('condens','S','Druppels op een koud glas komen door het glas heen',
+ 'Veel mensen denken dat de druppels op een koud glas door het glas heen komen, maar ze komen uit de lucht. Onzichtbare waterdamp koelt af tegen het koude glas en wordt weer vloeibaar water.',
+ 'Vul een glas met gekleurd ijswater. Zijn de druppels aan de buitenkant ook gekleurd? Wat zegt dat over waar ze vandaan komen?');
+denkfout('stoomzien','S','De witte wolk boven een pan is waterdamp',
+ 'Veel mensen denken dat de witte wolk boven kokend water waterdamp is, maar waterdamp kun je niet zien. De witte wolk bestaat uit hele kleine waterdruppeltjes die ontstaan als de damp afkoelt, net als in een wolk aan de lucht.',
+ 'Kijk goed naar een fluitketel: vlak bij de tuit is het helder (waterdamp), een stukje verder wit (druppeltjes). Laat leerlingen die twee plekken aanwijzen.');
+denkfout('luchtniets','S','Lucht is niets en weegt niets',
+ 'Veel mensen denken dat lucht niets is en niets weegt, maar lucht is een stof. Lucht neemt ruimte in en heeft massa: een liter lucht weegt ruim 1 gram.',
+ 'Duw een omgekeerd glas met een propje papier onderin recht onder water. Blijft het papier droog? Wat zat er in de weg?');
+denkfout('drijven','S','Zware dingen zinken en lichte dingen drijven',
+ 'Veel mensen denken dat zware dingen zinken en lichte dingen drijven, maar het gaat om hoe zwaar iets is voor zijn grootte. Een groot houten vlot drijft, een klein steentje zinkt. Een ijzeren schip drijft door zijn holle vorm met veel lucht.',
+ 'Laat leerlingen eerst voorspellen en dan testen: een grote kaars, een kleine knikker, een appel, een paperclip. Maak van klei eerst een bolletje en daarna een bootje.');
+denkfout('duwbeweging','K','Iets beweegt alleen zolang je duwt',
+ 'Veel mensen denken dat iets alleen blijft bewegen zolang je duwt of trekt, maar een bewegend ding gaat vanzelf door. Het stopt alleen door een kracht die tegenwerkt, zoals wrijving of luchtweerstand.',
+ 'Laat een knikker rollen op tapijt, op een houten vloer en op een gladde tafel. Waar rolt hij het verst? Wat remt hem af?');
+denkfout('stroomop','K','De stroom raakt op in een lampje',
+ 'Veel mensen denken dat de stroom in een lampje wordt opgebruikt, maar de stroom gaat de hele kring rond en komt terug bij de batterij. Wat opraakt, is de energie uit de batterij.',
+ 'Zet in een stroomkring een stroommeter vóór en een na het lampje. Laat leerlingen voorspellen en meten: is de stroom erna kleiner?');
+denkfout('zienogen','K','Je ziet doordat er iets uit je ogen komt',
+ 'Veel mensen denken dat je ziet doordat er iets uit je ogen gaat, maar licht valt van een voorwerp in je ogen. Een voorwerp geeft zelf licht of kaatst licht terug. Zonder licht zie je daarom niets.',
+ 'Maak het lokaal helemaal donker (of gebruik een schoenendoos met een kijkgaatje). Zie je de voorwerpen? Wat verandert er als je een lampje aandoet?');
+denkfout('antibiotica','M','Antibiotica helpen tegen griep en verkoudheid',
+ 'Veel mensen denken dat antibiotica helpen tegen griep of verkoudheid, maar antibiotica werken alleen tegen bacteriën. Griep en verkoudheid komen door virussen, en daar doen antibiotica niets tegen.',
+ 'Maak een tabel: bacterie of virus? Zet keelontsteking, griep, verkoudheid, blaasontsteking en waterpokken erin. Bespreek waarom de dokter niet altijd antibiotica geeft.');
+denkfout('blauwbloed','M','Bloed in je aders is blauw',
+ 'Veel mensen denken dat bloed in je aders blauw is, maar bloed is altijd rood. Bloed met weinig zuurstof is donkerrood. Aders lijken blauw door je huid heen.',
+ 'Vraag: wie heeft weleens bloed geprikt gekregen uit een ader? Welke kleur had het bloed in het buisje?');
+denkfout('ruimtezweven','K','In de ruimte is geen zwaartekracht',
+ 'Veel mensen denken dat er in de ruimte geen zwaartekracht is, maar ook in het ruimtestation werkt de zwaartekracht van de aarde. Astronauten zweven omdat ze samen met het station steeds om de aarde heen vallen.',
+ 'Vraag: waarom draait de maan om de aarde, als er in de ruimte geen zwaartekracht zou zijn? Laat een emmer water aan een touw rondzwaaien als voorbeeld van een baan.');
+denkfout('eerlijkeproef','T','Je mag meer dingen tegelijk veranderen in een proef',
+ 'Veel mensen denken dat je in een proef meer dingen tegelijk mag veranderen, maar bij een eerlijke proef verander je maar één ding. Anders weet je niet wat het verschil veroorzaakt.',
+ 'Geef een proef waarin twee dingen tegelijk veranderen (zon én water bij plantjes). Laat leerlingen uitleggen waarom je de uitkomst niet kunt verklaren.');
+denkfout('ozongat','A','Het gat in de ozonlaag veroorzaakt de opwarming van de aarde',
+ 'Veel mensen denken dat de aarde opwarmt door het gat in de ozonlaag, maar dat zijn twee verschillende dingen. De opwarming komt door broeikasgassen zoals koolstofdioxide, die warmte vasthouden. De ozonlaag houdt uv-straling tegen.',
+ 'Maak twee kolommen: broeikaseffect en ozonlaag. Laat leerlingen oorzaak, gevolg en oplossing per kolom invullen.');
+
+// ---------- vragen die een denkfout uitlokken ----------
+vragen('K',[
+ '1|kracht|Je laat een bal en een veertje los. Waarom komt de bal eerst beneden?|De lucht remt het veertje meer af|!zwaarvalt!De bal is zwaarder, dus hij valt sneller|Het veertje heeft geen zwaartekracht|De bal wordt door de grond aangetrokken|Lucht remt lichte, brede dingen het meest af.',
+ '2|kracht|Een knikker en een grote stalen kogel vallen tegelijk van dezelfde hoogte. Wat zie je?|Ze komen bijna tegelijk beneden|!zwaarvalt!De zware kogel is veel eerder beneden|De knikker is veel eerder beneden|De kogel blijft zweven|Beide zijn klein en zwaar voor hun grootte, dus de lucht remt ze bijna niet af.',
+ '3|kracht|Op de maan laat een astronaut een hamer en een veer tegelijk vallen. Wat gebeurt er?|Ze komen tegelijk neer|!zwaarvalt!De hamer valt sneller, want die is zwaarder|De veer valt sneller|Ze blijven allebei zweven|Op de maan is geen lucht. Zonder luchtweerstand vallen alle dingen even snel.',
+ '4|kracht|Waarom valt een vel papier langzamer dan een even zwaar propje papier?|Het platte vel heeft meer luchtweerstand|!zwaarvalt!Het propje is zwaarder geworden|Het vel heeft minder zwaartekracht|Het propje wordt door de aarde sneller aangetrokken|Ze zijn even zwaar, alleen de vorm verschilt. Het vel vangt meer lucht.',
+ '2|kracht|Je geeft een speelgoedautootje een duw over de vloer. Waarom stopt het na een tijdje?|De wrijving met de vloer remt het af|!duwbeweging!De kracht van je duw is op|Het autootje wordt moe|De zwaartekracht duwt het naar achteren|Zonder wrijving zou het autootje gewoon doorrijden.',
+ '3|kracht|Een ijshockeypuck glijdt ver over het ijs. Waarom gaat hij zo ver door?|Er is weinig wrijving op glad ijs|!duwbeweging!De stick blijft de puck duwen|IJs trekt de puck naar voren|De puck is erg licht|Een bewegend voorwerp gaat door tot een kracht het afremt. Op ijs is die kracht klein.',
+ '4|kracht|Een ruimtesonde vliegt ver weg van planeten met de motor uit. Wat gebeurt er met zijn snelheid?|Die blijft gelijk|!duwbeweging!Hij remt af en stopt, want de motor duwt niet meer|Hij gaat steeds sneller|Hij valt terug naar de aarde|Waar geen wrijving of andere kracht is, blijft een voorwerp met dezelfde snelheid bewegen.',
+ '2|kracht|Je schopt een bal over het gras. Waarom rolt hij steeds langzamer?|Het gras en de lucht remmen hem af|!duwbeweging!De kracht van je schop raakt op|De bal heeft geen zin meer|De bal wordt zwaarder|Wrijving met het gras en de lucht werkt de beweging tegen.',
+ '4|kracht|Waarom draait het ruimtestation om de aarde in plaats van weg te vliegen?|De zwaartekracht van de aarde houdt het in zijn baan|!ruimtezweven!Er is daar geen zwaartekracht, dus het blijft gewoon hangen|Het heeft een motor die steeds aan staat|Het zit vast aan een satelliet|Zonder zwaartekracht zou het station in een rechte lijn de ruimte in vliegen.',
+ '3|kracht|Waarom draait de maan om de aarde?|De zwaartekracht van de aarde trekt aan de maan|!ruimtezweven!De maan zweeft, want in de ruimte is geen zwaartekracht|De wind blaast de maan rond|De zon duwt de maan om de aarde|De aarde trekt aan de maan. Zo blijft de maan in een baan om de aarde.',
+ '4|kracht|Een astronaut weegt op aarde 80 kg. Hoe groot is de zwaartekracht op hem in het ruimtestation, 400 km hoog?|Bijna net zo groot als op aarde|!ruimtezweven!Nul, want hij zweeft|Twee keer zo groot|Precies de helft|Op 400 km hoogte is de zwaartekracht nog ongeveer 90% van die op aarde. Hij zweeft omdat hij steeds valt.',
+ '2|energie|Een lampje brandt in een stroomkring. Wat gebeurt er met de stroom na het lampje?|Die gaat verder door de draad terug naar de batterij|!stroomop!Die is op, het lampje heeft hem opgebruikt|Die gaat de lucht in als licht|Die blijft in het lampje zitten|In een kring loopt de stroom helemaal rond. Het lampje zet energie om in licht en warmte.',
+ '3|energie|Je meet de stroom vóór en na een lampje. Wat meet je?|Overal evenveel stroom|!stroomop!Na het lampje minder stroom|Na het lampje meer stroom|Na het lampje geen stroom|In een kring zonder aftakkingen is de stroom overal even groot.',
+ '3|energie|Wat raakt op als een batterij leeg is?|De energie die erin opgeslagen zat|!stroomop!De stroom die het lampje heeft opgebruikt|De draden|Het licht|De batterij duwt de stroom rond. Wat opraakt is de energie om dat te doen.',
+ '4|energie|Twee lampjes staan achter elkaar in een kring. Waarom branden ze allebei even fel?|Door beide lampjes gaat evenveel stroom|!stroomop!Het eerste lampje gebruikt stroom op, dus het tweede brandt zwakker|Het tweede lampje krijgt meer stroom|Alleen het eerste lampje krijgt stroom|In een serieschakeling gaat door alle onderdelen dezelfde stroom.',
+ '1|licht|Hoe kun je een boek zien?|Er valt licht van het boek in je ogen|!zienogen!Je ogen sturen stralen naar het boek|Het boek maakt geluid|Je ogen voelen het boek|Je ziet iets als er licht van dat ding in je ogen komt.',
+ '2|licht|Waarom zie je in een helemaal donkere kamer niets?|Er komt geen licht van de dingen in je ogen|!zienogen!Je ogen kunnen in het donker geen stralen uitsturen|Je ogen slapen in het donker|De dingen zijn weg|Zonder licht kan er niets in je ogen vallen.',
+ '3|licht|Hoe zie je de maan?|Zonlicht kaatst van de maan in je ogen|!zienogen!Je ogen schijnen op de maan|De maan stuurt geluid naar je|De maan is heel warm|De maan kaatst zonlicht terug, en dat licht valt in je ogen.',
+ '4|licht|Een kat ziet in het donker veel beter dan jij. Hoe kan dat?|Kattenogen vangen het beetje licht dat er is beter op|!zienogen!Kattenogen geven zelf licht om mee te kijken|Katten zien met hun snorharen|Katten zien warmte|Achter in het kattenoog zit een laag die licht terugkaatst, zodat het oog twee keer licht vangt. Er is wel een beetje licht nodig.',
+]);
+vragen('A',[
+ '1|heelal|Waarom zie je de maan \'s nachts?|De zon schijnt op de maan|!maanlicht!De maan brandt zelf, net als een lamp|De sterren schijnen op de maan|De maan is van ijs|De maan geeft zelf geen licht. Het licht komt van de zon.',
+ '2|heelal|Welk van deze maakt zelf licht?|De zon|!maanlicht!De maan|De aarde|Mars|Alleen sterren, zoals de zon, maken zelf licht. Planeten en manen kaatsen licht terug.',
+ '3|heelal|Waarom zie je soms overdag de maan?|Ook overdag kaatst de maan zonlicht terug|!maanlicht!De maan geeft altijd licht, ook overdag|De maan staat overdag dichterbij|Dat is een andere maan|De maan kaatst zonlicht terug, en als hij hoog genoeg staat, zie je dat ook overdag.',
+ '4|heelal|Waarom is de maan helderder dan Venus?|De maan staat veel dichter bij de aarde|!maanlicht!De maan maakt zelf licht en Venus niet|Venus is kleiner dan een ster|Venus staat altijd achter de zon|Beide kaatsen zonlicht terug. De maan staat veel dichterbij.',
+ '3|heelal|In Australië is het zomer als het bij ons winter is. Wat zegt dat over de seizoenen?|Ze komen niet door de afstand tot de zon|!seizoenen!Australië staat dichter bij de zon|De zon draait om Australië|Australië heeft een andere zon|Als de afstand de oorzaak was, zou het overal tegelijk zomer zijn. Het komt door de scheve aardas.',
+ '4|heelal|In welke maand staat de aarde het dichtst bij de zon?|Januari|!seizoenen!Juli|April|Oktober|Begin januari staat de aarde het dichtst bij de zon, toch is het dan bij ons winter.',
+ '3|heelal|Waarom zijn de dagen in de zomer lang?|Ons halfrond helt dan naar de zon toe|!seizoenen!De aarde staat dan dicht bij de zon|De aarde draait in de zomer langzamer|De zon is in de zomer groter|Door de scheve aardas helt ons deel van de aarde in de zomer naar de zon.',
+ '1|heelal|Waarom wordt het \'s avonds donker?|De aarde draait, onze kant draait weg van de zon|!dagnacht!De zon gaat achter de aarde om naar de andere kant|De zon gaat uit|De wolken worden zwart|De aarde draait om haar as. De kant die van de zon af draait, krijgt nacht.',
+ '2|heelal|Waardoor hebben we dag en nacht?|De aarde draait om haar eigen as|!dagnacht!De zon draait in een dag om de aarde|De maan staat voor de zon|De zon gaat \'s nachts slapen|In 24 uur draait de aarde één keer om haar as.',
+ '3|heelal|Waarom lijkt de zon van oost naar west te gaan?|De aarde draait van west naar oost|!dagnacht!De zon draait elke dag om de aarde|De wind blaast de zon|De aarde staat stil en de hemel draait|Wij draaien mee met de aarde. Daardoor lijkt de zon te bewegen.',
+ '4|heelal|Wat draait om wat?|De aarde om de zon, de maan om de aarde|!dagnacht!De zon om de aarde, de maan om de zon|De aarde om de maan|De zon om de maan|De zon staat in het midden van ons zonnestelsel. De aarde draait er in een jaar omheen.',
+ '2|heelal|Waarom zie je soms een halve maan?|Je ziet maar de helft van de verlichte kant|!maanfasen!De schaduw van de aarde bedekt de helft|Een wolk bedekt de helft|De maan is half kapot|De zon schijnt altijd op de helft van de maan. Hoeveel je daarvan ziet, hangt af van waar de maan staat.',
+ '3|heelal|Waardoor verandert de vorm van de maan in een maand?|De maan draait om de aarde, zo zien we steeds een ander deel van de verlichte kant|!maanfasen!De aarde werpt steeds een andere schaduw op de maan|De maan krimpt en groeit|Wolken bedekken telkens een ander stuk|Dit noem je de schijngestalten van de maan.',
+ '4|heelal|Wanneer valt de schaduw van de aarde op de maan?|Bij een maansverduistering|!maanfasen!Bij elke halve maan|Bij elke nieuwe maan|Elke nacht|De schaduw van de aarde valt alleen op de maan als zon, aarde en maan precies op een lijn staan.',
+ '3|heelal|Bij nieuwe maan zie je de maan bijna niet. Hoe komt dat?|De verlichte kant is van ons af gedraaid|!maanfasen!De aarde staat precies tussen zon en maan en geeft schaduw|De maan is dan aan de andere kant van de zon|De maan geeft dan geen licht|Bij nieuwe maan staat de maan tussen de zon en de aarde in.',
+ '3|weer|Wat is de belangrijkste oorzaak van de opwarming van de aarde?|Meer broeikasgassen, zoals koolstofdioxide|!ozongat!Het gat in de ozonlaag|Meer vulkanen op de maan|De zon komt dichterbij|Broeikasgassen houden warmte vast in de dampkring.',
+ '4|weer|Wat doet de ozonlaag?|Hij houdt veel uv-straling van de zon tegen|!ozongat!Hij houdt de warmte van de aarde vast|Hij maakt de regen|Hij maakt zuurstof voor de planten|De ozonlaag beschermt tegen uv-straling. Warmte vasthouden doen broeikasgassen.',
+ '4|weer|Welke maatregel helpt het meest tegen de opwarming van de aarde?|Minder kolen, olie en gas verbranden|!ozongat!Minder spuitbussen gebruiken, zodat het ozongat dicht gaat|Meer zonnebrand smeren|Meer koelkasten kopen|Bij het verbranden van kolen, olie en gas komt koolstofdioxide vrij.',
+ '3|weer|Wat houdt broeikasgas vast in de dampkring?|Warmte|!ozongat!Uv-straling uit het ozongat|Regen|Zuurstof|Broeikasgassen laten zonlicht door, maar houden een deel van de warmte vast.',
+]);
+vragen('D',[
+ '2|plant|Waar haalt een plant zijn voedsel vandaan?|Hij maakt het zelf met zonlicht in zijn bladeren|!plantvoedsel!Hij eet het uit de grond met zijn wortels|Hij vangt het uit de regen|Hij krijgt het van insecten|Een plant maakt suiker in zijn bladeren. Dat heet fotosynthese.',
+ '3|plant|Een boom wordt in vijftig jaar duizenden kilo\'s zwaarder. Waar komt de meeste stof vandaan?|Uit koolstofdioxide uit de lucht en water|!plantvoedsel!Uit de grond onder de boom|Uit de vogels die erin wonen|Uit het zonlicht zelf|Met zonlicht maakt de boom van koolstofdioxide en water suiker, en daarvan bouwt hij hout.',
+ '4|plant|Waarvoor gebruikt een plant de mineralen uit de bodem?|Als kleine bouwstoffen, maar niet als energie|!plantvoedsel!Als zijn belangrijkste voedsel en energie|Om water te maken|Om zonlicht te maken|De energie komt uit suiker die de plant zelf maakt. Mineralen zijn nodig in kleine hoeveelheden.',
+ '2|plant|Wat heeft een plant nodig om zelf voedsel te maken?|Zonlicht, water en lucht|!plantvoedsel!Alleen goede potgrond|Alleen water|Kunstmest en donker|Met zonlicht maakt een plant van water en koolstofdioxide uit de lucht suiker.',
+ '1|dier|Een dolfijn zwemt in de zee. Wat voor dier is het?|Een zoogdier|!waterdier!Een vis|Een vogel|Een insect|Een dolfijn ademt met longen en drinkt als jong melk bij zijn moeder.',
+ '2|dier|Waarom is een walvis geen vis?|Hij ademt met longen en geeft zijn jongen melk|!waterdier!Hij is wel een vis, want hij zwemt in zee|Hij heeft geen staart|Hij eet geen plankton|Je deelt dieren in op hun bouw, niet op waar ze leven.',
+ '3|dier|Welk dier is GEEN zoogdier?|De haai|!waterdier!De zeehond|De dolfijn|De bruinvis|Een haai ademt met kieuwen en is een vis. De andere drie hebben longen en zogen hun jongen.',
+ '4|dier|Waarom moet een walvis af en toe boven water komen?|Hij ademt lucht met zijn longen|!waterdier!Om zijn kieuwen te drogen|Om te eten|Om warm te worden in de zon|Een walvis heeft longen, net als alle zoogdieren. Vissen ademen met kieuwen.',
+ '1|dier|Je telt de poten van een spin in het web. Hoeveel tel je?|Acht|!spininsect!Zes|Vier|Tien|Een spin heeft acht poten. Een insect heeft er zes.',
+ '2|dier|Bij welke groep hoort een spin?|Spinachtigen|!spininsect!Insecten|Vogels|Wormen|Een spin heeft acht poten en twee lichaamsdelen. Insecten hebben zes poten en drie delen.',
+ '3|dier|Welk van deze dieren is GEEN insect?|De spin|!spininsect!De mier|Het lieveheersbeestje|De vlinder|Mieren, lieveheersbeestjes en vlinders hebben zes poten. Een spin heeft er acht.',
+ '4|dier|Waaraan zie je dat een teek geen insect is?|Hij heeft acht poten|!spininsect!Hij heeft zes poten, dus hij is wel een insect|Hij zuigt bloed|Hij is heel klein|Een teek is een spinachtige: een volwassen teek heeft acht poten, net als een spin.',
+]);
+vragen('S',[
+ '1|eigen|Waarom heb je in de winter een dikke jas aan?|De jas houdt je eigen warmte vast|!jaswarm!De jas maakt warmte|De jas trekt de zon aan|De jas maakt de lucht warmer|Jouw lichaam maakt warmte. Een jas houdt die warmte vast.',
+ '2|eigen|Je wikkelt een ijsblokje in een wollen sjaal. Wat gebeurt er?|Het smelt langzamer|!jaswarm!Het smelt sneller, want wol maakt warm|Het wordt kouder dan nul graden|Er gebeurt niets anders|Wol houdt warmte tegen, ook de warmte van buiten naar het ijs.',
+ '3|eigen|Waarom zit er in een dekbed veel lucht tussen de veren?|Lucht laat warmte slecht door|!jaswarm!Lucht in veren maakt zelf warmte|Lucht maakt het dekbed zwaarder|Lucht houdt het dekbed koel|Stilstaande lucht isoleert goed, zodat je lichaamswarmte niet weglekt.',
+ '4|eigen|Je legt een thermometer een uur in een wollen trui. Wat wijst hij aan?|Dezelfde temperatuur als de kamer|!jaswarm!Een hogere temperatuur, want wol is warm|Een lagere temperatuur|Nul graden|De trui maakt zelf geen warmte. Hij houdt alleen warmte vast.',
+ '2|eigen|Een metalen lepel en een houten lepel liggen al uren in de keuken. Welke is het warmst?|Ze zijn even warm|!metaalkoud!De houten lepel, want metaal is altijd koud|De metalen lepel|Dat hangt af van de kleur|Alles wat lang in dezelfde kamer ligt, krijgt dezelfde temperatuur.',
+ '3|eigen|Waarom voelt een metalen deurklink kouder dan een houten deur?|Metaal voert de warmte van je hand sneller weg|!metaalkoud!Metaal is altijd kouder dan hout|Hout maakt warmte|Metaal trekt kou aan|Ze zijn even warm, maar metaal geleidt warmte goed.',
+ '4|eigen|Je staat met blote voeten op een tegelvloer en op een kleed in dezelfde kamer. Welke stelling klopt?|Beide zijn even warm, maar de tegels geleiden warmte beter|!metaalkoud!De tegels zijn echt kouder dan het kleed|Het kleed maakt warmte|De tegels trekken kou uit de grond|Een goede warmtegeleider voelt kouder aan.',
+ '3|eigen|Waarom zit er om een pannensteel vaak plastic of hout?|Die geleiden warmte slecht|!metaalkoud!Die zijn altijd koud|Die maken de pan lichter|Die laten de pan sneller koken|Plastic en hout voeren de warmte van de pan slecht naar je hand.',
+ '1|eigen|Je duwt een omgekeerd leeg glas onder water. Waarom komt er bijna geen water in?|Er zit lucht in het glas|!luchtniets!Het glas is leeg, er zit niets in|Het water is te koud|Glas stoot water af|Lucht is een stof. Die neemt ruimte in.',
+ '2|eigen|Waarom wordt een ballon dikker als je erin blaast?|Je blaast er lucht in en die neemt ruimte in|!luchtniets!De ballon rekt vanzelf uit, lucht is niets|De ballon wordt warm|Het rubber groeit|Lucht is een stof die ruimte inneemt.',
+ '3|eigen|Een opgepompte voetbal weegt meer dan een lege. Hoe kan dat?|Lucht heeft massa|!luchtniets!Dat kan niet, lucht weegt niets|Het rubber wordt zwaarder|De pomp laat olie achter|Een liter lucht weegt ruim 1 gram.',
+ '4|eigen|Hoeveel weegt de lucht in een lokaal van 8 bij 6 bij 3 meter ongeveer?|Ongeveer 170 kilo|!luchtniets!Niets|Ongeveer 1 gram|Ongeveer 1 kilo|144 kubieke meter maal ongeveer 1,2 kilo per kubieke meter is ongeveer 170 kilo.',
+ '1|eigen|Waarom drijft een grote houten balk, terwijl een klein steentje zinkt?|Hout is licht voor zijn grootte|!drijven!Kleine dingen zinken altijd|De balk is zwaarder, dus hij drijft|Steen houdt niet van water|Het gaat erom hoe zwaar iets is voor zijn grootte.',
+ '2|eigen|Hoe kan een groot ijzeren schip drijven?|Het is hol en zit vol lucht|!drijven!Het is lichter dan een spijker|Grote dingen drijven altijd|IJzer drijft|Door de holle vorm is het schip met alle lucht erin licht voor zijn grootte.',
+ '3|eigen|Een bolletje klei zinkt. Hoe laat je dezelfde klei drijven?|Maak er een bootje van|!drijven!Maak er een kleiner bolletje van|Maak de klei natter|Dat kan niet, klei is te zwaar|Als bootje verplaatst de klei meer water, zodat de opwaartse kracht groter wordt.',
+ '4|eigen|Wanneer drijft een voorwerp in water?|Als zijn dichtheid kleiner is dan die van water|!drijven!Als het minder weegt dan een kilo|Als het kleiner is dan een liter|Als het van plastic is|Dichtheid is massa per volume. Water heeft een dichtheid van 1 g per cm³.',
+ '2|fase|Waarom zitten er druppels aan de buitenkant van een glas met ijswater?|Waterdamp uit de lucht wordt water tegen het koude glas|!condens!Het water lekt door het glas heen|Het ijs smelt naar buiten|Het glas zweet zoals een mens|De druppels komen uit de lucht, niet uit het glas.',
+ '3|fase|Je doet gekleurd ijswater in een glas. Welke kleur hebben de druppels aan de buitenkant?|Ze zijn kleurloos|!condens!Dezelfde kleur als het water|Wit|Zwart|De druppels komen uit de lucht. Daarom zijn ze niet gekleurd.',
+ '1|fase|Waarom wordt de spiegel in de badkamer nat als je doucht?|Warme damp uit de douche wordt water op de koude spiegel|!condens!Er komt water uit de spiegel|De spiegel huilt|Het lekt van het plafond|Damp koelt af tegen de spiegel en wordt weer water.',
+ '4|fase|Waarom beslaan je brillenglazen als je in de winter naar binnen gaat?|Waterdamp uit de warme lucht condenseert op de koude glazen|!condens!Er komt vocht uit het glas zelf|Je ogen worden nat|De bril wordt warm|Condenseren is van gas naar vloeistof. Dat gebeurt op een koud oppervlak.',
+ '2|fase|Wat is de witte wolk boven een pan met kokend water?|Kleine waterdruppeltjes|!stoomzien!Waterdamp|Rook|Lucht|Waterdamp is onzichtbaar. De witte wolk is damp die al weer druppeltjes is geworden.',
+ '3|fase|Vlak bij de tuit van een fluitketel zie je niets, een stukje verder een witte wolk. Waarom?|Bij de tuit is het onzichtbare waterdamp, verderop is het afgekoeld tot druppeltjes|!stoomzien!Bij de tuit is het lucht en verderop waterdamp|Bij de tuit is het rook|De wolk komt van buiten|Waterdamp is een gas en kun je niet zien.',
+ '4|fase|Kun je waterdamp zien?|Nee, waterdamp is een onzichtbaar gas|!stoomzien!Ja, het is de witte wolk boven kokend water|Ja, als het donker is|Alleen met een vergrootglas|De witte wolk bestaat uit kleine waterdruppeltjes, net als een wolk in de lucht.',
+ '3|fase|Achter een hoog vliegend vliegtuig zie je soms een witte streep. Waaruit bestaat die?|Kleine ijskristallen|!stoomzien!Onzichtbare waterdamp die je toch ziet|Rook van de motor|Wolkenzaad|Waterdamp uit de motor bevriest in de koude lucht tot kleine ijskristallen. Waterdamp zelf zie je niet.',
+ '1|reactie|Je roert suiker door je thee. Waar is de suiker gebleven?|Die is nog in de thee, in hele kleine stukjes|!oplossen!Die is weg|Die is naar de bodem van de kast|Die is in de lepel gekropen|Je proeft de suiker nog. Hij is opgelost.',
+ '2|reactie|Je lost een schepje zout op in een glas water. Wat gebeurt er met het gewicht?|Het water met zout weegt meer|!oplossen!Het blijft gelijk, het zout is verdwenen|Het weegt minder|Het wordt twee keer zo zwaar|Het zout is er nog, dus de massa telt mee.',
+ '3|reactie|Je laat een schoteltje zout water een paar dagen in de zon staan. Wat blijft er over?|Zout|!oplossen!Niets, het zout was al verdwenen|Suiker|Zand|Het water verdampt. Het opgeloste zout blijft achter.',
+ '4|reactie|Hoe kun je laten zien dat opgeloste suiker niet verdwenen is?|Indampen: dan blijft de suiker over|!oplossen!Dat kan niet, opgeloste stoffen bestaan niet meer|Door te filteren|Door het water te bevriezen|Bij oplossen verdelen de deeltjes zich tussen de waterdeeltjes.',
+]);
+vragen('M',[
+ '2|gezond|Je bent verkouden. Helpt een antibioticum?|Nee, verkoudheid komt door een virus|!antibiotica!Ja, antibiotica helpen tegen elke ziekte|Ja, als je het snel neemt|Alleen als je koorts hebt|Antibiotica werken alleen tegen bacteriën.',
+ '3|gezond|Waartegen werken antibiotica?|Bacteriën|!antibiotica!Virussen, zoals griep|Allergieën|Gebroken botten|Tegen virussen helpen antibiotica niet. Soms helpt een vaccin wel.',
+ '4|gezond|Waarom is het slecht om antibiotica te slikken tegen griep?|Ze helpen niet en bacteriën kunnen ertegen bestand raken|!antibiotica!Ze maken het griepvirus juist sterker|Ze werken pas na een jaar|Ze zijn alleen voor dieren|Bij te veel gebruik worden bacteriën resistent.',
+ '3|gezond|Welke ziekte kan de dokter met een antibioticum behandelen?|Een blaasontsteking door bacteriën|!antibiotica!Griep|Waterpokken|Een verkoudheid|Griep, waterpokken en verkoudheid komen door virussen.',
+ '1|lichaam|Welke kleur heeft je bloed?|Rood|!blauwbloed!Blauw|Groen|Geel|Bloed is altijd rood. Je aders lijken alleen blauw door je huid.',
+ '2|lichaam|Waarom lijken de aders op je pols blauw?|Dat komt door je huid, het bloed is rood|!blauwbloed!Het bloed in aders is blauw|Er zit inkt in|Ze zijn koud|Licht gaat anders door je huid. Daardoor lijken aders blauw.',
+ '3|lichaam|Welke kleur heeft bloed met weinig zuurstof?|Donkerrood|!blauwbloed!Blauw|Wit|Lichtgroen|Bloed met veel zuurstof is helderrood, met weinig zuurstof donkerrood.',
+ '4|lichaam|Bij een bloedprik wordt bloed uit een ader gehaald. Welke kleur heeft het in het buisje?|Donkerrood|!blauwbloed!Blauw, tot het lucht raakt|Paars|Doorzichtig|Het buisje is luchtdicht, en toch is het bloed rood.',
+]);
+vragen('T',[
+ '2|onderzoek|Je wilt weten of een plant beter groeit met meer water. Wat doe je?|Geef twee planten op dezelfde plek een verschillende hoeveelheid water|!eerlijkeproef!Zet één plant in de zon met veel water en één in het donker met weinig water|Geef één plant water en kijk wat er gebeurt|Vraag het aan een vriend|Verander maar één ding, dan weet je wat het verschil maakt.',
+ '3|onderzoek|Sam test welke bal het hoogst stuitert. Hij laat de ene bal vallen van 1 meter en de andere van 2 meter. Wat is er mis?|Hij verandert twee dingen tegelijk|!eerlijkeproef!Niets, zo weet hij het sneller|Hij moet meer ballen nemen|Hij moet de ballen gooien|Een eerlijke proef: alleen de bal verandert, de hoogte blijft gelijk.',
+ '4|onderzoek|Wat maakt een proef eerlijk?|Een proef waarin je één ding verandert en de rest gelijk houdt|!eerlijkeproef!Een proef waarin je alles verandert, zodat je snel antwoord hebt|Een proef die je één keer doet|Een proef waarvan je de uitkomst al weet|Alleen zo weet je wat de oorzaak is van het verschil.',
+ '3|onderzoek|Je test welk papieren vliegtuig het verst vliegt. Wat moet gelijk blijven?|Hoe hard en hoe hoog je gooit|!eerlijkeproef!Niets, alles mag verschillen|Alleen de kleur van het papier|De vorm van het vliegtuig|Alleen het vliegtuigje verandert. Al het andere houd je gelijk.',
+]);
+
+// ---------- bestaande vragen die al een denkfout als fout antwoord hadden ----------
+koppelDenkfout('A','Waarom hebben we seizoenen?','De afstand tot de zon verandert sterk','seizoenen');
+koppelDenkfout('A','Waarom geeft de maan licht?','Hij brandt zelf','maanlicht');
+koppelDenkfout('S','Wat gebeurt er met suiker in warme thee?','Het verdwijnt helemaal','oplossen');
+koppelDenkfout('S','Waarom zet een glas koude limonade druppels aan de buitenkant?','De limonade lekt door het glas','condens');
+koppelDenkfout('A','Waarom is het in de zomer warmer dan in de winter?','De aarde is dichter bij de zon','seizoenen');
+koppelDenkfout('M','Waarom helpt een antibioticum niet tegen griep?','Antibiotica zijn te zwak','antibiotica');
+koppelDenkfout('A','Waarom zweven astronauten in het ruimtestation?','Er is helemaal geen zwaartekracht in de ruimte','ruimtezweven');
+
 // ===== Leerdoelen: per niveau, domein en onderdeel één leerdoel dat kiest uit de vragenbank =====
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
 // De korte uitleg hieronder ziet de leerling bij "Uitleg" en na een fout.
@@ -2651,7 +2989,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(!pool.length) continue;
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
-    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,reeks:vp.length?r.pick(vp):null} } };
+    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:r.shuffle(kp).slice(0,4).map(x=>[x.l,x.r])});
   // volgorde: een reeks uit het onderdeel
@@ -2662,6 +3000,11 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(n>=3&&ip.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
     maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt} } });
 }
+
+// Gemaakt met tools/kerndoelen.js uit dezelfde koppeling als kerndoelen/koppeling.json. Niet met de hand bewerken.
+const KD_NT={"bron":"https://slo.nl/publish/pages/23184/kerndoelen-en-toelichtingsdocument-mens-en-natuur.pdf","kerndoelen":{"PO-29A":"Natuurwetenschap en technologie in je leefomgeving en beroepen","PO-29B":"Denkwijzen: patronen, oorzaak en gevolg, systemen","PO-29C":"Werkwijzen: onderzoeken, ontwerpen en modelleren","PO-29D":"Aard van natuurwetenschap","PO-30A":"Technische systemen","PO-30B":"Stoffen en hun eigenschappen","PO-30C":"Licht, geluid, energie en krachten","PO-31A":"Bouw en werking van organismen","PO-31B":"Voortbestaan: levenscyclus, voortplanting en evolutie","PO-31C":"Leefstijl en gezondheid","PO-31D":"Relationele en seksuele gezondheid","PO-32A":"De aarde: dag en nacht, seizoenen, landschap","PO-32B":"Weer, klimaat en water","PO-32C":"Ecosystemen, voedselrelaties en kringlopen","VO-29A":"Natuurwetenschap en technologie in je leefomgeving en beroepen","VO-29B":"Denkwijzen: patronen, oorzaak en gevolg, systemen","VO-29C":"Werkwijzen: onderzoeken, ontwerpen en modelleren","VO-29D":"Aard van natuurwetenschap","VO-29E":"Gevaren en noodhulp","VO-30A":"Technische systemen","VO-30B":"Krachten en beweging","VO-30C":"Schakelingen en energie","VO-30D":"Optica (havo/vwo)","VO-31A":"Deeltjes, fasen, scheiden en reacties","VO-31B":"Chemische processen en circulariteit","VO-32A":"Bouw en werking van organismen","VO-32B":"Voortbestaan: voortplanting, evolutie en erfelijkheid","VO-32C":"Leefstijl en gezondheid","VO-32D":"Relationele en seksuele gezondheid","VO-33A":"De aarde: dag en nacht, seizoenen, plaattektoniek, verwering en erosie","VO-33B":"Weer, klimaat en water","VO-33C":"Ecosystemen, kringlopen en evenwicht"},"sub":{"S.eigen":{"po":["PO-30B"],"vo":["VO-31A"]},"K.kracht":{"po":["PO-30C"],"vo":["VO-30B"]},"K.energie":{"po":["PO-30C","PO-30A"],"vo":["VO-30C"]},"M.lichaam":{"po":["PO-31A"],"vo":["VO-32A"]},"M.zintuig":{"po":["PO-31A"],"vo":["VO-32A"]},"M.gezond":{"po":["PO-31C","PO-31D"],"vo":["VO-32C","VO-32D","VO-29E"]},"D.dier":{"po":["PO-31A","PO-31B"],"vo":["VO-32A","VO-32B"]},"D.plant":{"po":["PO-31A","PO-31B"],"vo":["VO-32A","VO-32B"]},"D.samen":{"po":["PO-32C","PO-29B"],"vo":["VO-33C","VO-29B"]},"S.fase":{"po":["PO-30B"],"vo":["VO-31A"]},"S.reactie":{"po":["PO-30B"],"vo":["VO-31A","VO-31B"]},"K.licht":{"po":["PO-30C"],"vo":["VO-30D"]},"A.weer":{"po":["PO-32B"],"vo":["VO-33B"]},"A.aarde":{"po":["PO-32A","PO-32B"],"vo":["VO-33A","VO-33B"]},"A.heelal":{"po":["PO-32A"],"vo":["VO-33A"]},"T.onderzoek":{"po":["PO-29C","PO-29D"],"vo":["VO-29C","VO-29D"]},"T.ontwerp":{"po":["PO-29C"],"vo":["VO-29C"]},"T.techniek":{"po":["PO-30A","PO-29A"],"vo":["VO-30A","VO-29A"]}}};
+// kerndoelen bij een onderdeel op een niveau: [[code, omschrijving], ...]
+function kerndoelenVan(dom,sub,n){ const s=KD_NT.sub[dom+'.'+sub]; return s?(n<=8?s.po:s.vo).map(c=>[c,KD_NT.kerndoelen[c]]):[] }
 
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
@@ -2892,7 +3235,7 @@ home(){
 domein(p){
   const d=DOM[p.dom]; const n=p.niv||S.niv; const subs=SUBDOMEINEN[p.dom]; const b=domB(n,p.dom);
   const todo=subs.map(s=>{ const lds=ldsVan(n,p.dom,s.id); if(!lds.length) return '';
-    return `<div class="todo ${p.sub===s.id?'uit':''}"><h4>${esc(s.naam)} <span>${subB(n,p.dom,s.id)}%</span></h4>${introVan(p.dom,s.id,n)?`<button class="knop zacht klein introknop" onclick="introLeesOpnieuw('${p.dom}','${s.id}',${n})">📖 Lees de uitleg</button>`:''}${lds.map(l=>{ const x=ldS(l.id); const fase=x.tr===0?'Nog niet gestart':x.b>=DREMPEL?'Beheerst':['','Fase 1 · voorbeeld','Fase 2 · invulsom','Fase 3 · zelf doen'][x.tr];
+    return `<div class="todo ${p.sub===s.id?'uit':''}"><h4>${esc(s.naam)} <span>${subB(n,p.dom,s.id)}%</span></h4>${typeof kerndoelenVan==='function'&&kerndoelenVan(p.dom,s.id,n).length?`<p class="zacht klein kdregel">Kerndoel${kerndoelenVan(p.dom,s.id,n).length>1?'en':''}: ${kerndoelenVan(p.dom,s.id,n).map(([c,t])=>`<span title="${esc(t)}">${esc(c.replace('-',' '))} ${esc(t)}</span>`).join(' · ')}</p>`:''}${introVan(p.dom,s.id,n)?`<button class="knop zacht klein introknop" onclick="introLeesOpnieuw('${p.dom}','${s.id}',${n})">📖 Lees de uitleg</button>`:''}${lds.map(l=>{ const x=ldS(l.id); const fase=x.tr===0?'Nog niet gestart':x.b>=DREMPEL?'Beheerst':['','Fase 1 · voorbeeld','Fase 2 · invulsom','Fase 3 · zelf doen'][x.tr];
       return `<button class="todoitem" onclick="startOefen({modus:'ld',ld:'${l.id}',niv:${n}})"><span class="vink ${x.b>=DREMPEL?'ja':x.n?'half':''}">${x.b>=DREMPEL?'✓':''}</span><span><b>${esc(l.naam)}</b><small>${fase}${x.n?` · ${Math.round(x.b)}%`:''}${x.hd?` · 📅 herhalen ${wanneerTekst(x.hd)}`:''}</small></span>${S.fb[l.id]&&!S.fb[l.id].opgelost?'<em title="In je foutenbank">!</em>':''}</button>` }).join('')}</div>` }).join('');
   const nivKeuze=`<div class="nivkeuze">${NIVEAUS.map(x=>`<button class="${x.n===n?'aan':''}" ${x.n>S.niv?'disabled':''} onclick="go('domein',{dom:'${p.dom}',niv:${x.n}})">${x.n}</button>`).join('')}</div>`;
   return `<section class="foto paginakop" style="${foto(p.dom)};border-radius:0;min-height:230px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:${d.k};display:block;margin-top:10px">Niveau ${n} · ${b}%</span><h1>${esc(d.naam)}</h1></div></section>
@@ -3789,40 +4132,11 @@ SCHERMEN.fit=()=>`<div class="wrap smal" id="fitScherm"><div class="top"><button
 
 // ===== Denkfouten: elke fout krijgt een categorie (over leerdoelen heen) =====
 // Een leerdoel kan de categorie zelf meegeven (derde element van een fout of optie: 'dt', 'kofschip', ...).
-// Anders wordt de feedbacktekst herkend. De docent ziet per klas welke denkfouten het vaakst voorkomen, met een tip
+// Anders wordt de feedbacktekst herkend (bij Natuur & Techniek: alleen de vaste denkfouten). De docent ziet per klas welke denkfouten het vaakst voorkomen, met een tip
 // voor een korte instructie aan de instructietafel.
-const MISCONCEPTIES = [
-  {id:'dt',naam:'Werkwoord tegenwoordige tijd: t vergeten of te veel',re:/stam \+ t|stam plus t|geen t|zonder t|achter de persoonsvorm|t erachter|-dt|dt-|word je|vind je|jij\/je achter/,
-   tip:'Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. Oefen met een werkwoord waarbij je de t hoort (lopen) als controle.'},
-  {id:'kofschip',naam:'Verleden tijd en voltooid deelwoord (\'t kofschip)',re:/kofschip|verleden tijd|voltooid deelwoord|-te\b|-de\b|gefietst|ge\+stam|verleng/,
-   tip:'Laat de stam opschrijven en de laatste letter checken in \'t kofschip (t, k, f, s, ch, p). Let op v en z: kijk naar het hele werkwoord (verhuizen: z, dus verhuisde; leven: v, dus leefde). Verleng het voltooid deelwoord om d of t te horen (verhuisd → de verhuisde kast).'},
-  {id:'klankgroep',naam:'Verdubbelen en verenkelen (klankgroepen)',re:/klankgroep|lettergreep|dubbel|één letter|een letter|verdubbel|verenkel|open|gesloten/,
-   tip:'Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één klinker (ma-nen).'},
-  {id:'klank',naam:'Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)',re:/ei of ij|ei\/ij|au\/ou|au of ou|lange ij|korte ei|langer maken|verlengen|hond|honden|g of ch|klinkt als/,
-   tip:'Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.'},
-  {id:'hoofdletter',naam:'Hoofdletters en leestekens',re:/hoofdletter|leesteken|komma|punt|vraagteken|uitroepteken|aanhalingsteken|apostrof|trema|koppelteken/,
-   tip:'Kies één afspraak per week (bijvoorbeeld hoofdletter bij namen) en laat leerlingen hun eigen tekst daar gericht op nakijken.'},
-  {id:'tussenn',naam:'Tussen-n, samenstellingen en meervoud',re:/tussen-n|samenstelling|aan elkaar|los schrijven|meervoud|-en-|-e-/,
-   tip:'Laat het eerste deel in het meervoud zetten: pannen → pannenkoek. Bespreek de uitzonderingen (zonnebril) apart.'},
-  {id:'letterlijk',naam:'Leesvraag: antwoord niet in de tekst teruggezocht',re:/staat niet in de tekst|lees nog eens|zoek terug|staat er|letterlijk|niet gezegd/,
-   tip:'Modelleer hardop: lees de vraag, onderstreep het kernwoord, zoek dat woord in de tekst en lees twee zinnen ervoor en erna.'},
-  {id:'afleiden',naam:'Leesvraag: niet goed afgeleid of te ver doorgedacht',re:/afleid|aanwijzing|tussen de regels|eigen mening|te ver|niet zeker|kun je niet weten/,
-   tip:'Laat leerlingen bij elk antwoord een bewijs uit de tekst aanwijzen ("Hoe weet je dat?"). Wat je niet kunt aanwijzen, is gegokt.'},
-  {id:'hoofdzaak',naam:'Hoofdzaak en bijzaak verwarren',re:/bijzaak|detail|hoofdgedachte|onderwerp van|te breed|te smal|alleen over|één alinea|deel van de tekst/,
-   tip:'Laat per alinea in een paar woorden opschrijven waar die over gaat. De hoofdgedachte omvat alle alinea\'s; een detail past maar bij één.'},
-  {id:'verband',naam:'Verwijs- en signaalwoorden',re:/verwijs|signaalwoord|tegenstelling|oorzaak|gevolg|reden|conclusie|opsomming|verwijst/,
-   tip:'Maak een kaart met signaalwoorden per soort verband. Laat bij elk signaalwoord de twee delen aanwijzen die het verbindt.'},
-  {id:'mening',naam:'Feit, mening en argumentatie',re:/feit|mening|standpunt|argument|drogreden|overtuig|tekstdoel/,
-   tip:'Feit: kun je controleren. Mening: iemand vindt iets. Laat leerlingen bij een argument altijd de vraag "waarom?" stellen bij het standpunt.'},
-  {id:'woord',naam:'Woordbetekenis niet gekend of uit de context gemist',re:/betekent|betekenis|woord|synoniem|tegengesteld|uitdrukking|figuurlijk|context/,
-   tip:'Viertakt (Verhallen): voorbewerken, betekenis uitleggen met voorbeeld, consolideren (het woord vaak laten gebruiken), controleren. Laat het woord in een eigen zin gebruiken.'},
-  {id:'zinsdeel',naam:'Persoonsvorm, onderwerp en andere zinsdelen',re:/persoonsvorm|onderwerp|lijdend|meewerkend|gezegde|bepaling|zinsdeel|ontleed/,
-   tip:'Gebruik steeds dezelfde proeven: tijdproef en vraagproef voor de persoonsvorm, "wie of wat + pv?" voor het onderwerp.'},
-  {id:'woordsoort',naam:'Woordsoorten',re:/woordsoort|zelfstandig naamwoord|bijvoeglijk|lidwoord|voornaamwoord|bijwoord|voorzetsel|voegwoord|telwoord/,
-   tip:'Laat leerlingen de proef doen (kun je er de/het voor zetten? kun je het vervoegen?) in plaats van te raden op gevoel.'},
-  {id:'stijl',naam:'Formuleren: dubbelop, verkeerde verwijzing of zinsbouw',re:/dubbelop|pleonasme|tautologie|contaminatie|congruentie|enkelvoud|hun|hen|die of dat|samentrekking|zinsbouw|loopt niet|onduidelijk/,
-   tip:'Laat de zin hardop lezen en vragen: kan het korter? Waar verwijst dit woord naar? Klopt enkelvoud of meervoud met het onderwerp?'},
-];
+// Natuur & Techniek: de categorieën komen uit de denkfoutenlijn (src/inhoud/n8zz-denkfouten.js). De functies hieronder
+// zijn gelijk aan die in de andere vakken; alleen deze lijst is per vak.
+const MISCONCEPTIES = Object.values(DENKFOUTEN).map(d=>({id:d.id,naam:d.naam,re:/(?!)/,tip:d.tip}));
 function misTag(fb,tag){
   if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
@@ -4653,74 +4967,105 @@ function natuurKaart(){
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.
 const PROEFJES = [
- {id:'drijf',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
+ {id:'drijf',ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
   stappen:['Leg alle spullen op tafel.','Raad eerst bij elk ding: drijft het of zinkt het? Leg ze in twee groepjes.','Leg ze een voor een in het water.','Klopte je verwachting?'],
   waarom:'Of iets drijft, hangt niet af van hoe groot of zwaar het is, maar van hoe zwaar het is voor zijn grootte (de dichtheid). Een appel is groot maar licht voor zijn grootte en drijft.',
   vraag:'Kun je een bolletje klei laten drijven? Probeer er eens een bootje van te maken.'},
- {id:'kiem',b:1,dom:'D',titel:'Een boon laten kiemen',nodig:'Een glazen pot, keukenpapier, water, een paar bruine bonen',
+ {id:'kiem',ovraag:'Wat komt er het eerst uit een boon: een worteltje of een blaadje?',verwacht:['Eerst een worteltje','Eerst een blaadje','Allebei tegelijk'],b:1,dom:'D',titel:'Een boon laten kiemen',nodig:'Een glazen pot, keukenpapier, water, een paar bruine bonen',
   stappen:['Maak het keukenpapier nat en leg het tegen de binnenkant van de pot.','Stop de bonen tussen het papier en het glas.','Houd het papier steeds een beetje nat.','Kijk elke dag en teken wat je ziet.'],
   waarom:'In een boon zit een klein plantje met voedsel. Met water en warmte gaat het groeien: eerst komt het worteltje, daarna het stengeltje met de eerste blaadjes.',
   vraag:'Wat gebeurt er als je een pot in de koelkast zet?'},
- {id:'schaduw',b:1,dom:'K',titel:'Schaduwen meten',nodig:'Stoep- of schoolplein, krijt, een zonnige dag',
+ {id:'schaduw',ovraag:'Hoe verandert je schaduw tijdens de dag?',verwacht:['Hij blijft even lang','Hij is midden op de dag het kortst','Hij is midden op de dag het langst'],denk:'dagnacht',b:1,dom:'K',titel:'Schaduwen meten',nodig:'Stoep- of schoolplein, krijt, een zonnige dag',
   stappen:['Ga \'s ochtends op een vaste plek staan en laat iemand je schaduw omtrekken met krijt.','Doe dat rond 12 uur nog een keer op dezelfde plek.','En nog een keer aan het eind van de middag.','Vergelijk de drie schaduwen.'],
   waarom:'Als de zon laag staat, zijn schaduwen lang. Midden op de dag staat de zon het hoogst en is je schaduw het kortst. De schaduw draait mee met de zon.',
   vraag:'Aan welke kant valt je schaduw \'s ochtends?'},
- {id:'smelt',b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
+ {id:'smelt',ovraag:'Wat laat ijs sneller smelten: zout, warmte of niets?',verwacht:['Zout','Warmte','Ze smelten allemaal even snel'],b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
   stappen:['Leg op elk schoteltje een ijsblokje.','Strooi zout op het eerste, zet het tweede in de zon of bij de verwarming, laat het derde gewoon staan.','Kijk om de vijf minuten.','Welk blokje is het eerst gesmolten?'],
   waarom:'Warmte laat ijs smelten. Zout verlaagt het smeltpunt van ijs: daarom strooien ze in de winter zout op de weg.',
   vraag:'Waarom moet je de blokjes even groot nemen?'},
- {id:'kleur',b:2,dom:'D',titel:'Een witte bloem kleuren',nodig:'Een witte bloem (bijvoorbeeld een anjer), een glas water, kleurstof voor taart',
+ {id:'kleur',ovraag:'Gaat het gekleurde water omhoog tot in de bloem?',verwacht:['Ja, tot in de blaadjes','Nee, alleen in de stengel','Nee, de bloem drinkt geen water'],b:2,dom:'D',titel:'Een witte bloem kleuren',nodig:'Een witte bloem (bijvoorbeeld een anjer), een glas water, kleurstof voor taart',
   stappen:['Doe een flinke scheut kleurstof in het water.','Snijd het steeltje schuin af en zet de bloem erin.','Wacht een dag.','Kijk naar de blaadjes en snijd de stengel door.'],
   waarom:'Een plant zuigt water op door kleine buisjes in de stengel (vaatbundels). Het gekleurde water gaat helemaal naar de bloemblaadjes.',
   vraag:'Lukt het ook met een stengel die je in tweeën splijt en in twee kleuren zet?'},
- {id:'kring',b:2,dom:'K',titel:'Een stroomkring maken',nodig:'Een platte batterij van 4,5 volt, een lampje van 3,5 volt in een fitting, twee snoertjes, paperclip, gum, sleutel, potlood',
+ {id:'kring',ovraag:'Welke voorwerpen laten stroom door?',verwacht:['Alleen metalen dingen','Alle harde dingen','Niets, alleen het snoer'],denk:'stroomop',b:2,dom:'K',titel:'Een stroomkring maken',nodig:'Een platte batterij van 4,5 volt, een lampje van 3,5 volt in een fitting, twee snoertjes, paperclip, gum, sleutel, potlood',
   stappen:['Maak een kring: batterij, snoertje, lampje, snoertje, terug naar de batterij.','Brandt het lampje? Dan is de kring gesloten.','Maak de kring open en zet er een voorwerp tussen.','Welke voorwerpen laten de stroom door?'],
   waarom:'Stroom loopt alleen door een gesloten kring. Metalen geleiden stroom, plastic, hout en rubber niet (isolatoren). Het grafiet van een potlood geleidt een beetje.',
   vraag:'Werk nooit met het stopcontact: dat is levensgevaarlijk. Waarom zit er plastic om snoeren?'},
- {id:'eerlijk',b:2,dom:'T',titel:'Eerlijke proef: welke bal stuitert het hoogst?',nodig:'Drie verschillende ballen, een meetlint, een maatje',
+ {id:'eerlijk',ovraag:'Welke bal stuitert het hoogst?',verwacht:['De zwaarste bal','De lichtste bal','De bal met de meeste lucht en het zachtste rubber'],denk:'eerlijkeproef',b:2,dom:'T',titel:'Eerlijke proef: welke bal stuitert het hoogst?',nodig:'Drie verschillende ballen, een meetlint, een maatje',
   stappen:['Laat elke bal van precies dezelfde hoogte vallen (bijvoorbeeld 1 meter).','Laat je maatje kijken hoe hoog de bal terugkomt.','Doe dat drie keer per bal en schrijf alles op in een tabel.','Neem per bal het gemiddelde.'],
   waarom:'In een eerlijke proef verander je maar één ding (de bal) en houd je de rest gelijk (hoogte, vloer). Door vaker te meten, weet je het zekerder.',
   vraag:'Wat gebeurt er als je de valhoogte verandert, maar dezelfde bal gebruikt?'},
- {id:'brug',b:2,dom:'T',titel:'De sterkste papieren brug',nodig:'Een paar A4-papiertjes, twee stapels boeken, muntjes',
+ {id:'brug',ovraag:'Welke vorm papier houdt de meeste muntjes?',verwacht:['Een plat vel','Een harmonica','Een koker'],b:2,dom:'T',titel:'De sterkste papieren brug',nodig:'Een paar A4-papiertjes, twee stapels boeken, muntjes',
   stappen:['Leg de stapels 15 cm uit elkaar.','Leg een plat vel papier erover en zet er muntjes op. Hoeveel houdt hij?','Vouw het papier als een harmonica, of rol het tot een koker, en test opnieuw.','Welke vorm is het sterkst?'],
   waarom:'De vorm bepaalt hoe sterk iets is. Geplooid of opgerold papier buigt veel minder door. Daarom hebben golfkarton en bruggen zulke vormen.',
   vraag:'Hoe zou je je brug nog sterker maken met dezelfde hoeveelheid papier?'},
- {id:'vulkaan',b:2,dom:'S',titel:'Een bruisende vulkaan',nodig:'Een flesje of bekertje, een bord, 2 eetlepels baksoda (zuiveringszout), azijn, een druppel afwasmiddel',
+ {id:'vulkaan',ovraag:'Wat gebeurt er als je azijn bij baksoda giet?',verwacht:['Er gebeurt niets','Het gaat bruisen en schuimen','Het wordt heet en gaat branden'],b:2,dom:'S',titel:'Een bruisende vulkaan',nodig:'Een flesje of bekertje, een bord, 2 eetlepels baksoda (zuiveringszout), azijn, een druppel afwasmiddel',
   stappen:['Zet het flesje op het bord en doe de baksoda erin.','Doe er een druppel afwasmiddel bij.','Giet er een scheut azijn bij en ga een stapje achteruit.','Kijk wat er gebeurt.'],
   waarom:'Azijn en baksoda reageren met elkaar. Er ontstaat een nieuwe stof: het gas koolstofdioxide. De belletjes maken schuim. Dit is een chemische reactie.',
   vraag:'Komt de baksoda terug als je het schuim laat staan?'},
- {id:'kaars',b:3,dom:'S',titel:'Een kaars onder een glas',nodig:'Een waxinelichtje, een groot glas, lucifers (met een volwassene)',
+ {id:'kaars',ovraag:'Blijft een kaarsje onder een glas branden?',verwacht:['Ja, het blijft branden','Nee, het gaat na een tijdje uit','Het gaat feller branden'],b:3,dom:'S',titel:'Een kaars onder een glas',nodig:'Een waxinelichtje, een groot glas, lucifers (met een volwassene)',
   stappen:['Laat een volwassene het lichtje aansteken.','Zet het glas er voorzichtig omgekeerd overheen.','Tel hoeveel seconden het vlammetje blijft branden.','Probeer het met een kleiner glas.'],
   waarom:'Vuur heeft zuurstof nodig. Onder het glas raakt de zuurstof op en gaat de vlam uit. Onder een groter glas zit meer lucht, dus brandt het langer.',
   vraag:'Hoort deze proef bij de branddriehoek? Welke hoek haal je weg?'},
- {id:'kringloop',b:3,dom:'A',titel:'Een waterkringloop in een zak',nodig:'Een plastic zakje met rits, water, blauwe kleurstof, plakband, een stift, een zonnig raam',
+ {id:'kringloop',ovraag:'Wat gebeurt er met water in een dichte zak in de zon?',verwacht:['Er gebeurt niets','Er komen druppels bovenin de zak','Het water verdwijnt uit de zak'],denk:'condens',b:3,dom:'A',titel:'Een waterkringloop in een zak',nodig:'Een plastic zakje met rits, water, blauwe kleurstof, plakband, een stift, een zonnig raam',
   stappen:['Teken op de zak een zon, wolken en golven.','Doe een laagje gekleurd water in de zak en sluit hem goed.','Plak de zak tegen een zonnig raam.','Kijk na een paar uur en de volgende dag.'],
   waarom:'De zon verwarmt het water: het verdampt. Tegen het koelere plastic bovenin condenseert de waterdamp tot druppels, die naar beneden glijden: regen. Zo werkt de waterkringloop.',
   vraag:'Waarom wordt het water in de zak niet minder?'},
- {id:'hart',b:3,dom:'M',titel:'Je hartslag meten',nodig:'Een klok met secondewijzer of een stopwatch',
+ {id:'hart',ovraag:'Wat doet je hartslag als je een minuut springt?',verwacht:['Hij gaat omhoog','Hij gaat omlaag','Hij blijft gelijk'],b:3,dom:'M',titel:'Je hartslag meten',nodig:'Een klok met secondewijzer of een stopwatch',
   stappen:['Leg twee vingers in je hals naast je luchtpijp, of aan de binnenkant van je pols.','Tel 15 seconden je hartslag en doe dat keer 4.','Spring één minuut op en neer en meet opnieuw.','Meet elke minuut tot je weer rustig bent.'],
   waarom:'Als je beweegt, hebben je spieren meer zuurstof en energie nodig. Je hart pompt dan sneller. Hoe fitter je bent, hoe sneller je hartslag weer rustig wordt.',
   vraag:'Maak een lijngrafiek van je metingen. Wat zie je?'},
- {id:'zout',b:4,dom:'S',titel:'Zout terugwinnen uit zout water',nodig:'Water, zout, zand, een koffiefilter, een trechter of zeef, een schoteltje',
+ {id:'zout',ovraag:'Kun je zout en zand weer uit water halen?',verwacht:['Alleen het zand','Alleen het zout','Allebei, op een andere manier'],denk:'oplossen',b:4,dom:'S',titel:'Zout terugwinnen uit zout water',nodig:'Water, zout, zand, een koffiefilter, een trechter of zeef, een schoteltje',
   stappen:['Maak een mengsel van water, een lepel zout en een lepel zand. Roer goed.','Giet het door het koffiefilter. Wat blijft achter in het filter?','Giet het heldere water (filtraat) op een schoteltje.','Laat het een paar dagen staan op een warme plek.'],
   waarom:'Zand lost niet op en blijft in het filter (filtreren). Zout is opgelost en gaat door het filter. Als het water verdampt (indampen), blijven zoutkristallen achter.',
   vraag:'Welke stofeigenschap gebruik je bij filtreren, en welke bij indampen?'},
- {id:'chroma',b:4,dom:'S',titel:'Kleuren scheiden (chromatografie)',nodig:'Koffiefilter, zwarte en bruine viltstiften (niet watervast), een glas met een laagje water',
+ {id:'chroma',ovraag:'Uit hoeveel kleuren bestaat zwarte inkt?',verwacht:['Uit één kleur: zwart','Uit meer kleuren','Dat verschilt per stift'],b:4,dom:'S',titel:'Kleuren scheiden (chromatografie)',nodig:'Koffiefilter, zwarte en bruine viltstiften (niet watervast), een glas met een laagje water',
   stappen:['Knip een strook van het koffiefilter.','Zet 2 cm van de onderkant een dikke stip met een stift.','Hang de strook in het glas: de stip boven het water.','Kijk hoe het water omhoog kruipt.'],
   waarom:'Zwarte inkt is een mengsel van kleurstoffen. Elke kleurstof wordt anders meegenomen door het water en komt op een andere hoogte terecht.',
   vraag:'Hebben stiften van verschillende merken dezelfde kleurstoffen?'},
- {id:'slinger',b:4,dom:'K',titel:'Een slinger onderzoeken',nodig:'Touw, een gewichtje (bijvoorbeeld een sleutelbos), een stopwatch, een meetlint',
+ {id:'slinger',ovraag:'Waar hangt de slingertijd van af?',verwacht:['Van het gewicht','Van de lengte van het touw','Van allebei'],denk:'zwaarvalt',b:4,dom:'K',titel:'Een slinger onderzoeken',nodig:'Touw, een gewichtje (bijvoorbeeld een sleutelbos), een stopwatch, een meetlint',
   stappen:['Hang het gewichtje aan een touw van 50 cm.','Laat het slingeren en meet de tijd van 10 heen-en-weer-bewegingen. Deel door 10.','Herhaal met 25 cm en met 100 cm touw.','Herhaal met een zwaarder gewicht en dezelfde lengte.'],
   waarom:'De slingertijd hangt af van de lengte van het touw, niet van het gewicht. Door 10 slingeringen te meten en te delen, meet je nauwkeuriger.',
-  vraag:'Wat is hier de onafhankelijke en wat de afhankelijke variabele?'}
+  vraag:'Wat is hier de onafhankelijke en wat de afhankelijke variabele?'},
+ {id:'luchtglas',b:1,dom:'S',ovraag:'Kun je een papiertje droog onder water houden?',verwacht:['Nee, het wordt nat','Ja, als er lucht omheen zit','Alleen als het papier dik is'],denk:'luchtniets',titel:'Een droog papiertje onder water',nodig:'Een bak water, een glas, een propje keukenpapier',
+  stappen:['Prop het papiertje en duw het onderin het glas, zodat het blijft zitten.','Draai het glas om.','Duw het glas recht naar beneden in de bak water, helemaal onder.','Haal het glas er recht weer uit en voel aan het papier.'],
+  waarom:'In het glas zit lucht. Lucht neemt ruimte in, dus het water kan het glas niet in. Daarom blijft het papiertje droog.',
+  vraag:'Wat gebeurt er als je het glas scheef houdt onder water? Kijk naar de bubbels.'},
+ {id:'isoleer',b:3,dom:'S',ovraag:'Welke jas houdt warm water het langst warm?',verwacht:['De dikste jas, want die maakt warmte','Een wollen sjaal, want die houdt warmte vast','Geen jas, dan blijft het warmer'],denk:'jaswarm',titel:'Welk jasje houdt het warmst?',nodig:'Drie gelijke flesjes of potjes met warm kraanwater (niet kokend), een wollen sok, aluminiumfolie, een thermometer',
+  stappen:['Vul de drie potjes met evenveel water van dezelfde temperatuur. Meet de temperatuur.','Doe om het eerste potje de sok, om het tweede folie, het derde blijft bloot.','Meet na 10, 20 en 30 minuten de temperatuur van elk potje.','Zet je metingen in een tabel en vergelijk.'],
+  waarom:'Een jasje maakt zelf geen warmte. Het houdt de warmte van het water vast, zodat die minder snel naar de lucht weglekt. Stilstaande lucht tussen de wolvezels isoleert goed.',
+  vraag:'Wat zou er gebeuren als je ijsklontjes in een sok stopt? Smelten ze sneller of langzamer?'},
+ {id:'touwtel',b:3,dom:'K',ovraag:'Kan geluid door een touw gaan?',verwacht:['Nee, geluid gaat alleen door lucht','Ja, als het touw strak staat','Ja, ook als het touw slap hangt'],titel:'Een touwtelefoon',nodig:'Twee papieren bekers, een lang touw (5 meter), een prikpen (met een volwassene), twee paperclips',
+  stappen:['Prik een klein gaatje in de bodem van elke beker.','Haal het touw door de gaatjes en maak aan de binnenkant een paperclip vast.','Ga zo ver uit elkaar staan dat het touw strak staat. Praat zachtjes in de ene beker en luister bij de andere.','Probeer het daarna met een slap touw.'],
+  waarom:'Geluid is trillen. Je stem laat de bodem van de beker trillen, het strakke touw geeft de trilling door, en de andere beker trilt mee. Een slap touw geeft de trilling niet goed door.',
+  vraag:'Werkt het ook met een metalen draad of een dun visdraadje? Onderzoek het eerlijk.'},
+ {id:'condensglas',b:4,dom:'S',ovraag:'Waar komen de druppels op een koud glas vandaan?',verwacht:['Uit het water in het glas','Uit de lucht om het glas','Uit het glas zelf'],denk:'condens',titel:'Druppels op een koud glas',nodig:'Een droog glas, ijsblokjes, water, blauwe kleurstof, een theedoek',
+  stappen:['Droog de buitenkant van het glas goed af.','Doe ijsblokjes, water en een paar druppels blauwe kleurstof in het glas.','Wacht tien minuten.','Veeg met een witte theedoek over de buitenkant. Welke kleur hebben de druppels?'],
+  waarom:'De druppels zijn kleurloos, dus ze komen niet uit het glas. Waterdamp uit de lucht koelt af tegen het koude glas en condenseert tot water. Hoe vochtiger de lucht, hoe meer druppels.',
+  vraag:'Komen er ook druppels als je het glas met ijswater in de koelkast zet? Leg uit waarom wel of niet.'}
 ];
+// Onderzoekscyclus bij elk proefje (voorspellen, waarnemen, verklaren): eerst de onderzoeksvraag en je verwachting,
+// dan de proef, en pas daarna de uitleg. Je keuze blijft alleen op dit scherm (niets bewaard).
+const PJ={keuze:{},gedaan:{}};
+function pjKies(id,i){ PJ.keuze[id]=i; go('proefjes',{id}) }
+function pjGedaan(id){ PJ.gedaan[id]=true; go('proefjes',{id}) }
+function proefCyclus(x){
+  const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
+  const stap=(n,t,inh,uit)=>`<div class="pjstap${uit?' uit':''}"><span class="pjnr">${n}</span><div><h3>${t}</h3>${inh}</div></div>`;
+  return `<div class="pjcyclus">
+    ${stap(1,'Onderzoeksvraag',`<p>${esc(x.ovraag)}</p>`)}
+    ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
+    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
+    ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p><p>${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
+    ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
+  </div>
+  <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button><button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button></div>`;
+}
 SCHERMEN.proefjes=function(p){
   const b=band(S.niv||1), open=p&&p.id;
   const kaart=x=>`<div class="kaart" id="pj-${x.id}" style="margin-top:12px"><span class="eyebrow" style="color:${DOM[x.dom].k}">${DOM[x.dom].ic} ${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</span>
     <h2 style="margin:6px 0">${esc(x.titel)}</h2>
-    ${open===x.id?`<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-      <p><b>Hoe komt dat?</b> ${esc(x.waarom)}</p><p class="zacht"><b>Onderzoek verder:</b> ${esc(x.vraag)}</p>
-      <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button><button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button></div>`
+    ${open===x.id?proefCyclus(x)
      :`<p class="zacht klein" style="margin:0 0 10px">${esc(x.nodig)}</p><button class="knop klein" onclick="go('proefjes',{id:'${x.id}'})">Bekijk het proefje</button>`}</div>`;
   const nu=PROEFJES.filter(x=>x.b<=b), later=PROEFJES.filter(x=>x.b>b);
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Proefjes</h1></div>
@@ -4788,9 +5133,13 @@ const ZOEK_ALGEMEEN = [
   ['🗑️','afval dat je opruimt (met handschoen)','lzhw'],['❄️','rijp of ijs','w'],['🪵','een dode boomstam of tak','lzhw']
 ];
 
+// Landschap: dezelfde ids en namen als de set "Landschappen van Nederland" in Topo op Niveau
+// (RVO Fysisch Geografische Regio's). Een gebied kan in twee landschappen liggen.
+const LANDSCHAPPEN = {duinen:'Duinen',zeeklei:'Zeekleigebied',laagveen:'Laagveengebied',rivieren:'Rivierengebied',zand:'Hogere zandgronden',heuvelland:'Heuvelland'};
+const landschapTekst = g => (g.landschap||[]).map(l=>LANDSCHAPPEN[l]).filter(Boolean).join(' en ');
 const GEBIEDEN = {
   schoorl: {
-    naam:'Schoorlse Duinen', soort:'duinen en bos', plaats:'bij Schoorl en Groet, ten noorden van Alkmaar', beheer:'Staatsbosbeheer', water:false,
+    naam:'Schoorlse Duinen', landschap:['duinen'], soort:'duinen en bos', plaats:'bij Schoorl en Groet, ten noorden van Alkmaar', beheer:'Staatsbosbeheer', water:false,
     kort:'Het breedste duingebied van Nederland, met de hoogste duinen. Er is kaal stuifzand, heide en veel naaldbos. Het Klimduin bij Schoorl mag je beklimmen.',
     jong:'Hier liggen hele hoge zandheuvels: duinen. Er groeien veel dennenbomen en je mag op het Klimduin klimmen.',
     zoek:[['🌾','helm (stug duingras)','lzhw'],['🌰','een dennenappel','lzhw'],['🌲','een naaldboom','lzhw'],['🟣','bloeiende heide','zh'],
@@ -4812,7 +5161,7 @@ const GEBIEDEN = {
     bron:['sbb','wrn','ivn','teek']
   },
   nhd: {
-    naam:'Noordhollands Duinreservaat', soort:'duinen, struweel en duinvalleien', plaats:'tussen Bergen en Wijk aan Zee, bij Egmond en Castricum', beheer:'PWN', water:false,
+    naam:'Noordhollands Duinreservaat', landschap:['duinen'], soort:'duinen, struweel en duinvalleien', plaats:'tussen Bergen en Wijk aan Zee, bij Egmond en Castricum', beheer:'PWN', water:false,
     kort:'Een groot duingebied langs de kust. Grote grazers zoals Schotse hooglanders houden het open. Er groeien veel doornige struiken, zoals duindoorn, en je vindt er veel soorten vlinders.',
     jong:'Een groot duingebied langs de zee. Er lopen grote koeien met lange haren: Schotse hooglanders. Er groeien struiken met prikkels en oranje bessen.',
     zoek:[['🌾','helm (stug duingras)','lzhw'],['🟠','duindoorn met oranje bessen','hw'],['🐂','een grote grazer (van ver!)','lzhw'],['🐇','een konijn of konijnenkeutels','lzhw'],
@@ -4834,7 +5183,7 @@ const GEBIEDEN = {
     bron:['pwn','wrn','ivn','teek']
   },
   schermer: {
-    naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
+    naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
     kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
     jong:'Hier was vroeger een groot meer. Met molens hebben mensen het water weggepompt. Nu zijn er weilanden, sloten, koeien en vogels.',
     zoek:[['🌀','een molen','lzhw'],['💧','een sloot','lzhw'],['🌿','riet langs het water','lzhw'],['🦆','een eend of meerkoet','lzhw'],
@@ -4957,7 +5306,7 @@ SCHERMEN.buiten=function(p={}){
         <button class="knop zacht klein geenprint" onclick="go('buiten')">Sluiten</button>`
        :`<button class="knop klein geenprint" onclick="go('buiten',{id:'${o.id}'})">Bekijk de opdracht</button>`}</div>` };
   return `<div class="wrap smal"><div class="top"><button class="terug geenprint" onclick="buitenKies('')">← Gebieden</button><h1>${esc(G.naam)}</h1></div>
-    <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>
+    <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>${G.landschap?`<p class="zacht klein" style="margin:2px 0 0">Landschap: ${esc(landschapTekst(G))}</p>`:''}
     <p>${esc(b===1?G.jong:G.kort)}</p>
     <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
     <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}

@@ -1,0 +1,2692 @@
+{
+ "versie": "2025",
+ "vak": "mens en natuur",
+ "bron": "https://slo.nl/publish/pages/23184/kerndoelen-en-toelichtingsdocument-mens-en-natuur.pdf",
+ "toelichting": "Niveau 1-8 basisschool (PO-codes, kerndoel 29-32), 9-12 onderbouw vo (VO-codes, kerndoel 29-33). Letter = doelzin. Natuur en techniek heeft geen referentieniveaus.",
+ "leerdoelen": {
+  "S9.rk-dichtheid": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "K9.rk-snelheid": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K9.rk-energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "S10.rk-dichtheid": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "K10.rk-snelheid": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K10.rk-energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K10.rk-druk": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "S11.rk-dichtheid": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "K11.rk-snelheid": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K11.rk-energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K11.rk-druk": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "S12.rk-dichtheid": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "K12.rk-snelheid": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K12.rk-energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K12.rk-druk": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "M1.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M1.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M1.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D1.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D1.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D1.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S1.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S1.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S1.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K1.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K1.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K1.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A1.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A1.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A1.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T1.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T1.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T1.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M2.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M2.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M2.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D2.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D2.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D2.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S2.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S2.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S2.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K2.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K2.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K2.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A2.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A2.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A2.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T2.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T2.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T2.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M3.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M3.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M3.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M3.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M3.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M3.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D3.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D3.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D3.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D3.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D3.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D3.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S3.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S3.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S3.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S3.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S3.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S3.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K3.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K3.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K3.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K3.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K3.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K3.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A3.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A3.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A3.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A3.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A3.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A3.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T3.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T3.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T3.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T3.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T3.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T3.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M4.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M4.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M4.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M4.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M4.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M4.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D4.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D4.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D4.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D4.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D4.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D4.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S4.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S4.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S4.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S4.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S4.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S4.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K4.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K4.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K4.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K4.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K4.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K4.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A4.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A4.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A4.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A4.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A4.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A4.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T4.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T4.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T4.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T4.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T4.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T4.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M5.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M5.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M5.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M5.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M5.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M5.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D5.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D5.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D5.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D5.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D5.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D5.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S5.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S5.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S5.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S5.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S5.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S5.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K5.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K5.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K5.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K5.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K5.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K5.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A5.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A5.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A5.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A5.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A5.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A5.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T5.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T5.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T5.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T5.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T5.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T5.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M6.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M6.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M6.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M6.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M6.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M6.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D6.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D6.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D6.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D6.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D6.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D6.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S6.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S6.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S6.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S6.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S6.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S6.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K6.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K6.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K6.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K6.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K6.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K6.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A6.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A6.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A6.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A6.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A6.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A6.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T6.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T6.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T6.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T6.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T6.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T6.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M7.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M7.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M7.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M7.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M7.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M7.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D7.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D7.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D7.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D7.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D7.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D7.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S7.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S7.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S7.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S7.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S7.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S7.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K7.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K7.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K7.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K7.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K7.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K7.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A7.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A7.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A7.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A7.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A7.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A7.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T7.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T7.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T7.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T7.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T7.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T7.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M8.lichaam": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M8.lichaam.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M8.zintuig": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M8.zintuig.in": {
+   "kd": [
+    "PO-31A"
+   ],
+   "ref": ""
+  },
+  "M8.gezond": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "M8.gezond.in": {
+   "kd": [
+    "PO-31C",
+    "PO-31D"
+   ],
+   "ref": ""
+  },
+  "D8.dier": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D8.dier.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D8.plant": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D8.plant.in": {
+   "kd": [
+    "PO-31A",
+    "PO-31B"
+   ],
+   "ref": ""
+  },
+  "D8.samen": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "D8.samen.in": {
+   "kd": [
+    "PO-32C",
+    "PO-29B"
+   ],
+   "ref": ""
+  },
+  "S8.eigen": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S8.eigen.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S8.fase": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S8.fase.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S8.reactie": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "S8.reactie.in": {
+   "kd": [
+    "PO-30B"
+   ],
+   "ref": ""
+  },
+  "K8.kracht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K8.kracht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K8.licht": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K8.licht.in": {
+   "kd": [
+    "PO-30C"
+   ],
+   "ref": ""
+  },
+  "K8.energie": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "K8.energie.in": {
+   "kd": [
+    "PO-30C",
+    "PO-30A"
+   ],
+   "ref": ""
+  },
+  "A8.weer": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A8.weer.in": {
+   "kd": [
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A8.aarde": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A8.aarde.in": {
+   "kd": [
+    "PO-32A",
+    "PO-32B"
+   ],
+   "ref": ""
+  },
+  "A8.heelal": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "A8.heelal.in": {
+   "kd": [
+    "PO-32A"
+   ],
+   "ref": ""
+  },
+  "T8.onderzoek": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T8.onderzoek.in": {
+   "kd": [
+    "PO-29C",
+    "PO-29D"
+   ],
+   "ref": ""
+  },
+  "T8.ontwerp": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T8.ontwerp.in": {
+   "kd": [
+    "PO-29C"
+   ],
+   "ref": ""
+  },
+  "T8.techniek": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "T8.techniek.in": {
+   "kd": [
+    "PO-30A",
+    "PO-29A"
+   ],
+   "ref": ""
+  },
+  "M9.lichaam": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M9.lichaam.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M9.zintuig": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M9.zintuig.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M9.gezond": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "M9.gezond.in": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "D9.dier": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D9.dier.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D9.plant": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D9.plant.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D9.samen": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "D9.samen.in": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "S9.eigen": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S9.eigen.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S9.fase": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S9.fase.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S9.reactie": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "S9.reactie.in": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "K9.kracht": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K9.kracht.in": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K9.licht": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K9.licht.in": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K9.energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K9.energie.in": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "A9.weer": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A9.weer.in": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A9.aarde": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A9.aarde.in": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A9.heelal": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "A9.heelal.in": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "T9.onderzoek": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T9.onderzoek.in": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T9.ontwerp": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T9.ontwerp.in": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T9.techniek": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "T9.techniek.in": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "M10.lichaam": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M10.lichaam.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M10.zintuig": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M10.zintuig.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M10.gezond": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "M10.gezond.in": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "D10.dier": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D10.dier.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D10.plant": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D10.plant.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D10.samen": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "D10.samen.in": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "S10.eigen": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S10.eigen.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S10.fase": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S10.fase.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S10.reactie": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "S10.reactie.in": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "K10.kracht": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K10.kracht.in": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K10.licht": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K10.licht.in": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K10.energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K10.energie.in": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "A10.weer": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A10.weer.in": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A10.aarde": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A10.aarde.in": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A10.heelal": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "A10.heelal.in": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "T10.onderzoek": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T10.onderzoek.in": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T10.ontwerp": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T10.ontwerp.in": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T10.techniek": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "T10.techniek.in": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "M11.lichaam": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M11.lichaam.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M11.zintuig": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M11.zintuig.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M11.gezond": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "M11.gezond.in": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "D11.dier": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D11.dier.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D11.plant": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D11.plant.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D11.samen": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "D11.samen.in": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "S11.eigen": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S11.eigen.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S11.fase": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S11.fase.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S11.reactie": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "S11.reactie.in": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "K11.kracht": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K11.kracht.in": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K11.licht": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K11.licht.in": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K11.energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K11.energie.in": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "A11.weer": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A11.weer.in": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A11.aarde": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A11.aarde.in": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A11.heelal": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "A11.heelal.in": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "T11.onderzoek": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T11.onderzoek.in": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T11.ontwerp": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T11.ontwerp.in": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T11.techniek": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "T11.techniek.in": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "M12.lichaam": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M12.lichaam.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M12.zintuig": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M12.zintuig.in": {
+   "kd": [
+    "VO-32A"
+   ],
+   "ref": ""
+  },
+  "M12.gezond": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "M12.gezond.in": {
+   "kd": [
+    "VO-32C",
+    "VO-32D",
+    "VO-29E"
+   ],
+   "ref": ""
+  },
+  "D12.dier": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D12.dier.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D12.plant": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D12.plant.in": {
+   "kd": [
+    "VO-32A",
+    "VO-32B"
+   ],
+   "ref": ""
+  },
+  "D12.samen": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "D12.samen.in": {
+   "kd": [
+    "VO-33C",
+    "VO-29B"
+   ],
+   "ref": ""
+  },
+  "S12.eigen": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S12.eigen.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S12.fase": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S12.fase.in": {
+   "kd": [
+    "VO-31A"
+   ],
+   "ref": ""
+  },
+  "S12.reactie": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "S12.reactie.in": {
+   "kd": [
+    "VO-31A",
+    "VO-31B"
+   ],
+   "ref": ""
+  },
+  "K12.kracht": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K12.kracht.in": {
+   "kd": [
+    "VO-30B"
+   ],
+   "ref": ""
+  },
+  "K12.licht": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K12.licht.in": {
+   "kd": [
+    "VO-30D"
+   ],
+   "ref": ""
+  },
+  "K12.energie": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "K12.energie.in": {
+   "kd": [
+    "VO-30C"
+   ],
+   "ref": ""
+  },
+  "A12.weer": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A12.weer.in": {
+   "kd": [
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A12.aarde": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A12.aarde.in": {
+   "kd": [
+    "VO-33A",
+    "VO-33B"
+   ],
+   "ref": ""
+  },
+  "A12.heelal": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "A12.heelal.in": {
+   "kd": [
+    "VO-33A"
+   ],
+   "ref": ""
+  },
+  "T12.onderzoek": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T12.onderzoek.in": {
+   "kd": [
+    "VO-29C",
+    "VO-29D"
+   ],
+   "ref": ""
+  },
+  "T12.ontwerp": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T12.ontwerp.in": {
+   "kd": [
+    "VO-29C"
+   ],
+   "ref": ""
+  },
+  "T12.techniek": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  },
+  "T12.techniek.in": {
+   "kd": [
+    "VO-30A",
+    "VO-29A"
+   ],
+   "ref": ""
+  }
+ },
+ "kerndoelen": {
+  "PO-29A": "Natuurwetenschap en technologie in je leefomgeving en beroepen",
+  "PO-29B": "Denkwijzen: patronen, oorzaak en gevolg, systemen",
+  "PO-29C": "Werkwijzen: onderzoeken, ontwerpen en modelleren",
+  "PO-29D": "Aard van natuurwetenschap",
+  "PO-30A": "Technische systemen",
+  "PO-30B": "Stoffen en hun eigenschappen",
+  "PO-30C": "Licht, geluid, energie en krachten",
+  "PO-31A": "Bouw en werking van organismen",
+  "PO-31B": "Voortbestaan: levenscyclus, voortplanting en evolutie",
+  "PO-31C": "Leefstijl en gezondheid",
+  "PO-31D": "Relationele en seksuele gezondheid",
+  "PO-32A": "De aarde: dag en nacht, seizoenen, landschap",
+  "PO-32B": "Weer, klimaat en water",
+  "PO-32C": "Ecosystemen, voedselrelaties en kringlopen",
+  "VO-29A": "Natuurwetenschap en technologie in je leefomgeving en beroepen",
+  "VO-29B": "Denkwijzen: patronen, oorzaak en gevolg, systemen",
+  "VO-29C": "Werkwijzen: onderzoeken, ontwerpen en modelleren",
+  "VO-29D": "Aard van natuurwetenschap",
+  "VO-29E": "Gevaren en noodhulp",
+  "VO-30A": "Technische systemen",
+  "VO-30B": "Krachten en beweging",
+  "VO-30C": "Schakelingen en energie",
+  "VO-30D": "Optica (havo/vwo)",
+  "VO-31A": "Deeltjes, fasen, scheiden en reacties",
+  "VO-31B": "Chemische processen en circulariteit",
+  "VO-32A": "Bouw en werking van organismen",
+  "VO-32B": "Voortbestaan: voortplanting, evolutie en erfelijkheid",
+  "VO-32C": "Leefstijl en gezondheid",
+  "VO-32D": "Relationele en seksuele gezondheid",
+  "VO-33A": "De aarde: dag en nacht, seizoenen, plaattektoniek, verwering en erosie",
+  "VO-33B": "Weer, klimaat en water",
+  "VO-33C": "Ecosystemen, kringlopen en evenwicht"
+ }
+}

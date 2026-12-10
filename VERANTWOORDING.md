@@ -22,6 +22,10 @@ en is niet gebruikt.
 | PO 31 / VO 32 Organismen en gezondheid | A bouw en werking (cellen, organen, micro-organismen, voedselproductie, biotechnologie), B voortbestaan (levenscyclus, voortplanting, evolutie; havo/vwo DNA, celdeling), C leefstijl en gezondheid, D relationele en seksuele gezondheid | Mens en gezondheid, Dieren en planten. Relationele en seksuele gezondheid alleen met feitelijke, leeftijdsgeschikte vragen: grenzen en toestemming, soa en hiv (alleen klas 1–3), hulp (Kindertelefoon, Helpwanted) |
 | PO 32 / VO 33 Systeem aarde | A aarde (dag en nacht, seizoenen, getijden, landschap, plaattektoniek, verwering, erosie), B weer, klimaat en water, C ecosystemen (voedselrelaties, kringlopen, successie, evenwicht) | Aarde en heelal, Dieren en planten (samenleven in de natuur) |
 
+Per leerdoel staat de koppeling in `kerndoelen/koppeling.json` (zelfde vorm als bij Rekenen, Taal en Engels), gemaakt met
+`node tools/kerndoelen.js`. Niveau 1–8 krijgt de PO-kerndoelen, niveau 9–12 de VO-kerndoelen. Op de domeinpagina staat bij elk
+onderdeel welk kerndoel en welke doelzin erbij hoort.
+
 ### Werkwijzen en denkwijzen
 
 - **Werkwijzen:** onderzoeken, ontwerpen en modelleren. In de app: domein *Techniek en onderzoek*, de pagina *Proefjes* en
@@ -34,6 +38,23 @@ en is niet gebruikt.
 
 Meerkeuze, koppelen, volgorde, zelf invullen (vanaf groep 5) en rekenen met formules (klas 1–3, met eerst een uitgewerkt
 voorbeeld en een invulstap). In groep 3 en 4 eerst tikken, daarna pas typen.
+
+### Denkfouten en weerleggende uitleg
+
+Bij natuur en techniek hebben kinderen vaak een eigen verklaring die logisch voelt maar niet klopt, zoals "zware dingen vallen
+sneller" of "de maan geeft zelf licht". De app heeft een vaste lijst van 23 van zulke denkfouten (`src/inhoud/n8zz-denkfouten.js`),
+elk met minstens vier vragen waarin de denkfout als fout antwoord staat. Wie dat antwoord kiest, krijgt een weerlegging: de
+denkfout wordt één keer genoemd en direct gevolgd door de juiste uitleg met het waarom ("Veel mensen denken …, maar …").
+Weerleggende teksten helpen leerlingen beter een denkfout los te laten dan gewone uitleg
+([Schroeder & Kucera, 2022](https://link.springer.com/article/10.1007/s10648-021-09656-z)). De docent ziet per klas welke
+denkfouten het vaakst voorkomen, met een tip voor een korte instructie. Controle: `node tools/denkfouttest.js`.
+
+### Proefjes met een vaste onderzoekscyclus
+
+Elk proefje (19, van groep 3 tot klas 3) volgt dezelfde stappen: onderzoeksvraag, eerst je eigen verwachting kiezen, de proef
+doen, en pas daarna de uitleg, met de vraag of je verwachting klopte. Hoort er een bekende denkfout bij, dan staat de weerlegging
+erbij. Dit is de werkwijze voorspellen, waarnemen, verklaren (White & Gunstone, *Probing Understanding*, 1992) en sluit aan bij de
+werkwijze onderzoeken uit kerndoel 29C. De gekozen verwachting wordt niet bewaard.
 
 ### Opbouw over de jaren
 

@@ -30,7 +30,10 @@ const CB='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, li
   ok(js&&fs.existsSync(js)&&html.length<120000,'index.html is klein ('+Math.round(html.length/1000)+' kB) en laadt '+js);
   ok(fs.readdirSync('.').filter(x=>/^app\.[0-9a-f]{10}\.js$/.test(x)).length===1,'precies één app-bestand in de map (oude versies opgeruimd)');
   const oc=await b.newContext(); const op=await oc.newPage(); op.on('pageerror',e=>errs.push('offline: '+e.message)); await oc.route(/script\.google\.com|unsplash/,r=>r.abort());
-  await op.goto(URL); await op.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller,null,{timeout:10000}).catch(()=>{});
+  await op.goto(URL);
+  // wachten op de service worker met page.evaluate, niet met waitForFunction: die laatste pollt met eval() in de pagina,
+  // en dat blokkeert onze CSP (geen 'unsafe-eval'), wat soms als paginafout meetelde
+  for(let i=0;i<50&&!(await op.evaluate(()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller)));i++) await op.waitForTimeout(200);
   await op.waitForTimeout(1500); await oc.setOffline(true); await op.reload(); await op.waitForTimeout(800);
   ok((await op.locator('#app').innerText()).length>50&&await op.evaluate(()=>typeof BOUW==='string'&&BOUW.length===10),'zonder internet start de app uit de bewaarde versie');
   await oc.close();

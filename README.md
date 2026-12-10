@@ -52,6 +52,14 @@ Extra in deze app:
   lezen op de domeinpagina. Code in `src/intro.js`, teksten in `src/inhoud/n8y-*.js`. Groep 3–4 krijgt de uitleg vanzelf voorgelezen.
 - **Instaptoets met Leer van je fouten**: na de instaptoets klik je elke foute vraag open. In instaptoets en toetsen nooit drie keer
   meerkeuze achter elkaar en nooit twee keer dezelfde vraag (afspraak voor alle vakken). Controle: `node tools/instaptest.js`.
+- **Denkfoutenlijn**: 23 bekende denkfouten (zoals "zware dingen vallen sneller"), elk in minstens vier vragen. Een fout antwoord
+  dat een denkfout is, krijgt een weerlegging ("Veel mensen denken …, maar …"), en de docent ziet de N&T-denkfouten per klas.
+  Inhoud in `src/inhoud/n8zz-denkfouten.js`, controle: `node tools/denkfouttest.js`.
+- **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in
+  vast/vloeibaar/gas, hefboom, voedselketen) bij 28 vragen. Een vraag die begint met `{id}` krijgt `SCHEMA[id]` erbij
+  (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
+- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 19 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
+  de proef, en pas daarna de uitleg (met de denkfout als die erbij hoort). Rooktest controleert de volgorde.
 - **Voorlezen met de stem Aoede** (`src/aoede.js`, hetzelfde bestand als in de andere vakken) en een meeloopbalk.
 
 ## Bestanden
@@ -64,6 +72,8 @@ Extra in deze app:
 
 ## Testen
 
+- `node tools/denkfouttest.js`: de denkfoutenlijn
+- `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)
 - `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)
 - `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`, `node tools/instaptest.js`
 - Deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)

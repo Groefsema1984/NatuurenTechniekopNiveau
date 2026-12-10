@@ -11,8 +11,9 @@ function MC(def){
   const d=Object.assign({
     gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',v.tag||def.tag||''])),
-    goedUitleg:v=>v.uitleg||''
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,DENKFOUTEN[id].weerleg,id]:[f,false,v.fb||'',v.tag||def.tag||''] })),
+    goedUitleg:v=>v.uitleg||'',
+    fig:v=>v.schema&&SCHEMA[v.schema]||''
   },def);
   // invulvraag: zelf typen (open), met meerkeuze als tikvorm voor jonge leerlingen en in de toets
   if(def.open){ d.antw=v=>v.open; d.alt=v=>(v.alt||[]).filter(Boolean); d.fouten=v=>v.fout.map(f=>[f,v.fb||'Dat klopt niet. Kijk nog eens naar de uitleg.']); d.tikfout=true }
@@ -26,7 +27,21 @@ const VRAGEN = {};   // VRAGEN[dom] = [{b,sub,vraag,goed,fout,uitleg,dom}]
 function vragen(dom,regels){
   VRAGEN[dom]=(VRAGEN[dom]||[]).concat(regels.map(x=>{ const d=x.split('|').map(y=>y.trim());
     if(d.length!==8) throw new Error('Vraag met '+d.length+' delen in '+dom+': '+x);
-    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} }));
+    const sm=d[2].match(/^\{(\w+)\}\s*(.*)$/); if(sm) d[2]=sm[2];
+    const denk={}; const fout=d.slice(4,7).map(f=>{ const m=f.match(/^!(\w+)!(.*)$/); if(!m) return f; denk[m[2]]=m[1]; return m[2] });
+    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout,uitleg:d[7],denk:Object.keys(denk).length?denk:null,schema:sm?sm[1]:null} }));
+}
+// ===== Schema's bij vragen (zie n8zx-schemas.js): een vraag die begint met '{id}' krijgt de tekening SCHEMA[id] erbij =====
+const SCHEMA = {};
+// ===== Denkfouten (zie n8zz-denkfouten.js en misconcepties.js) =====
+// Een fout antwoord dat een bekende denkfout is, schrijf je als '!id!tekst'. Wie dat antwoord kiest, krijgt de weerlegging
+// ("Veel mensen denken …, maar …") en de docent ziet de denkfout in het overzicht.
+const DENKFOUTEN = {};
+function denkfout(id,dom,naam,weerleg,tip){ DENKFOUTEN[id]={id,dom,naam,weerleg,tip} }
+// een bestaande vraag achteraf aan een denkfout koppelen: het foute antwoord 'fout' bij de vraag 'vraag'
+function koppelDenkfout(dom,vraag,fout,id){
+  const q=(VRAGEN[dom]||[]).find(x=>x.vraag===vraag); if(!q||!q.fout.includes(fout)) throw new Error('koppelDenkfout: niet gevonden: '+vraag+' / '+fout);
+  q.denk=Object.assign(q.denk||{},{[fout]:id});
 }
 // vragen voor een leerdoel op niveau n: eigen band plus de band eronder (op niveau 1–2 alleen band 1)
 const vragenVoor = (dom,sub,n) => { const b=band(n); return (VRAGEN[dom]||[]).filter(q=>q.sub===sub&&(q.b===b||q.b===b-1)) };
