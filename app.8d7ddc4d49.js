@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '837b733185';
+const BOUW = '8d7ddc4d49';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -4216,14 +4216,16 @@ async function gezinStart(){
     bewaar(false); if(typeof hulpstandToepassen==='function') hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
-  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
+  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000)
+    // de melding verdwijnt na een paar seconden; de uitleg op het scherm blijft staan (geen "Even geduld" meer)
+    const u=$('#gzUitleg'); if(u){ u.className='melden'; u.innerHTML='<b>Koppelen lukte niet.</b> '+esc(e.message)+' Vraag je ouder om een nieuwe koppellink, of typ hieronder een nieuwe code.' } }
 }
 Object.assign(SCHERMEN,{
 gezinKoppel(){
   return `<div class="wrap" style="max-width:600px"><div class="kaart">
    <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
    ${gezinEerstBeginscherm()?gezinBeginschermUitleg():''}
-   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
+   <p id="gzUitleg">${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
    <label class="label">Koppelcode</label><input type="text" id="gzCode" data-code="2" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" maxlength="30" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase" onkeydown="if(event.key==='Enter')gezinStart()" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol${gezinEerstBeginscherm()?' zacht':''}" id="gzStart" onclick="gezinStart()">${gezinEerstBeginscherm()?'Toch hier in de browser koppelen':'Koppelen'}</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op ${OPN_APP?'op-niveau.nl':`<a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>`}. Een code werkt één keer en 7 dagen lang.</p></div>
@@ -4242,6 +4244,53 @@ gezinGesloten(){
    <a class="knop zacht" href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">Inloggen op op-niveau.nl</a></div></div></div>${VOET()}`;
 },
 });
+
+// ===== Op school: leerlingen loggen in met de inlogcode van hun kaartje (scholenplatform van Op Niveau) =====
+// Zelfde kaartje als bij Rekenen op Niveau: één code per leerling, voor elk vak dat de school gebruikt.
+// Op de server staat van een leerling alleen een nummer in de groep; een voornaam die de leerling hier intypt, blijft op dit apparaat.
+// Wat de leerkracht ziet (niveau, procent, oefendagen per vak) komt in het docentendashboard van Rekenen, bij "Alle vakken".
+// Aan zodra het adres een school noemt (?school=KU). De server weigert netjes als de school Natuur & Techniek (nog) niet gebruikt.
+const SCHOOL = (()=>{ try{ const s=new URLSearchParams(location.search).get('school')||(/\/dekerkuil\//.test(location.pathname)?'KU':''); return /^[A-Za-z]{2}$/.test(s||'')?s.toUpperCase():'' }catch(e){ return '' } })();
+const PILOTS = { KU: { school:'Kindcentrum De Kerkuil' } };
+const SCHOOL_AAN = !!SCHOOL || ((typeof window!=='undefined'&&'SCHOOL_AAN' in window)?!!window.SCHOOL_AAN:false);
+const schoolUrl = ()=>SCHOOL_AAN&&GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/school?app='+GEZIN_APP:'';
+
+async function schoolInloggen(){
+  const code=$('#sCode').value.trim();
+  if(code.replace(/[^A-Za-z0-9]/g,'').length<10){ melding('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.'); return }
+  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door je schoolaccount. Doorgaan?')) return;
+  const btn=$('#sStart'); btn.disabled=true; btn.textContent='Bezig…';
+  try{ const url=schoolUrl(), j=await api('activeer',{code},url);
+    const eigenNaam=S&&S.school&&S.id===j.id&&S.eigenNaam?S.eigenNaam:'';
+    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    Object.assign(S,{id:j.id,code:j.code,naam:eigenNaam||j.naam,eigenNaam,klas:j.klas,srv:url,klasinst:j.klasinst,school:{naam:String(j.school||''),klas:String(j.klasnaam||''),nr:String(j.naam||'')}});
+    try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
+    bewaar(false); melding('Welkom, '+esc(S.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
+  }catch(e){ btn.disabled=false; btn.textContent='Inloggen'; melding(esc(e.message),6000) }
+}
+function schoolKaartHtml(){
+  return `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Op school</span><h3 style="margin:6px 0 0">Ik heb een kaartje van school</h3>
+   <p class="zacht" style="margin:6px 0 0;font-size:15px">Gebruik dezelfde inlogcode als bij Rekenen op Niveau. Daarmee kom je op elk apparaat terug bij je eigen voortgang.</p>
+   <label class="label" for="sCode">Inlogcode</label><input type="text" id="sCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="15" onkeydown="if(event.key==='Enter')schoolInloggen()">
+   <div class="voet"><button class="knop vol" id="sStart" onclick="schoolInloggen()">Inloggen</button></div></div>`;
+}
+SCHERMEN.pilotWelkom=function(){
+  const p=PILOTS[SCHOOL]||{};
+  return `<div class="wrap smal"><h1>${esc(p.school||'Op school')}</h1><p class="zacht">Log in met de code op je kaartje.</p>${schoolKaartHtml()}</div>`;
+};
+// de leerling mag een voornaam kiezen; die blijft op dit apparaat en gaat nooit naar de server
+function schoolEigenNaam(){
+  const n=($('#sNaam')?$('#sNaam').value:'').trim().replace(/[<>"&'`\\]/g,'').replace(/\s+/g,' ').slice(0,20);
+  S.eigenNaam=n; S.naam=n||S.school.nr; bewaar(false); melding(n?'Opgeslagen op dit apparaat.':'Je naam staat weer op je nummer.'); go('account');
+}
+function schoolAccountHtml(){
+  if(!S||!S.school) return '';
+  return `<div class="kaart" style="margin-bottom:16px"><span class="eyebrow" style="color:var(--knop)">Schoolaccount</span>
+   <p style="margin:6px 0">${esc(S.school.naam)} · ${esc(S.school.klas)} · ${esc(S.school.nr)}</p>
+   <label class="label" for="sNaam">Hoe wil je heten in de app? (blijft op dit apparaat)</label><input type="text" id="sNaam" maxlength="20" value="${esc(S.eigenNaam||'')}" placeholder="${esc(S.school.nr)}">
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="schoolEigenNaam()">Opslaan</button></div>
+   <p class="klein zacht">Inloggen op een ander apparaat? Gebruik de inlogcode van je kaartje. Kwijt? Vraag je leerkracht om een nieuwe.</p></div>`;
+}
 
 // © 2026 Op Niveau · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
 // Zelfde bestand in Rekenen op Niveau en Taal op Niveau. Geen tracking: alleen een vlag op het apparaat.
@@ -7561,4 +7610,23 @@ start = function () {
     try { return _startZonderOpn.apply(this, arguments); } finally { GEZIN.url = u; }
   }
   return _startZonderOpn.apply(this, arguments);
+};
+// schoolkaartje (school.js): het account toont de school en een eigen voornaam (alleen op dit apparaat)
+const _accountZonderSchool = SCHERMEN.account;
+SCHERMEN.account = function () {
+  const h = _accountZonderSchool.apply(this, arguments);
+  return S && S.school && typeof schoolAccountHtml === 'function' ? h.replace('<h1>Account</h1>', '<h1>Account</h1>' + schoolAccountHtml()) : h;
+};
+// uitloggen met een schoolaccount: de leerling heeft geen herstelcode, maar het kaartje
+const _uitloggenZonderSchool = uitloggen;
+uitloggen = function () {
+  if (!(S && S.school)) return _uitloggenZonderSchool.apply(this, arguments);
+  if (!confirm('Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.')) return;
+  sync().finally(() => { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); localStorage.removeItem(OUTBOX); localStorage.removeItem(SYNC_KEY) } catch (e) { } S = null; go('welkom') });
+};
+// anoniem door ontwerp: een schoolaccount stuurt geen voornaam mee (de server gooit die ook weg, maar hij hoort het apparaat niet te verlaten)
+const _apiZonderSchoolNaam = api;
+api = function (actie, data, url) {
+  if (actie === 'sync2' && data && data.staat && data.staat.school) data = Object.assign({}, data, { staat: Object.assign({}, data.staat, { naam: '', eigenNaam: '' }) });
+  return _apiZonderSchoolNaam.apply(this, [actie, data, url]);
 };

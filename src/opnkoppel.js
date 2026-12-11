@@ -19,3 +19,22 @@ start = function () {
   }
   return _startZonderOpn.apply(this, arguments);
 };
+// schoolkaartje (school.js): het account toont de school en een eigen voornaam (alleen op dit apparaat)
+const _accountZonderSchool = SCHERMEN.account;
+SCHERMEN.account = function () {
+  const h = _accountZonderSchool.apply(this, arguments);
+  return S && S.school && typeof schoolAccountHtml === 'function' ? h.replace('<h1>Account</h1>', '<h1>Account</h1>' + schoolAccountHtml()) : h;
+};
+// uitloggen met een schoolaccount: de leerling heeft geen herstelcode, maar het kaartje
+const _uitloggenZonderSchool = uitloggen;
+uitloggen = function () {
+  if (!(S && S.school)) return _uitloggenZonderSchool.apply(this, arguments);
+  if (!confirm('Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.')) return;
+  sync().finally(() => { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); localStorage.removeItem(OUTBOX); localStorage.removeItem(SYNC_KEY) } catch (e) { } S = null; go('welkom') });
+};
+// anoniem door ontwerp: een schoolaccount stuurt geen voornaam mee (de server gooit die ook weg, maar hij hoort het apparaat niet te verlaten)
+const _apiZonderSchoolNaam = api;
+api = function (actie, data, url) {
+  if (actie === 'sync2' && data && data.staat && data.staat.school) data = Object.assign({}, data, { staat: Object.assign({}, data.staat, { naam: '', eigenNaam: '' }) });
+  return _apiZonderSchoolNaam.apply(this, [actie, data, url]);
+};
