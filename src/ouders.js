@@ -1,56 +1,47 @@
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
 // Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
-// Tips: samen lezen en praten over wat je leest is thuis het krachtigst (veel en gevarieerd lezen, woorden in context).
+// Tips: samen kijken, vragen stellen en uitproberen is thuis het krachtigst.
 const THUISTIP = {
-  woordlezen:['Lees elke dag tien minuten samen hardop: om de beurt een zin of een bladzijde. Wijs mee met je vinger.','Laat korte teksten in huis lezen: boodschappenlijst, verpakkingen, borden op straat.'],
-  letterlijk:['Stel na het voorlezen een paar vragen: wie, wat, waar, wanneer? Zoek het antwoord samen terug in de tekst.','Lees samen een nieuwsbericht (bijvoorbeeld het Jeugdjournaal of NOS) en laat vertellen wat er precies gebeurde.'],
-  afleiden:['Vraag tijdens het lezen: hoe voelt deze persoon zich? Hoe weet je dat? Het staat er niet letterlijk, maar je kunt het afleiden.','Laat voorspellen: wat gebeurt er hierna, en waarom denk je dat?'],
-  hoofdzaak:['Laat na het lezen in één zin vertellen waar de tekst over ging. Kort samenvatten is lastig en heel leerzaam.','Kijk samen naar de titel en de tussenkopjes vóór het lezen: waar gaat dit over, wat weet je er al van?'],
-  verbanden:['Let samen op woorden als omdat, daardoor, maar en toch. Vraag: wat is hier de oorzaak en wat het gevolg?','Vraag bij woorden als "hij", "dit" of "daar": naar wie of wat verwijst dat?'],
-  kritisch:['Bespreek reclames of filmpjes: wat wil de maker dat je doet of denkt? Is dit een feit of een mening?','Voer samen een kleine discussie aan tafel: wat vind je, en welk argument heb je daarvoor?'],
-  fictie:['Lees samen een boek en praat erover: wie vind je het leukste personage, en waarom? Wat had jij gedaan?','Laat je kind een boek kiezen dat het zelf leuk vindt; plezier in lezen is de beste voorspeller van leesvaardigheid.'],
-  betekenis:['Leg onbekende woorden uit tijdens het voorlezen of het journaal, met een voorbeeld erbij. Gebruik het woord later die week nog eens.','Speel woordraden: één omschrijft een woord, de ander raadt het.'],
-  context:['Vraag bij een onbekend woord in een boek: wat zou het kunnen betekenen, als je naar de rest van de zin kijkt?','Lees gevarieerd: informatieve boeken, strips, tijdschriften. Elke soort tekst heeft eigen woorden.'],
-  relaties:['Zoek samen andere woorden voor "leuk", "zeggen" of "lopen". Wie bedenkt er de meeste?','Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".'],
-  vorming:['Hak lange woorden samen in stukjes: voetbal + veld, on + eerlijk. Wat betekent elk stukje?','Maak samen woordfamilies: lezen, lezer, leesboek, voorlezen.'],
-  figuurlijk:['Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.','Zoek uitdrukkingen in strips of liedjes en praat over waar ze vandaan komen.'],
-  schooltaal:['Vraag na het huiswerk: wat betekent "vergelijk", "verklaar" of "beschrijf" precies in deze opdracht?','Laat je kind uitleggen wat het leerde, met de woorden uit het schoolboek.'],
-  klanken:['Speel "ik zie, ik zie wat jij niet ziet" met klanken: iets dat begint met de /b/.','Hak woorden in klanken: m-aa-n. Laat je kind de klanken weer aan elkaar plakken.'],
-  regels:['Laat bij twijfel het woord langer maken: hond → honden (dus met d). Of klappen: bak-ken.','Schrijf samen een boodschappenlijstje en controleer samen de lastige woorden.'],
-  werkwoorden:['Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.','Laat korte appjes of berichtjes eerst nalezen op werkwoorden.'],
-  leestekens:['Lees samen een tekst met dialogen voor: hoe hoor je een vraag of een uitroep?','Laat een kaart of brief schrijven en controleer samen: hoofdletters en punten.'],
-  leenwoorden:['Zoek samen woorden uit het Engels of Frans in een krant of op een verpakking en kijk hoe je ze spelt.','Laat lastige woorden opzoeken in het Groene Boekje of op woordenlijst.org.'],
-  zinsbouw:['Maak van twee korte zinnen samen één lange met "omdat" of "maar".','Laat een zin hardop zeggen en daarna in een andere volgorde: blijft de betekenis hetzelfde?'],
-  woordsoorten:['Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).','Zoek samen in een zin het werkwoord: wat doet iemand?'],
-  zinsdelen:['Vraag in een zin: wie of wat doet iets? Dat is het onderwerp.','Maak een zin in de vraagvorm: welk woord springt dan naar voren? Dat is de persoonsvorm.'],
-  formuleren:['Lees samen een eigen tekst hardop. Wat klinkt raar of dubbel? Hoe kan het korter?','Laat een appje herschrijven voor een opa of oma: welke woorden kies je dan?'],
-  schrijven:['Laat een kort verslag van een uitje schrijven: begin, midden en eind.','Help een tekst plannen: voor wie schrijf je, wat wil je zeggen, in welke volgorde?'],
+  // Natuur en techniek: samen kijken, vragen stellen en uitproberen werkt thuis het best. [jonger (t/m groep 8), ouder (klas 1-3)]
+  lichaam:['Voel samen je hartslag in je pols, voor en na tien keer springen. Waarom gaat hij sneller?','Bekijk samen een kipkluifje of een botje van de slager: waar zat de spier vast, waar het gewricht?'],
+  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proef je het verschil?','Laat je kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat je hem vangt?'],
+  gezond:['Kijk samen bij het boodschappen doen welke producten in de Schijf van Vijf horen.','Vergelijk samen twee etiketten: hoeveel suiker zit er in 100 gram?'],
+  dier:['Zoek samen in de tuin of het park een diertje en bekijk het met een loep. Hoeveel poten heeft het?','Kijk een natuurfilm en praat over hoe het dier is aangepast aan waar het leeft.'],
+  plant:['Laat samen een boon kiemen op natte watten in een glas. Kijk elke dag wat er gebeurt.','Zet een plantje een week in het donker en vergelijk het met een plantje in het licht.'],
+  samen:['Bedenk samen een voedselketen met dieren uit je eigen buurt: wie eet wie?','Praat over wat er gebeurt als één soort verdwijnt uit een voedselweb.'],
+  eigen:['Zoek in huis dingen die drijven en zinken, of dingen die een magneet aantrekt.','Vergelijk materialen in huis: waarom is een pan van metaal en het handvat van plastic of hout?'],
+  fase:['Kijk samen hoe een ijsblokje smelt op een bord in de zon en in de schaduw.','Laat een glas koud water op tafel staan: waar komen de druppels aan de buitenkant vandaan?'],
+  reactie:['Los suiker op in warm en in koud water: waar gaat het sneller?','Doe samen azijn bij een schepje bakpoeder en praat over wat er ontstaat.'],
+  kracht:['Laat een veer en een balletje vallen: welke is het eerst beneden, en waarom?','Fiets samen en praat over remmen, wrijving en waarom een helling zwaarder is.'],
+  licht:['Speel met schaduwen van je hand bij een zaklamp: wanneer wordt de schaduw groter?','Tel bij onweer de seconden tussen flits en donder en reken uit hoe ver het is.'],
+  energie:['Zoek samen in huis apparaten die stroom gebruiken. Welke kun je uitzetten als je ze niet gebruikt?','Bekijk samen de energiemeter: hoeveel stroom gebruik je op een dag?'],
+  weer:['Kijk samen elke dag op een thermometer buiten en schrijf de temperatuur een week op.','Vergelijk het weerbericht met wat er echt gebeurde. Klopte de voorspelling?'],
+  aarde:['Ga samen naar een dijk of rivier en praat over hoe Nederland zich tegen water beschermt.','Zoek samen op waar jullie drinkwater vandaan komt en hoe het wordt schoongemaakt.'],
+  heelal:['Kijk een maand lang elke avond naar de maan en teken zijn vorm.','Zoek samen met een app met een sterrenkaart een planeet aan de avondhemel.'],
+  onderzoek:['Bedenk samen een vraag en een eerlijk proefje om die te testen: verander maar één ding.','Laat je kind een verwachting opschrijven vóór een proefje, en daarna vergelijken met wat er gebeurde.'],
+  ontwerp:['Bouw samen een brug van papier tussen twee boeken. Hoeveel muntjes houdt hij?','Laat je kind een oplossing ontwerpen voor een klein probleem in huis, en het daarna testen en verbeteren.'],
+  techniek:['Kijk samen naar de tandwielen van een fiets: hoe vaak draait het achterwiel bij één keer trappen?','Haal samen een kapot apparaat uit elkaar (stekker eruit!) en zoek de onderdelen.']
 };
-// Wat ouders beter niet doen: één zin per onderdeel, in de taal die scholen ook gebruiken.
+// Wat ouders beter niet doen: één zin per onderdeel.
 const NIET_DOEN = {
-  woordlezen:'Neem het lezen niet over als het traag gaat. Geef tijd, en lees de zin daarna samen nog eens.',
-  letterlijk:'Overhoor niet alleen met moeilijke vragen; begin met wat er letterlijk staat.',
-  afleiden:'Geef niet meteen het antwoord. Vraag: waar in de tekst zie je dat?',
-  hoofdzaak:'Laat niet de hele tekst navertellen; vraag naar het belangrijkste.',
-  verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
-  kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
-  fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden onthoud je beter als ze vaak in een zin terugkomen.',
-  context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
-  relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
-  vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
-  figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
-  schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
-  klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
-  regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',
-  werkwoorden:'Laat niet op gevoel kiezen tussen d, t en dt; gebruik altijd de vaste stappen.',
-  leestekens:'Corrigeer niet alles tegelijk; kies één ding, bijvoorbeeld hoofdletters.',
-  leenwoorden:'Raad niet; zoek het samen op.',
-  zinsbouw:'Maak zinnen niet langer dan nodig; korte, duidelijke zinnen zijn ook goed.',
-  woordsoorten:'Leer geen definities uit het hoofd zonder voorbeelden.',
-  zinsdelen:'Laat niet gokken; gebruik de vaste vragen (wie of wat?).',
-  formuleren:'Herschrijf de tekst niet zelf; wijs één zin aan en vraag hoe het beter kan.',
-  schrijven:'Begin niet met spelfouten verbeteren; eerst de inhoud en de opbouw.',
+  lichaam:'Laat geen lijstjes botten of organen stampen; vraag liever wat een orgaan doet.',
+  zintuig:'Zeg niet dat je met je tong alleen proeft; ruiken hoort er ook bij.',
+  gezond:'Noem eten niet "goed" of "slecht"; praat over vaak en af en toe.',
+  dier:'Geef niet meteen de naam van een dier; laat eerst kijken en beschrijven.',
+  plant:'Zeg niet dat een plant zijn eten uit de grond haalt; een plant maakt zelf voedsel met licht.',
+  samen:'Verdeel dieren niet in "goed" en "slecht"; elk dier heeft een plek in de natuur.',
+  eigen:'Zeg niet dat zware dingen altijd zinken; het gaat om zwaar voor hun grootte.',
+  fase:'Zeg niet dat de druppels op een koud glas door het glas heen komen; ze komen uit de lucht.',
+  reactie:'Zeg niet dat opgeloste suiker weg is; hij zit er nog, in heel kleine deeltjes.',
+  kracht:'Zeg niet dat zware dingen sneller vallen; zonder lucht vallen ze even snel.',
+  licht:'Zeg niet dat je ogen licht uitzenden; licht komt van een lamp of de zon in je ogen.',
+  energie:'Zeg niet dat stroom op is in een batterij als in een emmer; leg uit dat de batterij leeg raakt doordat er energie uit gaat.',
+  weer:'Haal weer en klimaat niet door elkaar: één koude dag zegt niets over het klimaat.',
+  aarde:'Doe niet alsof duurzaamheid alleen de taak van anderen is; begin samen met iets kleins.',
+  heelal:'Zeg niet dat het in de zomer warmer is omdat de aarde dichter bij de zon staat.',
+  onderzoek:'Geef niet vooraf het antwoord van een proefje; laat je kind het zelf ontdekken.',
+  ontwerp:'Maak het ontwerp niet zelf af; een eerste versie die niet werkt, hoort erbij.',
+  techniek:'Laat je kind nooit alleen aan stopcontacten of apparaten met de stekker erin werken.'
 };
 // In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
 const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
@@ -70,7 +61,7 @@ function ouderData(){
 function ouderTekst(o){
   const naam=S.naam.split(' ')[0];
   const r=[`Natuur & Techniek op Niveau · weekoverzicht van ${naam} (${S.klas}), week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}`,'',
-    `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} onderwerpen.`,
+    `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} ${o.geoefend===1?'onderwerp':'onderwerpen'}.`,
     'Per domein: '+o.dom.map(x=>`${x.d.naam}: ${stand(x.b)}`).join(', ')+'.',''];
   r.push('Gaat goed: '+(o.sterk.length?o.sterk.map(s=>subVan(s.dom,s.sub).naam).join(', '):'nog niets duidelijk sterk deze week; meer oefenen helpt.'));
   r.push('Kost nog moeite: '+(o.moeite.length?o.moeite.map(s=>subVan(s.dom,s.sub).naam).join(', '):'niets opvallends.'));
