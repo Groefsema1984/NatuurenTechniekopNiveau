@@ -16,13 +16,14 @@ function natuurKaart(){
     <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button><button class="knop zacht klein" onclick="go('begrippen')">📖 Begrippen</button>${band(n)>=2?`<button class="knop zacht klein" onclick="go('leguit')">💬 Leg het uit</button><button class="knop zacht klein" onclick="go('leesontdek')">📰 Lees en ontdek</button>`:`<button class="knop zacht klein" onclick="go('leesontdek')">👀 Kijk en ontdek</button>`}</p></div>`;
 }
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
+// pl = stappenplaatjes (alleen ter ondersteuning, aria-hidden, worden niet voorgelezen), één per stap
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.
 const PROEFJES = [
- {id:'drijf',meet:{rij:'Ding',rijen:['kurk','sleutel','appel','knikker','plastic dopje','lepel'],kies:['Drijft','Zinkt']},ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
+ {id:'drijf',pl:['🍎🔑🧸','🤔','💧','✅'],meet:{rij:'Ding',rijen:['kurk','sleutel','appel','knikker','plastic dopje','lepel'],kies:['Drijft','Zinkt']},ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
   stappen:['Leg alle spullen op tafel.','Raad eerst bij elk ding: drijft het of zinkt het? Leg ze in twee groepjes.','Leg ze een voor een in het water.','Klopte je verwachting?'],
   waarom:'Of iets drijft, hangt niet af van hoe groot of zwaar het is, maar van hoe zwaar het is voor zijn grootte (de dichtheid). Een appel is groot maar licht voor zijn grootte en drijft.',
   vraag:'Kun je een bolletje klei laten drijven? Probeer er eens een bootje van te maken.'},
- {id:'kiem',meet:{rij:'Dag',rijen:['Dag 1','Dag 2','Dag 3','Dag 4','Dag 5','Dag 6','Dag 7'],kol:['Lengte worteltje (mm)'],graf:'lijn',xn:'dag',yn:'mm'},ovraag:'Wat komt er het eerst uit een boon: een worteltje of een blaadje?',verwacht:['Eerst een worteltje','Eerst een blaadje','Allebei tegelijk'],b:1,dom:'D',titel:'Een boon laten kiemen',nodig:'Een glazen pot, keukenpapier, water, een paar bruine bonen',
+ {id:'kiem',pl:['💧','🫘','💦','✏️','📏'],meet:{rij:'Dag',rijen:['Dag 1','Dag 2','Dag 3','Dag 4','Dag 5','Dag 6','Dag 7'],kol:['Lengte worteltje (mm)'],graf:'lijn',xn:'dag',yn:'mm'},ovraag:'Wat komt er het eerst uit een boon: een worteltje of een blaadje?',verwacht:['Eerst een worteltje','Eerst een blaadje','Allebei tegelijk'],b:1,dom:'D',titel:'Een boon laten kiemen',nodig:'Een glazen pot, keukenpapier, water, een paar bruine bonen',
   stappen:['Maak het keukenpapier nat en leg het tegen de binnenkant van de pot.','Stop de bonen tussen het papier en het glas.','Houd het papier steeds een beetje nat.','Kijk elke dag en teken wat je ziet.','Meet elke dag hoe lang het worteltje is en schrijf het op je meetkaart.'],
   waarom:'In een boon zit een klein plantje met voedsel. Met water en warmte gaat het groeien: eerst komt het worteltje, daarna het stengeltje met de eerste blaadjes.',
   vraag:'Wat gebeurt er als je een pot in de koelkast zet?'},
@@ -30,7 +31,7 @@ const PROEFJES = [
   stappen:['Ga \'s ochtends op een vaste plek staan en laat iemand je schaduw omtrekken met krijt.','Doe dat rond 12 uur nog een keer op dezelfde plek.','En nog een keer aan het eind van de middag.','Vergelijk de drie schaduwen.'],
   waarom:'Als de zon laag staat, zijn schaduwen lang. Midden op de dag staat de zon het hoogst en is je schaduw het kortst. De schaduw draait mee met de zon.',
   vraag:'Aan welke kant valt je schaduw \'s ochtends?'},
- {id:'smelt',meet:{rij:'IJsblokje',rijen:['Met zout','In de warmte','Gewoon'],kol:['Gesmolten na (minuten)'],graf:'staaf',yn:'minuten'},ovraag:'Wat laat ijs sneller smelten: zout, warmte of niets?',verwacht:['Zout','Warmte','Ze smelten allemaal even snel'],b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
+ {id:'smelt',pl:['🧊🧊🧊','🧂☀️','⏱️','💧'],meet:{rij:'IJsblokje',rijen:['Met zout','In de warmte','Gewoon'],kol:['Gesmolten na (minuten)'],graf:'staaf',yn:'minuten'},ovraag:'Wat laat ijs sneller smelten: zout, warmte of niets?',verwacht:['Zout','Warmte','Ze smelten allemaal even snel'],b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
   stappen:['Leg op elk schoteltje een ijsblokje.','Strooi zout op het eerste, zet het tweede in de zon of bij de verwarming, laat het derde gewoon staan.','Kijk om de vijf minuten.','Welk blokje is het eerst gesmolten?'],
   waarom:'Warmte laat ijs smelten. Zout verlaagt het smeltpunt van ijs: daarom strooien ze in de winter zout op de weg.',
   vraag:'Waarom moet je de blokjes even groot nemen?'},
@@ -94,7 +95,7 @@ const PROEFJES = [
   stappen:['Droog de buitenkant van het glas goed af.','Doe ijsblokjes, water en een paar druppels blauwe kleurstof in het glas.','Wacht tien minuten.','Veeg met een witte theedoek over de buitenkant. Welke kleur hebben de druppels?'],
   waarom:'De druppels zijn kleurloos, dus ze komen niet uit het glas. Waterdamp uit de lucht koelt af tegen het koude glas en condenseert tot water. Hoe vochtiger de lucht, hoe meer druppels.',
   vraag:'Komen er ook druppels als je het glas met ijswater in de koelkast zet? Leg uit waarom wel of niet.'}
- ,{id:'voelzak',b:1,dom:'M',ovraag:'Kun je dingen herkennen zonder te kijken?',verwacht:['Nee, dan weet je niets','Ja, met je handen voel je de vorm','Alleen als je ze hoort'],titel:'De voelzak',nodig:'Een kussensloop of stoffen tas, zes kleine spullen (een lepel, een gum, een dennenappel, een knikker, een sok, een sleutel)',
+ ,{id:'voelzak',pl:['🙈','✋','🤔','👀'],b:1,dom:'M',ovraag:'Kun je dingen herkennen zonder te kijken?',verwacht:['Nee, dan weet je niets','Ja, met je handen voel je de vorm','Alleen als je ze hoort'],titel:'De voelzak',nodig:'Een kussensloop of stoffen tas, zes kleine spullen (een lepel, een gum, een dennenappel, een knikker, een sok, een sleutel)',
   meet:{rij:'Ding',rijen:['lepel','gum','dennenappel','knikker','sok','sleutel'],kies:['Geraden','Niet geraden']},
   stappen:['Laat een volwassene of maatje de spullen in de zak doen, zonder dat jij kijkt.','Steek je hand in de zak en pak één ding.','Voel goed: is het hard of zacht, glad of ruw, koud of warm? Wat is het?','Haal het eruit en kijk of je het goed had.'],
   waarom:'In je huid zitten heel veel zenuwen. Die voelen of iets hard, zacht, glad, ruw, warm of koud is. Je hersenen zetten dat samen en herkennen zo het ding, ook zonder te kijken.',
@@ -104,7 +105,7 @@ const PROEFJES = [
   stappen:['Leg de steentjes onderin de fles en zet de bovenkant er omgekeerd in, als een trechter.','Giet er water in tot de steentjes net onder water staan. Plak de liniaal op de fles met de 0 bij het water.','Zet de fles buiten op een open plek, niet onder een boom.','Kijk elke dag op dezelfde tijd hoeveel millimeter erbij is gekomen. Giet daarna terug tot de 0.'],
   waarom:'Het weer verandert elke dag. Een regenmeter vangt de regen op. Weerkundigen meten regen in millimeters: 1 millimeter regen betekent dat er op elke vierkante meter 1 liter water is gevallen.',
   vraag:'Komt er minder regen in je regenmeter als je hem onder een boom zet? Waarom?'}
- ,{id:'toren',b:1,dom:'T',ovraag:'Welke toren valt het minst snel om?',verwacht:['Een smalle toren','Een toren die onderaan breed is','Dat maakt niet uit'],titel:'Een stevige toren bouwen',nodig:'Twintig blokken of lege doosjes',
+ ,{id:'toren',pl:['🧱','🧱🧱🧱🧱','💨','✅'],b:1,dom:'T',ovraag:'Welke toren valt het minst snel om?',verwacht:['Een smalle toren','Een toren die onderaan breed is','Dat maakt niet uit'],titel:'Een stevige toren bouwen',nodig:'Twintig blokken of lege doosjes',
   meet:{rij:'Toren',rijen:['Smal','Onderaan breed'],kies:['Blijft staan','Valt om']},
   stappen:['Bouw een toren van tien blokken, allemaal recht op elkaar.','Bouw nog een toren van tien blokken, met onderaan vier blokken naast elkaar en bovenaan één.','Blaas tegen allebei de torens even hard, of duw er zachtjes tegen met één vinger.','Welke toren blijft staan?'],
   waarom:'Een toren met een brede onderkant staat steviger. Het zware deel zit laag, en hij kan verder scheef staan voordat hij omvalt. Daarom zijn piramides en hoge torens onderaan breder dan bovenaan.',
@@ -220,7 +221,7 @@ function proefCyclus(x){
   return `<div class="pjcyclus">
     ${stap(1,'Onderzoeksvraag',`<p>${esc(x.ovraag)}</p>`)}
     ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
-    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
+    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
     ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p class="pjwaarom">${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
     ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
   </div>

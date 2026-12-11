@@ -126,6 +126,12 @@
    "dom": "D",
    "ook": []
   },
+  "bliksem": {
+   "uitleg": "Een enorme vonk van elektriciteit tussen een wolk en de grond, of tussen twee wolken.",
+   "niv": 5,
+   "dom": "K",
+   "ook": []
+  },
   "bloedplaatje": {
    "uitleg": "Een klein deeltje in je bloed dat helpt een wondje te dichten.",
    "niv": 3,
@@ -154,6 +160,12 @@
    "uitleg": "Gassen in de lucht houden warmte van de aarde vast, net als een deken.",
    "niv": 8,
    "dom": "A",
+   "ook": []
+  },
+  "burcht": {
+   "uitleg": "Het huis van een bever: een hoop takken en modder met de ingang onder water.",
+   "niv": 3,
+   "dom": "D",
    "ook": []
   },
   "camouflage": {
@@ -278,6 +290,12 @@
    "dom": "D",
    "ook": []
   },
+  "donder": {
+   "uitleg": "De harde knal bij onweer: de bliksem maakt de lucht zo heet dat hij plotseling uitzet.",
+   "niv": 5,
+   "dom": "K",
+   "ook": []
+  },
   "doorzichtig": {
    "uitleg": "Je kunt erdoorheen kijken, zoals bij glas.",
    "niv": 2,
@@ -354,6 +372,12 @@
    "uitleg": "Iets wat bij een stof of materiaal hoort, zoals hard, doorzichtig of buigzaam.",
    "niv": 3,
    "dom": "S",
+   "ook": []
+  },
+  "eis": {
+   "uitleg": "Iets waaraan een ontwerp moet voldoen, bijvoorbeeld hoe sterk of hoe groot het moet zijn.",
+   "niv": 6,
+   "dom": "T",
    "ook": []
   },
   "eisprong": {
@@ -516,6 +540,12 @@
    "dom": "K",
    "ook": []
   },
+  "hersenen": {
+   "uitleg": "Het orgaan in je hoofd waarmee je denkt, voelt, beweegt en onthoudt.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "hormoon": {
    "uitleg": "Een stof in je bloed die een boodschap brengt naar een ander deel van je lichaam.",
    "niv": 8,
@@ -532,6 +562,12 @@
    "uitleg": "Wat je verwacht dat er gebeurt, en waarom. Met een proef controleer je of het klopt.",
    "niv": 7,
    "dom": "T",
+   "ook": []
+  },
+  "ijstijd": {
+   "uitleg": "Een lange periode waarin het veel kouder was en ijs grote delen van het land bedekte.",
+   "niv": 5,
+   "dom": "A",
    "ook": []
   },
   "indicator": {
@@ -594,6 +630,12 @@
    "dom": "A",
    "ook": []
   },
+  "knaagdier": {
+   "uitleg": "Een zoogdier met grote voortanden die steeds aangroeien, zoals een muis, eekhoorn of bever.",
+   "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
   "kookpunt": {
    "uitleg": "De temperatuur waarbij een vloeistof gaat koken. Bij water is dat 100 °C.",
    "niv": 6,
@@ -610,6 +652,18 @@
    "uitleg": "Een duw of trek. Een kracht kan iets laten bewegen, afremmen of van vorm veranderen.",
    "niv": 3,
    "dom": "K",
+   "ook": []
+  },
+  "landijs": {
+   "uitleg": "Een dikke laag ijs die over het land ligt, zoals nu op Groenland en Antarctica.",
+   "niv": 5,
+   "dom": "A",
+   "ook": []
+  },
+  "legakker": {
+   "uitleg": "Een smal stuk land tussen twee petgaten, waar vroeger het veen op lag te drogen.",
+   "niv": 5,
+   "dom": "A",
    "ook": []
   },
   "legering": {
@@ -798,6 +852,12 @@
    "dom": "M",
    "ook": []
   },
+  "petgat": {
+   "uitleg": "Een lange, smalle plas die ontstond waar mensen veen hebben weggegraven.",
+   "niv": 5,
+   "dom": "A",
+   "ook": []
+  },
   "planeet": {
    "uitleg": "Een groot hemellichaam dat om een ster draait, zoals de aarde om de zon.",
    "niv": 3,
@@ -828,6 +888,12 @@
    "uitleg": "Een plant die met zonlicht zijn eigen voedsel maakt. Een voedselketen begint altijd met een producent.",
    "niv": 6,
    "dom": "D",
+   "ook": []
+  },
+  "proefversie": {
+   "uitleg": "Een eerste uitvoering van je ontwerp, om te testen wat goed werkt en wat beter kan.",
+   "niv": 6,
+   "dom": "T",
    "ook": []
   },
   "programma van eisen": {
@@ -907,6 +973,12 @@
   "roofdier": {
    "uitleg": "Een dier dat andere dieren vangt en opeet.",
    "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
+  "roofvogel": {
+   "uitleg": "Een vogel die andere dieren vangt en eet, met scherpe klauwen en een kromme snavel.",
+   "niv": 4,
    "dom": "D",
    "ook": []
   },
@@ -1068,6 +1140,18 @@
    "dom": "D",
    "ook": []
   },
+  "stuifzand": {
+   "uitleg": "Zand dat de wind kan meenemen, omdat er geen planten op groeien die het vasthouden.",
+   "niv": 4,
+   "dom": "A",
+   "ook": []
+  },
+  "stuwwal": {
+   "uitleg": "Een rij heuvels die het landijs in een ijstijd heeft opgeduwd, zoals de Utrechtse Heuvelrug.",
+   "niv": 5,
+   "dom": "A",
+   "ook": []
+  },
   "successie": {
    "uitleg": "Het langzaam veranderen van een stuk natuur, bijvoorbeeld van kale zandvlakte naar bos.",
    "niv": 9,
@@ -1136,6 +1220,12 @@
    "dom": "M",
    "ook": []
   },
+  "turf": {
+   "uitleg": "Gedroogd veen. Vroeger stookten mensen het om hun huis warm te houden.",
+   "niv": 5,
+   "dom": "A",
+   "ook": []
+  },
   "vaccin": {
    "uitleg": "Een prik waardoor je lichaam leert een ziekteverwekker te herkennen, zonder dat je echt ziek wordt.",
    "niv": 8,
@@ -1152,6 +1242,12 @@
    "uitleg": "Een stof met een eigen vorm, zoals ijs of hout.",
    "niv": 2,
    "dom": "S",
+   "ook": []
+  },
+  "veen": {
+   "uitleg": "Grond die bestaat uit resten van planten die in nat land niet goed konden vergaan.",
+   "niv": 5,
+   "dom": "A",
    "ook": []
   },
   "verbranding": {
@@ -1278,6 +1374,12 @@
    "uitleg": "Licht of geluid kaatst terug, zoals licht op een spiegel of geluid als echo.",
    "niv": 4,
    "dom": "K",
+   "ook": []
+  },
+  "windkracht": {
+   "uitleg": "Hoe hard het waait, aangegeven met een getal van 0 tot en met 12.",
+   "niv": 4,
+   "dom": "A",
    "ook": []
   },
   "winterslaap": {
