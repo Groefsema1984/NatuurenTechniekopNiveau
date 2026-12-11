@@ -43,7 +43,7 @@ for(const t of LO_TEKSTEN){ const w=t.id;
   for(let i=2;i<vs.length;i++) ok(!(keuze(vs[i])&&keuze(vs[i-1])&&keuze(vs[i-2])),w+': drie keuzevragen achter elkaar');
   ok(vs.includes('klik'),w+': geen klikvraag'); ok(t.vragen.length>=(t.niv<=2?3:5),w+': minstens '+(t.niv<=2?3:5)+' vragen'); ok(t.niv>1||t.vragen.every(q=>q.ok!=='staat'),w+': groep 3 krijgt geen "staat er niet"');
 }
-ok(new Set(LO_TEKSTEN.map(t=>t.dom)).size===6,'elk domein heeft een tekst'); ok(LO_TEKSTEN.filter(t=>t.niv===1).length>=3&&LO_TEKSTEN.filter(t=>t.niv===2).length>=3,'Kijk en ontdek: minstens 3 teksten voor groep 3 en 3 voor groep 4');
+ok(new Set(LO_TEKSTEN.map(t=>t.dom)).size===6,'elk domein heeft een tekst'); ok(LO_TEKSTEN.filter(t=>t.niv===1).length>=6&&LO_TEKSTEN.filter(t=>t.niv===2).length>=6&&new Set(LO_TEKSTEN.filter(t=>t.niv<=2).map(t=>t.dom)).size===6,'Kijk en ontdek: minstens 6 teksten voor groep 3 en 6 voor groep 4, elk domein');
 ok(lang/mcs<=0.15,`goede antwoord te vaak duidelijk het langst (${lang} van ${mcs})`);
 const {chromium}=require('playwright');
 (async()=>{
@@ -83,6 +83,17 @@ const {chromium}=require('playwright');
     document.querySelector('#loWjhn .loknop').click(); u.wjUitleg=/Goed onthouden|Bijna/.test($('#loWjhnUit').textContent);
     u.wjEenmaal=loWeetJeHetNog({bron:'onderhoud',dom:'M',sub:'lichaam'})==='';
     u.wjNiets=JSON.stringify(localStorage)===voorW; $('#qfb').remove();
+    // begrippen uit begrippen.json aantikbaar in de tekst, nooit het woord waar een woordvraag over gaat
+    LO=null; loStart('nt-energie'); const bg=document.querySelectorAll('#loTekst .begrip'); u.begrip=bg.length>=1&&bg.length<=4;
+    if(bg[0]){ bg[0].click(); u.begripKaart=!!document.querySelector('.begripkaart'); sluitBegrip() }
+    u.begripVerklapt=[];
+    for(const t of LO_TEKSTEN) t.vragen.forEach((q,i)=>{ if(q.vh!=='woord') return; LO={t,i,goed:0,antw:null}; go('leesontdek',{id:t.id}); loBegrippen();
+      const vr=(q.v+' '+(q.o||[]).map(o=>o.t).join(' ')).toLowerCase();
+      document.querySelectorAll('#loTekst .begrip').forEach(k=>{ if(vr.includes(k.dataset.b.toLowerCase())) u.begripVerklapt.push(t.id+' '+k.dataset.b) }) });
+    // van lezen naar doen: knop naar een proefje dat bij de tekst past, alleen als het bij de band past
+    u.proefBestaat=LO_TEKSTEN.filter(t=>t.proef).every(t=>PROEFJES.some(p=>p.id===t.proef))&&LO_TEKSTEN.filter(t=>t.proef).length>=12;
+    u.proefKnop=/Probeer het zelf: Een regenmeter maken/.test(loProefKnop(LO_TEKSTEN.find(t=>t.id==='nt-wind')))&&loProefKnop(LO_TEKSTEN.find(t=>t.id==='nt-oor'))==='';
+    LO=null;
     S.niv=1; go('home'); u.kijkKnop=/Kijk en ontdek/.test(document.body.textContent);
     go('leesontdek'); u.kijk=/Kijk en ontdek/.test(document.querySelector('h1').textContent)&&loBeschikbaar().every(t=>t.niv===1)&&loBeschikbaar().length>=3;
     loStart('nt-rups'); const bd=document.querySelector('.lobeeld'); u.beeld=!!bd&&bd.getAttribute('aria-hidden')==='true';
@@ -97,6 +108,9 @@ const {chromium}=require('playwright');
   t(r.v3,'waar / niet waar'); t(r.v4,'klik op zin'); t(r.eind,'uitkomst 4 van de 5 en de samenvatting');
   t(r.leesKnoppen&&r.leesTekst&&r.leesVraag,'voorlezen: knop voor de tekst en voor de vraag met alle keuzes');
   t(r.wjGeen&&r.wjVraag&&r.wjUitleg&&r.wjEenmaal&&r.wjNiets,'Weet je het nog: alleen op een herhaalmoment bij een gelezen tekst, één keer, met uitleg, niets bewaard'); t(r.kijkKnop&&r.kijk&&r.beeld&&r.beeldStil,'Kijk en ontdek voor groep 3: eigen naam, alleen niveau 1, plaatje wordt niet voorgelezen'); t(r.niets,'alleen bewaard welke tekst is uitgelezen (geen antwoorden of score)'); t(r.vinkje,'vinkje bij een gelezen tekst en teller in de lijst'); t(r.vo,'klas 3 ziet alle teksten');
+  t(r.begrip&&r.begripKaart,'begrippen in de tekst aantikbaar, met uitlegkaart');
+  t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
+  t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout(en) in Lees en ontdek`:`✓ Lees en ontdek: ${LO_TEKSTEN.length} teksten, ${LO_TEKSTEN.reduce((a,t)=>a+t.vragen.length,0)} vragen`); process.exit(fouten?1:0);

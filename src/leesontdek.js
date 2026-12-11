@@ -14,7 +14,7 @@ const LO_VH = {woord:'Woordbetekenis',verwijzen:'Verwijswoorden',signaal:'Signaa
 const LO_KEY='ntniveau-gelezen';
 const loGelezen = () => { try{ const x=JSON.parse(localStorage.getItem(LO_KEY)||'[]'); return Array.isArray(x)?x:[] }catch(e){ return [] } };
 function loMarkeer(id){ const g=loGelezen(); if(!g.includes(id)){ g.push(id); try{ localStorage.setItem(LO_KEY,JSON.stringify(g)) }catch(e){} } }
-function loStart(id){ const t=LO_TEKSTEN.find(x=>x.id===id); if(!t) return; LO={t,i:0,goed:0,antw:null}; go('leesontdek',{id}) }
+function loStart(id){ const t=LO_TEKSTEN.find(x=>x.id===id); if(!t) return; LO={t,i:0,goed:0,antw:null}; go('leesontdek',{id}); loBegrippen() }
 const loNaam = () => band(S&&S.niv||1)===1?'Kijk en ontdek':'Lees en ontdek';
 SCHERMEN.leesontdek=function(p={}){
   if(!p.id||!LO||LO.t.id!==p.id){
@@ -46,12 +46,16 @@ function loTekstHtml(){
     if(klik&&q.doel==='woord'&&(q.al==null||q.al===a)) return `<span class="${licht}">${z.split(' ').map(w=>`<button type="button" class="loklik lowoord" onclick="loKlik(${a},${i},this.textContent)">${esc(w)}</button>`).join(' ')}</span>`;
     return `<span class="${licht.trim()}">${esc(z)}</span>`; }).join(' ')}</p>`).join('');
 }
+// Van lezen naar doen: na de tekst een proefje over hetzelfde, alleen als het bij de band van het kind past.
+function loProefKnop(t){ const p=typeof PROEFJES!=='undefined'&&t.proef&&PROEFJES.find(x=>x.id===t.proef);
+  if(!p||p.b>band(S&&S.niv||1)) return '';
+  return `<button class="knop zacht" onclick="LO=null;go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>` }
 function loVraagHtml(){
   const t=LO.t, n=t.vragen.length;
   if(LO.i>=n){ const g=LO.goed; loMarkeer(t.id);
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
       <p><b>In één zin:</b> ${esc(t.sam)}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${loProefKnop(t)}${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
   const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 6px">${esc(q.v)}</h3>${LO.antw?'':`<button class="knop zacht klein" style="margin-bottom:10px" onclick="loLeesVraag()">🔊 Lees de vraag voor</button>`}`;
   if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;
   const hint=`<details style="margin-top:10px"><summary>Hint</summary><p class="zacht">${esc(q.hint||'')}</p></details>`;
@@ -68,7 +72,14 @@ function loKlik(a,z,w){ if(LO.antw) return; const q=LO.t.vragen[LO.i];
   const goed=(q.ok||[]).some(o=>o[0]===a&&o[1]===z&&(q.doel==='zin'||loNorm(o[2])===loNorm(w)));
   const o=(q.ok||[])[0]; LO.antw={goed,bw:o?[o[0],o[1]]:null}; if(goed) LO.goed++; loTeken() }
 function loVolgende(){ LO.i++; LO.antw=null; LO.volg=null; loTeken(); const v=$('#loVraag'); if(v&&v.scrollIntoView) v.scrollIntoView({block:'nearest'}) }
-function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=loTekstHtml(); if(b) b.innerHTML=loVraagHtml() }
+function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=loTekstHtml(); if(b) b.innerHTML=loVraagHtml(); loBegrippen() }
+// Begrippen uit begrippen/begrippen.json (dezelfde woorden als in Rekenen, Topo en Burgerschap) worden in de tekst aantikbaar.
+// Niet bij een woordvraag over dat begrip (dan zou de uitleg het antwoord verklappen) en niet bij klikvragen (dan zijn de woorden knoppen).
+function loBegrippen(){ const a=$('#loTekst'); if(!a||!LO||typeof markeerBegrippen!=='function') return;
+  const q=LO.t.vragen[LO.i], niet=new Set();
+  if(q&&!LO.antw&&q.vh==='woord'&&typeof BEGRIPPEN==='object'){ const v=(q.v+' '+(q.o||[]).map(o=>o.t).join(' ')).toLowerCase();
+    for(const w of Object.keys(BEGRIPPEN)) if(v.includes(w.toLowerCase())) niet.add(w) }
+  try{ markeerBegrippen(a,4,niet) }catch(e){} }
 
 // ---------- Weet je het nog? Ophalen van een gelezen tekst, op de bestaande herhaalmomenten ----------
 // Geen eigen planner: komt een leerdoel terug op een herhaalmoment (2 dagen, 1 week, 2 weken, 1 maand, 2 maanden) en heb je
