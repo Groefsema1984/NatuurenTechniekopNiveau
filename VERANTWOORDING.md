@@ -51,7 +51,7 @@ denkfouten het vaakst voorkomen, met een tip voor een korte instructie. Controle
 
 ### Proefjes met een vaste onderzoekscyclus
 
-Elk proefje (19, van groep 3 tot klas 3) volgt dezelfde stappen: onderzoeksvraag, eerst je eigen verwachting kiezen, de proef
+Elk proefje (30, van groep 3 tot klas 3) volgt dezelfde stappen: onderzoeksvraag, eerst je eigen verwachting kiezen, de proef
 doen, en pas daarna de uitleg, met de vraag of je verwachting klopte. Hoort er een bekende denkfout bij, dan staat de weerlegging
 erbij. Dit is de werkwijze voorspellen, waarnemen, verklaren (White & Gunstone, *Probing Understanding*, 1992) en sluit aan bij de
 werkwijze onderzoeken uit kerndoel 29C. De gekozen verwachting wordt niet bewaard.

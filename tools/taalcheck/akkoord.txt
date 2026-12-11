@@ -54,6 +54,7 @@ MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord 
 MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | heen-en-weer-bewegingen | Laat het slingeren en meet de tijd van 10 heen-en-weer-bewegingen. Deel door 10.
+MORFOLOGIK_RULE_NL_NL | hefboomwet | Hoe verder van het steunpunt je duwt, hoe minder kracht je nodig hebt. Dat is de hefboomwet: kracht keer afstand tot het steunpunt is aan beide kanten gelijk. D
 MORFOLOGIK_RULE_NL_NL | hefboomwet | Wat zegt de hefboomwet?
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
