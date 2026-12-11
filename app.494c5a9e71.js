@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '364a048de6';
+const BOUW = '494c5a9e71';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -2739,7 +2739,7 @@ vragen('D',[
  '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop|C, het achterlijf|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
  '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht|Vier|Tien|Een insect heeft zes poten.',
  '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee|Vier|Eén|Kop, borststuk en achterlijf: drie delen.',
- '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|Eet|Is groter dan|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
+ '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|!pijlketen!Eet|Is groter dan|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
  '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn|De vos|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
  '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen|Er verandert niets|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
 ]);
@@ -3089,6 +3089,79 @@ koppelDenkfout('S','Waarom zet een glas koude limonade druppels aan de buitenkan
 koppelDenkfout('A','Waarom is het in de zomer warmer dan in de winter?','De aarde is dichter bij de zon','seizoenen');
 koppelDenkfout('M','Waarom helpt een antibioticum niet tegen griep?','Antibiotica zijn te zwak voor griep, je hebt een sterkere soort nodig','antibiotica');
 koppelDenkfout('A','Waarom zweven astronauten in het ruimtestation?','Er is helemaal geen zwaartekracht in de ruimte','ruimtezweven');
+
+// ---------- ronde 4: denkfouten bij samenleven, ontwerpen, techniek, aarde en zintuigen ----------
+denkfout('pijlketen','D','Een pijl in een voedselketen betekent "eet"',
+ 'Veel mensen denken dat een pijl in een voedselketen "eet" betekent, maar de pijl wijst van het voedsel naar wie het opeet. Hij laat zien welke kant de energie op gaat: van gras naar konijn naar vos.',
+ 'Laat leerlingen bij elke pijl hardop zeggen "wordt gegeten door". Draai daarna een keten met verkeerde pijlen om en bespreek waarom.');
+denkfout('weghalen','D','Als één soort verdwijnt, merkt alleen die soort dat',
+ 'Veel mensen denken dat het verdwijnen van één soort alleen gevolgen heeft voor die soort, maar in een voedselweb hangt alles samen. Verdwijnt de vos, dan komen er meer konijnen, en die eten meer planten op.',
+ 'Maak met touwtjes een voedselweb tussen leerlingen. Laat één leerling loslaten: wie voelt het touw slap worden?');
+denkfout('vanzelfweg','D','Dode planten en dieren verdwijnen vanzelf',
+ 'Veel mensen denken dat dode bladeren en dieren vanzelf verdwijnen, maar ze worden afgebroken door schimmels, bacteriën en kleine bodemdieren. Zonder die opruimers zou alles blijven liggen.',
+ 'Leg een appel in een afgesloten pot en een in de vriezer. Vergelijk na twee weken: wat breekt de appel af?');
+denkfout('meteenbouwen','T','Een goede ontwerper begint meteen met bouwen',
+ 'Veel mensen denken dat je bij ontwerpen meteen gaat bouwen, maar een goede ontwerper begint met het probleem en de eisen. Pas daarna bedenk je ideeën, kies je er één en maak je een proefversie.',
+ 'Geef een ontwerpopdracht en laat groepjes eerst drie eisen opschrijven voordat ze materiaal krijgen. Vergelijk achteraf met een groepje dat meteen mocht bouwen.');
+denkfout('mislukt','T','Als een proefversie niet werkt, is het ontwerp mislukt',
+ 'Veel mensen denken dat een ontwerp mislukt is als de eerste versie niet werkt, maar testen en verbeteren hoort bij ontwerpen. Elke test laat zien wat er beter kan.',
+ 'Laat leerlingen na een test steeds één ding verbeteren en opnieuw testen. Houd bij hoeveel rondes nodig waren.');
+denkfout('gratiskracht','T','Een hefboom of katrol geeft je gratis extra kracht',
+ 'Veel mensen denken dat een hefboom of katrol je gratis extra kracht geeft, maar je hebt wel minder kracht nodig, alleen moet je over een langere afstand duwen of trekken. De energie die je erin stopt, blijft gelijk.',
+ 'Laat leerlingen met een lange en een korte hefboom hetzelfde gewicht optillen en meten hoe ver hun hand moet bewegen.');
+denkfout('computerdenkt','T','Een computer of robot denkt zelf na',
+ 'Veel mensen denken dat een computer of robot zelf nadenkt, maar hij voert een stappenplan uit dat iemand heeft gemaakt. Ook kunstmatige intelligentie denkt niet zoals een mens: die zoekt patronen in heel veel voorbeelden.',
+ 'Laat een leerling als robot precies de opdrachten van een klasgenoot uitvoeren, ook als die fout zijn. Bespreek: wie bedenkt hier wat er gebeurt?');
+denkfout('afvalweg','A','Afval dat je weggooit, is weg',
+ 'Veel mensen denken dat afval weg is als je het weggooit, maar het verdwijnt niet. Het wordt verbrand, gestort, gerecycled of komt in de natuur terecht. Plastic blijft honderden jaren bestaan.',
+ 'Volg met de klas de route van een plastic flesje: waar kan het terechtkomen? Maak er een stroomschema van.');
+denkfout('tongkaart','M','Elke smaak proef je op een eigen plek op je tong',
+ 'Veel mensen denken dat je zoet alleen voorop je tong proeft en bitter alleen achterop, maar je kunt alle smaken overal op je tong proeven. Dat "tongkaartje" uit oude boeken klopt niet.',
+ 'Laat leerlingen met een wattenstaafje een beetje suikerwater op verschillende plekken van hun tong zetten. Proeven ze het overal?');
+
+vragen('D',[
+ '2|samen|Wat betekent de pijl in: gras → konijn?|Het gras wordt gegeten door het konijn|!pijlketen!Het gras eet het konijn|Het gras is kleiner dan het konijn|Het gras groeit naast het konijn|De pijl wijst van het voedsel naar wie het eet: het konijn eet het gras.',
+ '3|samen|In een voedselketen staat: blad → rups → mees. Welke kant gaat de energie op?|Van het blad naar de rups en dan naar de mees|!pijlketen!Van de mees naar de rups en dan naar het blad|Van de rups naar het blad en naar de mees|Alle kanten tegelijk, ook terug naar het blad|De pijlen wijzen de weg van de energie: van voedsel naar eter.',
+ '3|samen|Welke voedselketen is goed getekend?|Alg → watervlo → stekelbaars → reiger|!pijlketen!Reiger → stekelbaars → watervlo → alg|Watervlo → alg → reiger → stekelbaars|Stekelbaars → reiger → alg → watervlo|Een keten begint bij een plant of alg, en de pijl wijst steeds naar wie het eet.',
+ '2|samen|In een bos verdwijnen alle vossen. Wat gebeurt er waarschijnlijk?|Er komen meer konijnen, en die eten meer planten op|!weghalen!Alleen de vossen zijn weg, verder verandert er niets|Er komen minder konijnen, want die missen de vossen|De planten groeien beter, want vossen eten planten|In een voedselweb hangt alles samen: zonder vossen worden minder konijnen gegeten.',
+ '3|samen|In een sloot sterven alle watervlooien. Wat gebeurt er met de algen?|Die groeien sterk, want er eet niemand meer van|!weghalen!Daar verandert niets aan, het gaat alleen om de watervlooien|Die sterven ook, want algen eten watervlooien|Die worden kleiner, omdat ze watervlooien missen|Watervlooien eten algen. Zonder watervlooien worden er minder algen gegeten.',
+ '4|samen|Waarom is het verdwijnen van bijen een probleem voor veel meer dan alleen de bijen?|Veel planten worden dan niet bestoven en maken minder vruchten en zaden|!weghalen!Dat is geen probleem, alleen de imker heeft dan geen honing meer|Bijen eten veel schadelijke insecten, die dan niet meer worden opgegeten|Bijen maken de grond luchtig, zodat planten er beter in kunnen groeien|Bijen brengen stuifmeel van bloem naar bloem. Zonder bestuiving komen er minder vruchten en zaden.',
+ '4|samen|Op een eiland worden alle katten weggehaald om vogels te beschermen. Toch gaat het slechter met de vogels. Hoe kan dat?|Katten aten ook ratten; zonder katten komen er meer ratten die eieren roven|!weghalen!Dat kan niet: als de katten weg zijn, verandert er alleen iets voor de katten|De vogels missen de katten en worden daardoor minder actief|Zonder katten is er te veel voedsel voor de vogels, en daar worden ze ziek van|In een voedselweb heeft het weghalen van één soort gevolgen voor veel andere soorten.',
+ '1|samen|Wat gebeurt er met de bladeren die in de herfst op de grond vallen?|Kleine diertjes en schimmels eten ze langzaam op|!vanzelfweg!Ze verdwijnen vanzelf als je even wacht|Ze waaien allemaal terug de boom in|Ze worden in het voorjaar weer groen|Wormen, pissebedden en schimmels breken het blad af. Zo wordt het weer aarde.',
+ '2|samen|Waarom ligt de bosgrond niet vol met dode bladeren van honderden jaren?|Schimmels, bacteriën en bodemdieren breken de bladeren af|!vanzelfweg!Dode bladeren lossen na een tijdje vanzelf op in de lucht|De wind blaast elk jaar alle bladeren uit het bos weg|De bomen nemen hun oude bladeren weer op via de wortels|Opruimers zoals schimmels en wormen maken van dode bladeren weer aarde.',
+ '3|samen|Wat doen reducenten in een ecosysteem?|Ze breken dode resten af tot stoffen die planten weer gebruiken|!vanzelfweg!Niets, dode resten verdwijnen ook zonder hen|Ze maken met zonlicht hun eigen voedsel, net als planten|Ze eten levende planten en dieren op|Reducenten, zoals schimmels en bacteriën, maken van dode resten weer voedingsstoffen voor planten.',
+ '4|samen|Een appel in een afgesloten pot gaat rotten, een appel in de vriezer niet. Waarom?|In de vriezer is het te koud voor de schimmels en bacteriën die hem afbreken|!vanzelfweg!Een appel rot vanzelf, maar kou houdt de tijd een beetje tegen|In de vriezer zit geen lucht, en zonder lucht kan een appel niet rotten|Kou maakt de appel harder, en harde appels kunnen niet rotten|Rotten is afbreken door schimmels en bacteriën. Die werken bijna niet als het heel koud is.',
+]);
+vragen('T',[
+ '1|ontwerp|Je wilt een huisje voor je knuffel maken. Wat doe je eerst?|Bedenken wat het huisje nodig heeft|!meteenbouwen!Meteen dozen aan elkaar plakken|Het mooiste papier kiezen|Kijken wie het snelst klaar is|Eerst bedenk je wat er nodig is: hoe groot, met een deur, stevig genoeg.',
+ '2|ontwerp|Een groepje begint meteen te bouwen, zonder plan. Wat gaat er vaak mis?|Het ontwerp past niet bij wat nodig is, en ze moeten opnieuw|!meteenbouwen!Niets, meteen bouwen is de snelste manier om een goed ontwerp te maken|Ze zijn te snel klaar en hebben daarna niets meer te doen|Ze gebruiken te weinig materiaal, en dat mag niet|Zonder eisen weet je niet waar je ontwerp aan moet voldoen. Daarom begin je met het probleem.',
+ '3|ontwerp|Wat is de eerste stap van de ontwerpcyclus?|Het probleem onderzoeken en de eisen opschrijven|!meteenbouwen!Een proefversie bouwen en kijken of hij werkt|Het eindproduct testen bij de gebruikers|Het ontwerp verbeteren na de test|Eerst moet je weten wat het probleem is en waar een goede oplossing aan moet voldoen.',
+ '4|ontwerp|Waarom schrijft een ontwerper eerst een programma van eisen?|Zo kun je later toetsen of het ontwerp doet wat nodig is|!meteenbouwen!Dat is niet nodig, de eisen blijken vanzelf tijdens het bouwen|Zo weet de fabriek hoeveel het product mag kosten in de winkel|Zo kun je bewijzen dat jouw ontwerp het mooiste is|Met de eisen kun je ideeën vergelijken en na de test nagaan of het ontwerp goed genoeg is.',
+ '1|ontwerp|Je papieren bootje zinkt bij de eerste test. Wat doe je?|Kijken waarom en een beter bootje maken|!mislukt!Stoppen, het is mislukt|Het bootje boos weggooien|Zeggen dat het toch drijft|Testen hoort bij maken. Je kijkt wat er mis ging en maakt het beter.',
+ '2|ontwerp|Waarom test je een proefversie van je ontwerp?|Om te ontdekken wat er nog beter kan|!mislukt!Om te zien of je moet stoppen omdat het mislukt is|Om te laten zien dat jouw ontwerp het beste is|Om de proefversie zo snel mogelijk af te maken|Een test laat zien wat werkt en wat niet. Daarna verbeter je het ontwerp.',
+ '3|ontwerp|De brug van jouw groepje zakt na 20 muntjes in. De eis was 30. Wat is de beste conclusie?|De brug voldoet nog niet; we zoeken de zwakke plek en verbeteren hem|!mislukt!Het ontwerp is mislukt; we moeten helemaal opnieuw beginnen met iets anders|We zetten de eis op 20 muntjes, dan klopt het wel|De muntjes waren te zwaar, dus aan de brug ligt het niet|Na een test pas je het ontwerp aan. Een zwakke plek vinden is juist nuttig.',
+ '4|ontwerp|Een uitvinder maakte honderden lampen voordat er één lang bleef branden. Wat leert dat?|Testen en verbeteren hoort bij ontwerpen; elke test geeft informatie|!mislukt!De eerste honderd ontwerpen waren mislukt en dus voor niets|Hij had geluk dat de laatste lamp toevallig wel werkte|Een goede uitvinder heeft het in één keer goed|Elke mislukte versie liet zien wat niet werkte. Zo kwam hij stap voor stap bij een goede lamp.',
+ '2|techniek|Met een lange stok til je een zware steen op. Wat klopt?|Je hebt minder kracht nodig, maar je hand moet verder bewegen|!gratiskracht!De stok geeft je gratis extra kracht, zonder dat er iets anders verandert|De steen wordt lichter zolang de stok eronder ligt|Je hebt meer kracht nodig, maar het gaat sneller|Een hefboom ruilt kracht tegen afstand: minder kracht, langere weg.',
+ '3|techniek|Met een katrol met twee wielen hoef je maar half zo hard te trekken. Wat is de prijs?|Je moet het touw twee keer zo ver trekken|!gratiskracht!Er is geen prijs, de katrol maakt de extra kracht zelf|De last wordt twee keer zo zwaar|Je moet twee keer zo snel trekken|Je trekt met de helft van de kracht, maar over de dubbele afstand. De energie blijft gelijk.',
+ '4|techniek|Waarom maakt een hefboom geen energie?|Kracht keer afstand blijft gelijk: minder kracht betekent een langere weg|!gratiskracht!Een hefboom maakt wel energie, daarom gebruiken we hem|Een hefboom verbruikt juist energie, daarom wordt hij warm|Energie bestaat niet bij hefbomen, alleen bij elektriciteit|Een hefboom verdeelt het werk anders, maar de energie die je erin stopt komt er niet extra uit.',
+ '3|techniek|Waarom fiets je in een lichte versnelling makkelijker heuvelop?|Je trapt met minder kracht, maar je moet vaker rondtrappen|!gratiskracht!De versnelling geeft je fiets gratis extra kracht|De fiets wordt lichter in een lichte versnelling|De heuvel lijkt minder steil door de versnelling|In een lichte versnelling ruil je kracht tegen afstand: je trapt makkelijker, maar vaker.',
+ '1|techniek|Een robotje rijdt tegen de muur. Waarom stopt hij niet?|Niemand heeft hem verteld dat hij moet stoppen|!computerdenkt!Hij heeft zelf besloten om door te rijden|Hij vindt de muur leuk|Hij is boos op de muur|Een robot doet alleen wat in zijn stappenplan staat.',
+ '2|techniek|Hoe weet een robotstofzuiger waar hij heen moet?|Hij volgt een programma en gebruikt zijn sensoren|!computerdenkt!Hij denkt zelf na, net als een mens|Hij ruikt waar het meeste stof ligt|Iemand bestuurt hem steeds met een afstandsbediening|Een robotstofzuiger meet met sensoren en volgt regels uit zijn programma.',
+ '3|techniek|Een spelcomputer doet iets wat jij niet verwacht. Wat is de beste verklaring?|Het programma zegt dat hij dat moet doen, misschien zit er een fout in|!computerdenkt!De computer heeft zelf een plan bedacht om jou te verrassen|De computer is moe en doet daarom iets anders|De computer heeft gevoel en wil niet meer meedoen|Een computer voert precies de stappen uit die een programmeur heeft gemaakt, ook als die fout zijn.',
+ '4|techniek|Hoe leert een AI-programma katten herkennen op foto\'s?|Het zoekt patronen in heel veel voorbeeldfoto\'s van katten|!computerdenkt!Het begrijpt wat een kat is, net zoals een kind dat doet|Het vraagt bij elke foto aan een mens wat erop staat|Het heeft een lijst met alle katten op de wereld|AI vindt patronen in voorbeelden. Het begrijpt niet zoals een mens wat een kat is.',
+]);
+vragen('A',[
+ '1|aarde|Je gooit een papiertje in de prullenbak. Is het dan weg?|Nee, het gaat met de vuilniswagen naar een verwerker|!afvalweg!Ja, dan is het helemaal weg|Ja, de prullenbak eet het op|Nee, het blijft altijd in de prullenbak|Afval verdwijnt niet. Het wordt opgehaald en verbrand, gerecycled of gestort.',
+ '2|aarde|Waar kan een plastic flesje terechtkomen dat iemand in de berm gooit?|In een sloot, rivier en uiteindelijk de zee|!afvalweg!Nergens, het lost na een paar dagen vanzelf op|In de grond, waar het binnen een jaar vergaat|In de lucht, want plastic is heel licht|Plastic vergaat bijna niet. Via sloten en rivieren komt veel plastic in zee.',
+ '3|aarde|Wat gebeurt er met restafval in Nederland meestal?|Het wordt verbrand en de warmte wordt gebruikt voor stroom|!afvalweg!Niets, het verdwijnt vanzelf zodra de vuilniswagen weg is|Het wordt in zee gegooid, ver van de kust|Het wordt naar de maan geschoten|Het meeste restafval gaat naar een afvalenergiecentrale. Daar wordt het verbrand.',
+ '4|aarde|Waarom is "weggooien" bij plastic eigenlijk een vreemd woord?|Plastic blijft honderden jaren bestaan en valt uiteen in microplastics|!afvalweg!Weggegooid plastic is weg, dus het woord klopt precies|Plastic lost in water op en wordt weer olie|Plastic wordt in de natuur binnen een paar weken afgebroken|Er is geen "weg". Plastic blijft lang bestaan en komt in bodem, water en dieren terecht.',
+]);
+vragen('M',[
+ '1|zintuig|Waar op je tong proef je dat iets zoet is?|Overal op je tong|!tongkaart!Alleen voorop het puntje|Alleen achterop|Alleen aan de zijkant|Je kunt zoet overal op je tong proeven.',
+ '2|zintuig|Je legt een suikerkorrel achter op je tong. Wat proef je?|Zoet, want je proeft alle smaken overal|!tongkaart!Bitter, want achterop proef je alleen bitter|Niets, want daar zitten geen smaakpapillen|Zout, want achterop proef je alleen zout|Op je hele tong zitten smaakpapillen voor alle smaken.',
+ '3|zintuig|In een oud boek staat een "tongkaart" met voor elke smaak een eigen plek. Klopt dat?|Nee, je proeft alle smaken op de hele tong|!tongkaart!Ja, elke smaak heeft zijn eigen plek op de tong|Ja, maar alleen bij kinderen|Nee, je proeft alleen met je neus|Onderzoek liet zien dat de tongkaart niet klopt: alle smaken kun je overal op je tong proeven.',
+ '4|zintuig|Hoe kun je onderzoeken of de tongkaart klopt?|Met een wattenstaafje smaken op verschillende plekken van de tong zetten|!tongkaart!Dat hoef je niet te onderzoeken, het staat al in boeken|Een plaatje van een tong goed bekijken onder een loep|Aan zoveel mogelijk mensen vragen wat ze ervan vinden|Met een eerlijke proef test je het: zelfde smaak, steeds een andere plek op de tong.',
+]);
 
 // ===== Leerdoelen: per niveau, domein en onderdeel één leerdoel dat kiest uit de vragenbank =====
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
