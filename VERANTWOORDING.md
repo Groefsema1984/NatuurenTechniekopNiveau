@@ -125,7 +125,9 @@ begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* b
 Een misvatting verdwijnt pas als de leerling merkt dat het eigen idee niet klopt (Posner e.a., 1982, *conceptual change*).
 De app houdt daarom bij welke denkfouten een leerling vaker kiest. Op de pagina "Leer van je fouten" staat een kaart
 "Jouw denkfouten" met per denkfout de weerlegging en, waar dat kan, een proefje om het zelf te zien. Wie daarna twee keer
-goed antwoordt op een vraag met die denkfout, ziet hem bij "Overwonnen". Deze lijst staat alleen op het apparaat en gaat
+goed antwoordt op een vraag met die denkfout, ziet hem bij "Overwonnen". Met de knop "Oefen deze denkfout" krijgt de leerling
+meteen drie vragen waarin die denkfout als keuze staat: eerst de weerlegging, dan direct toepassen. Weerleggende teksten werken
+het best als de leerling het nieuwe idee daarna gebruikt (Schroeder & Kucera, 2022, *Educational Psychology Review*). Deze lijst staat alleen op het apparaat en gaat
 nooit naar de server of naar het leerlingdossier. Controle: `node tools/denkfoutenik-test.js`.
 
 ## Plaatjes voor groep 3 en 4

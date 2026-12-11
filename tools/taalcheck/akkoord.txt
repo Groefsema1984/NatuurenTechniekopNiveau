@@ -90,6 +90,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
 NL_SIMPLE_REPLACE_IS_NIET | is NIET | Welke grondstof is NIET hernieuwbaar?
+NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wat doe je NIET bij een proefje?
 NL_SIMPLE_REPLACE_NIET_OP | NIET op | Welke energiebron raakt NIET op?
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp

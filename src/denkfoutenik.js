@@ -23,6 +23,7 @@ function denkfoutenKaart(){
     return `<div class="rij"><span class="fbicoon${ok?' ok':''}">${ok?'✓':'?'}</span><div style="flex:1"><b>${esc(df.naam)}</b>
       <br><small class="zacht">${ok?`Overwonnen: daarna ${x.g} keer goed.`:`${x.n} keer gekozen${x.g?`, daarna ${x.g} keer goed`:''}. Nog ${DF_OVERWONNEN-(x.g||0)} keer goed om hem te overwinnen.`}</small>
       ${ok?'':`<p class="klein" style="margin:6px 0 0">${esc(df.weerleg)}</p>`}
+      ${!ok&&dfVragen(id).length?`<button class="knop klein" style="margin-top:6px;margin-right:6px" onclick="startDenkfout('${id}')">🎯 Oefen deze denkfout</button>`:''}
       ${!ok&&p?`<button class="knop zacht klein" style="margin-top:6px" onclick="go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>`:''}</div></div>` };
   return `<div class="kaart" id="denkfoutenkaart"><h3 class="kaartkop">Jouw denkfouten</h3>
     <p class="klein zacht" style="margin:0 0 10px">Een denkfout is een idee dat logisch lijkt, maar niet klopt. Veel mensen hebben ze. Dit overzicht staat alleen op dit apparaat.</p>
@@ -32,3 +33,30 @@ function denkfoutenKaart(){
 const _foutenScherm = SCHERMEN.fouten;
 SCHERMEN.fouten = function(p){ const h=_foutenScherm.call(this,p), k=denkfoutenKaart(), v=VOET(); const i=h.lastIndexOf(v);
   return k&&i>0?h.slice(0,i)+`<div class="wrap smal">${k}</div>`+h.slice(i):h };
+
+// ---------- "Oefen deze denkfout": een korte ronde met vragen waarin deze denkfout als keuze staat ----------
+// Weerleggen alleen is niet genoeg: direct daarna toepassen helpt het nieuwe idee te onthouden. De vragen komen uit de
+// gewone vragenbank (nooit van een hoger niveau dan het eigen niveau) en tellen mee zoals elke oefenvraag.
+const DF_RONDE = 3;
+// vragen met deze denkfout als foute keuze, tot en met de band van het eigen niveau
+function dfVragen(id){ const b=band(S&&S.niv||1); const uit=[];
+  for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.b<=b&&q.denk&&Object.values(q.denk).includes(id)) uit.push(q);
+  return uit }
+// een oefenopgave (meerkeuze) voor precies deze vraag: een leerdoel van hetzelfde onderdeel zoeken en de juiste seed
+function dfItem(q){
+  const lds=LDS.filter(l=>l.dom===q.dom&&l.sub===q.sub&&l.opties&&!l.antw&&l.niv<=S.niv&&(band(l.niv)===q.b||band(l.niv)===q.b+1)).sort((a,b)=>b.niv-a.niv);
+  for(const l of lds) for(let s=1;s<400;s++){ const v=l.gen(RNG(s)); if(v.vraag===q.vraag){ const it=maakItem(l.id,{seed:s,trede:3,vorm:'mc',bron:'oefen'}); it.df=true; return it } }
+  return null;
+}
+function startDenkfout(id){
+  const df=DENKFOUTEN[id]; if(!df) return;
+  const items=[]; for(const q of shuffle(dfVragen(id))){ const it=dfItem(q); if(it) items.push(it); if(items.length>=DF_RONDE) break }
+  if(!items.length) return go('fouten');
+  const ctx={modus:'denkfout',df:id,niv:S.niv,items};
+  SES={soort:'oefen',ctx,titel:'Oefen je denkfout: '+df.naam,n:items.length,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(S.niv,d.id)),ld:{}}};
+  volgendeItem();
+}
+const _volgendeZonderDenkfout = volgende;
+volgende = function(ctx){ if(ctx&&ctx.modus==='denkfout') return (ctx.items||[]).shift()||null; return _volgendeZonderDenkfout(ctx) };
+const _startOefenZonderDenkfout = startOefen;
+startOefen = function(ctx){ if(ctx&&ctx.modus==='denkfout') return startDenkfout(ctx.df); return _startOefenZonderDenkfout(ctx) };
