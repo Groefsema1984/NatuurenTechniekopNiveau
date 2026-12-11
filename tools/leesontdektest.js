@@ -43,7 +43,7 @@ for(const t of LO_TEKSTEN){ const w=t.id;
   for(let i=2;i<vs.length;i++) ok(!(keuze(vs[i])&&keuze(vs[i-1])&&keuze(vs[i-2])),w+': drie keuzevragen achter elkaar');
   ok(vs.includes('klik'),w+': geen klikvraag'); ok(t.vragen.length>=(t.niv<=2?3:5),w+': minstens '+(t.niv<=2?3:5)+' vragen'); ok(t.niv>1||t.vragen.every(q=>q.ok!=='staat'),w+': groep 3 krijgt geen "staat er niet"');
 }
-ok(new Set(LO_TEKSTEN.map(t=>t.dom)).size===6,'elk domein heeft een tekst'); ok(LO_TEKSTEN.filter(t=>t.niv===1).length>=3&&LO_TEKSTEN.filter(t=>t.niv===2).length>=3,'Kijk en ontdek: minstens 3 teksten voor groep 3 en 3 voor groep 4');
+ok(new Set(LO_TEKSTEN.map(t=>t.dom)).size===6,'elk domein heeft een tekst'); ok(LO_TEKSTEN.filter(t=>t.niv===1).length>=6&&LO_TEKSTEN.filter(t=>t.niv===2).length>=6&&new Set(LO_TEKSTEN.filter(t=>t.niv<=2).map(t=>t.dom)).size===6,'Kijk en ontdek: minstens 6 teksten voor groep 3 en 6 voor groep 4, elk domein');
 ok(lang/mcs<=0.15,`goede antwoord te vaak duidelijk het langst (${lang} van ${mcs})`);
 const {chromium}=require('playwright');
 (async()=>{
