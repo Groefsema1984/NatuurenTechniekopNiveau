@@ -1,5 +1,5 @@
 // Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
-// ===== Plaatjes bij vragen voor groep 3 en 4: het onderwerp van de vraag als plaatje, zodat jonge lezers meteen zien
+// ===== Plaatjes bij vragen voor groep 3 tot en met 6: het onderwerp van de vraag als plaatje, zodat jonge lezers meteen zien
 // waar de vraag over gaat. Het plaatje laat nooit het antwoord zien. Zelfde opzet als de schema's: vraag '{p_id}tekst'.
 const beeld = (tekens,label) => svg(240,110,'Plaatje: '+label.charAt(0).toLowerCase()+label.slice(1),`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><text x="120" y="76" text-anchor="middle" class="emoji" style="font-size:60px">${tekens}</text>`);
 SCHEMA.p_bal = beeld('⚽','Een bal in een hand');
@@ -41,3 +41,40 @@ SCHEMA.p_ei = beeld('🥚','Een ei');
 SCHEMA.p_brood = beeld('🍞','Een boterham');
 SCHEMA.p_dolfijn = beeld('🐬','Een dolfijn');
 SCHEMA.p_jas = beeld('🧥 ❄️','Een winterjas en sneeuw');
+// groep 5 en 6 (band 2, ronde 8): het onderwerp van de vraag, nooit het antwoord
+SCHEMA.p_vlinder = beeld('🦋','Een vlinder');
+SCHEMA.p_zwaluw = beeld('🐦 🍂','Een vogel in de herfst');
+SCHEMA.p_bij = beeld('🐝 🌼','Een bij en een bloem');
+SCHEMA.p_gelebloem = beeld('🌼','Een gele bloem');
+SCHEMA.p_cactus = beeld('🌵','Een cactus');
+SCHEMA.p_worm = beeld('🪱','Een regenworm');
+SCHEMA.p_bijenhotel = beeld('🐝 🏠','Een bij en een huisje');
+SCHEMA.p_pan = beeld('🍳','Een koekenpan');
+SCHEMA.p_regenjas = beeld('🧥 🌧️','Een jas in de regen');
+SCHEMA.p_limonade = beeld('🥤','Een glas limonade');
+SCHEMA.p_kaars = beeld('🕯️','Een kaarsje');
+SCHEMA.p_panvuur = beeld('🍳 🔥','Een pan op het vuur');
+SCHEMA.p_chocola = beeld('🍫','Een reep chocola');
+SCHEMA.p_fiets = beeld('🚲','Een fiets');
+SCHEMA.p_kompas = beeld('🧭','Een kompas');
+SCHEMA.p_ballon = beeld('🎈','Een ballon');
+SCHEMA.p_onweer = beeld('⛈️','Een onweerswolk');
+SCHEMA.p_gitaar = beeld('🎸','Een gitaar');
+SCHEMA.p_autozon = beeld('🚗 ☀️','Een auto in de zon');
+SCHEMA.p_bril = beeld('🥽','Een veiligheidsbril');
+SCHEMA.p_brug = beeld('🌉','Een brug');
+SCHEMA.p_huiswinter = beeld('🏠 ❄️','Een huis in de winter');
+SCHEMA.p_schijf = beeld('🥦 🧀','Groente en kaas');
+SCHEMA.p_snoep = beeld('🍬','Snoepjes');
+SCHEMA.p_skate = beeld('🛹','Een skateboard');
+SCHEMA.p_gamen = beeld('🎮 🌙','Een spelcomputer in de avond');
+SCHEMA.p_wegwinter = beeld('🛣️ ❄️','Een weg in de winter');
+SCHEMA.p_thee = beeld('🍵','Een kop thee');
+SCHEMA.p_glijbaan = beeld('🛝','Een glijbaan');
+SCHEMA.p_boot = beeld('⛵','Een zeilboot');
+SCHEMA.p_walvis = beeld('🐋','Een walvis');
+SCHEMA.p_schildpad = beeld('🐢 🌊','Een schildpad in de zee');
+SCHEMA.p_ijsbeer = beeld('🐻‍❄️','Een ijsbeer');
+SCHEMA.p_boom = beeld('🌳','Een boom');
+SCHEMA.p_mug = beeld('🦟','Een mug');
+SCHEMA.p_kamerplant = beeld('🪴','Een kamerplant');
