@@ -792,6 +792,14 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .pjprint .lijnen{height:96px;background:repeating-linear-gradient(transparent 0 31px,#bbb 31px 32px);margin-bottom:12px}
 @media print{.pjprintblad{break-after:page}.pjprintblad:last-of-type{break-after:auto}}
 
+/* alle vakken onderaan de voorpagina (zelfde als de andere vakken) */
+.vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
+.vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}.vpzuskaart[data-vak="typen"]{border-top-color:#B23A6E}
+.vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
+.vpzuskaart:hover{border-color:var(--knop)}
+.vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}
+
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
    één gedempte vakkleur (natuur #2E7D32 op wit, #8FD67E op nachtblauw). Koppen Montserrat, tekst Lexend. */
@@ -869,7 +877,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.df2a6408e4.js"></script>
+<script src="app.4fab1b79a7.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
