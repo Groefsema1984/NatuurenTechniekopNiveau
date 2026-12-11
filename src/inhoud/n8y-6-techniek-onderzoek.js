@@ -101,7 +101,7 @@ vragen('T',[
 // ---------- invulvragen (vanaf groep 5) ----------
 INVUL.push(...[
  '2|T|onderzoek|Waarmee meet je tijd?|stopwatch|een stopwatch;klok;horloge|thermometer § Een thermometer meet temperatuur. Tijd meet je met een stopwatch.;liniaal;weegschaal|Met een stopwatch meet je in seconden.',
- '2|T|onderzoek|Wat bedenk je vooraf over wat er gaat gebeuren?|verwachting|een verwachting;voorspelling|conclusie § De conclusie schrijf je achteraf. Vooraf bedenk je een verwachting.;meting;proef|Na de proef kijk je of je verwachting klopte.',
+ '2|T|onderzoek|Je zegt vooraf: ik denk dat de boot blijft drijven. Hoe heet dat?|verwachting|een verwachting;voorspelling|conclusie § De conclusie schrijf je achteraf. Vooraf bedenk je een verwachting.;meting;proef|Na de proef kijk je of je verwachting klopte.',
  '3|T|onderzoek|Hoe heet een verwachting die je met een proef kunt toetsen?|hypothese|een hypothese|conclusie § De conclusie trek je na de proef. Een toetsbare verwachting is een hypothese.;variabele;meting|Een hypothese kan kloppen of niet.',
  '3|T|onderzoek|Hoe heet iets wat kan veranderen in een proef?|variabele|een variabele|constante § Een constante blijft juist gelijk. Wat kan veranderen, is een variabele.;hypothese;conclusie|Temperatuur en tijd zijn voorbeelden van variabelen.',
  '3|T|onderzoek|Hoe heet de groep waarbij je niets verandert, om mee te vergelijken?|controlegroep|de controlegroep|proefgroep § In de proefgroep verander je juist iets. De vergelijkingsgroep is de controlegroep.;testgroep;klas|Zonder controlegroep weet je niet of je verandering het verschil maakt.',
