@@ -465,3 +465,11 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .fig text.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .fig[aria-label]:has(text.emoji){max-width:240px}
 .fbicoon.ok{border-color:var(--goed);color:var(--goed)}
+/* Natuurpaspoort (src/natuurbuiten.js) */
+.pasraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.passtempel{border:2px dashed #9bb89d;border-radius:12px;padding:8px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;gap:2px;color:#5b6b5c;overflow-wrap:anywhere}
+.passtempel.vol{border:2px solid #2E7D32;background:#eef7ee;color:#1b3d1d;transform:rotate(-2deg)}
+.pasic{font-size:24px}.passz{min-height:18px}
+.pasmijl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.pasmijl span{background:#eef7ee;border:1px solid #2E7D32;border-radius:999px;padding:3px 10px;font-size:14px}
+.pasmelding{background:#eef7ee;border-left:4px solid #2E7D32;padding:8px 12px;border-radius:8px}
+.alleenprint{display:none}@media print{.alleenprint{display:block}}

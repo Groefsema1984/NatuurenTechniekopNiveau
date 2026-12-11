@@ -152,3 +152,15 @@ ruim vijftig vragen vervangen of vanuit een andere kant gevraagd (bijvoorbeeld "
 Rode Vlek?" in plaats van een tweede keer "Welke planeet is de grootste?"). Hetzelfde feit vanuit een andere aanwijzing
 ophalen versterkt het onthouden juist (gevarieerd oefenen). Bewuste tegenstellingen, zoals slagader en ader, staan op een
 nagekeken lijst.
+
+## Natuur buiten: strand en natuurpaspoort
+
+Het Noordzeestrand is toegevoegd als gebied met drie eigen opdrachten: de vloedlijn onderzoeken, eb en vloed meten en schelpen
+sorteren. De feiten zijn nagekeken: het is ongeveer twee keer per dag hoog water en daartussen zit ongeveer zes uur; ronde gaatjes
+in schelpen worden geboord door de tepelhoorn, een roofslak; het zwarte zakje met vier punten is het eikapsel van een rog. Omdat
+het strand aan zee ligt, krijgt het eigen veiligheidsregels (alleen zwemmen bij een strandpost, ruim afstand tot zeehonden (advies Ecomare), kwallen
+niet aanraken, niet op strekdammen klimmen). De tijden van hoog en laag water zoeken kinderen op bij Rijkswaterstaat (Waterinfo).
+
+Het natuurpaspoort beloont terugkomen in een ander seizoen: dezelfde opdracht levert elk seizoen een nieuwe stempel op. Dat sluit
+aan bij de terugkom-opdracht en bij hoe natuuronderzoekers werken (fenologie: dezelfde plek steeds opnieuw bekijken). Het
+paspoort staat alleen op het apparaat en bewaart per opdracht alleen in welk seizoen die gedaan is: geen datum, plaats of naam.
