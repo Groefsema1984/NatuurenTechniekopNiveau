@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f32dbb76dc';
+const BOUW = '064a12da13';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3483,59 +3483,43 @@ const KD_NT={"bron":"https://slo.nl/publish/pages/23184/kerndoelen-en-toelichtin
 // kerndoelen bij een onderdeel op een niveau: [[code, omschrijving], ...]
 function kerndoelenVan(dom,sub,n){ const s=KD_NT.sub[dom+'.'+sub]; return s?(n<=8?s.po:s.vo).map(c=>[c,KD_NT.kerndoelen[c]]):[] }
 
-// ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
-// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
-// strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
+// ===== Didactiek: uitleg terug bij een fout, woordkaart als hulpmiddel, extra informatie voor de docent =====
+// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij natuur en techniek is dat de
+// uitleg: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de uitleg er meteen bij
 // (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
 function modelSteun(it){
   try{
     if(!SES||SES.soort!=='oefen'||it.trede!==3||it.bron==='spiegel') return '';
     const x=ldS(it.ld); if(!(x.frij>=1)) return '';
-    return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
+    return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · lees de uitleg nog eens</span><p>${LD[it.ld].uitleg}</p></div>`;
   }catch(e){ return '' }
 }
 // Leerdoelen waarbij snelheid ertoe doet (automatiseren): woorden vlot lezen en veelvoorkomende werkwoordvormen.
 const AUTOMATISEREN = [];
 function didactiekLabels(){ LDS.forEach(ld=>{ if(AUTOMATISEREN.includes(ld.id)||ld.auto) ld.auto=true }) }
-// ----- regelkaart (Protocol Leesproblemen en Dyslexie: spellingregels als hulpmiddel). Aan te zetten bij Account. -----
-// Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard.
-const REGELKAART = {
-  klanken:['Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).','Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.','Aan het eind van een woord hoor je /t/ of /p/, maar soms schrijf je d of b: hond (honden), krab (krabben). Maak het woord langer.'],
-  regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
-  werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
-  leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
-  letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
-  afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
-  hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
-  verbanden:['Verwijswoorden (hij, die, dat, dit, daar, deze) verwijzen naar iets wat eerder genoemd is. Zoek terug.','Signaalwoorden: opsomming (ook, bovendien), tegenstelling (maar, echter), oorzaak-gevolg (daardoor, doordat), reden (want, omdat), conclusie (dus, kortom), voorbeeld (bijvoorbeeld).'],
-  kritisch:['Feit = te controleren. Mening = wat iemand vindt (vaak met: vind, denk, mooi, beter, moeten).','Standpunt = de mening die de schrijver verdedigt. Argument = de reden waarom.','Tekstdoel: informeren, overtuigen, amuseren of aanzetten tot handelen (instrueren).'],
-  fictie:['Personage, plaats en tijd: wie, waar, wanneer? Verhaalopbouw: begin, probleem, hoogtepunt, afloop.','Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.','Thema = abstract (rouw, vriendschap). Motief = terugkerend element. Stijlmiddelen: vergelijking (als), metafoor (zonder als), personificatie.'],
-  zinsbouw:['Een zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.','Hoofdzin: kan alleen staan. Bijzin: begint vaak met een voegwoord (omdat, als, dat, die) en de persoonsvorm staat achteraan.'],
-  woordsoorten:['Zelfstandig naamwoord: de/het ervoor. Werkwoord: wat je doet of wat er gebeurt. Bijvoeglijk naamwoord: zegt iets over een zelfstandig naamwoord (het rode huis).','Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.'],
-  zinsdelen:['Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).','Onderwerp: wie of wat + persoonsvorm? Lijdend voorwerp: wie of wat + gezegde + onderwerp? Meewerkend voorwerp: aan/voor wie?'],
-  formuleren:['Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.','Verwijzing: "die" bij de-woorden en meervoud, "dat" bij het-woorden. "Hun" alleen als bezit of meewerkend voorwerp, nooit als onderwerp.'],
-  schrijven:['Plan: voor wie schrijf je (publiek), waarom (doel), wat (inhoud), in welke volgorde (opbouw)?','Een alinea = één deelonderwerp. Vaak begint hij met een kernzin.'],
-};
+// ----- woordkaart (hulpmiddel, aan te zetten bij Account; de knop heet in de gedeelde motor "Regelkaart") -----
+// N&T heeft geen spellingregels: de kaart toont de belangrijkste woorden van het onderdeel met hun betekenis, uit de uitleg
+// vooraf (INTRO, zie intro.js) bij het niveau van de opgave. Alleen bij oefenen; in toetsen niet.
+function woordkaartVan(it){ try{ const x=introVan(it.dom,it.sub,it.niv||S.niv); return x&&x.woorden&&x.woorden.length?x.woorden:null }catch(e){ return null } }
 function regelkaartKnop(it){
-  if(!S.regelkaart||!SES||SES.soort!=='oefen'||!REGELKAART[it.sub]) return '';
-  return `<button class="rmknop" onclick="toonRegelkaart()" title="Regelkaart">📋 Regelkaart</button>`;
+  if(!S.regelkaart||!SES||SES.soort!=='oefen'||!woordkaartVan(it)) return '';
+  return `<button class="rmknop" onclick="toonRegelkaart()" title="Woordkaart">📋 Woordkaart</button>`;
 }
 function toonRegelkaart(){
   const el=$('#rekenmachine'); if(!el) return; if(!el.hidden&&el.dataset.soort==='rk'){ el.hidden=true; return }
-  const it=Q&&Q.it; if(!it) return; it.rkGebruikt=true;
+  const it=Q&&Q.it; if(!it) return; const w=woordkaartVan(it); if(!w) return; it.rkGebruikt=true;
   el.dataset.soort='rk'; el.hidden=false;
-  el.innerHTML=`<div class="kaart tafelkaart regelkaart"><div class="mkop"><b>Regelkaart · ${esc(subVan(it.dom,it.sub).naam)}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${REGELKAART[it.sub].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+  el.innerHTML=`<div class="kaart tafelkaart regelkaart"><div class="mkop"><b>Woordkaart · ${esc(subVan(it.dom,it.sub).naam)}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${w.map(([k,v])=>`<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul></div>`;
 }
-function zetRegelkaart(aan){ S.regelkaart=aan; bewaar(); melding(aan?'De regelkaart staat aan bij het oefenen.':'De regelkaart staat uit.'); if(scherm==='account') go('account') }
+function zetRegelkaart(aan){ S.regelkaart=aan; bewaar(); melding(aan?'De woordkaart staat aan bij het oefenen: tik op 📋 voor de belangrijkste woorden.':'De woordkaart staat uit.'); if(scherm==='account') go('account') }
 // ----- docent: vastgelopen, opdrachten, hulpmiddelen -----
 function docentExtraHtml(){
   const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
   const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
-  const hulp=(S.regelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.regelkaart?'regelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  const hulp=(S.regelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.regelkaart?'woordkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
   const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&ldS(l.id).b<50);
   const per={}; zwak.forEach(l=>{ per[l.dom]=(per[l.dom]||0)+1 });
-  const tip=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau:</b> ${Object.entries(per).map(([k,v])=>`${DOM[k].kort} ${v}`).join(' · ')}.${per.L>=2?' Tip: modelleer hardop hoe je een leesvraag aanpakt (vraag lezen, terugzoeken, aanwijzingen combineren).':''}${per.S>=2?' Tip: herhaal kort de regel of het stappenplan en laat 5 woorden direct toepassen.':''}</p>`:'';
+  const tip=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau:</b> ${Object.entries(per).map(([k,v])=>`${DOM[k].kort} ${v}`).join(' · ')}.${Object.values(per).some(v=>v>=2)?' Tip: doe er een proefje of een filmpje bij en laat leerlingen in eigen woorden uitleggen waarom het zo gaat (Leg het uit).':''}</p>`:'';
   return tip+opd+vast+hulp;
 }
 didactiekLabels();
@@ -4718,40 +4702,11 @@ try { if (typeof document !== 'undefined') ['pointerdown', 'touchend', 'keydown'
 // ===== Taalsteun: voorlezen, dictee en een woordenlijst met taalbegrippen =====
 // Voorlezen (stem Aoede via de server van Op Niveau, of de Nederlandse stem van het apparaat) helpt leerlingen met dyslexie en NT2-leerlingen.
 // Bij leesopgaven op niveau 1-2 leest de app de leestekst niet voor: daar is het zelf lezen de oefening.
-// Taalbegrippen (persoonsvorm, signaalwoord, ...) zijn aan te tikken voor een korte uitleg (begrippenlijst referentiekader).
-const WOORDEN = {
-  'persoonsvorm':'Het werkwoord dat verandert als je de zin in een andere tijd zet. In een vraagzin staat hij vooraan.',
-  'onderwerp':'Wie of wat iets doet (of is) in de zin. Vraag: wie of wat + persoonsvorm?',
-  'lijdend voorwerp':'Wie of wat ondergaat de handeling. Vraag: wie of wat + gezegde + onderwerp?',
-  'meewerkend voorwerp':'Aan wie of voor wie iets gedaan wordt. Vaak kun je er "aan" of "voor" voor zetten.',
-  'gezegde':'Alle werkwoorden in de zin samen (werkwoordelijk gezegde). Bij een koppelwerkwoord (zijn, worden, blijven, lijken) het naamwoordelijk gezegde.',
-  'bijwoordelijke bepaling':'Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.',
-  'zelfstandig naamwoord':'Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.',
-  'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: de grote hond.',
-  'stam':'Het hele werkwoord min -en: lopen → loop, fietsen → fiets, verhuizen → verhuis.',
-  'voltooid deelwoord':'De vorm van het werkwoord na hebben of zijn: ik heb gefietst, het is gebeurd.',
-  'hoofdzin':'Een zin die alleen kan staan.',
-  'bijzin':'Een zin die niet alleen kan staan. Begint vaak met een voegwoord (omdat, als, dat) en de persoonsvorm staat achteraan.',
-  'voegwoord':'Een woord dat zinnen of zinsdelen verbindt: en, maar, want, omdat, als, dat.',
-  'verwijswoord':'Een woord dat verwijst naar iets wat al eerder genoemd is: hij, die, dat, dit, daar, deze.',
-  'signaalwoord':'Een woord dat het verband tussen zinnen aangeeft: maar (tegenstelling), want (reden), daardoor (gevolg), dus (conclusie).',
-  'hoofdgedachte':'Het belangrijkste dat de schrijver in de tekst wil zeggen, in één zin.',
-  'kernzin':'De zin in een alinea met de belangrijkste informatie. Vaak de eerste zin.',
-  'alinea':'Een stukje tekst over één deelonderwerp. Tussen alinea\'s staat een witregel of een inspringing.',
-  'standpunt':'De mening die de schrijver verdedigt.',
-  'tegenargument':'Een argument tegen het standpunt van de schrijver.',
-  'drogreden':'Een argument dat overtuigend lijkt, maar niet deugt.',
-  'synoniem':'Een woord met (bijna) dezelfde betekenis: blij en vrolijk.',
-  'figuurlijk':'Niet echt bedoeld, maar als beeld: "Hij heeft een hart van goud."',
-  'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
-  'tekstsoort':'Het soort tekst: verhaal, nieuwsbericht, betoog, uitleg, instructie, brief.',
-  'verkleinwoord':'Een woord voor iets kleins: huisje, boompje, bloemetje.',
-  'samenstelling':'Een woord dat uit twee (of meer) woorden bestaat: voetbal + veld = voetbalveld.',
-  'voorvoegsel':'Een stukje voor een woord dat de betekenis verandert: on- (oneerlijk), ver- (verkopen).',
-  'achtervoegsel':'Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).',
-  'klankgroep':'Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.',
-};
-const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
+// Vakbegrippen zijn aan te tikken via begrippen.js; de taalbegrippenlijst van Taal op Niveau staat hier leeg.
+// N&T: de taalbegrippen van Taal op Niveau (persoonsvorm, stam, onderwerp ...) horen hier niet: "stam" of "onderwerp"
+// in een natuurvraag kreeg anders een taaluitleg. Vakbegrippen komen uit begrippen/begrippen.json (zie begrippen.js).
+const WOORDEN = {};
+const WOORD_RE = !Object.keys(WOORDEN).length ? /(?!)/ : new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
 function woordenMarkeren(root){
   if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('button,abbr,.term,svg,input,select,textarea,script')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
@@ -5077,57 +5032,48 @@ function bordOpgave(ldId,i){
 
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
 // Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
-// Tips: samen lezen en praten over wat je leest is thuis het krachtigst (veel en gevarieerd lezen, woorden in context).
+// Tips: samen kijken, vragen stellen en uitproberen is thuis het krachtigst.
 const THUISTIP = {
-  woordlezen:['Lees elke dag tien minuten samen hardop: om de beurt een zin of een bladzijde. Wijs mee met je vinger.','Laat korte teksten in huis lezen: boodschappenlijst, verpakkingen, borden op straat.'],
-  letterlijk:['Stel na het voorlezen een paar vragen: wie, wat, waar, wanneer? Zoek het antwoord samen terug in de tekst.','Lees samen een nieuwsbericht (bijvoorbeeld het Jeugdjournaal of NOS) en laat vertellen wat er precies gebeurde.'],
-  afleiden:['Vraag tijdens het lezen: hoe voelt deze persoon zich? Hoe weet je dat? Het staat er niet letterlijk, maar je kunt het afleiden.','Laat voorspellen: wat gebeurt er hierna, en waarom denk je dat?'],
-  hoofdzaak:['Laat na het lezen in één zin vertellen waar de tekst over ging. Kort samenvatten is lastig en heel leerzaam.','Kijk samen naar de titel en de tussenkopjes vóór het lezen: waar gaat dit over, wat weet je er al van?'],
-  verbanden:['Let samen op woorden als omdat, daardoor, maar en toch. Vraag: wat is hier de oorzaak en wat het gevolg?','Vraag bij woorden als "hij", "dit" of "daar": naar wie of wat verwijst dat?'],
-  kritisch:['Bespreek reclames of filmpjes: wat wil de maker dat je doet of denkt? Is dit een feit of een mening?','Voer samen een kleine discussie aan tafel: wat vind je, en welk argument heb je daarvoor?'],
-  fictie:['Lees samen een boek en praat erover: wie vind je het leukste personage, en waarom? Wat had jij gedaan?','Laat je kind een boek kiezen dat het zelf leuk vindt; plezier in lezen is de beste voorspeller van leesvaardigheid.'],
-  betekenis:['Leg onbekende woorden uit tijdens het voorlezen of het journaal, met een voorbeeld erbij. Gebruik het woord later die week nog eens.','Speel woordraden: één omschrijft een woord, de ander raadt het.'],
-  context:['Vraag bij een onbekend woord in een boek: wat zou het kunnen betekenen, als je naar de rest van de zin kijkt?','Lees gevarieerd: informatieve boeken, strips, tijdschriften. Elke soort tekst heeft eigen woorden.'],
-  relaties:['Zoek samen andere woorden voor "leuk", "zeggen" of "lopen". Wie bedenkt er de meeste?','Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".'],
-  vorming:['Hak lange woorden samen in stukjes: voetbal + veld, on + eerlijk. Wat betekent elk stukje?','Maak samen woordfamilies: lezen, lezer, leesboek, voorlezen.'],
-  figuurlijk:['Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.','Zoek uitdrukkingen in strips of liedjes en praat over waar ze vandaan komen.'],
-  schooltaal:['Vraag na het huiswerk: wat betekent "vergelijk", "verklaar" of "beschrijf" precies in deze opdracht?','Laat je kind uitleggen wat het leerde, met de woorden uit het schoolboek.'],
-  klanken:['Speel "ik zie, ik zie wat jij niet ziet" met klanken: iets dat begint met de /b/.','Hak woorden in klanken: m-aa-n. Laat je kind de klanken weer aan elkaar plakken.'],
-  regels:['Laat bij twijfel het woord langer maken: hond → honden (dus met d). Of klappen: bak-ken.','Schrijf samen een boodschappenlijstje en controleer samen de lastige woorden.'],
-  werkwoorden:['Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.','Laat korte appjes of berichtjes eerst nalezen op werkwoorden.'],
-  leestekens:['Lees samen een tekst met dialogen voor: hoe hoor je een vraag of een uitroep?','Laat een kaart of brief schrijven en controleer samen: hoofdletters en punten.'],
-  leenwoorden:['Zoek samen woorden uit het Engels of Frans in een krant of op een verpakking en kijk hoe je ze spelt.','Laat lastige woorden opzoeken in het Groene Boekje of op woordenlijst.org.'],
-  zinsbouw:['Maak van twee korte zinnen samen één lange met "omdat" of "maar".','Laat een zin hardop zeggen en daarna in een andere volgorde: blijft de betekenis hetzelfde?'],
-  woordsoorten:['Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).','Zoek samen in een zin het werkwoord: wat doet iemand?'],
-  zinsdelen:['Vraag in een zin: wie of wat doet iets? Dat is het onderwerp.','Maak een zin in de vraagvorm: welk woord springt dan naar voren? Dat is de persoonsvorm.'],
-  formuleren:['Lees samen een eigen tekst hardop. Wat klinkt raar of dubbel? Hoe kan het korter?','Laat een appje herschrijven voor een opa of oma: welke woorden kies je dan?'],
-  schrijven:['Laat een kort verslag van een uitje schrijven: begin, midden en eind.','Help een tekst plannen: voor wie schrijf je, wat wil je zeggen, in welke volgorde?'],
+  // Natuur en techniek: samen kijken, vragen stellen en uitproberen werkt thuis het best. [jonger (t/m groep 8), ouder (klas 1-3)]
+  lichaam:['Voel samen je hartslag in je pols, voor en na tien keer springen. Waarom gaat hij sneller?','Bekijk samen een kipkluifje of een botje van de slager: waar zat de spier vast, waar het gewricht?'],
+  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proef je het verschil?','Laat je kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat je hem vangt?'],
+  gezond:['Kijk samen bij het boodschappen doen welke producten in de Schijf van Vijf horen.','Vergelijk samen twee etiketten: hoeveel suiker zit er in 100 gram?'],
+  dier:['Zoek samen in de tuin of het park een diertje en bekijk het met een loep. Hoeveel poten heeft het?','Kijk een natuurfilm en praat over hoe het dier is aangepast aan waar het leeft.'],
+  plant:['Laat samen een boon kiemen op natte watten in een glas. Kijk elke dag wat er gebeurt.','Zet een plantje een week in het donker en vergelijk het met een plantje in het licht.'],
+  samen:['Bedenk samen een voedselketen met dieren uit je eigen buurt: wie eet wie?','Praat over wat er gebeurt als één soort verdwijnt uit een voedselweb.'],
+  eigen:['Zoek in huis dingen die drijven en zinken, of dingen die een magneet aantrekt.','Vergelijk materialen in huis: waarom is een pan van metaal en het handvat van plastic of hout?'],
+  fase:['Kijk samen hoe een ijsblokje smelt op een bord in de zon en in de schaduw.','Laat een glas koud water op tafel staan: waar komen de druppels aan de buitenkant vandaan?'],
+  reactie:['Los suiker op in warm en in koud water: waar gaat het sneller?','Doe samen azijn bij een schepje bakpoeder en praat over wat er ontstaat.'],
+  kracht:['Laat een veer en een balletje vallen: welke is het eerst beneden, en waarom?','Fiets samen en praat over remmen, wrijving en waarom een helling zwaarder is.'],
+  licht:['Speel met schaduwen van je hand bij een zaklamp: wanneer wordt de schaduw groter?','Tel bij onweer de seconden tussen flits en donder en reken uit hoe ver het is.'],
+  energie:['Zoek samen in huis apparaten die stroom gebruiken. Welke kun je uitzetten als je ze niet gebruikt?','Bekijk samen de energiemeter: hoeveel stroom gebruik je op een dag?'],
+  weer:['Kijk samen elke dag op een thermometer buiten en schrijf de temperatuur een week op.','Vergelijk het weerbericht met wat er echt gebeurde. Klopte de voorspelling?'],
+  aarde:['Ga samen naar een dijk of rivier en praat over hoe Nederland zich tegen water beschermt.','Zoek samen op waar jullie drinkwater vandaan komt en hoe het wordt schoongemaakt.'],
+  heelal:['Kijk een maand lang elke avond naar de maan en teken zijn vorm.','Zoek samen met een app met een sterrenkaart een planeet aan de avondhemel.'],
+  onderzoek:['Bedenk samen een vraag en een eerlijk proefje om die te testen: verander maar één ding.','Laat je kind een verwachting opschrijven vóór een proefje, en daarna vergelijken met wat er gebeurde.'],
+  ontwerp:['Bouw samen een brug van papier tussen twee boeken. Hoeveel muntjes houdt hij?','Laat je kind een oplossing ontwerpen voor een klein probleem in huis, en het daarna testen en verbeteren.'],
+  techniek:['Kijk samen naar de tandwielen van een fiets: hoe vaak draait het achterwiel bij één keer trappen?','Haal samen een kapot apparaat uit elkaar (stekker eruit!) en zoek de onderdelen.']
 };
-// Wat ouders beter niet doen: één zin per onderdeel, in de taal die scholen ook gebruiken.
+// Wat ouders beter niet doen: één zin per onderdeel.
 const NIET_DOEN = {
-  woordlezen:'Neem het lezen niet over als het traag gaat. Geef tijd, en lees de zin daarna samen nog eens.',
-  letterlijk:'Overhoor niet alleen met moeilijke vragen; begin met wat er letterlijk staat.',
-  afleiden:'Geef niet meteen het antwoord. Vraag: waar in de tekst zie je dat?',
-  hoofdzaak:'Laat niet de hele tekst navertellen; vraag naar het belangrijkste.',
-  verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
-  kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
-  fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden onthoud je beter als ze vaak in een zin terugkomen.',
-  context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
-  relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
-  vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
-  figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
-  schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
-  klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
-  regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',
-  werkwoorden:'Laat niet op gevoel kiezen tussen d, t en dt; gebruik altijd de vaste stappen.',
-  leestekens:'Corrigeer niet alles tegelijk; kies één ding, bijvoorbeeld hoofdletters.',
-  leenwoorden:'Raad niet; zoek het samen op.',
-  zinsbouw:'Maak zinnen niet langer dan nodig; korte, duidelijke zinnen zijn ook goed.',
-  woordsoorten:'Leer geen definities uit het hoofd zonder voorbeelden.',
-  zinsdelen:'Laat niet gokken; gebruik de vaste vragen (wie of wat?).',
-  formuleren:'Herschrijf de tekst niet zelf; wijs één zin aan en vraag hoe het beter kan.',
-  schrijven:'Begin niet met spelfouten verbeteren; eerst de inhoud en de opbouw.',
+  lichaam:'Laat geen lijstjes botten of organen stampen; vraag liever wat een orgaan doet.',
+  zintuig:'Zeg niet dat je met je tong alleen proeft; ruiken hoort er ook bij.',
+  gezond:'Noem eten niet "goed" of "slecht"; praat over vaak en af en toe.',
+  dier:'Geef niet meteen de naam van een dier; laat eerst kijken en beschrijven.',
+  plant:'Zeg niet dat een plant zijn eten uit de grond haalt; een plant maakt zelf voedsel met licht.',
+  samen:'Verdeel dieren niet in "goed" en "slecht"; elk dier heeft een plek in de natuur.',
+  eigen:'Zeg niet dat zware dingen altijd zinken; het gaat om zwaar voor hun grootte.',
+  fase:'Zeg niet dat de druppels op een koud glas door het glas heen komen; ze komen uit de lucht.',
+  reactie:'Zeg niet dat opgeloste suiker weg is; hij zit er nog, in heel kleine deeltjes.',
+  kracht:'Zeg niet dat zware dingen sneller vallen; zonder lucht vallen ze even snel.',
+  licht:'Zeg niet dat je ogen licht uitzenden; licht komt van een lamp of de zon in je ogen.',
+  energie:'Zeg niet dat stroom op is in een batterij als in een emmer; leg uit dat de batterij leeg raakt doordat er energie uit gaat.',
+  weer:'Haal weer en klimaat niet door elkaar: één koude dag zegt niets over het klimaat.',
+  aarde:'Doe niet alsof duurzaamheid alleen de taak van anderen is; begin samen met iets kleins.',
+  heelal:'Zeg niet dat het in de zomer warmer is omdat de aarde dichter bij de zon staat.',
+  onderzoek:'Geef niet vooraf het antwoord van een proefje; laat je kind het zelf ontdekken.',
+  ontwerp:'Maak het ontwerp niet zelf af; een eerste versie die niet werkt, hoort erbij.',
+  techniek:'Laat je kind nooit alleen aan stopcontacten of apparaten met de stekker erin werken.'
 };
 // In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
 const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
@@ -5147,7 +5093,7 @@ function ouderData(){
 function ouderTekst(o){
   const naam=S.naam.split(' ')[0];
   const r=[`Natuur & Techniek op Niveau · weekoverzicht van ${naam} (${S.klas}), week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}`,'',
-    `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} onderwerpen.`,
+    `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} ${o.geoefend===1?'onderwerp':'onderwerpen'}.`,
     'Per domein: '+o.dom.map(x=>`${x.d.naam}: ${stand(x.b)}`).join(', ')+'.',''];
   r.push('Gaat goed: '+(o.sterk.length?o.sterk.map(s=>subVan(s.dom,s.sub).naam).join(', '):'nog niets duidelijk sterk deze week; meer oefenen helpt.'));
   r.push('Kost nog moeite: '+(o.moeite.length?o.moeite.map(s=>subVan(s.dom,s.sub).naam).join(', '):'niets opvallends.'));
