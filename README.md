@@ -60,7 +60,7 @@ Extra in deze app:
 - **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in
   vast/vloeibaar/gas, hefboom, voedselketen) bij 28 vragen. Een vraag die begint met `{id}` krijgt `SCHEMA[id]` erbij
   (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
-- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 30 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
+- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 30 proefjes, allemaal met een meetkaart (eigen metingen of waarnemingen, bij getallen een eigen grafiek), elk met onderzoeksvraag, eigen verwachting kiezen,
   de proef, en pas daarna de uitleg (met de denkfout als die erbij hoort). Rooktest controleert de volgorde.
 - **Grafieken en tabellen lezen**: 5 grafieken (lijn en staaf) en 2 meettabellen met meetgegevens uit proefjes, bij 23 vragen:
   aflezen (groep 5-6), verband zien (groep 7-8), conclusie en eerlijke proef (klas 1-3). Zelfde woorden als Rekenen.
