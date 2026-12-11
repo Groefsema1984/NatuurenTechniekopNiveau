@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'fee1e26283';
+const BOUW = 'aef916568c';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1939,7 +1939,7 @@ intro('D','samen',1,'In de natuur hebben dieren en planten elkaar nodig. | Een k
   'voedselketen = wie eet wie; leefgebied = plek waar een dier woont; afval = rommel die je weggooit');
 intro('D','samen',2,'Er zijn planteneters, vleeseters en alleseters. In een voedselketen begin je altijd met een plant. | Dode bladeren en dieren worden opgeruimd door regenwormen, schimmels en bacteriën. Zo wordt het weer voedsel voor planten. | Mensen kunnen de natuur helpen, bijvoorbeeld met een bijenhotel of door het duin open te houden met grazers.',
   'planteneter = eet alleen planten; vleeseter = eet andere dieren; alleseter = eet planten en vlees; opruimer = breekt dode resten af');
-intro('D','samen',3,'In een ecosysteem hangen levende wezens en hun omgeving samen. Planten zijn producenten: ze maken zelf voedsel. Dieren zijn consumenten. Reducenten zoals bacteriën en schimmels breken dode resten af. | Voedselketens die met elkaar verbonden zijn, vormen een voedselweb. | Verdwijnt er één soort, dan merken andere soorten dat ook. Daarom is biodiversiteit belangrijk.',
+intro('D','samen',3,'In een ecosysteem zijn levende wezens en hun omgeving met elkaar verbonden. Planten zijn producenten: ze maken zelf voedsel. Dieren zijn consumenten. Reducenten zoals bacteriën en schimmels breken dode resten af. | Voedselketens die met elkaar verbonden zijn, vormen een voedselweb. | Verdwijnt er één soort, dan merken andere soorten dat ook. Daarom is biodiversiteit belangrijk.',
   'ecosysteem = levende wezens en hun omgeving samen; producent = maakt zelf voedsel; consument = eet andere organismen; reducent = breekt dode resten af; biodiversiteit = de verscheidenheid aan soorten');
 intro('D','samen',4,'In een voedselpiramide zie je hoeveel energie of biomassa er op elk niveau is. Bij elke stap gaat veel energie verloren als warmte. | Soorten veranderen over heel veel generaties door mutaties en natuurlijke selectie: wie het best is aangepast, krijgt vaker nakomelingen. Dat is evolutie. | Soorten leven op allerlei manieren samen: symbiose, parasitisme en concurrentie. Een ecosysteem verandert ook zelf, bijvoorbeeld van kaal zand tot bos (successie).',
   'biomassa = de massa van alle organismen op een niveau; mutatie = verandering in het DNA; natuurlijke selectie = best aangepaste organismen overleven vaker; symbiose = samenleven met voordeel voor allebei; successie = geleidelijke verandering van begroeiing');
@@ -3211,7 +3211,7 @@ vragen('K',[
  '3|kracht|Een ijshockeypuck glijdt ver over het ijs. Waarom gaat hij zo ver door?|Er is weinig wrijving op glad ijs|!duwbeweging!De stick blijft de puck duwen|IJs trekt de puck naar voren § IJs trekt niet aan de puck. Er is weinig wrijving, dus hij remt bijna niet af.|De puck is erg licht|Een bewegend voorwerp gaat door tot een kracht het afremt. Op ijs is die kracht klein.',
  '4|kracht|Een ruimtesonde vliegt ver weg van planeten met de motor uit. Wat gebeurt er met zijn snelheid?|Die blijft gelijk|!duwbeweging!Hij remt af en stopt, want de motor duwt niet meer|Hij gaat steeds sneller § Zonder motor komt er geen kracht bij die hem sneller maakt. Zijn snelheid blijft gelijk.|Hij valt terug naar de aarde|Waar geen wrijving of andere kracht is, blijft een voorwerp met dezelfde snelheid bewegen.',
  '2|kracht|Je schopt een bal over het gras. Waarom rolt hij steeds langzamer?|Het gras en de lucht remmen hem af|!duwbeweging!De kracht van je schop raakt op|De bal heeft geen zin meer § Een bal heeft geen zin of geen zin. Gras en lucht remmen hem af.|De bal wordt zwaarder|Wrijving met het gras en de lucht werkt de beweging tegen.',
- '4|kracht|Waarom draait het ruimtestation om de aarde in plaats van weg te vliegen?|De zwaartekracht van de aarde houdt het in zijn baan|!ruimtezweven!Er is daar geen zwaartekracht, dus het blijft gewoon hangen|Het heeft een motor die steeds aan staat § Het ruimtestation heeft geen motor die steeds aan staat. De zwaartekracht houdt het in zijn baan.|Het zit vast aan een satelliet|Zonder zwaartekracht zou het station in een rechte lijn de ruimte in vliegen.',
+ '4|kracht|Waarom draait het ruimtestation om de aarde in plaats van weg te vliegen?|De zwaartekracht van de aarde houdt het in zijn baan|!ruimtezweven!Er is daar geen zwaartekracht, dus het blijft gewoon zweven|Het heeft een motor die steeds aan staat § Het ruimtestation heeft geen motor die steeds aan staat. De zwaartekracht houdt het in zijn baan.|Het zit vast aan een satelliet|Zonder zwaartekracht zou het station in een rechte lijn de ruimte in vliegen.',
  '3|kracht|Waarom draait de maan om de aarde?|De zwaartekracht van de aarde trekt aan de maan|!ruimtezweven!De maan zweeft, want in de ruimte is geen zwaartekracht|De wind blaast de maan rond § In de ruimte waait geen wind. De zwaartekracht van de aarde trekt aan de maan.|De zon duwt de maan om de aarde|De aarde trekt aan de maan. Zo blijft de maan in een baan om de aarde.',
  '4|kracht|Een astronaut weegt op aarde 80 kg. Hoe groot is de zwaartekracht op hem in het ruimtestation, 400 km hoog?|Bijna net zo groot als op aarde|!ruimtezweven!Nul, want hij zweeft|Twee keer zo groot als op aarde § Hoger weg van de aarde wordt de zwaartekracht iets kleiner, niet groter. Op 400 km is ze bijna even groot.|Precies de helft van op aarde|Op 400 km hoogte is de zwaartekracht nog ongeveer 90% van die op aarde. Hij zweeft omdat hij steeds valt.',
  '2|energie|Een lampje brandt in een stroomkring. Wat gebeurt er met de stroom na het lampje?|Die gaat verder door de draad terug naar de batterij|!stroomop!Die is op, het lampje heeft hem opgebruikt|Die gaat de lucht in als licht § Het lampje maakt licht van energie, maar de stroom zelf gaat niet de lucht in. Die loopt terug naar de batterij.|Die blijft in het lampje zitten|In een kring loopt de stroom helemaal rond. Het lampje zet energie om in licht en warmte.',
@@ -4553,7 +4553,7 @@ const _volgendeItem=volgendeItem;
 volgendeItem=function(){ if(SES&&SES.soort==='toets'&&SES.i>=SES.n) return eindeToets(); return _volgendeItem() };
 
 // ===== Natuurflits: ronde van 2 minuten met korte vragen uit alle domeinen (snel en foutloos) =====
-// Wie de basisbegrippen vlot kent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// Wie de basisbegrippen vlot kent, heeft een stevig kader om nieuwe kennis aan te koppelen.
 // De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
 const FIT_TIJD = 120;
 let FIT=null;
@@ -5659,6 +5659,8 @@ const BRON = {
   eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand'],
   ww:    ['Nationaal Park Weerribben-Wieden','https://www.np-weerribbenwieden.nl/'],
   npo:   ['Nationaal Park Oosterschelde','https://www.np-oosterschelde.nl/'],
+  dwv:   ['Nationaal Park Dwingelderveld','https://www.nationaalpark-dwingelderveld.nl/'],
+  wv:    ['Waddenvereniging (over de Waddenzee en wadlopen met een gids)','https://www.waddenvereniging.nl/'],
   nvdn:  ['Nacht van de Nacht (over het donker en nachtdieren)','https://nachtvandenacht.nl/']
 };
 
@@ -5670,8 +5672,8 @@ const REGIOS = [
   {id:'fl', naam:'Flevoland', gebieden:[]},
   {id:'gl', naam:'Gelderland', gebieden:['veluwezoom','millingerwaard']},
   {id:'ov', naam:'Overijssel', gebieden:['weerribben']},
-  {id:'dr', naam:'Drenthe', gebieden:[]},
-  {id:'gr', naam:'Groningen', gebieden:[]},
+  {id:'dr', naam:'Drenthe', gebieden:['dwingelderveld']},
+  {id:'gr', naam:'Groningen', gebieden:['waddenkust']},
   {id:'fr', naam:'Friesland', gebieden:[]},
   {id:'ze', naam:'Zeeland', gebieden:['oosterschelde']},
   {id:'nb', naam:'Noord-Brabant', gebieden:[]},
@@ -5905,6 +5907,60 @@ const GEBIEDEN = {
     ],
     bron:['npo','sbb','nm','wrn']
   },
+  dwingelderveld: {
+    naam:'Nationaal Park Dwingelderveld', landschap:['zand'], soort:'natte en droge heide, vennen en bos', plaats:'tussen Dwingeloo, Ruinen en Spier', beheer:'Natuurmonumenten en Staatsbosbeheer', water:true,
+    kort:'Het Dwingelderveld is een van de grootste natte heidegebieden van West-Europa. Tussen de heide liggen tientallen vennen: meertjes met regenwater op een laag die het water vasthoudt. Langs de vennen groeien veenmos en de zonnedauw, een plantje dat insecten vangt. In het voorjaar kleuren de mannetjes van de heikikker een paar dagen blauw. Een schaapskudde houdt de heide open.',
+    jong:'Hier is heel veel heide met kleine meertjes ertussen: vennen. Er groeit een plantje dat vliegjes vangt, en in de lente zijn sommige kikkers blauw.',
+    zoek:[['🟣','bloeiende heide','z'],['💧','een ven','lzhw'],['🟢','veenmos (zacht en sponzig, niet op stappen)','lzhw'],['🔴','zonnedauw (klein rood plantje met kleverige haartjes)','z'],
+      ['🐸','een kikker of kikkerdril','l'],['🐑','de schaapskudde met herder','lzh'],['🐝','een bij op de heide','z'],['🦎','een hagedis die in de zon ligt','lz'],
+      ['🌲','een grove den','lzhw'],['🌾','pijpenstrootje (gras op natte heide)','zh'],['🐦','een roodborsttapuit of een andere vogel op een takje heide','lz'],['🪵','een vlonderpad of bruggetje','lzhw'],
+      ['🦌','een ree of het spoor van een ree','lzhw'],['🪿','ganzen die overvliegen','hw'],['🧊','ijs op een ven (niet op lopen!)','w']],
+    eigen:[
+      {id:'ven', ic:'💧', titel:'Het geheim van het ven', stappen:{
+        1:['Zoek een ven en blijf op het pad of het vlonderpad.','Is het water helder of bruin?','Zie je mos aan de rand dat er zacht en sponzig uitziet?'],
+        2:['Kijk naar de rand van een ven: welke planten groeien in het water, welke aan de kant?','Zoek veenmos. Het kan veel water vasthouden, net als een spons.','Waarom zou het water in een ven bruin kunnen zijn?'],
+        3:['Vergelijk twee vennen: kleur van het water, planten langs de rand, dieren die je ziet.','Een ven krijgt bijna alleen regenwater. Wat betekent dat voor de voedingsstoffen in het water?','Zoek op waarom zonnedauw juist hier insecten vangt.'],
+        4:['Maak een doorsnede van een ven: regenwater, een laag die water vasthoudt, veenmos aan de rand.','Leg uit waarom er in een ven weinig voedingsstoffen zijn en welke planten daar goed tegen kunnen.','Bespreek wat er gebeurt als er mest of stikstof in een ven terechtkomt.']},
+       waarom:'Een ven is een meertje met vooral regenwater. Onder het ven ligt een laag die het water vasthoudt. Er zitten weinig voedingsstoffen in het water. Zonnedauw vangt daarom insecten: zo krijgt het plantje toch genoeg voedingsstoffen.'},
+      {id:'schaapskudde', ic:'🐑', titel:'De schaapskudde aan het werk', stappen:{
+        1:['Zoek de schaapskudde of de schaapskooi.','Hoeveel schapen zie je ongeveer?','Wat eten de schapen?'],
+        2:['Kijk hoe de herder en de honden de kudde sturen.','Zoek een stuk heide waar de schapen net hebben gegraasd. Wat is er anders?','Waarom laat de beheerder hier schapen lopen?'],
+        3:['Vergelijk een stuk heide waar de schapen grazen met een stuk waar jonge boompjes opkomen.','Tel het aantal boompjes in een stukje van tien bij tien passen (vanaf het pad).','Wat zou er over twintig jaar gebeuren zonder schapen?'],
+        4:['Vergelijk begraasde en onbegraasde heide: boompjes, grassen en heide.','Leg uit hoe begrazing de heide in stand houdt.','Bespreek waarom stikstof uit de lucht het voor de heide moeilijker maakt, ook met schapen.']},
+       waarom:'Op heide komen vanzelf grassen, berken en dennen op. Schapen eten het gras en de jonge boompjes. Zo blijft de heide open. Stikstof uit de lucht werkt als mest, waardoor grassen sneller groeien dan de heide.'}
+    ],
+    regels:[
+      ['🟢','Stap niet op het veenmos en blijf op de vlonderpaden.','Veenmos groeit heel langzaam en kan diep wegzakken. Een voetstap blijft er jaren zichtbaar.']
+    ],
+    bron:['dwv','nm','sbb','wrn','teek']
+  },
+  waddenkust: {
+    naam:'Waddenkust bij Noordpolderzijl', landschap:['zeeklei'], soort:'wad, kwelder en zeedijk', plaats:'aan de Groninger kust, bij het kleine haventje van Noordpolderzijl', beheer:'Rijkswaterstaat (wad) en natuurorganisaties (kwelders)', water:true,
+    kort:'De Waddenzee is werelderfgoed. Bij eb valt een groot deel van de zeebodem droog: het wad. Daarin leven wadpieren, schelpdieren en krabben, en daar eten honderdduizenden vogels van. Voor de dijk ligt de kwelder: land dat alleen bij heel hoog water onderloopt. Met rijen paaltjes en takken laten mensen hier slib bezinken, zodat er langzaam nieuw land groeit.',
+    jong:'Bij laag water ligt de zeebodem hier droog. Daar wonen wormen en krabben, en heel veel vogels komen ze opeten. Achter de dijk liggen de boerderijen.',
+    zoek:[['🌊','de Waddenzee bij hoog of laag water','lzhw'],['🪱','hoopjes van een wadpier (zandkrulletjes)','lzhw'],['🦀','een strandkrab','lzh'],['🐚','een kokkel of nonnetje','lzhw'],
+      ['🌿','zeekraal of lamsoor op de kwelder','zh'],['🐦','een scholekster of wulp','lzhw'],['🪿','een grote groep ganzen','hw'],['🦭','een zeehond (van ver, met een verrekijker)','lzhw'],
+      ['🧱','de zeedijk','lzhw'],['🪵','rijen paaltjes met takken in het slik','lzhw'],['⛵','een boot in het haventje','lzh'],['🐑','schapen op de dijk','lzh']],
+    eigen:[
+      {id:'landmaken', ic:'🪵', titel:'Land maken van zee', stappen:{
+        1:['Ga op de dijk staan en kijk naar de zee.','Zie je de rijen paaltjes met takken in het slik?','Waar is het water rustig, en waar zijn er golven?'],
+        2:['Zoek de vakken met paaltjes en takken voor de kwelder.','Achter de takken is het water rustig. Wat gebeurt er dan met het modder in het water?','Teken de dijk, de kwelder en de vakken met paaltjes.'],
+        3:['Leg uit waarom het slib bezinkt als het water rustig is.','Vergelijk het slik vlak bij de paaltjes met het slik verderop: is het hoger of lager?','Waarom zou je hier nieuw land willen laten groeien?'],
+        4:['Maak een doorsnede: wad, vakken met paaltjes, kwelder, dijk, polder.','Leg uit hoe de kwelder de dijk beschermt tegen golven.','Bespreek of de kwelder kan meegroeien als de zeespiegel stijgt.']},
+       waarom:'In stromend water zweeft fijn slib. Waar het water stil wordt, zakt dat slib naar de bodem. De paaltjes en takken maken het water rustig, waardoor er laagje voor laagje slib bijkomt. Zo groeit de kwelder. Een kwelder voor de dijk breekt de golven.'},
+      {id:'hoogwater', ic:'🐦', titel:'Vogels bij hoog water', stappen:{
+        1:['Ga met een volwassene naar de dijk als het bijna hoog water is.','Zie je grote groepen vogels bij elkaar?','Waar zitten ze: op het water, op de kwelder of op de dijk?'],
+        2:['Zoek op wanneer het hoog water is en ga dan naar de dijk.','Tel ongeveer hoeveel vogels er in één groep zitten.','Waarom zitten ze bij hoog water allemaal op één plek?'],
+        3:['Kom een uur voor hoog water en blijf tot een uur erna.','Schrijf elk kwartier op hoeveel vogels er ongeveer op de kwelder zitten.','Wat doen de vogels als het water weer zakt?'],
+        4:['Tel bij hoog water de vogels per soort, of schat het aantal in groepjes van tien.','Leg uit waarom vogels bij hoog water rust nodig hebben.','Bespreek wat er gebeurt als mensen of honden de vogels bij hoog water opschrikken.']},
+       waarom:'Bij hoog water staat het wad onder water en kunnen vogels er niet eten. Ze rusten dan samen op een hoge plek: een hoogwatervluchtplaats. Worden ze opgeschrikt, dan verliezen ze energie die ze nodig hebben voor de lange trektocht.'}
+    ],
+    regels:[
+      ['🌊','Ga nooit zelf het wad op. Wadlopen mag alleen met een erkende gids.','Het water komt bij vloed snel terug, geulen lopen vol en in mist raak je de weg kwijt.'],
+      ['🐦','Blijf in het voorjaar van de kwelder af en houd honden aan de lijn.','Op de kwelder broeden vogels, en bij hoog water rusten er duizenden vogels.']
+    ],
+    bron:['wv','rws','wrn','sbb']
+  },
   schermer: {
     naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
     kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
@@ -5995,7 +6051,7 @@ const MEE = {
   vloedlijn:['een tasje voor afval','handschoenen'], getij:['een paar stokjes of takjes','een horloge of telefoon voor de tijd'], schelpen:['een emmertje','papier en potlood'],
   heide:['een loep'], groot:['papier en potlood','een liniaal of meetlint'], uiterwaard:['papier en potlood'], bever:['een meetlint of liniaal','papier en potlood'],
   veen:['een loep'], libellen:['papier en potlood'], polder:['papier en potlood'], weidevogels:['een verrekijker als je die hebt','papier en potlood'],
-  mergel:['een loep','papier en potlood'], helling:['een thermometer (klas 1-3)','papier en potlood'], slik:['een verrekijker als je die hebt','laarzen of waterschoenen'], schor:['papier en potlood','waterschoenen'],
+  mergel:['een loep','papier en potlood'], ven:['een loep','laarzen of dichte schoenen'], schaapskudde:['papier en potlood'], landmaken:['papier en potlood'], hoogwater:['een verrekijker als je die hebt','de tijd van hoog water (Waterinfo)','warme kleren'], helling:['een thermometer (klas 1-3)','papier en potlood'], slik:['een verrekijker als je die hebt','laarzen of waterschoenen'], schor:['papier en potlood','waterschoenen'],
   kaart:['de geprinte zoekkaart','een potlood'], sporen:['een liniaal','papier en potlood'], geluid:['papier en potlood'], water:['een witte bak','een schepnetje of zeef','een loep'],
   nacht:['een zaklamp met rood plakband ervoor','warme kleren','iets reflecterends'], dagboek:['een schrift of het dagboekblad','potloden'], terug:['papier en potlood','een telefoon voor een foto als geheugensteun']
 };
@@ -6699,6 +6755,33 @@ function loKlik(a,z,w){ if(LO.antw) return; const q=LO.t.vragen[LO.i];
   const o=(q.ok||[])[0]; LO.antw={goed,bw:o?[o[0],o[1]]:null}; if(goed) LO.goed++; loTeken() }
 function loVolgende(){ LO.i++; LO.antw=null; LO.volg=null; loTeken(); const v=$('#loVraag'); if(v&&v.scrollIntoView) v.scrollIntoView({block:'nearest'}) }
 function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=loTekstHtml(); if(b) b.innerHTML=loVraagHtml() }
+
+// ---------- Weet je het nog? Ophalen van een gelezen tekst, op de bestaande herhaalmomenten ----------
+// Geen eigen planner: komt een leerdoel terug op een herhaalmoment (2 dagen, 1 week, 2 weken, 1 maand, 2 maanden) en heb je
+// een tekst van datzelfde onderdeel gelezen, dan volgt onder de feedback één vraag over die tekst. Geen score, niets bewaard;
+// hoogstens één keer per tekst per oefenronde (LO_WJHN leeft alleen in het geheugen).
+const LO_WJHN = new Set();
+let LO_WQ = null;
+function loWeetJeHetNog(it){
+  if(!it||it.bron!=='onderhoud') return '';
+  const t=LO_TEKSTEN.find(x=>x.dom===it.dom&&x.sub===it.sub&&loGelezen().includes(x.id));
+  if(!t||LO_WJHN.has(t.id)) return '';
+  const kies=t.vragen.filter(q=>q.vorm==='wn'||q.vorm==='mc'); if(!kies.length) return '';
+  LO_WJHN.add(t.id); const q=kies[Math.floor(Math.random()*kies.length)];
+  LO_WQ={t,q,volg:q.vorm==='mc'?shuffle(q.o.map((o,i)=>i)):null};
+  const knop=(arg,tekst)=>`<button class="knop zacht klein loknop" onclick="loWjhnAntw(${arg})">${esc(tekst)}</button>`;
+  const opties=q.vorm==='mc'?LO_WQ.volg.map(i=>knop(i,q.o[i].t)).join(''):knop("'waar'",'Waar')+knop("'niet'",'Niet waar')+(t.niv>1?knop("'staat'",'Staat er niet'):'');
+  return `<div class="kaart lowjhn" id="loWjhn" style="margin-top:12px"><p class="eyebrow" style="margin:0">📰 Weet je het nog? Uit de tekst "${esc(t.titel)}"</p>
+    <p style="margin:6px 0"><b>${esc(q.v)}</b></p><div class="loopties">${opties}</div><div id="loWjhnUit"></div></div>`;
+}
+function loWjhnAntw(k){
+  if(!LO_WQ) return; const {t,q}=LO_WQ, goed=q.vorm==='mc'?!!q.o[k].ok:k===q.ok;
+  document.querySelectorAll('#loWjhn .loknop').forEach(b=>b.disabled=true);
+  const v=$('#loWjhnUit'); if(v) v.innerHTML=`<p class="pasmelding" role="status">${goed?'✅ Goed onthouden!':'Bijna.'} ${esc(q.uitleg)}</p><button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">Lees de tekst nog eens</button>`;
+  LO_WQ=null;
+}
+const _toonFeedbackZonderWeetJeHetNog = toonFeedback;
+toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) }catch(e){} };
 
 // ===== Voorpagina en inlogpagina =====
 // Natuur & Techniek op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.

@@ -196,3 +196,8 @@ antwoord is niet opvallend het langst. De test `tools/leesontdektest.js` control
 Voorlezen mag altijd, net als bij Begrijpend Lezen op Niveau: er is een knop voor de tekst en een knop voor de vraag met
 de keuzes. We toetsen hier het begrijpen en het leren over natuur, niet het technisch lezen. Zo hoeven kinderen met
 leesproblemen niets aan te zetten.
+
+**Weet je het nog?** Kennis uit een tekst onthoud je beter als je die later nog eens ophaalt (gespreid ophalen). We maken
+daarvoor geen eigen planning: komt een leerdoel terug op een van de vaste herhaalmomenten (2 dagen, 1 week, 2 weken, 1 maand,
+2 maanden) en heeft het kind een tekst van hetzelfde onderdeel gelezen, dan volgt na de feedback één vraag over die tekst.
+Er is geen score en er wordt niets bewaard.

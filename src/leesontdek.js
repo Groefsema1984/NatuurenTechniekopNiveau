@@ -67,3 +67,30 @@ function loKlik(a,z,w){ if(LO.antw) return; const q=LO.t.vragen[LO.i];
   const o=(q.ok||[])[0]; LO.antw={goed,bw:o?[o[0],o[1]]:null}; if(goed) LO.goed++; loTeken() }
 function loVolgende(){ LO.i++; LO.antw=null; LO.volg=null; loTeken(); const v=$('#loVraag'); if(v&&v.scrollIntoView) v.scrollIntoView({block:'nearest'}) }
 function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=loTekstHtml(); if(b) b.innerHTML=loVraagHtml() }
+
+// ---------- Weet je het nog? Ophalen van een gelezen tekst, op de bestaande herhaalmomenten ----------
+// Geen eigen planner: komt een leerdoel terug op een herhaalmoment (2 dagen, 1 week, 2 weken, 1 maand, 2 maanden) en heb je
+// een tekst van datzelfde onderdeel gelezen, dan volgt onder de feedback één vraag over die tekst. Geen score, niets bewaard;
+// hoogstens één keer per tekst per oefenronde (LO_WJHN leeft alleen in het geheugen).
+const LO_WJHN = new Set();
+let LO_WQ = null;
+function loWeetJeHetNog(it){
+  if(!it||it.bron!=='onderhoud') return '';
+  const t=LO_TEKSTEN.find(x=>x.dom===it.dom&&x.sub===it.sub&&loGelezen().includes(x.id));
+  if(!t||LO_WJHN.has(t.id)) return '';
+  const kies=t.vragen.filter(q=>q.vorm==='wn'||q.vorm==='mc'); if(!kies.length) return '';
+  LO_WJHN.add(t.id); const q=kies[Math.floor(Math.random()*kies.length)];
+  LO_WQ={t,q,volg:q.vorm==='mc'?shuffle(q.o.map((o,i)=>i)):null};
+  const knop=(arg,tekst)=>`<button class="knop zacht klein loknop" onclick="loWjhnAntw(${arg})">${esc(tekst)}</button>`;
+  const opties=q.vorm==='mc'?LO_WQ.volg.map(i=>knop(i,q.o[i].t)).join(''):knop("'waar'",'Waar')+knop("'niet'",'Niet waar')+(t.niv>1?knop("'staat'",'Staat er niet'):'');
+  return `<div class="kaart lowjhn" id="loWjhn" style="margin-top:12px"><p class="eyebrow" style="margin:0">📰 Weet je het nog? Uit de tekst "${esc(t.titel)}"</p>
+    <p style="margin:6px 0"><b>${esc(q.v)}</b></p><div class="loopties">${opties}</div><div id="loWjhnUit"></div></div>`;
+}
+function loWjhnAntw(k){
+  if(!LO_WQ) return; const {t,q}=LO_WQ, goed=q.vorm==='mc'?!!q.o[k].ok:k===q.ok;
+  document.querySelectorAll('#loWjhn .loknop').forEach(b=>b.disabled=true);
+  const v=$('#loWjhnUit'); if(v) v.innerHTML=`<p class="pasmelding" role="status">${goed?'✅ Goed onthouden!':'Bijna.'} ${esc(q.uitleg)}</p><button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">Lees de tekst nog eens</button>`;
+  LO_WQ=null;
+}
+const _toonFeedbackZonderWeetJeHetNog = toonFeedback;
+toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) }catch(e){} };
