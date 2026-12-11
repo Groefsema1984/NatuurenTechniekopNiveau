@@ -185,14 +185,13 @@ verstuurd.
 Natuur & Techniek is ook een leesvak: kinderen lezen informatieve teksten en moeten daar dingen uit halen. Begrijpend lezen
 gaat beter als je al iets weet van het onderwerp (Recht en Leslie, 1988) en kennis groeit door veel over echte onderwerpen
 te lezen. Daarom heeft de app vanaf groep 5 korte
-vakteksten, bijvoorbeeld over de zonnebloem, je skelet, onweer, de waterkringloop, deeltjes en een eerlijke proef.
+vakteksten, één per onderdeel, bijvoorbeeld over de zonnebloem, je skelet, onweer, slaap, roest en een robotstofzuiger. Op het apparaat staat alleen welke teksten het kind heeft uitgelezen, zodat het een vinkje ziet; antwoorden en scores worden niet bewaard.
 
 De teksten en vragen volgen hetzelfde formaat als Begrijpend Lezen op Niveau, zodat beide vakken elkaar versterken: elke
 tekst heeft een leesniveau (zinslengte en LIX volgens dezelfde norm), elke vraag oefent een vaste leeshandeling (woord,
 verwijzen, signaalwoord, structuur, afleiden, bewaken, kritisch lezen) en elke foute keuze hoort bij een bekende denkfout
 van lezers. Na het antwoord licht de zin op waar het bewijs staat. Nooit drie keuzevragen achter elkaar, en het goede
-antwoord is niet opvallend het langst. De test `tools/leesontdektest.js` controleert dat bij elke wijziging. Er wordt niets
-bewaard.
+antwoord is niet opvallend het langst. De test `tools/leesontdektest.js` controleert dat bij elke wijziging.
 
 Voorlezen mag altijd, net als bij Begrijpend Lezen op Niveau: er is een knop voor de tekst en een knop voor de vraag met
 de keuzes. We toetsen hier het begrijpen en het leren over natuur, niet het technisch lezen. Zo hoeven kinderen met

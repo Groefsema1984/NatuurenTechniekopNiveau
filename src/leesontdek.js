@@ -9,14 +9,19 @@ const loBeschikbaar = () => { const m=LO_BLNIV(S&&S.niv||1); return LO_TEKSTEN.f
 let LO = null;   // {t, i, goed, gedaan, antw}
 const loNorm = w => String(w||'').toLowerCase().replace(/[’']/g,'’').replace(/[^a-zà-ÿ’0-9-]/g,'');
 const LO_VH = {woord:'Woordbetekenis',verwijzen:'Verwijswoorden',signaal:'Signaalwoorden',structuur:'Hoofdzaak en opbouw',infereren:'Afleiden',bewaken:'Precies lezen',kritisch:'Kritisch lezen'};
+// Gelezen: alleen welke teksten je hebt uitgelezen, op dit apparaat, onder een eigen sleutel (niet in de voortgang S die
+// naar de server kan gaan). Geen antwoorden, geen score, geen datum.
+const LO_KEY='ntniveau-gelezen';
+const loGelezen = () => { try{ const x=JSON.parse(localStorage.getItem(LO_KEY)||'[]'); return Array.isArray(x)?x:[] }catch(e){ return [] } };
+function loMarkeer(id){ const g=loGelezen(); if(!g.includes(id)){ g.push(id); try{ localStorage.setItem(LO_KEY,JSON.stringify(g)) }catch(e){} } }
 function loStart(id){ const t=LO_TEKSTEN.find(x=>x.id===id); if(!t) return; LO={t,i:0,goed:0,antw:null}; go('leesontdek',{id}) }
 SCHERMEN.leesontdek=function(p={}){
   if(!p.id||!LO||LO.t.id!==p.id){
     const lijst=loBeschikbaar();
     return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Lees en ontdek</h1></div>
       <p class="zacht">Lees een korte tekst over natuur of techniek en beantwoord de vragen. Je leert er iets nieuws van én je wordt beter in lezen. Lees de tekst eerst rustig helemaal. Je mag bij elke vraag terugkijken.</p>
-      <div class="begriplijst">${lijst.map(t=>{ const d=DOMEINEN.find(x=>x.id===t.dom)||{}; return `<button class="begriprij" onclick="loStart('${t.id}')"><b>${esc(t.titel)}</b><span class="zacht klein">${d.ic||''} ${esc(d.naam||'')} · ${t.vragen.length} vragen</span></button>` }).join('')||'<p class="zacht">Lees en ontdek begint in groep 5.</p>'}</div>
-      <p class="zacht klein" style="margin-top:16px">Je antwoorden worden nergens bewaard.</p></div>${VOET()}`;
+      <div class="begriplijst">${lijst.map(t=>{ const d=DOMEINEN.find(x=>x.id===t.dom)||{}; return `<button class="begriprij" onclick="loStart('${t.id}')"><b>${loGelezen().includes(t.id)?'✅ ':''}${esc(t.titel)}</b><span class="zacht klein">${d.ic||''} ${esc(d.naam||'')} · ${t.vragen.length} vragen</span></button>` }).join('')||'<p class="zacht">Lees en ontdek begint in groep 5.</p>'}</div>
+      <p class="zacht klein" style="margin-top:16px">${(n=>n?`Je hebt ${n} van de ${lijst.length} teksten gelezen. `:'')(lijst.filter(t=>loGelezen().includes(t.id)).length)}Op dit apparaat onthouden we alleen welke teksten je hebt uitgelezen. Je antwoorden worden nergens bewaard.</p></div>${VOET()}`;
   }
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LO=null;go('leesontdek')">← Lees en ontdek</button><h1>${esc(LO.t.titel)}</h1></div>
     <div class="geenprint" style="margin-bottom:8px"><button class="knop zacht klein" onclick="loLeesTekst()">🔊 Lees de tekst voor</button></div>
@@ -41,7 +46,7 @@ function loTekstHtml(){
 }
 function loVraagHtml(){
   const t=LO.t, n=t.vragen.length;
-  if(LO.i>=n){ const g=LO.goed;
+  if(LO.i>=n){ const g=LO.goed; loMarkeer(t.id);
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
       <p><b>In één zin:</b> ${esc(t.sam)}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
