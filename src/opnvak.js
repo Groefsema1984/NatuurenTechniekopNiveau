@@ -1,0 +1,28 @@
+// ===== Op Niveau-app: Natuur & Techniek op het startscherm · © 2026 Op Niveau =====
+// Voortgang die mee teruggaat naar het startscherm (alleen getallen) en hoe Slimme Start begint. Zie opnapp.js.
+// n = niveau op de gezamenlijke schaal van alle vakken (groep 3 = 1 ... groep 8 = 6, brugklas = 7), via opnSchaal in dossier.js.
+// p = hoe ver op weg in dat niveau (gemiddelde van de zes domeinen), d = procent per domein (Mens, Natuur, Stoffen, Energie, Aarde, Techniek).
+// Het leerlingdossier (opnDossierVak) staat in dossier.js.
+const OPN_VAK = {
+  id: 'natuur', naam: 'Natuur & Techniek',
+  voortgang() {
+    if (typeof S === 'undefined' || !S || !S.niv) return null;
+    const d = DOMEINEN.map(x => domB(S.niv, x.id));
+    return { n: opnSchaal(S.niv), p: d.reduce((a, b) => a + b, 0) / d.length, d, h: this.teHerhalen() };
+  },
+  // h = hoeveel er klaarstaat om te herhalen: herhalingen die op tijd terug moeten komen + fouten uit de foutenbank
+  teHerhalen() { return onderhoudDue().length + fbDue().length; },
+  slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
+  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  // Gratis instaptoets in de app (zie opnapp.js): een anonieme toestand op dit apparaat ('Gast', demo: er gaat niets naar
+  // de server), groep of klas kiezen, de instaptoets, daarna dicht. Uitslag: niveau (gezamenlijke schaal) en per domein.
+  test: {
+    uitslagScherm: 'uitslag',
+    heeftAccount() { return !!(S && !S.opnTest && (S.gezin || S.pilot || S.code || (S.id && S.naam))); },
+    isTest() { return !!(S && S.opnTest); },
+    start() { S = nieuweStaat(); Object.assign(S, { id: 'TEST-' + Math.random().toString(36).slice(2, 6).toUpperCase(), naam: 'Gast', demo: true, opnTest: true }); bewaar(false); go('klasKiezen'); },
+    klaar() { return !!(S && S.opnTest && S.niv); },
+    mag(scherm) { return ['klasKiezen', 'instapIntro', 'quiz', 'uitslag'].includes(scherm) || (scherm === 'home' && !S.niv && !!S.klas); },
+    uitslag() { const pr = (S.plaatsing && S.plaatsing.profiel) || {}; return { n: opnSchaal(S.niv), delen: DOMEINEN.map(d => [d.naam, opnSchaal(pr[d.id] || S.niv)]) }; }
+  }
+};
