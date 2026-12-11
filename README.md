@@ -52,7 +52,7 @@ Extra in deze app:
   lezen op de domeinpagina. Code in `src/intro.js`, teksten in `src/inhoud/n8y-*.js`. Groep 3–4 krijgt de uitleg vanzelf voorgelezen.
 - **Instaptoets met Leer van je fouten**: na de instaptoets klik je elke foute vraag open. In instaptoets en toetsen nooit drie keer
   meerkeuze achter elkaar en nooit twee keer dezelfde vraag (afspraak voor alle vakken). Controle: `node tools/instaptest.js`.
-- **Denkfoutenlijn**: 23 bekende denkfouten (zoals "zware dingen vallen sneller"), elk in minstens vier vragen. Een fout antwoord
+- **Denkfoutenlijn**: 32 bekende denkfouten (zoals "zware dingen vallen sneller"), elk in minstens vier vragen. Een fout antwoord
   dat een denkfout is, krijgt een weerlegging ("Veel mensen denken …, maar …"), en de docent ziet de N&T-denkfouten per klas.
   Inhoud in `src/inhoud/n8zz-denkfouten.js`, controle: `node tools/denkfouttest.js`.
 - **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in

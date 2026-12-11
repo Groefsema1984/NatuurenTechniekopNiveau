@@ -42,7 +42,7 @@ voorbeeld en een invulstap). In groep 3 en 4 eerst tikken, daarna pas typen.
 ### Denkfouten en weerleggende uitleg
 
 Bij natuur en techniek hebben kinderen vaak een eigen verklaring die logisch voelt maar niet klopt, zoals "zware dingen vallen
-sneller" of "de maan geeft zelf licht". De app heeft een vaste lijst van 23 van zulke denkfouten (`src/inhoud/n8zz-denkfouten.js`),
+sneller" of "de maan geeft zelf licht". De app heeft een vaste lijst van 32 van zulke denkfouten (`src/inhoud/n8zz-denkfouten.js`),
 elk met minstens vier vragen waarin de denkfout als fout antwoord staat. Wie dat antwoord kiest, krijgt een weerlegging: de
 denkfout wordt één keer genoemd en direct gevolgd door de juiste uitleg met het waarom ("Veel mensen denken …, maar …").
 Weerleggende teksten helpen leerlingen beter een denkfout los te laten dan gewone uitleg
