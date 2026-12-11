@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
+        run: node tools/motortest.js
       - name: Natuur buiten (gebieden, opdrachten, anoniem)
         run: node tools/buitentest.js
       - name: Kerndoelen per leerdoel (kerndoelen/koppeling.json actueel)
