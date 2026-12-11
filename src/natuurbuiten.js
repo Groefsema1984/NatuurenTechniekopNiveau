@@ -30,12 +30,14 @@ const BRON = {
   lnh:   ['Landschap Noord-Holland','https://www.landschapnoordholland.nl/'],
   wrn:   ['Waarneming.nl (zelf soorten op naam brengen en tellen)','https://waarneming.nl/'],
   ivn:   ['IVN Natuureducatie (natuuractiviteiten bij jou in de buurt)','https://www.ivn.nl/'],
-  teek:  ['Tekenradar (wat te doen bij een tekenbeet)','https://www.tekenradar.nl/']
+  teek:  ['Tekenradar (wat te doen bij een tekenbeet)','https://www.tekenradar.nl/'],
+  rws:   ['Rijkswaterstaat Waterinfo (tijden van hoog en laag water)','https://waterinfo.rws.nl/'],
+  eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand']
 };
 
 // Natuurregio's. Gebieden zonder uitwerking staan er nog niet in; die komen er stap voor stap bij.
 const REGIOS = [
-  {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','schermer']},
+  {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','strand','schermer']},
   {id:'zh', naam:'Zuid-Holland', gebieden:[]},
   {id:'ut', naam:'Utrecht', gebieden:[]},
   {id:'fl', naam:'Flevoland', gebieden:[]},
@@ -105,6 +107,43 @@ const GEBIEDEN = {
        waarom:'Struiken met doorns zijn een veilige plek voor vogels om te broeden: katten en andere rovers kunnen er moeilijk bij. De bessen zijn in de winter belangrijk voedsel voor vogels, zoals lijsters.'}
     ],
     bron:['pwn','wrn','ivn','teek']
+  },
+  strand: {
+    naam:'Noordzeestrand', landschap:['duinen'], soort:'strand, vloedlijn en zee', plaats:'het strand bij Egmond aan Zee, Castricum aan Zee en Bergen aan Zee', beheer:'de gemeente en Rijkswaterstaat (strand), PWN (duinen erachter)', water:false,
+    algemeen:['🪶','🐾','🐦','☁️','🗑️'],
+    kort:'Het strand verandert elke dag. Twee keer per dag komt het water hoog (vloed) en twee keer per dag zakt het weer (eb). Waar het water het hoogst kwam, laat de zee een streep achter: de vloedlijn. Daar vind je schelpen, zeewier, eikapsels van roggen en helaas ook plastic.',
+    jong:'Aan zee komt het water een paar keer per dag dichterbij en gaat het weer weg. Waar het water het verst kwam, ligt een streep met schelpen en wier. Daar kun je van alles vinden.',
+    zoek:[['🐚','een kokkel (schelp met ribbels)','lzhw'],['🦪','een mossel (blauwzwarte schelp)','lzhw'],['📏','een scheermes (lange smalle schelp)','lzhw'],['🩷','een nonnetje (klein roze schelpje)','lzhw'],
+      ['🕳️','een schelp met een rond gaatje','lzhw'],['🟤','een eikapsel van een rog (zwart zakje met vier punten)','lzhw'],['🌿','zeewier','lzhw'],['🦀','het schild van een krab','lzhw'],
+      ['〰️','de vloedlijn','lzhw'],['🫧','schuim op het strand','lzh'],['🪼','een kwal (niet aanraken)','z'],['🐦','een scholekster (zwart-wit met oranje snavel)','lzhw'],
+      ['🏃','strandlopertjes die langs het water rennen','lhw'],['🦭','een zeehond (alleen van ver bekijken)','lhw'],['🌾','helm op de duinvoet','lzhw'],['🏝️','een zandribbel of geultje met water bij eb','lzhw']],
+    eigen:[
+      {id:'vloedlijn', ic:'〰️', titel:'Vloedlijn-detective', stappen:{
+        1:['Zoek de streep met schelpen en wier op het strand: de vloedlijn.','Wat vind je daar? Schelpen, wier, veren, het schild van een krab?','Leg alles weer terug, behalve afval: dat gooi je in een bak.'],
+        2:['Loop langs de vloedlijn en zoek tien verschillende dingen.','Verdeel ze in drie groepen: van een dier, van een plant, van mensen (afval).','Van welke groep vind je het meest? Leg alles van dieren en planten terug.'],
+        3:['Loop honderd grote passen langs de vloedlijn en turf wat je vindt: schelpen, wier, eikapsels, veren, plastic.','Zoek een zwart zakje met vier punten: het eikapsel van een rog. Wat zat erin?','Hoe komt plastic in zee, denk je? Bedenk drie manieren.'],
+        4:['Turf honderd passen lang wat er in de vloedlijn ligt en maak er thuis een staafdiagram van.','Zoek bij een paar schelpen het ronde gaatje. Dat boorde een roofslak, de tepelhoorn, om de schelp leeg te eten.','Herhaal de telling na een storm of in een ander seizoen. Wat is er anders, en hoe verklaar je dat?']},
+       waarom:'Bij vloed spoelt de zee van alles aan. Waar het water het hoogst kwam, blijft het liggen: de vloedlijn. Vogels en strandvlooien zoeken daar voedsel. Een eikapsel van een rog was een soort eierzakje: er groeide een jonge rog in.'},
+      {id:'getij', ic:'🌊', titel:'Eb en vloed meten', stappen:{
+        1:['Zet met een volwassene een stok in het zand, net waar de golven komen. Ga niet het water in.','Ga een half uur iets anders doen op het strand.','Kijk weer bij je stok: is het water dichterbij gekomen of verder weg?'],
+        2:['Zet een stok in het zand op de plek waar de golven net komen.','Zet elk kwartier een nieuwe stok waar de golven dan komen.','Na een uur: komt het water op (vloed) of gaat het weg (eb)? Meet met grote passen hoeveel.'],
+        3:['Zoek thuis op Waterinfo op wanneer het hoog en laag water is bij jouw strand.','Zet op het strand elk kwartier een stok waar de golven komen en meet de afstand in passen.','Klopt wat je zag met wat er op Waterinfo stond?'],
+        4:['Zoek op Waterinfo de tijden van hoog en laag water op.','Meet twee uur lang elk kwartier waar de waterlijn ligt (in passen vanaf een vast punt) en zet het in een tabel.','Maak er thuis een lijngrafiek van en leg uit waarom er ongeveer zes uur tussen hoog en laag water zit.']},
+       waarom:'Eb en vloed komen vooral door de maan. De maan trekt aan het water van de aarde. Daardoor is het ongeveer twee keer per dag hoog water en twee keer per dag laag water. Tussen hoog en laag water zit ongeveer zes uur.'},
+      {id:'schelpen', ic:'🐚', titel:'Schelpen sorteren', stappen:{
+        1:['Zoek tien schelpen.','Leg ze op een rij van klein naar groot.','Welke schelp vind je het mooist? Leg ze daarna terug op het strand.'],
+        2:['Zoek twintig schelpen en verdeel ze in groepjes die op elkaar lijken.','Zoek de namen op de zoekkaart: kokkel, mossel, scheermes, nonnetje.','Van welke soort vind je het meest? Leg ze daarna terug.'],
+        3:['Verzamel dertig schelpen en sorteer ze op soort.','Tel per soort en zoek schelpen met een rond gaatje: wie heeft dat gemaakt?','Waarom vind je de ene soort veel vaker dan de andere? Bedenk twee redenen.'],
+        4:['Sorteer dertig schelpen op soort en maak een tabel met het aantal per soort.','Tel hoeveel schelpen een rond boorgat hebben en reken uit welk percentage dat is.','Bespreek: wat zegt jouw telling over de dieren die in de zeebodem voor de kust leven?']},
+       waarom:'Een schelp was het huisje van een weekdier dat in of op de zeebodem leefde. Na zijn dood spoelt de lege schelp aan. Een rond gaatje in een schelp is geboord door een roofslak, de tepelhoorn. Die eet het dier in de schelp op.'}
+    ],
+    regels:[
+      ['🌊','Ga nooit alleen de zee in, en zwem alleen bij een strandpost met strandwacht.','In zee kan een sterke stroming staan die je van het strand af trekt: een mui. Bij een rode vlag zwem je niet.'],
+      ['🦭','Houd ruim afstand van een zeehond.','Een zeehond op het strand rust vaak gewoon uit. Ga er niet naartoe en houd honden aan de lijn. Twijfel je of hij ziek is, kijk dan bij Ecomare wat je kunt doen.'],
+      ['🪼','Raak kwallen niet aan, ook niet als ze dood op het strand liggen.','Sommige kwallen kunnen ook op het strand nog prikken.'],
+      ['🧱','Klim niet op de strekdammen (palen en stenen in zee).','Ze zijn glad en de golven kunnen je eraf spoelen.']
+    ],
+    bron:['rws','eco','pwn','wrn']
   },
   schermer: {
     naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
@@ -186,7 +225,8 @@ const BUITEN_REGELS = [
 // ---------- hulpfuncties ----------
 const buitenBand = () => BUITEN.b || (S&&S.niv?band(S.niv):1);
 const stapVoor = (o,b) => { for(let x=b;x>=1;x--) if(o.stappen[x]) return o.stappen[x]; return [] };
-function zoekLijst(g,sz){ return GEBIEDEN[g].zoek.concat(ZOEK_ALGEMEEN).filter(x=>x[2].includes(sz.id)) }
+function zoekLijst(g,sz){ const G=GEBIEDEN[g], alg=G.algemeen?ZOEK_ALGEMEEN.filter(x=>G.algemeen.includes(x[0])):ZOEK_ALGEMEEN;   // algemeen: welke algemene dingen bij dit gebied passen (aan zee geen paddenstoelen)
+  return G.zoek.concat(alg).filter(x=>x[2].includes(sz.id)) }
 function kaartMaat(b){ return b===1?3:4 }   // 3×3 voor de jongsten, anders 4×4 (bij te weinig items kleiner)
 function zoekKaart(g,b,sz){
   const l=zoekLijst(g,sz); let m=kaartMaat(b); while(m>2&&l.length<m*m) m--;
@@ -194,6 +234,48 @@ function zoekKaart(g,b,sz){
   return `<div class="zoekkaart" style="grid-template-columns:repeat(${m},minmax(0,1fr))">${r.map(([ic,t])=>`<div class="zkvak"><span class="zkic" aria-hidden="true">${ic}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
 }
 function buitenKies(g,b){ if(g!=null) BUITEN.g=g; if(b!=null) BUITEN.b=+b; buitenBewaar(); go('buiten',{}) }
+
+// ---------- Natuurpaspoort: een stempel per opdracht per seizoen ----------
+// Alleen op dit apparaat, onder een eigen sleutel (niet in de voortgang S, die naar de server kan gaan). We bewaren
+// alleen welke opdracht in welk seizoen gedaan is: geen datum, geen plaats, geen naam.
+const PASPOORT_KEY = 'ntniveau-paspoort';
+let PAS = (()=>{ try{ const x=JSON.parse(localStorage.getItem(PASPOORT_KEY)||'null'); return x&&x.s?x:{s:{}} }catch(e){ return {s:{}} } })();
+const pasBewaar = () => { try{ localStorage.setItem(PASPOORT_KEY,JSON.stringify({s:PAS.s})) }catch(e){} };
+const pasSleutel = (g,id) => g+'/'+id;
+const pasSeizoenen = (g,id) => PAS.s[pasSleutel(g,id)]||'';
+const pasAantal = () => Object.values(PAS.s).reduce((n,v)=>n+v.length,0);
+const PAS_MIJLPALEN = [[1,'🌱','Eerste stempel'],[5,'🔎','Natuurverkenner'],[10,'🧭','Natuuronderzoeker'],[20,'🏅','Natuurkenner'],[40,'🌳','Natuurexpert']];
+// Vier seizoenen: dezelfde opdracht in de lente, zomer, herfst en winter gedaan.
+const pasVierSeizoenen = () => Object.values(PAS.s).some(v=>['l','z','h','w'].every(x=>v.includes(x)));
+function pasStempel(g,id){
+  const sz=seizoenNu().id, k=pasSleutel(g,id), v=PAS.s[k]||'';
+  if(!v.includes(sz)) PAS.s[k]=v+sz;
+  pasBewaar(); go('buiten',{id,gestempeld:1});
+}
+function pasStempelHtml(g,o,nieuw){
+  const sz=seizoenNu(), v=pasSeizoenen(g,o.id);
+  if(v.includes(sz.id)) return `<p class="pasmelding" role="status">${nieuw?'🎉 ':''}<b>Gestempeld!</b> Deze opdracht staat in je natuurpaspoort (${esc(sz.naam)}). Kom in een ander seizoen terug voor een nieuwe stempel.</p>`;
+  return `<button class="knop klein" onclick="pasStempel('${g}','${o.id}')">✅ Gedaan! Stempel in mijn paspoort</button> `;
+}
+const PAS_SZ = {l:'🌷',z:'☀️',h:'🍂',w:'❄️'};
+SCHERMEN.paspoort=function(p={}){
+  const n=pasAantal(), behaald=PAS_MIJLPALEN.filter(m=>n>=m[0]), volgende=PAS_MIJLPALEN.find(m=>n<m[0]);
+  const ids=REGIOS.flatMap(r=>r.gebieden);
+  const gebiedHtml=id=>{ const G=GEBIEDEN[id], ops=G.eigen.concat(BUITEN_OPDRACHTEN.filter(o=>!o.water||G.water));
+    const gedaan=ops.filter(o=>pasSeizoenen(id,o.id)).length;
+    return `<div class="kaart passtuk" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(G.naam)} <small class="zacht">${gedaan} van ${ops.length}</small></h3>
+      <div class="pasraster">${ops.map(o=>{ const v=pasSeizoenen(id,o.id);
+        return `<div class="passtempel${v?' vol':''}" role="img" aria-label="${esc(o.titel)}: ${v?'gestempeld in '+v.split('').map(x=>SEIZOENEN.find(s=>s.id===x).naam).join(', '):'nog niet gedaan'}"><span class="pasic" aria-hidden="true">${v?o.ic:'○'}</span><span>${esc(o.titel)}</span><span class="passz" aria-hidden="true">${v.split('').map(x=>PAS_SZ[x]).join('')}</span></div>` }).join('')}</div></div>` };
+  const leeg=p.leeg?`<div class="kaart" style="margin-top:12px"><p style="margin-top:0"><b>Weet je het zeker?</b> Alle stempels op dit apparaat gaan weg.</p><button class="knop klein" onclick="PAS={s:{}};pasBewaar();go('paspoort')">Ja, maak leeg</button> <button class="knop zacht klein" onclick="go('paspoort')">Nee</button></div>`:'';
+  return `<div class="wrap smal printvel"><div class="top geenprint"><button class="terug" onclick="go('buiten')">← Natuur buiten</button><h1>Mijn natuurpaspoort</h1></div>
+    <h1 class="alleenprint" style="margin:0">Mijn natuurpaspoort</h1>
+    <div class="kaart"><p style="margin:0"><b style="font-size:28px">${n}</b> ${n===1?'stempel':'stempels'}${volgende?` · nog ${volgende[0]-n} tot ${volgende[1]} ${esc(volgende[2])}`:''}</p>
+      ${behaald.length||pasVierSeizoenen()?`<p class="pasmijl">${behaald.map(m=>`<span>${m[1]} ${esc(m[2])}</span>`).join('')}${pasVierSeizoenen()?'<span>🌍 Vier seizoenen</span>':''}</p>`:''}
+      <p class="zacht klein" style="margin-bottom:0">Doe een opdracht in Natuur buiten en tik op <b>Gedaan!</b> Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe stempel. Doe je één opdracht in alle vier de seizoenen, dan krijg je de stempel Vier seizoenen.</p></div>
+    ${ids.map(gebiedHtml).join('')}
+    <p class="zacht klein" style="margin-top:16px">Je paspoort staat alleen op dit apparaat. We bewaren geen datum, plaats of naam.</p>
+    <div class="voet geenprint" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button>${n?`<button class="knop zacht klein" onclick="go('paspoort',{leeg:1})">Paspoort leegmaken</button>`:''}</div>${leeg}</div>${VOET()}`;
+};
 
 // ---------- scherm: Natuur buiten ----------
 SCHERMEN.buiten=function(p={}){
@@ -204,6 +286,7 @@ SCHERMEN.buiten=function(p={}){
   if(!g){
     return `<div class="wrap smal"><div class="top">${terug}<h1>Natuur buiten</h1></div>
       <p class="zacht">Ga met je kind of je klas de natuur in. Kies een natuurgebied en de leeftijd. Je krijgt opdrachten, een zoekkaart voor dit seizoen en een natuurdagboek dat past bij de leeftijd.</p>
+      <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
       <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
       <h2 class="sectie">Kies een natuurgebied</h2>
       ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
@@ -226,18 +309,19 @@ SCHERMEN.buiten=function(p={}){
   const kaart=o=>{ const st=stapVoor(o,b); const isOpen=open===o.id;
     return `<div class="kaart" id="bo-${o.id}" style="margin-top:12px"><h3 style="margin:0 0 6px">${o.ic} ${esc(o.titel)}${o.alleen&&!o.alleen.includes(sz.id)?` <small class="zacht">(vooral in de lente)</small>`:''}</h3>
       ${isOpen?`<ol class="tlkenmerk">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b>Hoe zit dat?</b> ${esc(o.waarom)}</p>
-        ${o.id==='kaart'?`<button class="knop klein" onclick="go('buiten',{print:'kaart'})">Zoekkaart maken</button> `:''}${o.id==='dagboek'?`<button class="knop klein" onclick="go('buiten',{print:'dagboek'})">Dagboekblad printen</button> `:''}
+        ${pasStempelHtml(g,o,p.gestempeld)}${o.id==='kaart'?`<button class="knop klein" onclick="go('buiten',{print:'kaart'})">Zoekkaart maken</button> `:''}${o.id==='dagboek'?`<button class="knop klein" onclick="go('buiten',{print:'dagboek'})">Dagboekblad printen</button> `:''}
         <button class="knop zacht klein geenprint" onclick="go('buiten')">Sluiten</button>`
        :`<button class="knop klein geenprint" onclick="go('buiten',{id:'${o.id}'})">Bekijk de opdracht</button>`}</div>` };
   return `<div class="wrap smal"><div class="top"><button class="terug geenprint" onclick="buitenKies('')">← Gebieden</button><h1>${esc(G.naam)}</h1></div>
     <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>${G.landschap?`<p class="zacht klein" style="margin:2px 0 0">Landschap: ${esc(landschapTekst(G))}</p>`:''}
     <p>${esc(b===1?G.jong:G.kort)}</p>
     <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
+    <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
     <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
     <h2 class="sectie">Opdrachten voor ${esc(lft.naam)}</h2>
     ${opdrachten.map(kaart).join('')}
     <h2 class="sectie">Natuurregels</h2>
-    <div class="kaart"><ul class="buitenregels">${BUITEN_REGELS.map(([ic,r,w])=>`<li><span aria-hidden="true">${ic}</span> <b>${esc(r)}</b> ${esc(w)}</li>`).join('')}</ul></div>
+    <div class="kaart"><ul class="buitenregels">${(G.regels||[]).concat(BUITEN_REGELS).map(([ic,r,w])=>`<li><span aria-hidden="true">${ic}</span> <b>${esc(r)}</b> ${esc(w)}</li>`).join('')}</ul></div>
     <h2 class="sectie">Meer weten</h2>
     <div class="kaart"><p class="zacht klein" style="margin-top:0">Kijk voor openingstijden, routes en actuele regels altijd op de site van de beheerder.</p><ul>${G.bron.map(k=>`<li><a href="${BRON[k][1]}" target="_blank" rel="noopener">${esc(BRON[k][0])}</a></li>`).join('')}</ul></div>
     <div class="voet geenprint" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="startOefen({modus:'domein',dom:'D'})">Oefen dieren en planten</button>

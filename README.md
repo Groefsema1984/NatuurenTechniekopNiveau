@@ -45,9 +45,11 @@ Extra in deze app:
 - **Natuur buiten**: praktijkopdrachten per natuurgebied voor ouders en scholen (`src/natuurbuiten.js`). Kies een gebied en een
   leeftijdsgroep (groep 3–4, 5–6, 7–8, klas 1–3); je krijgt een seizoenszoekkaart om te printen, een sporendetective, luisteren in de
   natuur, water onderzoeken (bij gebieden met water), een natuurdagboek op papier, een terugkom-opdracht en de natuurregels, plus
-  opdrachten die bij het gebied horen. Eerste regio: Noord-Holland (Schoorlse Duinen, Noordhollands Duinreservaat, polders rond
-  Alkmaar). Anoniem door ontwerp: alleen een leeftijdsgroep, geen locatie, geen uploads. Eigen teksten; alleen links naar beheerders
-  en Waarneming.nl. Vragen over duin en polder staan in `src/inhoud/n8z-buiten.js`. Controle: `node tools/buitentest.js`.
+  opdrachten die bij het gebied horen. Eerste regio: Noord-Holland (Schoorlse Duinen, Noordhollands Duinreservaat, Noordzeestrand met
+  vloedlijn, eb en vloed en schelpen, polders rond Alkmaar). Gebieden aan zee of water hebben eigen veiligheidsregels. Het
+  **natuurpaspoort** geeft een stempel per gedane opdracht per seizoen, met mijlpalen en de stempel Vier seizoenen; het staat
+  alleen op het apparaat (`ntniveau-paspoort`, alleen opdracht + seizoen, geen datum of plaats). Anoniem door ontwerp: alleen een leeftijdsgroep, geen locatie, geen uploads. Eigen teksten; alleen links naar beheerders
+  en Waarneming.nl. Vragen over duin en polder staan in `src/inhoud/n8z-buiten.js`. Controle: `node tools/buitentest.js` en `node tools/paspoorttest.js` (browser).
 - **Natuurflits**: twee minuten korte vragen, vlot en foutloos.
 - **Oefentoetsen**: eindtoets basisschool en een toets per leerjaar in de onderbouw.
 - **Uitleg vooraf**: begint een leerling aan een onderwerp in een nieuwe leeftijdsgroep, dan ziet hij eerst een korte introductie
