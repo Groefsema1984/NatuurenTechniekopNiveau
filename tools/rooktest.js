@@ -63,6 +63,15 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     ok(await p.locator('#pj-smelt .meetkaart svg.fig').count()===1&&await p.locator('#pj-smelt input.meetin').nth(1).inputValue()==='2,5',tag+': meetkaart tekent een eigen grafiek en houdt de metingen vast');
     ok(await breed(),tag+': meetkaart zonder horizontale scroll');
     ok(!/2,5/.test(await p.evaluate(()=>JSON.stringify(localStorage))),tag+': metingen van de meetkaart worden niet bewaard');
+    // eerlijke proef: eerst benoemen wat je verandert, meet en gelijk houdt
+    await p.evaluate(()=>go('proefjes',{id:'eerlijk'})); await p.waitForTimeout(150);
+    await p.locator('#pj-eerlijk .pjkeus button').first().click(); await p.waitForTimeout(120);
+    ok(await p.locator('#pj-eerlijk .pjeerlijk .pjvr').count()===3,tag+': eerlijke proef: drie vragen vóór de proef');
+    await p.locator('#pj-eerlijk .pjeerlijk button',{hasText:'De soort bal'}).first().click(); await p.waitForTimeout(120);
+    await p.locator('#pj-eerlijk .pjeerlijk button',{hasText:'Niets, dat maakt niet uit'}).click(); await p.waitForTimeout(120);
+    const pje=await p.locator('#pj-eerlijk .pjeerlijk').innerText();
+    ok(/Goed zo/.test(pje)&&/Nog niet/.test(pje),tag+': eerlijke proef geeft direct feedback');
+    ok(await breed(),tag+': eerlijke proef zonder horizontale scroll');
     if(process.env.FOTO&&w===390) await p.locator('#pj-drijf').screenshot({path:process.env.FOTO+'/proefje.png'});
     if(process.env.FOTO&&w===1280&&niv===6){ await p.evaluate(()=>go('domein',{dom:'D'})); await p.waitForTimeout(200); await p.screenshot({path:process.env.FOTO+'/domein.png'}) }
     await p.evaluate(()=>go('proefjes')); await p.waitForTimeout(150);

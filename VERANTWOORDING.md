@@ -66,6 +66,13 @@ zichzelf weinig en rommelig gegevens bij, en een vaste tabel helpt hen om meer o
 ook in de peiling natuur en techniek van Cito (PPON) een zwak punt. De meetkaart staat alleen in het geheugen van het scherm:
 er wordt niets bewaard of verstuurd.
 
+### Eerlijke proef: variabelen benoemen
+
+Bij zes vergelijkende proefjes (vanaf groep 5) beantwoordt de leerling vóór de proef drie vragen: wat verander je, wat meet je
+en wat houd je gelijk. Hij krijgt meteen feedback. Een eerlijke proef opzetten (één ding veranderen, de rest gelijk houden) is
+een kern van onderzoekend leren en een bekend zwak punt bij leerlingen (Chen & Klahr, *Child Development*, 1999: expliciete
+uitleg van de "control of variables strategy" werkt beter dan alleen zelf ontdekken). De antwoorden worden niet bewaard.
+
 ### Tekeningen van het lichaam en het heelal
 
 Het oog, het oor, de bloedsomloop en de standen van de maan staan als tekening met letters bij de vragen (groep 7 tot klas 3).
