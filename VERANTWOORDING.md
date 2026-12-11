@@ -119,3 +119,10 @@ domein. In de uitleg na een antwoord zijn hoogstens drie begrippen aantikbaar; e
 voorlezen. Woorden met een tweede betekenis (zoals *weer* en *vast*) worden niet vanzelf aantikbaar gemaakt.
 De lijst staat in `begrippen/begrippen.json` in de vakoverstijgende vorm van Op Niveau (veld `ook`: andere vakken die het
 begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* bij Topo). Controle: `node tools/begrippentest.js`.
+
+## Plaatjes voor groep 3 en 4
+
+Jonge kinderen lezen nog moeizaam. Woord en beeld samen helpen om te begrijpen waar een vraag over gaat (Mayer,
+*Multimedia Learning*). Daarom tonen 42 vragen van groep 3 en 4 het onderwerp als plaatje: een koe bij "Hoe heet een jonge koe?",
+een citroen bij "Hoe proeft een citroen?". Het plaatje laat nooit het antwoord zien; vragen waarbij je het antwoord op het
+plaatje kunt tellen (zoals de poten van een spin) hebben daarom geen plaatje. Elk plaatje heeft een beschrijving voor schermlezers.
