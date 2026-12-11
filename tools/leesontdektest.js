@@ -24,6 +24,8 @@ for(const t of LO_TEKSTEN){ const w=t.id;
   const m=maat(t), N=NORM[t.niv];
   ok(m.zl<=N.zl*1.15,`${w}: zinslengte ${m.zl} te lang (max ${N.zl})`);
   ok(m.lix<=N.lix[1]*1.15,`${w}: LIX ${m.lix} te moeilijk (max ${N.lix[1]})`);
+  // Kijk en ontdek (groep 3-4): geen marge, zinslengte en LIX binnen de BL-norm van dat leesniveau
+  if(t.niv<=2){ ok(m.zl<=N.zl,`${w}: Kijk en ontdek zinslengte ${m.zl} boven de norm ${N.zl}`); ok(m.lix<=N.lix[1],`${w}: Kijk en ontdek LIX ${m.lix} boven de norm ${N.lix[1]}`) }
   ok(m.n>=N.w[0]*0.75&&m.n<=N.w[1]*1.25,`${w}: ${m.n} woorden past niet bij niveau ${t.niv}`);
   const plek=p=>Array.isArray(p)&&t.al[p[0]]&&t.al[p[0]][p[1]]!=null;
   t.vragen.forEach((q,i)=>{ const v=`${w} vraag ${i+1}`;

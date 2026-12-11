@@ -595,6 +595,8 @@ const meeHtml = o => MEE[o.id]?`<p class="zacht klein" style="margin:6px 0 0"><b
 const buitenBand = () => BUITEN.b || (S&&S.niv?band(S.niv):1);
 const stapVoor = (o,b) => { for(let x=b;x>=1;x--) if(o.stappen[x]) return o.stappen[x]; return [] };
 // Nu te zien: wat je in dit gebied vooral in dít seizoen vindt (niet wat er het hele jaar is), hoogstens 5.
+// Proefjes die bij dit seizoen horen (PROEFJES[].seizoen), als knop onder "Nu te zien"
+function seizoenProefKnoppen(sz){ const l=typeof PROEFJES!=='undefined'?PROEFJES.filter(p=>p.seizoen===sz.id):[]; return l.length?`<p class="klein" style="margin:8px 0 0">Proefje voor de ${esc(sz.naam)}: ${l.map(p=>`<button class="knop zacht klein" onclick="go('proefjes',{id:'${p.id}'})">🔬 ${esc(p.titel)}</button>`).join(' ')}</p>`:'' }
 function nuTeZien(g,sz){ return (GEBIEDEN[g].zoek||[]).filter(x=>x[2].length<4&&x[2].includes(sz.id)).slice(0,5) }
 function zoekLijst(g,sz){ const G=GEBIEDEN[g], alg=G.algemeen?ZOEK_ALGEMEEN.filter(x=>G.algemeen.includes(x[0])):ZOEK_ALGEMEEN;   // algemeen: welke algemene dingen bij dit gebied passen (aan zee geen paddenstoelen)
   return G.zoek.concat(alg).filter(x=>x[2].includes(sz.id)) }
@@ -688,7 +690,7 @@ SCHERMEN.buiten=function(p={}){
     <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>${G.landschap?`<p class="zacht klein" style="margin:2px 0 0">Landschap: ${esc(landschapTekst(G))}</p>`:''}
     <p>${esc(b===1?G.jong:G.kort)}</p>
     <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
-    ${(l=>l.length?`<div class="kaart nutezien"><h3 style="margin:0 0 6px">Nu te zien in de ${esc(sz.naam)}</h3><ul class="buitenregels">${l.map(([ic,w])=>`<li><span aria-hidden="true">${ic}</span> ${esc(w)}</li>`).join('')}</ul></div>`:'')(nuTeZien(g,sz))}
+    ${(l=>l.length?`<div class="kaart nutezien"><h3 style="margin:0 0 6px">Nu te zien in de ${esc(sz.naam)}</h3><ul class="buitenregels">${l.map(([ic,w])=>`<li><span aria-hidden="true">${ic}</span> ${esc(w)}</li>`).join('')}</ul>${seizoenProefKnoppen(sz)}</div>`:'')(nuTeZien(g,sz))}
     ${(l=>l.length?`<p class="geenprint">${l.map(t=>`<button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">${t.niv<=2?'👀 Kijk eerst':'📖 Lees eerst'}: ${esc(t.titel)}</button>`).join(' ')}</p>`:'')(typeof LO_TEKSTEN!=='undefined'?LO_TEKSTEN.filter(x=>x.gebied===g&&(b===1?x.niv<=2:x.niv>=3)):[])}
     <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
     <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}

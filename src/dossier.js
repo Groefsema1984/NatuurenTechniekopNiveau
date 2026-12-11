@@ -4,7 +4,8 @@
 // n = niveau op de gezamenlijke schaal van Op Niveau (groep 3 = 1, groep 8 = 6, klas 1 = 7, klas 2 = 8, klas 3 = 9).
 //     N&T heeft een eigen schaal (12 niveaus, groep 3 t/m klas 3): omrekenen via ref van NIVEAUS. Eigen niveau in x.niv.
 // p = procent beheerst op het eigen niveau (gemiddelde van de domeinen), d = per domein (M, D, S, K, A, T),
-// h = vragen om te herhalen, od = oefendagen (minstens 5 minuten), x.lg = aantal gelezen teksten in Lees en ontdek.
+// h = vragen om te herhalen, od = oefendagen (minstens 5 minuten), x.lg = aantal gelezen teksten in Lees en ontdek,
+// x.pj = aantal verschillende proefjes dat je deed (uit S.pj, alleen het aantal).
 // De server (schoonVak) laat in x alleen platte gehele getallen 0-999 door met korte sleutels: daarom plat en geen ids.
 function opnSchaal(niv){ const r=(NIVEAUS.find(x=>x.n===niv)||{}).ref||''; const g=/Groep (\d)/.exec(r); if(g) return Math.max(1,+g[1]-2);
   const k=/Klas (\d)/.exec(r); return k?6+(+k[1]):0 }
@@ -15,7 +16,7 @@ function opnDossierVak(){
     const lg=typeof loGelezen==='function'?loGelezen().length:0;
     return { n, p:Math.round(nivB(S.niv)||0), d:DOMEINEN.map(x=>Math.round(domB(S.niv,x.id)||0)),
       h:Math.min(999,fbDue().length), od:Math.min(999,Object.values(S.dag||{}).filter(s=>s>=300).length),
-      x:{ niv:S.niv, lg:Math.min(999,lg) } };
+      x:{ niv:S.niv, lg:Math.min(999,lg), pj:Math.min(999,typeof PROEFJES!=='undefined'?PROEFJES.filter(p=>(S.pj||{})[p.id]).length:0) } };
   }catch(e){ return null }
 }
 // sync2 krijgt het dossier mee (wrapper, zodat core.js gelijk blijft aan de motor van de andere vakken)
