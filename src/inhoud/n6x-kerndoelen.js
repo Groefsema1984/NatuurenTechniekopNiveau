@@ -5,7 +5,7 @@
 // en de aard van natuurwetenschap (feit en mening, eerlijk werken, beroepen).
 vragen('M',[
  // gevaren en noodhulp (VO 29E) en relationele en seksuele gezondheid (PO 31B, VO 32D)
- '3|gezond|Iemand is gewond en reageert niet. Welk nummer bel je?|112|911|0800|1000|Bij levensgevaar bel je 112.',
+ '3|gezond|Iemand is gewond en reageert niet. Welk nummer bel je?|112|911|0800|1000|Iemand die niet reageert, is in levensgevaar. Met 112 krijg je meteen een ambulance; de meldkamer vertelt je wat je moet doen.',
  '3|gezond|Je verbrandt je hand aan heet water. Wat doe je eerst?|Minstens tien minuten koelen met lauw stromend water|Er boter op smeren|Er ijs direct op leggen|Er een pleister op plakken|Koelen met lauw water beperkt de schade.',
  '3|gezond|Wie kun je bellen als je thuis of op school niet veilig bent of ergens mee zit?|De Kindertelefoon|De brandweer|De dierenambulance|De ANWB|De Kindertelefoon (0800-0432) is gratis en anoniem.',
  '3|gezond|Wat betekent het dat jouw lichaam van jou is?|Jij beslist wie je mag aanraken, en je mag altijd nee zeggen|Volwassenen beslissen altijd voor jou|Je mag nooit nee zeggen tegen familie|Het betekent niets|Je grenzen aangeven is altijd goed, en je mag erover praten met iemand die je vertrouwt.',
@@ -14,14 +14,14 @@ vragen('M',[
  '4|gezond|Hoe kun je hiv krijgen?|Via onbeschermde seks of bloed van iemand met hiv|Door iemand een hand te geven|Via een muggenbeet|Door uit hetzelfde glas te drinken|Hiv gaat niet over door gewoon contact.',
  '4|gezond|Iemand stuurt een naaktfoto van een klasgenoot door. Wat klopt?|Dat is grensoverschrijdend en strafbaar; je kunt hulp vragen, bijvoorbeeld bij Helpwanted|Dat mag als het een grap is|Dat mag als de foto al rondgaat|Daar kun je niets aan doen|Zonder toestemming beelden delen is strafbaar.',
  '4|gezond|Wat doe je als iemand een elektrische schok krijgt en nog vastzit aan het apparaat?|Eerst de stroom uitschakelen, dan pas aanraken, en 112 bellen|De persoon meteen vastpakken|Water over de persoon gooien|Wachten tot het vanzelf ophoudt|Anders krijg je zelf ook een schok.',
- '4|gezond|Waarom zet je de stroom uit voordat je een stopcontact repareert?|Stroom door je lichaam kan je hart laten stoppen|Om stroom te besparen|Omdat het anders te warm wordt|Dat hoeft niet|230 volt is levensgevaarlijk.'
+ '4|gezond|Waarom zet je de stroom uit voordat je een stopcontact repareert?|Stroom door je lichaam kan je hart laten stoppen|Om stroom te besparen|Omdat het anders te warm wordt|Dat hoeft niet|Op een stopcontact staat 230 volt. Als die stroom door je lichaam gaat, kan je hart uit zijn ritme raken of stoppen.'
 ]);
 vragen('D',[
  // micro-organismen, voedselproductie en biotechnologie (PO 31A, VO 32A), erfelijkheid (VO 32B), ecosystemen (VO 33C)
  '2|dier|Welk klein levend wezen gebruik je om brood te laten rijzen?|Gist|Zout|Zand|Suiker alleen|Gist is een schimmel die gas maakt, waardoor het deeg rijst.',
  '3|samen|Hoe maak je yoghurt van melk?|Met bacteriën die de melk zuur en dik maken|Door de melk te laten bevriezen|Door er zout in te doen|Door de melk te koken tot hij hard is|Melkzuurbacteriën zetten melksuiker om in melkzuur.',
  '3|plant|Waarom gebruiken boeren kunstmest of mest?|Planten krijgen extra voedingsstoffen om beter te groeien|Om de insecten te voeren|Om de grond harder te maken|Om de planten te laten slapen|Planten hebben stoffen als stikstof nodig om te groeien.',
- '4|dier|Wat is biotechnologie?|Organismen of hun onderdelen gebruiken om producten te maken|Robots bouwen|Planten tekenen|Dieren tellen in het bos|Bijvoorbeeld bacteriën die insuline maken.',
+ '4|dier|Wat is biotechnologie?|Organismen of hun onderdelen gebruiken om producten te maken|Robots bouwen|Planten tekenen|Dieren tellen in het bos|Je laat levende wezens het werk doen. Bacteriën maken bijvoorbeeld insuline voor mensen met diabetes, en gist laat brood rijzen.',
  '4|dier|Hoe heet het als een cel zich in tweeën deelt tot twee gelijke cellen?|Mitose (gewone celdeling)|Bevruchting|Mutatie|Bestuiving|Door celdeling groei je en herstellen wonden.',
  '4|dier|Waarom lijk je op je ouders?|Je krijgt de helft van je DNA van je moeder en de helft van je vader|Omdat je bij ze woont|Door wat je eet|Dat is toeval|Genen in je DNA erf je van allebei je ouders.',
  '4|samen|Wat is successie in een ecosysteem?|De geleidelijke verandering van de begroeiing, bijvoorbeeld van kale grond tot bos|Het uitsterven van alle dieren|Een soort voedselketen|Een seizoen|Eerst komen mossen en grassen, later struiken en bomen.',
@@ -57,9 +57,9 @@ vragen('T',[
  // aard van natuurwetenschap en techniek, beroepen (PO/VO 29A en 29D)
  '2|onderzoek|Welke zin is een feit?|Water kookt bij 100 °C|Biologie is het leukste vak|Kikkers zijn eng|Zomer is het mooiste seizoen|Een feit kun je controleren; een mening is wat iemand vindt.',
  '3|onderzoek|Waarom schrijven onderzoekers precies op hoe ze een proef hebben gedaan?|Zodat anderen de proef kunnen herhalen en controleren|Om het verslag langer te maken|Omdat het verplicht is van de juf|Om de uitkomst geheim te houden|Herhaalbaar en eerlijk werken hoort bij wetenschap.',
- '3|onderzoek|Wat doet een bioloog?|Bestudeert planten, dieren en andere levende wezens|Repareert auto\'s|Maakt bruggen|Voorspelt alleen het weer|Een bioloog onderzoekt het leven.',
- '4|onderzoek|Waarom kan wetenschappelijke kennis veranderen?|Nieuw bewijs kan een oud idee verbeteren of weerleggen|Omdat wetenschappers van mening wisselen|Omdat kennis vanzelf veroudert|Dat kan niet|Atoommodellen zijn zo steeds verbeterd.',
+ '3|onderzoek|Wat doet een bioloog?|Bestudeert planten, dieren en andere levende wezens|Repareert auto\'s|Maakt bruggen|Voorspelt alleen het weer|Bio betekent leven. Een bioloog onderzoekt hoe planten, dieren en mensen werken en hoe ze met elkaar samenleven.',
+ '4|onderzoek|Waarom kan wetenschappelijke kennis veranderen?|Nieuw bewijs kan een oud idee verbeteren of weerleggen|Omdat wetenschappers van mening wisselen|Omdat kennis vanzelf veroudert|Dat kan niet|Wetenschap gaat uit van bewijs. Als nieuwe metingen niet passen bij een oud idee, wordt het idee verbeterd, zoals bij het atoommodel.',
  '4|onderzoek|Een onderzoek naar een frisdrank is betaald door de fabrikant. Waar let je op?|Of het belang van de betaler de uitkomst kan kleuren|Nergens op, het is wetenschap|Alleen op de kleur van het blikje|Of de frisdrank lekker is|Kijk wie het betaalde en of anderen hetzelfde vonden.',
- '2|techniek|Wie ontwerpt en bouwt bruggen en machines?|Een ingenieur|Een bakker|Een dierenarts|Een kapper|Ingenieurs bedenken technische oplossingen.',
+ '2|techniek|Wie ontwerpt en bouwt bruggen en machines?|Een ingenieur|Een bakker|Een dierenarts|Een kapper|Een ingenieur gebruikt natuurkunde en wiskunde om te bedenken hoe een brug of machine sterk en veilig wordt.',
  '4|techniek|Wat doet een laborant?|Voert proeven en metingen uit in een laboratorium|Bouwt huizen|Verkoopt kleding|Rijdt een vrachtwagen|Laboranten werken bijvoorbeeld in ziekenhuizen en fabrieken.'
 ]);

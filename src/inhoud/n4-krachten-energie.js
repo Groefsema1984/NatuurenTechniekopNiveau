@@ -11,8 +11,8 @@ vragen('K',[
  '1|kracht|Wat gebeurt er als je twee magneten met dezelfde kant naar elkaar houdt?|Ze duwen elkaar weg|Ze plakken aan elkaar|Ze worden warm|Er gebeurt niets|Gelijke polen stoten elkaar af.',
  '2|kracht|Wat is wrijving?|Een kracht die beweging tegenwerkt als twee oppervlakken langs elkaar gaan|Een kracht die alles laat zweven|Een soort magneet|Een soort licht|Door wrijving remt een fiets en worden je handen warm als je ze tegen elkaar wrijft.',
  '2|kracht|Waarom hebben fietsbanden een profiel?|Voor meer grip (wrijving) op de weg|Om sneller lek te raken|Voor de mooiheid|Om lichter te zijn|Het profiel zorgt dat je niet wegglijdt.',
- '2|kracht|Welke magneetpolen trekken elkaar aan?|Noord en zuid|Noord en noord|Zuid en zuid|Geen enkele|Ongelijke polen trekken elkaar aan.',
- '2|kracht|Waarom wijst een kompasnaald naar het noorden?|De naald is een magneetje en de aarde gedraagt zich als een grote magneet|De wind duwt hem|Hij wordt aangetrokken door de zon|Hij volgt de maan|De aarde heeft een magneetveld.',
+ '2|kracht|Welke magneetpolen trekken elkaar aan?|Noord en zuid|Noord en noord|Zuid en zuid|Geen enkele|Een magneet heeft een noordpool en een zuidpool. Ongelijke polen trekken elkaar aan, gelijke polen duwen elkaar weg.',
+ '2|kracht|Waarom wijst een kompasnaald naar het noorden?|De naald is een magneetje en de aarde gedraagt zich als een grote magneet|De wind duwt hem|Hij wordt aangetrokken door de zon|Hij volgt de maan|De aarde werkt als een grote magneet. De kompasnaald is een klein magneetje en draait zo dat hij met die grote magneet meedraait.',
  '2|kracht|Waarom kun je met een lange stok een zware steen makkelijker optillen?|Een hefboom vergroot je kracht|De stok is magnetisch|De steen wordt lichter|Je wordt sterker|Met een hefboom heb je minder kracht nodig, maar beweeg je over een langere afstand.',
  '2|kracht|Waarom drijft een opgeblazen ballon op water?|Hij is licht voor zijn grootte|Hij is zwaar|Ballonnen zinken altijd|Water trekt ballonnen aan|Het water duwt omhoog tegen de ballon. Dat heet opwaartse kracht.',
  '3|kracht|In welke eenheid meet je kracht?|Newton|Kilogram|Meter|Liter|Een kracht van ongeveer 10 newton is nodig om 1 kilogram op te tillen.',
@@ -62,7 +62,7 @@ vragen('K',[
  '2|energie|Wat is een stroomkring?|Een gesloten rondje waardoor stroom kan lopen|Een batterij zonder draad|Een lampje alleen|Een open draad|Alleen als de kring gesloten is, brandt het lampje.',
  '2|energie|Wat doet een schakelaar?|Hij maakt de stroomkring open of dicht|Hij maakt stroom|Hij geeft licht|Hij slaat stroom op|Met een schakelaar zet je een apparaat aan of uit.',
  '2|energie|Welke energiebron raakt NIET op?|Zonne-energie|Aardgas|Steenkool|Aardolie|Zon, wind en water zijn duurzame energiebronnen.',
- '2|energie|Welk materiaal geleidt stroom?|Een ijzeren spijker|Een plastic liniaal|Een houten potlood|Een rubberen gum|Metalen geleiden stroom.',
+ '2|energie|Welk materiaal geleidt stroom?|Een ijzeren spijker|Een plastic liniaal|Een houten potlood|Een rubberen gum|In metalen zoals ijzer kunnen kleine deeltjes (elektronen) makkelijk bewegen. Daardoor kan stroom erdoor lopen.',
  '2|energie|Wat zijn fossiele brandstoffen?|Aardgas, aardolie en steenkool|Zon, wind en water|Hout en stro|Batterijen|Ze zijn miljoenen jaren geleden ontstaan uit planten en dieren.',
  '2|energie|Welke energie zit er in een gespannen elastiek?|Veerenergie|Lichtenergie|Geluidsenergie|Kernenergie|Als je loslaat, wordt die energie bewegingsenergie.',
  '3|energie|Welke omzetting gebeurt er in een zonnepaneel?|Stralingsenergie wordt elektrische energie|Elektrische energie wordt licht|Warmte wordt bewegingsenergie|Chemische energie wordt warmte|Een zonnepaneel zet zonlicht om in stroom.',
@@ -75,6 +75,6 @@ vragen('K',[
  '4|energie|Een lamp van 10 W brandt 5 uur. Hoeveel energie gebruikt hij?|50 Wh (0,05 kWh)|2 Wh|15 Wh|500 kWh|Energie = vermogen x tijd = 10 W x 5 h = 50 Wh.',
  '4|energie|Wat meet een voltmeter?|De spanning|De stroomsterkte|Het vermogen|De weerstand van een mens|Een voltmeter sluit je parallel aan; een ampèremeter in serie.',
  '4|energie|Wat is het rendement van een apparaat?|Het deel van de energie dat nuttig wordt gebruikt|De prijs van het apparaat|De totale energie|Hoe lang het apparaat meegaat|Rendement = nuttige energie : totale energie x 100%.',
- '4|energie|Wat zegt de wet van Ohm?|U = I x R|U = I : R|P = U x I x R|R = U x I|Spanning = stroomsterkte x weerstand.',
+ '4|energie|Wat zegt de wet van Ohm?|U = I x R|U = I : R|P = U x I x R|R = U x I|Spanning (U, in volt) is stroomsterkte (I, in ampère) keer weerstand (R, in ohm). Meer weerstand betekent bij dezelfde spanning minder stroom.',
  '4|energie|Wat doet een zekering of aardlekschakelaar?|Hij onderbreekt de stroom bij overbelasting of lekstroom|Hij maakt extra stroom|Hij bespaart energie|Hij laat de lamp feller branden|Zo voorkomt hij brand en schokken.'
 ]);

@@ -35,10 +35,10 @@ for(const ld of LDS){ if(!ld.opties||ld.open) continue;
       ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
 for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
 // schema's
-const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema]),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
+const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&(/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema])||/^<table class="meettabel"><caption>[^<]{5,}<\/caption>[\s\S]*<\/table>$/.test(SCHEMA[q.schema])),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
 for(const id in SCHEMA) ok(schemaVragen.some(q=>q.schema===id),'tekening '+id+' wordt door geen vraag gebruikt');
-ok(Object.values(SCHEMA).every(x=>/aria-label="[^"]{10,}"/.test(x)),'elke tekening heeft een beschrijving (aria-label) voor schermlezers');
-let metFig=0; for(const ld of LDS){ if(!ld.opties||ld.open) continue; for(let s=1;s<=60;s++){ let it; try{ it=maakItem(ld.id,{seed:s*104729+7,vorm:'mc',trede:3}) }catch(e){ break } if(it.fig&&/<svg/.test(it.fig)) metFig++ } }
+ok(Object.values(SCHEMA).every(x=>/aria-label="[^"]{10,}"/.test(x)||/^<table[^>]*><caption>/.test(x)),'elke tekening heeft een beschrijving (aria-label) voor schermlezers');
+let metFig=0; for(const ld of LDS){ if(!ld.opties||ld.open) continue; for(let s=1;s<=60;s++){ let it; try{ it=maakItem(ld.id,{seed:s*104729+7,vorm:'mc',trede:3}) }catch(e){ break } if(it.fig&&/<svg|<table/.test(it.fig)) metFig++ } }
 ok(metFig>0,'een opgave met schema krijgt de tekening mee');
 const n=Object.keys(DENKFOUTEN).length, v=Object.values(telling).reduce((a,b)=>a+b,0);
 console.log(fout?`\n${fout} fout(en) in de denkfoutenlijn`:`✓ denkfoutenlijn: ${n} denkfouten, ${v} vragen; ${Object.keys(SCHEMA).length} schema's bij ${schemaVragen.length} vragen`); process.exit(fout?1:0);

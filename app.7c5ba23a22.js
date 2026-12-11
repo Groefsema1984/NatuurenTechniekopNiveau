@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'bc1b6029f4';
+const BOUW = '7c5ba23a22';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -959,14 +959,14 @@ vragen('M',[
  '2|gezond|Waarvoor heeft je lichaam eiwitten nodig?|Om te groeien en te herstellen|Alleen voor warmte|Om te slapen|Om te ruiken|Eiwitten zijn bouwstoffen voor je spieren en organen.',
  '2|gezond|Waarom kun je beter niet te veel suiker eten?|Je krijgt gaatjes en je kunt te zwaar worden|Je wordt er langer van|Je ogen worden er slecht van|Suiker is altijd gezond|Te veel suiker is slecht voor je tanden en je gewicht.',
  '2|gezond|Hoe verspreiden griepvirussen zich vaak?|Via druppeltjes als iemand hoest of niest|Via het licht|Via de radio|Ze verspreiden zich nooit|Daarom nies je in je elleboog.',
- '2|gezond|Waarom zit er fluoride in tandpasta?|Het maakt je tandglazuur sterker|Het maakt je tanden geel|Het geeft een zoete smaak|Het maakt de tandenborstel zacht|Fluoride helpt tegen gaatjes.',
+ '2|gezond|Waarom zit er fluoride in tandpasta?|Het maakt je tandglazuur sterker|Het maakt je tanden geel|Het geeft een zoete smaak|Het maakt de tandenborstel zacht|Fluoride maakt het glazuur van je tanden harder. Daardoor kunnen zuren uit je eten er minder makkelijk gaatjes in maken.',
  '2|gezond|Hoe lang moeten kinderen ongeveer bewegen per dag?|Minstens een uur|Vijf minuten|Een uur per week|Helemaal niet|De beweegrichtlijn voor kinderen is minstens een uur per dag.',
  '3|gezond|Wat gebeurt er in de puberteit?|Je lichaam verandert van kind naar volwassene|Je wordt kleiner|Je hart stopt met groeien|Er verandert niets|Hormonen zorgen voor groei en lichaamsveranderingen.',
  '3|gezond|Welke stoffen zorgen in de puberteit voor de veranderingen in je lichaam?|Hormonen|Vitamines|Mineralen|Vetten|Hormonen zijn boodschapperstoffen die via het bloed door je lichaam gaan.',
  '3|gezond|Waarom is roken slecht voor je longen?|Teer en andere stoffen beschadigen je longblaasjes|Rook maakt je longen groter|Roken geeft meer zuurstof|Het is niet slecht|Roken beschadigt longen en vaten en vergroot de kans op kanker.',
  '3|gezond|Wat doet een vaccinatie?|Je lichaam leert een ziekteverwekker herkennen zonder dat je echt ziek wordt|Het geneest een gebroken been|Het doodt alle bacteriën in je lichaam|Het geeft je vitamines|Na een vaccinatie maakt je afweer sneller antistoffen als de echte ziekteverwekker komt.',
- '3|gezond|Waarom helpt een antibioticum niet tegen griep?|Griep komt door een virus en antibiotica werken alleen tegen bacteriën|Griep is geen ziekte|Antibiotica zijn te zwak|Griep zit in je botten|Antibiotica doden bacteriën, geen virussen.',
- '3|gezond|Waarvoor gebruikt je lichaam koolhydraten en vetten vooral?|Als brandstof voor energie|Als bouwstof voor je botten|Om afvalstoffen af te voeren|Om zuurstof te vervoeren|Koolhydraten en vetten zijn energiebronnen.',
+ '3|gezond|Waarom helpt een antibioticum niet tegen griep?|Griep komt door een virus en antibiotica werken alleen tegen bacteriën|Griep is geen ziekte|Antibiotica zijn te zwak|Griep zit in je botten|Antibiotica doden bacteriën. Griep komt door een virus, en een virus heeft niet de onderdelen waar een antibioticum op werkt.',
+ '3|gezond|Waarvoor gebruikt je lichaam koolhydraten en vetten vooral?|Als brandstof voor energie|Als bouwstof voor je botten|Om afvalstoffen af te voeren|Om zuurstof te vervoeren|Je lichaam verbrandt koolhydraten en vetten met zuurstof. Daarbij komt energie vrij om te bewegen, te denken en warm te blijven.',
  '4|gezond|Wat zijn antistoffen?|Eiwitten die je afweer maakt om ziekteverwekkers onschadelijk te maken|Medicijnen uit de apotheek|Stoffen in voedsel|Bacteriën in je darmen|Witte bloedcellen maken antistoffen die passen op één ziekteverwekker.',
  '4|gezond|Welk hormoon regelt de hoeveelheid suiker in je bloed?|Insuline|Adrenaline|Testosteron|Groeihormoon|Insuline uit de alvleesklier zorgt dat cellen suiker uit het bloed opnemen.',
  '4|gezond|Wat doet adrenaline bij schrik?|Je hart klopt sneller en je spieren krijgen meer energie|Je valt in slaap|Je groeit sneller|Je spijsvertering gaat sneller|Adrenaline maakt je lichaam klaar om te vechten of te vluchten.',
@@ -990,7 +990,7 @@ vragen('D',[
  '2|dier|Wat is het eerste stadium van een vlinder?|Een ei|Een rups|Een pop|Een larve met vleugels|Een vlinder legt eitjes. Daaruit komt een rups, die een pop wordt.',
  '2|dier|Wat is de goede volgorde bij een kikker?|Ei (kikkerdril), kikkervisje, jonge kikker, kikker|Kikkervisje, ei, kikker|Ei, rups, pop, kikker|Kikker, ei, rups|Dit noem je een levenscyclus. Een kikkervisje ademt eerst met kieuwen.',
  '2|dier|Welk dier is een zoogdier?|Een walvis|Een haai|Een pinguïn|Een krokodil|Een walvis zoogt zijn jongen en ademt met longen. Dus is hij een zoogdier.',
- '2|dier|Wat hebben alle zoogdieren gemeen?|Hun jongen drinken melk bij de moeder|Ze kunnen allemaal vliegen|Ze leggen allemaal eieren|Ze leven allemaal in het water|Zoogdieren zogen hun jongen.',
+ '2|dier|Wat hebben alle zoogdieren gemeen?|Hun jongen drinken melk bij de moeder|Ze kunnen allemaal vliegen|Ze leggen allemaal eieren|Ze leven allemaal in het water|Het woord zegt het al: zoogdieren zogen. De moeder maakt melk, en daarvan leven de jongen in het begin.',
  '2|dier|Wat is een gewervelde dier?|Een dier met een ruggengraat|Een dier zonder poten|Een dier met een schelp|Een dier dat in de grond woont|Vissen, amfibieën, reptielen, vogels en zoogdieren hebben een ruggengraat.',
  '2|dier|Wat doet een egel in de winter?|Hij houdt een winterslaap|Hij trekt naar het zuiden|Hij krijgt een witte vacht|Hij legt eieren|Een egel slaapt de winter door omdat er weinig voedsel is.',
  '2|dier|Waarom trekken zwaluwen in de herfst naar Afrika?|Daar is in onze winter genoeg voedsel (insecten)|Omdat ze het koud vinden in Afrika|Om eieren te leggen in de sneeuw|Omdat ze moeten zwemmen|In onze winter zijn er bijna geen insecten. In Afrika wel.',
@@ -1019,7 +1019,7 @@ vragen('D',[
  '2|plant|Wat is een vrucht?|Het deel van een plant waar de zaden in zitten|Een blad|Een wortel|Een steel|Een tomaat en een komkommer zijn vruchten, want er zitten zaden in.',
  '2|plant|Wat vervoert de stengel van een plant?|Water van de wortels naar de bladeren|Stuifmeel|Zand|Lucht naar de wortels|In de stengel lopen vaatbundels die water en voedsel vervoeren.',
  '2|plant|Waarom heeft een cactus dikke stengels en stekels?|Hij bewaart water en verliest zo weinig mogelijk water|Om op te kunnen klimmen|Om insecten te lokken|Om sneller te groeien|Een cactus leeft in droge gebieden en is daaraan aangepast.',
- '3|plant|Wat maakt een plant met licht, water en koolstofdioxide?|Suiker (glucose) en zuurstof|Zand en water|Stikstof en melk|Alleen bladgroen|Dit heet fotosynthese.',
+ '3|plant|Wat maakt een plant met licht, water en koolstofdioxide?|Suiker (glucose) en zuurstof|Zand en water|Stikstof en melk|Alleen bladgroen|Dit heet fotosynthese. Met de energie van licht maakt de plant suiker als voedsel, en de zuurstof komt in de lucht.',
  '3|plant|Waar vindt fotosynthese vooral plaats?|In de bladeren|In de wortels|In de bloemen|In de zaden|Bladeren bevatten veel bladgroen en vangen veel licht.',
  '3|plant|Wat is bestuiving?|Stuifmeel komt op de stempel van een bloem|Een plant krijgt water|Een zaadje kiemt|Een blad valt af|Na bestuiving kan bevruchting plaatsvinden en ontstaat een zaad.',
  '3|plant|Wat is ontkieming?|Een zaad begint te groeien tot een kiemplant|Een bloem gaat open|Een vrucht valt van de boom|Een blad verkleurt|Een zaad heeft water, warmte en zuurstof nodig om te kiemen.',
@@ -1071,10 +1071,10 @@ vragen('S',[
  '1|eigen|Wat wordt aangetrokken door een magneet?|Een ijzeren spijker|Een houten blokje|Een plastic lepel|Een stukje papier|Magneten trekken ijzer aan.',
  '2|eigen|Waarom is een pan van metaal gemaakt?|Metaal geleidt warmte goed|Metaal is zacht|Metaal is doorzichtig|Metaal is licht als een veer|De warmte van het vuur gaat zo snel naar het eten.',
  '2|eigen|Waarom heeft een pan vaak een handvat van plastic of hout?|Die materialen geleiden warmte slecht, dus je verbrandt je niet|Omdat het mooier is|Omdat metaal te duur is|Omdat plastic sterker is dan metaal|Plastic en hout zijn isolatoren voor warmte.',
- '2|eigen|Welk materiaal laat geen licht door?|Hout|Glas|Helder water|Doorzichtig plastic|Hout is ondoorzichtig.',
+ '2|eigen|Welk materiaal laat geen licht door?|Hout|Glas|Helder water|Doorzichtig plastic|Hout is ondoorzichtig: het licht kan er niet doorheen, dus erachter ontstaat een schaduw. Glas laat licht wel door.',
  '2|eigen|Welk materiaal is buigzaam?|Rubber|Glas|Steen|Porselein|Rubber kun je buigen en uitrekken; glas breekt.',
  '2|eigen|Wat is een natuurlijk materiaal?|Katoen|Plastic|Nylon|Polyester|Katoen komt van de katoenplant. Plastic wordt gemaakt van aardolie.',
- '2|eigen|Waarom is een regenjas vaak van plastic of nylon?|Die stoffen laten geen water door|Ze zijn warm als wol|Ze zijn zwaar|Ze zijn doorzichtig|Waterdicht materiaal houdt je droog.',
+ '2|eigen|Waarom is een regenjas vaak van plastic of nylon?|Die stoffen laten geen water door|Ze zijn warm als wol|Ze zijn zwaar|Ze zijn doorzichtig|Plastic en nylon hebben geen gaatjes waar water door kan. Katoen zuigt water op en wordt nat.',
  '3|eigen|Wat bedoelen we met de dichtheid van een stof?|Hoeveel massa er in een bepaald volume zit|Hoe hard een stof is|Hoe warm een stof is|Welke kleur een stof heeft|Een stof met een kleine dichtheid, zoals hout, drijft op water.',
  '3|eigen|Waarom drijft een groot houten schip, maar zinkt een kleine steen?|Hout heeft een kleinere dichtheid dan water, steen een grotere|Grote dingen drijven altijd|Kleine dingen zinken altijd|Het schip is zwaarder|Of iets drijft, hangt af van de dichtheid, niet van de grootte.',
  '3|eigen|Wat is een geleider van elektriciteit?|Koper|Rubber|Plastic|Glas|Daarom zijn draden van koper en zit er plastic omheen.',
@@ -1094,9 +1094,9 @@ vragen('S',[
  '1|fase|Waar droogt de was het snelst?|Buiten in de zon en de wind|In een dichte kast|In de koelkast|In een plastic zak|Warmte en wind laten het water sneller verdampen.',
  '1|fase|Wat is vloeibaar?|Melk|Een stoel|Een steen|Een boek|Een vloeistof kun je schenken.',
  '1|fase|Wat gebeurt er met een plas water na een zonnige dag?|Hij is verdwenen omdat het water is verdampt|Hij is groter geworden|Hij is ijs geworden|Hij is in een steen veranderd|Het water is waterdamp geworden en zit nu in de lucht.',
- '2|fase|Wat zijn de drie fasen waarin water kan voorkomen?|Vast, vloeibaar en gas|Hard, zacht en nat|Warm, lauw en koud|IJs, sneeuw en hagel|IJs, water en waterdamp.',
+ '2|fase|Wat zijn de drie fasen waarin water kan voorkomen?|Vast, vloeibaar en gas|Hard, zacht en nat|Warm, lauw en koud|IJs, sneeuw en hagel|Water kan vast zijn (ijs), vloeibaar (water) en een gas (waterdamp). Het blijft dezelfde stof, alleen de deeltjes bewegen anders.',
  '2|fase|Hoe heet het als waterdamp weer water wordt, zoals op een koude spiegel?|Condenseren|Verdampen|Smelten|Stollen|Waterdamp koelt af tegen de koude spiegel en wordt weer druppeltjes.',
- '2|fase|Hoe heet het als water ijs wordt?|Bevriezen (stollen)|Smelten|Verdampen|Condenseren|Onder 0 °C bevriest water.',
+ '2|fase|Hoe heet het als water ijs wordt?|Bevriezen (stollen)|Smelten|Verdampen|Condenseren|Als water afkoelt tot 0 °C, gaan de deeltjes vaste plekken innemen. Water wordt dan vast: het bevriest.',
  '2|fase|Bij welke temperatuur kookt water op zeeniveau?|100 °C|0 °C|50 °C|37 °C|Water kookt bij 100 graden Celsius en bevriest bij 0 graden.',
  '2|fase|Waarom zet een glas koude limonade druppels aan de buitenkant?|Waterdamp uit de lucht condenseert tegen het koude glas|De limonade lekt door het glas|Het glas zweet|Het regent binnen|De druppels komen uit de lucht, niet uit het glas.',
  '2|fase|Wat is een gas?|Een stof die de hele ruimte vult en geen vaste vorm heeft|Een vaste stof|Een vloeistof die je kunt schenken|Een steen|Lucht is een mengsel van gassen.',
@@ -1134,7 +1134,7 @@ vragen('S',[
  '4|reactie|Wat zijn de beginstoffen en reactieproducten bij een reactie?|Beginstoffen verdwijnen, reactieproducten ontstaan|Ze blijven allebei onveranderd|Reactieproducten bestaan al voor de reactie|Beginstoffen ontstaan uit het niets|Bijvoorbeeld: methaan + zuurstof geeft koolstofdioxide + water.',
  '4|reactie|Wat zegt de wet van behoud van massa?|Bij een reactie is de totale massa voor en na gelijk|Bij een reactie verdwijnt altijd massa|Gassen hebben geen massa|De massa wordt groter bij verbranding|Atomen gaan niet verloren; ze worden anders gerangschikt.',
  '4|reactie|Wat is een ontledingsreactie?|Eén stof valt uiteen in twee of meer stoffen|Twee stoffen mengen zonder te reageren|Een stof lost op|Een stof smelt|Bijvoorbeeld water ontleden met stroom in waterstof en zuurstof.',
- '4|reactie|Welke scheidingsmethode gebruik je om alcohol en water van elkaar te scheiden?|Destilleren|Filtreren|Bezinken|Met een magneet|Ze hebben een verschillend kookpunt.',
+ '4|reactie|Welke scheidingsmethode gebruik je om alcohol en water van elkaar te scheiden?|Destilleren|Filtreren|Bezinken|Met een magneet|Alcohol kookt bij 78 °C en water bij 100 °C. Bij destilleren verdampt de alcohol eerst en vang je die apart op.',
  '4|reactie|Een oplossing heeft pH 3. Wat is dat?|Zuur|Basisch|Neutraal|Zout|Onder pH 7 is zuur, pH 7 neutraal, boven 7 basisch.',
  '4|reactie|Wat is een molecuul?|Een deeltje dat bestaat uit twee of meer aan elkaar gebonden atomen|Een losse cel|Een soort element|Een mengsel van stoffen|Een watermolecuul (H₂O) bestaat uit twee waterstofatomen en één zuurstofatoom.'
 ]);
@@ -1152,8 +1152,8 @@ vragen('K',[
  '1|kracht|Wat gebeurt er als je twee magneten met dezelfde kant naar elkaar houdt?|Ze duwen elkaar weg|Ze plakken aan elkaar|Ze worden warm|Er gebeurt niets|Gelijke polen stoten elkaar af.',
  '2|kracht|Wat is wrijving?|Een kracht die beweging tegenwerkt als twee oppervlakken langs elkaar gaan|Een kracht die alles laat zweven|Een soort magneet|Een soort licht|Door wrijving remt een fiets en worden je handen warm als je ze tegen elkaar wrijft.',
  '2|kracht|Waarom hebben fietsbanden een profiel?|Voor meer grip (wrijving) op de weg|Om sneller lek te raken|Voor de mooiheid|Om lichter te zijn|Het profiel zorgt dat je niet wegglijdt.',
- '2|kracht|Welke magneetpolen trekken elkaar aan?|Noord en zuid|Noord en noord|Zuid en zuid|Geen enkele|Ongelijke polen trekken elkaar aan.',
- '2|kracht|Waarom wijst een kompasnaald naar het noorden?|De naald is een magneetje en de aarde gedraagt zich als een grote magneet|De wind duwt hem|Hij wordt aangetrokken door de zon|Hij volgt de maan|De aarde heeft een magneetveld.',
+ '2|kracht|Welke magneetpolen trekken elkaar aan?|Noord en zuid|Noord en noord|Zuid en zuid|Geen enkele|Een magneet heeft een noordpool en een zuidpool. Ongelijke polen trekken elkaar aan, gelijke polen duwen elkaar weg.',
+ '2|kracht|Waarom wijst een kompasnaald naar het noorden?|De naald is een magneetje en de aarde gedraagt zich als een grote magneet|De wind duwt hem|Hij wordt aangetrokken door de zon|Hij volgt de maan|De aarde werkt als een grote magneet. De kompasnaald is een klein magneetje en draait zo dat hij met die grote magneet meedraait.',
  '2|kracht|Waarom kun je met een lange stok een zware steen makkelijker optillen?|Een hefboom vergroot je kracht|De stok is magnetisch|De steen wordt lichter|Je wordt sterker|Met een hefboom heb je minder kracht nodig, maar beweeg je over een langere afstand.',
  '2|kracht|Waarom drijft een opgeblazen ballon op water?|Hij is licht voor zijn grootte|Hij is zwaar|Ballonnen zinken altijd|Water trekt ballonnen aan|Het water duwt omhoog tegen de ballon. Dat heet opwaartse kracht.',
  '3|kracht|In welke eenheid meet je kracht?|Newton|Kilogram|Meter|Liter|Een kracht van ongeveer 10 newton is nodig om 1 kilogram op te tillen.',
@@ -1203,7 +1203,7 @@ vragen('K',[
  '2|energie|Wat is een stroomkring?|Een gesloten rondje waardoor stroom kan lopen|Een batterij zonder draad|Een lampje alleen|Een open draad|Alleen als de kring gesloten is, brandt het lampje.',
  '2|energie|Wat doet een schakelaar?|Hij maakt de stroomkring open of dicht|Hij maakt stroom|Hij geeft licht|Hij slaat stroom op|Met een schakelaar zet je een apparaat aan of uit.',
  '2|energie|Welke energiebron raakt NIET op?|Zonne-energie|Aardgas|Steenkool|Aardolie|Zon, wind en water zijn duurzame energiebronnen.',
- '2|energie|Welk materiaal geleidt stroom?|Een ijzeren spijker|Een plastic liniaal|Een houten potlood|Een rubberen gum|Metalen geleiden stroom.',
+ '2|energie|Welk materiaal geleidt stroom?|Een ijzeren spijker|Een plastic liniaal|Een houten potlood|Een rubberen gum|In metalen zoals ijzer kunnen kleine deeltjes (elektronen) makkelijk bewegen. Daardoor kan stroom erdoor lopen.',
  '2|energie|Wat zijn fossiele brandstoffen?|Aardgas, aardolie en steenkool|Zon, wind en water|Hout en stro|Batterijen|Ze zijn miljoenen jaren geleden ontstaan uit planten en dieren.',
  '2|energie|Welke energie zit er in een gespannen elastiek?|Veerenergie|Lichtenergie|Geluidsenergie|Kernenergie|Als je loslaat, wordt die energie bewegingsenergie.',
  '3|energie|Welke omzetting gebeurt er in een zonnepaneel?|Stralingsenergie wordt elektrische energie|Elektrische energie wordt licht|Warmte wordt bewegingsenergie|Chemische energie wordt warmte|Een zonnepaneel zet zonlicht om in stroom.',
@@ -1216,7 +1216,7 @@ vragen('K',[
  '4|energie|Een lamp van 10 W brandt 5 uur. Hoeveel energie gebruikt hij?|50 Wh (0,05 kWh)|2 Wh|15 Wh|500 kWh|Energie = vermogen x tijd = 10 W x 5 h = 50 Wh.',
  '4|energie|Wat meet een voltmeter?|De spanning|De stroomsterkte|Het vermogen|De weerstand van een mens|Een voltmeter sluit je parallel aan; een ampèremeter in serie.',
  '4|energie|Wat is het rendement van een apparaat?|Het deel van de energie dat nuttig wordt gebruikt|De prijs van het apparaat|De totale energie|Hoe lang het apparaat meegaat|Rendement = nuttige energie : totale energie x 100%.',
- '4|energie|Wat zegt de wet van Ohm?|U = I x R|U = I : R|P = U x I x R|R = U x I|Spanning = stroomsterkte x weerstand.',
+ '4|energie|Wat zegt de wet van Ohm?|U = I x R|U = I : R|P = U x I x R|R = U x I|Spanning (U, in volt) is stroomsterkte (I, in ampère) keer weerstand (R, in ohm). Meer weerstand betekent bij dezelfde spanning minder stroom.',
  '4|energie|Wat doet een zekering of aardlekschakelaar?|Hij onderbreekt de stroom bij overbelasting of lekstroom|Hij maakt extra stroom|Hij bespaart energie|Hij laat de lamp feller branden|Zo voorkomt hij brand en schokken.'
 ]);
 
@@ -1236,19 +1236,19 @@ vragen('A',[
  '2|weer|Wat laat een windvaan zien?|Uit welke richting de wind waait|Hoe warm het is|Hoeveel regen er valt|Hoe laat het is|Een westenwind komt uit het westen.',
  '2|weer|Wat is het verschil tussen weer en klimaat?|Weer is het weer van nu, klimaat is het gemiddelde weer over vele jaren|Er is geen verschil|Klimaat is het weer van morgen|Weer gaat alleen over regen|Nederland heeft een gematigd zeeklimaat, maar het weer wisselt elke dag.',
  '2|weer|Hoe ontstaat hagel?|Regendruppels bevriezen hoog in een buienwolk tot ijsbolletjes|Sneeuw smelt op de grond|Wolken worden van steen|Door de wind op zee|In buienwolken is het hoog in de lucht ver onder nul.',
- '2|weer|Waarom is het in de woestijn overdag heet en \'s nachts koud?|Er zijn bijna geen wolken die de warmte vasthouden|De zon schijnt er ook \'s nachts|Het zand is altijd koud|Het waait er nooit|Wolken werken als een deken.',
+ '2|weer|Waarom is het in de woestijn overdag heet en \'s nachts koud?|Er zijn bijna geen wolken die de warmte vasthouden|De zon schijnt er ook \'s nachts|Het zand is altijd koud|Het waait er nooit|Wolken houden \'s nachts warmte vast, zoals een deken. In de woestijn zijn bijna geen wolken, dus de warmte gaat \'s nachts snel weg.',
  '3|weer|Wat is het broeikaseffect?|Gassen in de lucht houden warmte van de aarde vast|De aarde komt dichter bij de zon|Het gat in de ozonlaag|Kassen maken de aarde warm|Zonder broeikaseffect zou de aarde te koud zijn; door extra broeikasgassen wordt het warmer.',
  '3|weer|Wat is een gevolg van de opwarming van de aarde?|Het zeewater stijgt en ijs smelt|De zon wordt kleiner|Er komt meer ijs op de Noordpool|De dagen worden langer|Smeltend landijs en uitzettend zeewater laten de zeespiegel stijgen.',
  '3|weer|Wat meet een barometer?|De luchtdruk|De temperatuur|De windsnelheid|De hoeveelheid regen|Bij hoge luchtdruk is het vaak droog en rustig weer.',
  '3|weer|Waarom waait het vaak aan zee?|Land en zee warmen verschillend op, waardoor lucht gaat stromen|De golven maken wind|Er staan meer windmolens|Zeewater is zout|Warme lucht stijgt op; koelere lucht stroomt toe.',
  '3|weer|In welke klimaatzone ligt Nederland?|De gematigde zone|De tropische zone|De poolzone|De woestijnzone|We hebben milde winters en niet te hete zomers.',
  '3|weer|Wat is het belangrijkste broeikasgas dat mensen uitstoten?|Koolstofdioxide|Zuurstof|Stikstof|Helium|Koolstofdioxide komt vrij bij het verbranden van fossiele brandstoffen.',
- '4|weer|Waarom stijgt warme lucht op?|Warme lucht heeft een kleinere dichtheid dan koude lucht|Warme lucht is zwaarder|Warme lucht bevat geen deeltjes|De zon trekt warme lucht aan|Daarom vliegt een heteluchtballon.',
+ '4|weer|Waarom stijgt warme lucht op?|Warme lucht heeft een kleinere dichtheid dan koude lucht|Warme lucht is zwaarder|Warme lucht bevat geen deeltjes|De zon trekt warme lucht aan|In warme lucht bewegen de deeltjes sneller en zitten ze verder uit elkaar. Daardoor is warme lucht lichter voor zijn grootte en stijgt hij op.',
  '4|weer|Hoe ontstaan wolken?|Opstijgende lucht koelt af en waterdamp condenseert tot druppeltjes|Rook stijgt op|De zee verdampt in één keer|IJs smelt in de lucht|Hoe hoger, hoe kouder: waterdamp condenseert op stofdeeltjes.',
  '4|weer|Waarom hebben we seizoenen?|De aardas staat scheef ten opzichte van de baan om de zon|De afstand tot de zon verandert sterk|De zon wordt warmer en kouder|De maan draait om de aarde|In onze zomer is het noordelijk halfrond naar de zon gekanteld.',
  '4|weer|Wat is de warme golfstroom en wat doet hij voor Nederland?|Een zeestroom die warm water naar het noorden brengt, waardoor onze winters milder zijn|Een rivier in Duitsland|Een warme wind uit de woestijn|Een stroom die alleen in de zomer werkt|Zonder de Golfstroom zou het hier kouder zijn.',
  '4|weer|Waarom is meten van klimaatverandering lastig?|Je moet gemiddelden over tientallen jaren vergelijken, het weer schommelt sterk|Er zijn geen thermometers|Het klimaat verandert nooit|Je kunt alleen in de zomer meten|Eén koude winter zegt niets over het klimaat.',
- '4|weer|Wat betekent het als de luchtvochtigheid 100% is?|De lucht kan geen extra waterdamp meer bevatten|Het regent altijd|Er is geen lucht|Het is 100 graden|Dan ontstaan mist of dauw.',
+ '4|weer|Wat betekent het als de luchtvochtigheid 100% is?|De lucht kan geen extra waterdamp meer bevatten|Het regent altijd|Er is geen lucht|Het is 100 graden|Bij 100% zit er zoveel waterdamp in de lucht als bij die temperatuur kan. Extra damp condenseert tot druppeltjes: mist of dauw.',
  // ---------- aarde, water en duurzaamheid ----------
  '1|aarde|Hoe noemen we het grote zoute water rondom de landen?|De zee|Een sloot|Een plas|Een kraan|Zeewater is zout.',
  '1|aarde|Waarom gooi je papier in de papierbak?|Zodat er nieuw papier van gemaakt kan worden|Omdat de papierbak mooi is|Omdat het moet van de juf|Het maakt niet uit|Dat heet recyclen.',
@@ -1270,7 +1270,7 @@ vragen('A',[
  '3|aarde|Wat is de circulaire economie?|Producten en grondstoffen zo veel mogelijk opnieuw gebruiken|Alles na één keer weggooien|Alleen in een cirkel bouwen|Meer fabrieken bouwen|Er is dan bijna geen afval meer.',
  '4|aarde|Wat beschrijft de koolstofkringloop?|Hoe koolstof steeds wisselt tussen lucht, levende wezens, bodem en oceaan|Hoe water verdampt|Hoe stenen ontstaan|Hoe de maan om de aarde draait|Fotosynthese haalt CO₂ uit de lucht; verbranding en ademhaling brengen het terug.',
  '4|aarde|Wat bedoelen we met planetaire grenzen?|Grenzen aan wat de aarde kan hebben, zoals aan opwarming en verlies van soorten|De grenzen tussen landen|De afstand tot Mars|De rand van het zonnestelsel|Als we die grenzen overschrijden, raakt het systeem aarde uit balans.',
- '4|aarde|Hoe ontstaat een sedimentgesteente?|Lagen zand, klei of schelpen worden samengeperst|Lava koelt snel af|Een meteoriet slaat in|Door bevriezen|Zandsteen en kalksteen zijn sedimentgesteenten.',
+ '4|aarde|Hoe ontstaat een sedimentgesteente?|Lagen zand, klei of schelpen worden samengeperst|Lava koelt snel af|Een meteoriet slaat in|Door bevriezen|Zand, klei of schelpen zakken laag voor laag naar de bodem. Door het gewicht van de lagen erboven worden ze in miljoenen jaren tot steen geperst.',
  '4|aarde|Wat is verzuring van de oceanen?|Zeewater neemt CO₂ op en wordt daardoor zuurder|Er komt meer zout in de zee|Het water wordt warmer door de zon|De zee wordt zoet|Koraal en schelpdieren kunnen daardoor moeilijker hun kalkskelet maken.',
  '4|aarde|Wat is een ecologische voetafdruk?|De oppervlakte aarde die nodig is voor wat iemand gebruikt|De maat van je schoen|Het aantal dieren in je tuin|Hoeveel je wandelt|Gemiddeld gebruiken Nederlanders meer dan de aarde per persoon kan leveren.',
  '4|aarde|Waarom daalt de bodem in veengebieden?|Als het grondwater daalt, komt veen aan lucht bloot en verteert|Door aardbevingen alleen|Door te veel regen|Door de maan|Bij die vertering komt ook CO₂ vrij.',
@@ -1284,7 +1284,7 @@ vragen('A',[
  '2|heelal|Hoe lang duurt het voordat de aarde één keer om de zon is gedraaid?|Een jaar|Een dag|Een maand|Een week|Daarom duurt een jaar ongeveer 365 dagen.',
  '2|heelal|Waarom zie je de maan steeds in een andere vorm?|Je ziet een ander deel van de verlichte kant|De maan verandert echt van vorm|De aarde staat ervoor|Er vallen stukken af|De maan geeft zelf geen licht; de zon verlicht hem.',
  '2|heelal|Hoeveel planeten heeft ons zonnestelsel?|Acht|Negen|Twaalf|Drie|Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus en Neptunus.',
- '2|heelal|Welke planeet is de grootste?|Jupiter|Mars|Aarde|Mercurius|Jupiter is een gasreus.',
+ '2|heelal|Welke planeet is de grootste?|Jupiter|Mars|Aarde|Mercurius|Jupiter is zo groot dat de aarde er meer dan 1000 keer in past. Het is een gasreus, net als Saturnus.',
  '2|heelal|Hoe lang doet de maan ongeveer over één rondje om de aarde?|Ongeveer een maand|Een dag|Een jaar|Een uur|Het woord maand komt van maan.',
  '2|heelal|Welke planeet heet de rode planeet?|Mars|Venus|Jupiter|Saturnus|Mars ziet er roodachtig uit door roest in de bodem.',
  '3|heelal|Wat gebeurt er bij een zonsverduistering?|De maan schuift tussen de zon en de aarde|De aarde schuift tussen de zon en de maan|De zon gaat uit|De wolken bedekken de zon|Op een smalle strook van de aarde wordt het even donker.',
@@ -1313,7 +1313,7 @@ vragen('T',[
  '1|onderzoek|Je raadt vooraf wat er gaat gebeuren. Hoe heet dat?|Een verwachting|Een uitkomst|Een meting|Een tekening|Na de proef kijk je of je verwachting klopte.',
  '1|onderzoek|Waarmee meet je hoe lang iets is?|Met een liniaal of meetlint|Met een thermometer|Met een klok|Met een weegschaal|Met een liniaal meet je centimeters.',
  '2|onderzoek|Wat is een eerlijke proef?|Je verandert maar één ding en houdt de rest gelijk|Je verandert alles tegelijk|Je doet de proef maar één keer|Je kiest de uitkomst die je wilt|Alleen dan weet je wat het verschil veroorzaakt.',
- '2|onderzoek|Je onderzoekt of zout ijs sneller laat smelten. Wat moet gelijk blijven?|Hoeveel ijs en de temperatuur van de kamer|Of er zout bij komt|Niets|Alleen de kleur van het bakje|Alleen het zout mag verschillen.',
+ '2|onderzoek|Je onderzoekt of zout ijs sneller laat smelten. Wat moet gelijk blijven?|Hoeveel ijs en de temperatuur van de kamer|Of er zout bij komt|Niets|Alleen de kleur van het bakje|Bij een eerlijke proef verander je maar één ding: het zout. Blijft de rest gelijk, dan weet je dat een verschil door het zout komt.',
  '2|onderzoek|Waarom doe je een proef liever een paar keer?|Zo weet je zekerder dat de uitkomst klopt|Omdat het leuk is|Om de tijd te vullen|Het hoeft niet|Bij één keer kan er toevallig iets misgaan.',
  '2|onderzoek|Waarmee meet je hoe zwaar iets is?|Met een weegschaal|Met een liniaal|Met een thermometer|Met een maatbeker|Een weegschaal meet de massa in gram of kilogram.',
  '2|onderzoek|Wat schrijf je op in je conclusie?|Het antwoord op je onderzoeksvraag|Je naam|Wat je hebt gegeten|De datum van morgen|In de conclusie beantwoord je de vraag met wat je hebt gemeten.',
@@ -1365,7 +1365,7 @@ vragen('T',[
  '2|techniek|Wat doen tandwielen in een apparaat?|Ze brengen een draaiende beweging over|Ze maken licht|Ze koelen het apparaat|Ze maken het apparaat zwaarder|In een klok of een fiets draaien tandwielen elkaar mee.',
  '2|techniek|Je fiets heeft een groot tandwiel voor en een klein achter. Wat gebeurt er?|Het achterwiel draait sneller rond dan de trappers|Het achterwiel draait langzamer|Ze draaien even snel|Het achterwiel draait achteruit|Een kleiner tandwiel achter draait vaker rond: je gaat harder, maar trappen is zwaarder.',
  '2|techniek|Hoe werkt een flessenopener?|Als hefboom|Als magneet|Als lens|Als katrol|Met een kleine kracht op het lange stuk krijg je een grote kracht bij het dopje.',
- '2|techniek|Waarom heeft een huis isolatie in de muren en het dak?|Om de warmte binnen te houden en energie te besparen|Om meer licht binnen te laten|Om het huis zwaarder te maken|Om geluid harder te maken|Isolatiemateriaal geleidt warmte slecht.',
+ '2|techniek|Waarom heeft een huis isolatie in de muren en het dak?|Om de warmte binnen te houden en energie te besparen|Om meer licht binnen te laten|Om het huis zwaarder te maken|Om geluid harder te maken|Isolatiemateriaal zit vol stilstaande lucht, en dat laat warmte slecht door. Zo lekt er minder warmte weg en stook je minder.',
  '2|techniek|Wat is een sensor?|Een onderdeel dat iets uit de omgeving waarneemt, zoals licht of beweging|Een soort batterij|Een draad|Een knop om aan te zetten|Een lamp die aangaat als je langsloopt heeft een bewegingssensor.',
  '2|techniek|Wat is een algoritme?|Een stappenplan dat precies zegt wat er moet gebeuren|Een soort robot|Een computerspel|Een kabel|Een recept is ook een soort algoritme.',
  '3|techniek|Hoe werkt een thermostaat van de verwarming?|Hij meet de temperatuur en zet de verwarming aan of uit|Hij maakt warmte|Hij koelt de kamer|Hij meet de luchtvochtigheid|Een thermostaat regelt: meten, vergelijken met de ingestelde waarde, bijsturen.',
@@ -1389,7 +1389,7 @@ vragen('T',[
 // en de aard van natuurwetenschap (feit en mening, eerlijk werken, beroepen).
 vragen('M',[
  // gevaren en noodhulp (VO 29E) en relationele en seksuele gezondheid (PO 31B, VO 32D)
- '3|gezond|Iemand is gewond en reageert niet. Welk nummer bel je?|112|911|0800|1000|Bij levensgevaar bel je 112.',
+ '3|gezond|Iemand is gewond en reageert niet. Welk nummer bel je?|112|911|0800|1000|Iemand die niet reageert, is in levensgevaar. Met 112 krijg je meteen een ambulance; de meldkamer vertelt je wat je moet doen.',
  '3|gezond|Je verbrandt je hand aan heet water. Wat doe je eerst?|Minstens tien minuten koelen met lauw stromend water|Er boter op smeren|Er ijs direct op leggen|Er een pleister op plakken|Koelen met lauw water beperkt de schade.',
  '3|gezond|Wie kun je bellen als je thuis of op school niet veilig bent of ergens mee zit?|De Kindertelefoon|De brandweer|De dierenambulance|De ANWB|De Kindertelefoon (0800-0432) is gratis en anoniem.',
  '3|gezond|Wat betekent het dat jouw lichaam van jou is?|Jij beslist wie je mag aanraken, en je mag altijd nee zeggen|Volwassenen beslissen altijd voor jou|Je mag nooit nee zeggen tegen familie|Het betekent niets|Je grenzen aangeven is altijd goed, en je mag erover praten met iemand die je vertrouwt.',
@@ -1398,14 +1398,14 @@ vragen('M',[
  '4|gezond|Hoe kun je hiv krijgen?|Via onbeschermde seks of bloed van iemand met hiv|Door iemand een hand te geven|Via een muggenbeet|Door uit hetzelfde glas te drinken|Hiv gaat niet over door gewoon contact.',
  '4|gezond|Iemand stuurt een naaktfoto van een klasgenoot door. Wat klopt?|Dat is grensoverschrijdend en strafbaar; je kunt hulp vragen, bijvoorbeeld bij Helpwanted|Dat mag als het een grap is|Dat mag als de foto al rondgaat|Daar kun je niets aan doen|Zonder toestemming beelden delen is strafbaar.',
  '4|gezond|Wat doe je als iemand een elektrische schok krijgt en nog vastzit aan het apparaat?|Eerst de stroom uitschakelen, dan pas aanraken, en 112 bellen|De persoon meteen vastpakken|Water over de persoon gooien|Wachten tot het vanzelf ophoudt|Anders krijg je zelf ook een schok.',
- '4|gezond|Waarom zet je de stroom uit voordat je een stopcontact repareert?|Stroom door je lichaam kan je hart laten stoppen|Om stroom te besparen|Omdat het anders te warm wordt|Dat hoeft niet|230 volt is levensgevaarlijk.'
+ '4|gezond|Waarom zet je de stroom uit voordat je een stopcontact repareert?|Stroom door je lichaam kan je hart laten stoppen|Om stroom te besparen|Omdat het anders te warm wordt|Dat hoeft niet|Op een stopcontact staat 230 volt. Als die stroom door je lichaam gaat, kan je hart uit zijn ritme raken of stoppen.'
 ]);
 vragen('D',[
  // micro-organismen, voedselproductie en biotechnologie (PO 31A, VO 32A), erfelijkheid (VO 32B), ecosystemen (VO 33C)
  '2|dier|Welk klein levend wezen gebruik je om brood te laten rijzen?|Gist|Zout|Zand|Suiker alleen|Gist is een schimmel die gas maakt, waardoor het deeg rijst.',
  '3|samen|Hoe maak je yoghurt van melk?|Met bacteriën die de melk zuur en dik maken|Door de melk te laten bevriezen|Door er zout in te doen|Door de melk te koken tot hij hard is|Melkzuurbacteriën zetten melksuiker om in melkzuur.',
  '3|plant|Waarom gebruiken boeren kunstmest of mest?|Planten krijgen extra voedingsstoffen om beter te groeien|Om de insecten te voeren|Om de grond harder te maken|Om de planten te laten slapen|Planten hebben stoffen als stikstof nodig om te groeien.',
- '4|dier|Wat is biotechnologie?|Organismen of hun onderdelen gebruiken om producten te maken|Robots bouwen|Planten tekenen|Dieren tellen in het bos|Bijvoorbeeld bacteriën die insuline maken.',
+ '4|dier|Wat is biotechnologie?|Organismen of hun onderdelen gebruiken om producten te maken|Robots bouwen|Planten tekenen|Dieren tellen in het bos|Je laat levende wezens het werk doen. Bacteriën maken bijvoorbeeld insuline voor mensen met diabetes, en gist laat brood rijzen.',
  '4|dier|Hoe heet het als een cel zich in tweeën deelt tot twee gelijke cellen?|Mitose (gewone celdeling)|Bevruchting|Mutatie|Bestuiving|Door celdeling groei je en herstellen wonden.',
  '4|dier|Waarom lijk je op je ouders?|Je krijgt de helft van je DNA van je moeder en de helft van je vader|Omdat je bij ze woont|Door wat je eet|Dat is toeval|Genen in je DNA erf je van allebei je ouders.',
  '4|samen|Wat is successie in een ecosysteem?|De geleidelijke verandering van de begroeiing, bijvoorbeeld van kale grond tot bos|Het uitsterven van alle dieren|Een soort voedselketen|Een seizoen|Eerst komen mossen en grassen, later struiken en bomen.',
@@ -1441,10 +1441,10 @@ vragen('T',[
  // aard van natuurwetenschap en techniek, beroepen (PO/VO 29A en 29D)
  '2|onderzoek|Welke zin is een feit?|Water kookt bij 100 °C|Biologie is het leukste vak|Kikkers zijn eng|Zomer is het mooiste seizoen|Een feit kun je controleren; een mening is wat iemand vindt.',
  '3|onderzoek|Waarom schrijven onderzoekers precies op hoe ze een proef hebben gedaan?|Zodat anderen de proef kunnen herhalen en controleren|Om het verslag langer te maken|Omdat het verplicht is van de juf|Om de uitkomst geheim te houden|Herhaalbaar en eerlijk werken hoort bij wetenschap.',
- '3|onderzoek|Wat doet een bioloog?|Bestudeert planten, dieren en andere levende wezens|Repareert auto\'s|Maakt bruggen|Voorspelt alleen het weer|Een bioloog onderzoekt het leven.',
- '4|onderzoek|Waarom kan wetenschappelijke kennis veranderen?|Nieuw bewijs kan een oud idee verbeteren of weerleggen|Omdat wetenschappers van mening wisselen|Omdat kennis vanzelf veroudert|Dat kan niet|Atoommodellen zijn zo steeds verbeterd.',
+ '3|onderzoek|Wat doet een bioloog?|Bestudeert planten, dieren en andere levende wezens|Repareert auto\'s|Maakt bruggen|Voorspelt alleen het weer|Bio betekent leven. Een bioloog onderzoekt hoe planten, dieren en mensen werken en hoe ze met elkaar samenleven.',
+ '4|onderzoek|Waarom kan wetenschappelijke kennis veranderen?|Nieuw bewijs kan een oud idee verbeteren of weerleggen|Omdat wetenschappers van mening wisselen|Omdat kennis vanzelf veroudert|Dat kan niet|Wetenschap gaat uit van bewijs. Als nieuwe metingen niet passen bij een oud idee, wordt het idee verbeterd, zoals bij het atoommodel.',
  '4|onderzoek|Een onderzoek naar een frisdrank is betaald door de fabrikant. Waar let je op?|Of het belang van de betaler de uitkomst kan kleuren|Nergens op, het is wetenschap|Alleen op de kleur van het blikje|Of de frisdrank lekker is|Kijk wie het betaalde en of anderen hetzelfde vonden.',
- '2|techniek|Wie ontwerpt en bouwt bruggen en machines?|Een ingenieur|Een bakker|Een dierenarts|Een kapper|Ingenieurs bedenken technische oplossingen.',
+ '2|techniek|Wie ontwerpt en bouwt bruggen en machines?|Een ingenieur|Een bakker|Een dierenarts|Een kapper|Een ingenieur gebruikt natuurkunde en wiskunde om te bedenken hoe een brug of machine sterk en veilig wordt.',
  '4|techniek|Wat doet een laborant?|Voert proeven en metingen uit in een laboratorium|Bouwt huizen|Verkoopt kleding|Rijdt een vrachtwagen|Laboranten werken bijvoorbeeld in ziekenhuizen en fabrieken.'
 ]);
 
@@ -1838,7 +1838,7 @@ vragen('M',[
  '3|gezond|Waarom is energiedrank niet goed voor kinderen?|Er zit veel suiker en cafeïne in|Er zitten veel vitamines in|Het is alleen water|Het maakt je botten sterker|Cafeïne en suiker kunnen je onrustig maken en slecht laten slapen.',
  '3|gezond|Wat verandert er bij meisjes in de puberteit?|Borsten groeien en de menstruatie begint|Ze krijgen een lagere stem en baardgroei|Er verandert niets|Ze worden kleiner|Hormonen zorgen bij meisjes voor deze veranderingen.',
  '3|gezond|Wat verandert er bij jongens in de puberteit?|De stem wordt lager en er groeit haar op het gezicht|Borsten groeien en de menstruatie begint|Er verandert niets|Ze worden kleiner|Hormonen zorgen bij jongens voor deze veranderingen.',
- '4|gezond|Waarom is roken extra verslavend?|Nicotine zorgt dat je hersenen er steeds meer om vragen|Er zit suiker in|Rook smaakt lekker|Je longen worden sterker|Nicotine is een verslavende stof.',
+ '4|gezond|Waarom is roken extra verslavend?|Nicotine zorgt dat je hersenen er steeds meer om vragen|Er zit suiker in|Rook smaakt lekker|Je longen worden sterker|Nicotine komt binnen een paar seconden in je hersenen en geeft een prettig gevoel. Je hersenen wennen eraan en willen steeds meer.',
  '4|gezond|Wat is het verschil tussen een bacterie en een virus?|Een bacterie is een cel die zelf kan leven, een virus heeft een gastheercel nodig|Een virus is groter dan een bacterie|Bacteriën maken nooit ziek|Er is geen verschil|Een virus kan zich alleen vermenigvuldigen in een cel van een ander organisme.',
  '4|gezond|Wat is groepsimmuniteit?|Als genoeg mensen gevaccineerd zijn, kan een ziekte zich moeilijk verspreiden|Iedereen in een groep wordt tegelijk ziek|Je wordt nooit meer ziek|Een groep heeft samen één afweer|Zo worden ook mensen beschermd die zelf niet gevaccineerd kunnen worden.',
  '4|gezond|Waarom kan langdurig te veel suiker eten leiden tot diabetes type 2?|Het lichaam reageert steeds slechter op insuline|Je maakt dan te veel bloed|Je botten worden zwak|Je longen werken minder goed|Bij diabetes type 2 werkt de regeling van de bloedsuiker niet goed meer.',
@@ -1936,12 +1936,12 @@ vragen('D',[
  '2|dier|Wat doet een eekhoorn in de herfst?|Hij verstopt nootjes voor de winter|Hij vliegt naar Afrika|Hij legt eieren in het water|Hij verliest zijn staart|Zo heeft hij in de winter eten.',
  '2|dier|Waarom heeft een ijsbeer een dikke vacht en een laag vet?|Om warm te blijven in de kou|Om snel te kunnen rennen|Om goed te kunnen zien|Om licht te zijn|Een ijsbeer leeft in een heel koud gebied.',
  '3|dier|Waarom heeft een eend zwemvliezen?|Om goed te kunnen zwemmen|Om goed te kunnen vliegen|Om warm te blijven|Om eten te vangen in de lucht|Met zwemvliezen duwt een eend het water goed weg.',
- '3|dier|Welk dier is ongewerveld?|Een regenworm|Een kikker|Een mus|Een haring|Een regenworm heeft geen ruggengraat.',
+ '3|dier|Welk dier is ongewerveld?|Een regenworm|Een kikker|Een mus|Een haring|Gewervelde dieren hebben een ruggengraat van wervels. Een regenworm heeft geen botten, alleen spieren onder zijn huid.',
  '3|dier|Waarom is een pinguïn een vogel, ook al kan hij niet vliegen?|Hij heeft veren en legt eieren|Hij kan goed zwemmen|Hij woont waar het koud is|Hij eet vis|Vogels hebben veren en leggen eieren met een harde schaal.',
  '3|dier|Hoe vindt een vleermuis zijn weg in het donker?|Met geluid dat terugkaatst (echolocatie)|Met zijn reukzin alleen|Met licht uit zijn ogen|Hij vliegt alleen overdag|Een vleermuis roept hoge tonen en luistert naar de echo.',
  '3|dier|Waarom heeft een haas zijn ogen opzij van zijn kop?|Hij ziet bijna rondom en ziet vijanden aankomen|Hij kan zo beter afstanden schatten|Hij ziet zo beter in het donker|Hij kan zo beter ruiken|Prooidieren hebben vaak ogen opzij; roofdieren vaak naar voren.',
  '4|dier|Wat is aangeleerd gedrag?|Gedrag dat een dier leert door ervaring of nadoen|Gedrag dat een dier al bij de geboorte kan|Gedrag dat alleen planten hebben|Gedrag dat nooit verandert|Een hond die "zit" leert, laat aangeleerd gedrag zien.',
- '4|dier|Wat is een onvolledige gedaanteverwisseling?|Ei, larve (nimf) en volwassen dier, zonder popstadium|Ei, larve, pop, volwassen dier|Alleen ei en volwassen dier|Een dier verandert nooit van vorm|Sprinkhanen hebben een onvolledige gedaanteverwisseling.',
+ '4|dier|Wat is een onvolledige gedaanteverwisseling?|Ei, larve (nimf) en volwassen dier, zonder popstadium|Ei, larve, pop, volwassen dier|Alleen ei en volwassen dier|Een dier verandert nooit van vorm|Bij een onvolledige gedaanteverwisseling is er geen pop. De nimf van een sprinkhaan lijkt al op de volwassen sprinkhaan en vervelt een paar keer.',
  '4|dier|Een bruine en een zwarte cavia krijgen jongen. Waarom kunnen de jongen verschillend zijn?|Elk jong krijgt een andere combinatie van de genen van de ouders|De jongen kiezen zelf hun kleur|De kleur hangt alleen af van het eten|Alle jongen zijn altijd hetzelfde|Bij de voortplanting worden de genen van beide ouders steeds anders gecombineerd.',
  // planten
  '1|plant|Wat gebeurt er met een plant die geen water krijgt?|Hij verwelkt en gaat dood|Hij groeit harder|Hij krijgt meer bloemen|Er gebeurt niets|Zonder water hangen de bladeren slap en gaat de plant dood.',
@@ -1959,10 +1959,10 @@ vragen('D',[
  '3|plant|Wat zijn meeldraden?|De mannelijke delen van een bloem, met stuifmeel|De vrouwelijke delen van een bloem|De wortels van een bloem|De zaden van een bloem|Aan de meeldraden zit het stuifmeel.',
  '3|plant|Waarom is een tulpenbol een voorraadschuur?|Er zit voedsel in voor de nieuwe plant in het voorjaar|Er zit water in om te drinken|Er zitten zaden in|Hij vangt licht op|Uit de bol groeit in het voorjaar snel een nieuwe tulp.',
  '3|plant|Waarom groeien er onder dichte bomen weinig planten?|Er komt weinig licht op de bodem|Er is daar te veel water|Bomen eten die planten op|De grond is daar te warm|Planten op de bodem krijgen te weinig licht.',
- '4|plant|Welke formule hoort bij fotosynthese?|koolstofdioxide + water → glucose + zuurstof|glucose + zuurstof → koolstofdioxide + water|water → waterstof + zuurstof|zuurstof + water → glucose|Lichtenergie wordt vastgelegd in glucose.',
+ '4|plant|Welke formule hoort bij fotosynthese?|koolstofdioxide + water → glucose + zuurstof|glucose + zuurstof → koolstofdioxide + water|water → waterstof + zuurstof|zuurstof + water → glucose|De plant gebruikt koolstofdioxide en water, en maakt daar met lichtenergie glucose en zuurstof van. De energie zit daarna in de glucose.',
  '4|plant|Wanneer zijn huidmondjes vaak dicht?|Als het heel droog en warm is|Als het donker en vochtig is|Altijd|Nooit|Zo verliest de plant minder water.',
  '4|plant|Waarom verdampt een plant water via zijn bladeren?|Zo trekt hij water en voedingszouten omhoog vanaf de wortels|Zo maakt hij zuurstof|Zo blijft de grond droog|Om zwaarder te worden|Verdamping zorgt voor een zuigkracht door de vaatbundels.',
- '4|plant|Wat bewijst de jodiumproef bij een blad dat in het licht stond?|Er is zetmeel gemaakt|Er is zuurstof gemaakt|Er zit water in het blad|Er zit DNA in het blad|Jodium kleurt zetmeel blauwzwart.',
+ '4|plant|Wat bewijst de jodiumproef bij een blad dat in het licht stond?|Er is zetmeel gemaakt|Er is zuurstof gemaakt|Er zit water in het blad|Er zit DNA in het blad|Jodium kleurt zetmeel blauwzwart. De plant maakt in het licht glucose en slaat dat op als zetmeel, dus het blad kleurt.',
  '4|plant|Wat is het verschil tussen fotosynthese en dissimilatie?|Bij fotosynthese wordt glucose gemaakt, bij dissimilatie wordt glucose verbrand|Ze zijn hetzelfde|Bij dissimilatie wordt glucose gemaakt|Fotosynthese gebeurt alleen \'s nachts|Dissimilatie gebeurt dag en nacht, fotosynthese alleen in het licht.',
  '4|plant|Een paddenstoel heeft geen bladgroen. Hoe komt hij toch aan voedsel?|Hij is een schimmel en haalt voedsel uit dode resten|Hij maakt suiker met maanlicht|Hij heeft geen voedsel nodig|Hij vangt insecten met zijn hoed|Schimmels doen geen fotosynthese. Ze zijn reducenten.',
  // samenleven in de natuur
@@ -1975,8 +1975,8 @@ vragen('D',[
  '2|samen|Wat is het leefgebied van een dier?|De plek waar het woont en eten vindt|Zijn lievelingseten|Zijn jongen|De tijd dat hij slaapt|Een bos, een sloot of het duin kan een leefgebied zijn.',
  '2|samen|Waarom zijn er zo veel muggen bij een sloot?|De larven van muggen leven in het water|Muggen houden van zand|Muggen eten waterplanten|Muggen leggen eieren in bomen|Muggenlarven groeien op in stilstaand water.',
  '2|samen|Wat gebeurt er als er geen opruimers in het bos zouden zijn?|Dode bladeren en dieren zouden blijven liggen|Er zouden meer bloemen zijn|Het zou altijd zomer zijn|Er zou meer licht zijn|Opruimers maken van dode resten weer voeding voor planten.',
- '2|samen|Wat eet een merel vooral?|Wormen, insecten en bessen|Muizen|Vissen|Alleen gras|Een merel is een alleseter.',
- '3|samen|Wat is een consument in een voedselketen?|Een organisme dat andere organismen eet|Een plant die zelf voedsel maakt|Een bacterie die dode resten afbreekt|Het zonlicht|Alle dieren zijn consumenten.',
+ '2|samen|Wat eet een merel vooral?|Wormen, insecten en bessen|Muizen|Vissen|Alleen gras|Een merel eet dieren (wormen en insecten) én plantendelen (bessen). Wie allebei eet, noem je een alleseter.',
+ '3|samen|Wat is een consument in een voedselketen?|Een organisme dat andere organismen eet|Een plant die zelf voedsel maakt|Een bacterie die dode resten afbreekt|Het zonlicht|Consumeren betekent opeten. Dieren kunnen niet zelf voedsel maken zoals planten, dus ze eten planten of andere dieren.',
  '3|samen|Waarom staat er bij een voedselketen altijd een plant vooraan?|Alleen planten maken voedsel met de energie van de zon|Planten zijn het grootst|Planten eten dieren|Planten zijn het oudst|De energie in een voedselketen komt van de zon.',
  '3|samen|Wat is een exoot?|Een soort die door de mens in een nieuw gebied terecht is gekomen|Een dier dat al eeuwen hier leeft|Een plant die alleen in de duinen groeit|Een uitgestorven dier|Een exoot kan soms inheemse soorten verdringen.',
  '4|samen|Wat is concurrentie tussen soorten?|Ze strijden om hetzelfde voedsel of dezelfde ruimte|Ze helpen elkaar|De ene eet de andere|Ze leven in verschillende landen|Bij concurrentie hebben beide soorten nadeel.',
@@ -2067,16 +2067,16 @@ vragen('S',[
  '1|eigen|Wat zinkt in water?|Een steen|Een kurk|Een plastic eendje|Een blad|Een steen is zwaarder dan het water dat hij wegduwt. Hij zakt naar de bodem.',
  '1|eigen|Waarvan is een sleutel gemaakt?|Van metaal|Van papier|Van wol|Van ijs|Metaal is hard en sterk.',
  '1|eigen|Welk ding is van papier?|Een boek|Een vork|Een fles|Een fiets|Papier wordt gemaakt van hout.',
- '2|eigen|Welk materiaal maak je van hout?|Papier|Glas|IJzer|Plastic|Papier wordt gemaakt van houtvezels.',
+ '2|eigen|Welk materiaal maak je van hout?|Papier|Glas|IJzer|Plastic|Hout bestaat uit vezels. In een papierfabriek worden die vezels met water fijngemalen en tot dunne vellen geperst.',
  '2|eigen|Waarom zijn elektriciteitskabels omhuld met plastic?|Plastic laat geen stroom door|Plastic is mooi gekleurd|Plastic geleidt stroom heel goed|Plastic maakt de kabel zwaarder|Het plastic beschermt je tegen een schok.',
  '2|eigen|Welk materiaal kun je goed buigen en uitrekken?|Elastiek|Glas|Steen|Hout|Elastiek is van rubber en is rekbaar.',
  '2|eigen|Waarom zijn ramen van glas en niet van hout?|Glas laat licht door|Glas is zachter|Glas is goedkoper dan alles|Glas geleidt stroom|Door glas komt daglicht naar binnen.',
- '2|eigen|Welk materiaal is door de mens gemaakt?|Plastic|Wol|Hout|Katoen|Plastic wordt gemaakt van aardolie.',
- '3|eigen|Waarom is een fietsframe vaak van aluminium?|Aluminium is licht en sterk en roest niet|Aluminium is doorzichtig|Aluminium geleidt geen warmte|Aluminium is zacht als rubber|Een licht frame fietst makkelijker.',
+ '2|eigen|Welk materiaal is door de mens gemaakt?|Plastic|Wol|Hout|Katoen|Plastic komt niet zo in de natuur voor. Mensen maken het in een fabriek, meestal van aardolie.',
+ '3|eigen|Waarom is een fietsframe vaak van aluminium?|Aluminium is licht en sterk en roest niet|Aluminium is doorzichtig|Aluminium geleidt geen warmte|Aluminium is zacht als rubber|Aluminium heeft een kleine dichtheid, dus het frame is licht. Het is toch sterk genoeg en roest niet zoals ijzer.',
  '3|eigen|Hoe voorkom je dat ijzer roest?|Het verven of in een laagje vet zetten|Het nat houden|Het in de zon leggen|Het in zout water leggen|Verf houdt water en zuurstof weg van het ijzer.',
  '3|eigen|Welke stof heeft de kleinste dichtheid?|Kurk|IJzer|Steen|Glas|Kurk drijft heel goed op water.',
  '3|eigen|Waarom drijft een ijsblokje in je glas?|IJs heeft een kleinere dichtheid dan water|IJs is warmer dan water|IJs is van plastic|IJs heeft een grotere dichtheid|Als water bevriest, zet het uit. Daardoor is ijs lichter per cm³.',
- '3|eigen|Welk afval hoort NIET bij het plastic afval?|Een glazen pot|Een lege shampoofles|Een chipszak|Een plastic tasje|Glas gaat in de glasbak.',
+ '3|eigen|Welk afval hoort NIET bij het plastic afval?|Een glazen pot|Een lege shampoofles|Een chipszak|Een plastic tasje|Glas wordt apart ingezameld en gesmolten tot nieuw glas. In het plastic afval maakt het de machines kapot.',
  '4|eigen|Een stof heeft een dichtheid van 7,9 g/cm³. Welke stof kan het zijn?|IJzer|Water|Kurk|Aluminium|IJzer heeft een dichtheid van ongeveer 7,9 g/cm³.',
  '4|eigen|Welke stof is een verbinding?|Water (H₂O)|Zuurstof (O₂)|IJzer (Fe)|Goud (Au)|Water bestaat uit waterstof- en zuurstofatomen die aan elkaar vastzitten.',
  // vast, vloeibaar en gas
@@ -2097,21 +2097,21 @@ vragen('S',[
  '4|fase|Wat gebeurt er met de deeltjes zelf als ijs smelt?|Ze blijven hetzelfde, maar bewegen meer en raken los van hun vaste plek|Ze worden groter|Ze veranderen in andere deeltjes|Ze verdwijnen|Bij een faseovergang veranderen de deeltjes zelf niet.',
  '4|fase|Waarom duurt het lang voordat een pan water kookt?|Er is veel energie nodig om water te verwarmen|Water geleidt geen warmte|De pan houdt de warmte tegen|Water kookt pas bij 200 °C|Water heeft veel energie nodig om warmer te worden.',
  '4|fase|Waarom kookt water hoog in de bergen bij minder dan 100 °C?|De luchtdruk is daar lager|Het water is daar zouter|Het is daar kouder|Er is daar meer zuurstof|Bij een lagere druk ontsnappen de waterdeeltjes makkelijker.',
- '4|fase|Hoe heet het als een gas direct een vaste stof wordt, zoals bij rijp op het gras?|Rijpen (desublimeren)|Stollen|Condenseren|Smelten|Waterdamp wordt dan direct ijs.',
+ '4|fase|Hoe heet het als een gas direct een vaste stof wordt, zoals bij rijp op het gras?|Rijpen (desublimeren)|Stollen|Condenseren|Smelten|In een koude nacht wordt waterdamp uit de lucht meteen ijs, zonder eerst water te worden. Dat heet rijpen.',
  // mengen, scheiden en reacties
  '1|reactie|Wat gebeurt er met suiker in je thee als je roert?|Het verdwijnt in de thee (het lost op)|Het wordt groter|Het wordt zout|Het gaat drijven|De suiker is er nog wel. Je proeft het nog.',
  '1|reactie|Wat gebeurt er als je gele en blauwe verf mengt?|Je krijgt groen|Je krijgt rood|Je krijgt wit|Er gebeurt niets|Gemengde verf krijgt een nieuwe kleur.',
  '1|reactie|Wat gebeurt er met een ei als je het kookt?|Het wordt hard|Het wordt vloeibaar|Het verdwijnt|Het wordt een kuiken|Een gekookt ei wordt nooit meer rauw.',
  '1|reactie|Hoe haal je spijkers uit een bak met zand?|Met een magneet|Met een zeef met grote gaten|Met water|Door te blazen|Een magneet trekt de ijzeren spijkers aan.',
  '1|reactie|Wat gebeurt er met brood dat te lang in de broodrooster zit?|Het wordt zwart|Het wordt wit|Het wordt nat|Het wordt groter|Het brood verbrandt een beetje.',
- '2|reactie|Wat doe je als er brand is in huis?|Meteen naar buiten gaan en 112 bellen|Je spullen bij elkaar zoeken|Je verstoppen onder je bed|Het vuur zelf proberen uit te blazen|Eerst jezelf in veiligheid brengen.',
- '2|reactie|Waarom maak je een kampvuur nooit bij droog gras?|Het vuur kan zich snel verspreiden|Droog gras dooft het vuur|Gras maakt het vuur kouder|Het mag alleen bij regen|Droog gras is goede brandstof.',
+ '2|reactie|Wat doe je als er brand is in huis?|Meteen naar buiten gaan en 112 bellen|Je spullen bij elkaar zoeken|Je verstoppen onder je bed|Het vuur zelf proberen uit te blazen|Rook is giftig en een brand groeit heel snel. Ga dus eerst naar buiten, en bel dan 112. Spullen laat je achter.',
+ '2|reactie|Waarom maak je een kampvuur nooit bij droog gras?|Het vuur kan zich snel verspreiden|Droog gras dooft het vuur|Gras maakt het vuur kouder|Het mag alleen bij regen|Droog gras vat heel makkelijk vlam. Eén vonk kan het gras aansteken, en dan verspreidt het vuur zich snel.',
  '2|reactie|Hoe haal je theeblaadjes uit de thee?|Met een theezeefje|Met een magneet|Door te koken|Door het te bevriezen|De blaadjes blijven in de zeef achter.',
- '2|reactie|Welke verandering kun je niet meer terugdraaien?|Een papiertje verbranden|IJs laten smelten|Water bevriezen|Chocolade laten smelten|Bij verbranden ontstaan nieuwe stoffen.',
- '3|reactie|Wat ontstaat er als een kaars brandt?|Koolstofdioxide en water|Zuurstof en zand|Alleen rook|Niets|Kaarsvet reageert met zuurstof.',
+ '2|reactie|Welke verandering kun je niet meer terugdraaien?|Een papiertje verbranden|IJs laten smelten|Water bevriezen|Chocolade laten smelten|Bij verbranden reageert het papier met zuurstof. Er ontstaan nieuwe stoffen, zoals as en rook, en daar maak je geen papier meer van.',
+ '3|reactie|Wat ontstaat er als een kaars brandt?|Koolstofdioxide en water|Zuurstof en zand|Alleen rook|Niets|Kaarsvet bestaat uit koolstof en waterstof. Met zuurstof uit de lucht wordt dat koolstofdioxide en waterdamp.',
  '3|reactie|Waarom moet je een gesneden appel met citroensap besprenkelen?|Het citroensap remt de reactie met zuurstof|Het maakt de appel zoeter|Het maakt de appel warmer|Het zorgt dat de appel groeit|Zo wordt de appel minder snel bruin.',
  '3|reactie|Hoe zie je dat er bij het bakken van een cake een reactie is gebeurd?|Er ontstaan gasbelletjes en de kleur en geur veranderen|De cake weegt precies evenveel|De cake wordt kouder|Er gebeurt niets|Het beslag verandert in een nieuwe stof.',
- '3|reactie|Welke stof heeft een brand nodig uit de lucht?|Zuurstof|Stikstof|Koolstofdioxide|Waterdamp|Zonder zuurstof dooft een vuur.',
+ '3|reactie|Welke stof heeft een brand nodig uit de lucht?|Zuurstof|Stikstof|Koolstofdioxide|Waterdamp|Voor vuur heb je brandstof, warmte en zuurstof nodig. Haal je de zuurstof weg, bijvoorbeeld met een deksel, dan dooft het vuur.',
  '4|reactie|Welke pH heeft een basische oplossing, zoals zeep?|Groter dan 7|Precies 7|Kleiner dan 7|Altijd 0|Basisch is boven 7, zuur onder 7.'
 ]);
 
@@ -2204,13 +2204,13 @@ vragen('K',[
  '1|kracht|Wat trekt een magneet NIET aan?|Een houten blokje|Een ijzeren spijker|Een paperclip van ijzer|Een ijzeren schroef|Een magneet trekt alleen bepaalde metalen aan, zoals ijzer.',
  '1|kracht|Hoe stop je met fietsen?|Je knijpt in je remmen|Je trapt harder|Je laat het stuur los|Je gaat staan op de trappers|Remmen zorgen voor wrijving.',
  '2|kracht|Waarom is het moeilijk een zware kast over de vloer te duwen?|Er is veel wrijving tussen de kast en de vloer|Er is geen zwaartekracht|De kast is magnetisch|De lucht duwt terug|Hoe zwaarder iets is, hoe meer wrijving.',
- '2|kracht|Waarom glijd je harder van een natte glijbaan?|Water maakt de wrijving kleiner|Water maakt je zwaarder|Water trekt je naar beneden|Water maakt de glijbaan hoger|Minder wrijving betekent minder remmen.',
- '2|kracht|Welke twee magneetpolen duwen elkaar weg?|Twee noordpolen|Een noordpool en een zuidpool|Een zuidpool en een noordpool|Geen enkele|Gelijke polen stoten elkaar af.',
+ '2|kracht|Waarom glijd je harder van een natte glijbaan?|Water maakt de wrijving kleiner|Water maakt je zwaarder|Water trekt je naar beneden|Water maakt de glijbaan hoger|Water vormt een glad laagje tussen jou en de glijbaan. Daardoor is er minder wrijving die je afremt.',
+ '2|kracht|Welke twee magneetpolen duwen elkaar weg?|Twee noordpolen|Een noordpool en een zuidpool|Een zuidpool en een noordpool|Geen enkele|Twee noordpolen zijn gelijke polen. Gelijke polen stoten elkaar af, ongelijke polen (noord en zuid) trekken elkaar aan.',
  '2|kracht|Waarom gebruik je een flesopener?|Het is een hefboom die je kracht vergroot|Hij maakt de fles kouder|Hij maakt de dop zachter|Hij trekt de dop aan met magnetisme|Met een lange arm heb je minder kracht nodig.',
- '2|kracht|Waarom blijft een boot drijven?|Het water duwt hem omhoog|De boot is van lucht|Er zit een magneet in|De wind houdt hem omhoog|Dat heet de opwaartse kracht.',
+ '2|kracht|Waarom blijft een boot drijven?|Het water duwt hem omhoog|De boot is van lucht|Er zit een magneet in|De wind houdt hem omhoog|Een boot duwt water opzij. Het water duwt terug omhoog: de opwaartse kracht. Is die even groot als het gewicht, dan drijft de boot.',
  '3|kracht|Waarmee meet je een kracht?|Met een veerunster|Met een thermometer|Met een liniaal|Met een weegschaal in liters|Hoe verder de veer uitrekt, hoe groter de kracht.',
  '3|kracht|Waarom draag je een gordel in de auto?|Bij een botsing wil je lichaam doorschieten; de gordel houdt je tegen|De gordel maakt de auto sneller|Zo blijf je warm|Zo zit je hoger|Je lichaam wil door blijven bewegen als de auto plots stopt.',
- '3|kracht|Waarom heeft een parachute een groot doek?|Zo is er veel luchtweerstand en val je langzaam|Zo val je sneller|Zo wordt de zwaartekracht groter|Om het mooi te maken|Meer oppervlak betekent meer luchtweerstand.',
+ '3|kracht|Waarom heeft een parachute een groot doek?|Zo is er veel luchtweerstand en val je langzaam|Zo val je sneller|Zo wordt de zwaartekracht groter|Om het mooi te maken|Een groot doek vangt veel lucht. Die luchtweerstand werkt de zwaartekracht tegen, zodat je langzaam en veilig landt.',
  '3|kracht|Een auto rijdt met gelijke snelheid rechtdoor. Wat klopt?|De krachten op de auto zijn in evenwicht|Er werken geen krachten op de auto|De motorkracht is veel groter dan de wrijving|De auto heeft geen massa|Bij gelijke snelheid heffen de krachten elkaar op.',
  '3|kracht|Waarom snijdt een scherp mes beter dan een bot mes?|De kracht drukt op een kleiner oppervlak|Een scherp mes is zwaarder|Een bot mes is van plastic|Een scherp mes is magnetisch|Een kleiner oppervlak geeft een grotere druk.',
  '4|kracht|Een fietser legt 15 km af in 30 minuten. Wat is de gemiddelde snelheid?|30 km/h|15 km/h|45 km/h|7,5 km/h|30 minuten is een half uur: 15 km : 0,5 h = 30 km/h.',
@@ -2241,9 +2241,9 @@ vragen('K',[
  '1|energie|Wat moet je doen als een snoer kapot is?|Het niet aanraken en het aan een volwassene vertellen|Het zelf repareren|Er met natte handen aankomen|Er niets mee doen en verder spelen|Een kapot snoer kan een schok geven.',
  '1|energie|Waardoor draait een windmolen?|Door de wind|Door de zon|Door het water|Door een batterij|De wind duwt tegen de wieken.',
  '2|energie|Waarom gaat een lampje uit als je de draad losmaakt?|De stroomkring is niet meer gesloten|De batterij is leeg|Het lampje is kapot|De draad wordt warm|Stroom kan alleen lopen in een gesloten kring.',
- '2|energie|Welk materiaal geleidt GEEN stroom?|Plastic|Koper|IJzer|Aluminium|Plastic is een isolator.',
+ '2|energie|Welk materiaal geleidt GEEN stroom?|Plastic|Koper|IJzer|Aluminium|In plastic kunnen elektronen niet vrij bewegen, dus er loopt geen stroom door. Daarom zit er plastic om snoeren.',
  '2|energie|Welke energie gebruik je als je fietst?|Spierkracht uit je eten|Zonne-energie uit je fiets|Stroom uit het stopcontact|Windenergie uit je banden|Je benen zetten energie uit je eten om in beweging.',
- '2|energie|Wat is duurzame energie?|Energie die niet opraakt, zoals zon en wind|Energie uit steenkool|Energie die heel duur is|Energie die je niet kunt gebruiken|Duurzame energiebronnen raken niet op.',
+ '2|energie|Wat is duurzame energie?|Energie die niet opraakt, zoals zon en wind|Energie uit steenkool|Energie die heel duur is|Energie die je niet kunt gebruiken|Zon en wind blijven er altijd, en bij het gebruik ervan komt geen koolstofdioxide vrij. Kolen en aardgas raken wel op.',
  '2|energie|Waarom zijn er steeds meer windmolens in zee?|Het waait daar veel en ze maken stroom zonder koolstofdioxide|Ze houden het water tegen|Ze vangen vissen|Ze maken de zee warmer|Wind op zee is een duurzame energiebron.',
  '3|energie|Wat gebeurt er in een serieschakeling als één lampje kapotgaat?|Alle lampjes gaan uit|Alleen dat lampje gaat uit|De andere lampjes branden feller|Er gebeurt niets|In serie is er maar één weg voor de stroom.',
  '3|energie|Waarom zijn de lampen in je huis parallel geschakeld?|Zo kun je elke lamp los aan- en uitzetten|Zo branden ze allemaal tegelijk|Zo is het goedkoper|Zo zijn er minder draden|Elke lamp heeft zijn eigen weg voor de stroom.',
@@ -2356,19 +2356,19 @@ vragen('A',[
  '3|weer|Waarom staat er bij een weerbericht vaak een kans op regen in procenten?|Het weer is niet precies te voorspellen|Het regent dan precies zoveel procent van de dag|Het is altijd fout|Om het moeilijk te maken|Een weersverwachting is een kans, geen zekerheid.',
  '4|weer|Waarom is het op een berg kouder dan in het dal?|De lucht is daar ijler en koelt af als hij opstijgt|De berg ligt dichter bij de maan|Er is daar minder licht|Bergen maken kou|Per 100 meter hoger wordt het ongeveer 0,6 °C kouder.',
  '4|weer|Waarom is het bewijs voor klimaatverandering sterk?|Veel verschillende metingen over lange tijd laten dezelfde opwarming zien|Het was vorig jaar warm|Een paar mensen zeggen het|Eén koude winter bewijst het|Wetenschappers vergelijken temperatuur, ijs en zeespiegel over tientallen jaren.',
- '4|weer|Hoe ontstaat een zeewind op een warme zomerdag?|Het land warmt sneller op, warme lucht stijgt en koele zeelucht stroomt naar het land|De zee is warmer dan het land|De maan trekt aan de lucht|Wolken duwen de lucht|Luchtdrukverschillen laten lucht stromen.',
+ '4|weer|Hoe ontstaat een zeewind op een warme zomerdag?|Het land warmt sneller op, warme lucht stijgt en koele zeelucht stroomt naar het land|De zee is warmer dan het land|De maan trekt aan de lucht|Wolken duwen de lucht|Land warmt sneller op dan water. Warme lucht boven het land stijgt op, en koelere lucht van zee stroomt erheen: zeewind.',
  // aarde, water en duurzaamheid
  '1|aarde|Waar komt het water in de kraan vandaan?|Het wordt schoongemaakt en via buizen naar je huis gebracht|Het valt zo uit de lucht in de kraan|Het komt uit de koelkast|Het wordt in de winkel gemaakt|Waterbedrijven maken het water schoon.',
  '1|aarde|Waarom poets je je tanden met de kraan dicht?|Om water te besparen|Om je tanden schoner te maken|Om sneller klaar te zijn|Omdat water vies is|Zo stroomt er geen water voor niets weg.',
  '1|aarde|Wat kun je doen met een lege glazen pot?|In de glasbak gooien|In de sloot gooien|Op straat laten liggen|In de papierbak gooien|Van oud glas wordt nieuw glas gemaakt.',
  '1|aarde|Waarom is een sloot in de polder belangrijk?|Hij voert het water af|Hij maakt het land hoger|Hij houdt de zon tegen|Er wonen geen dieren in|Via sloten wordt het water weggepompt.',
  '1|aarde|Wat ligt er op het strand?|Zand en schelpen|Bomen en struiken|Asfalt|Sneeuw in de zomer|Het strand ligt langs de zee.',
- '2|aarde|Wat gebeurt er met regenwater dat in de grond zakt?|Het wordt grondwater|Het verdwijnt helemaal|Het wordt zout|Het wordt olie|Grondwater kan later drinkwater worden.',
+ '2|aarde|Wat gebeurt er met regenwater dat in de grond zakt?|Het wordt grondwater|Het verdwijnt helemaal|Het wordt zout|Het wordt olie|Regenwater zakt door zand en grond naar beneden. Onderweg wordt het gefilterd. Dat grondwater wordt vaak opgepompt voor drinkwater.',
  '2|aarde|Waarom is plastic in zee gevaarlijk voor dieren?|Ze eten het op of raken erin verstrikt|Het maakt het water warmer|Het geeft licht|Het is voedsel voor vissen|Plastic vergaat heel langzaam en blijft lang in zee.',
  '2|aarde|Waarom maakt Nederland gebruik van gemalen?|Om water uit de lage polders te pompen|Om meel te malen|Om stroom te maken|Om zand te maken|Zonder gemalen zouden polders onder water lopen.',
- '2|aarde|Welke manier van reizen is het duurzaamst?|Fietsen|Vliegen|Met de auto alleen rijden|Met een motorboot varen|Fietsen kost geen brandstof.',
- '2|aarde|Wat doet een waterzuivering?|Vies water schoonmaken voordat het terug de natuur in gaat|Zout water zoet maken|Regen maken|Zand uit het water halen voor het strand|Rioolwater wordt eerst gezuiverd.',
- '3|aarde|Waarom zijn de duinen belangrijk voor Nederland?|Ze beschermen het land tegen de zee|Ze maken het land warmer|Ze vangen regenwater voor de zee|Ze zijn er alleen om te wandelen|Duinen zijn een natuurlijke zeewering.',
+ '2|aarde|Welke manier van reizen is het duurzaamst?|Fietsen|Vliegen|Met de auto alleen rijden|Met een motorboot varen|Een fiets rijdt op jouw spierkracht. Er wordt geen benzine of stroom gebruikt en er komt geen koolstofdioxide vrij.',
+ '2|aarde|Wat doet een waterzuivering?|Vies water schoonmaken voordat het terug de natuur in gaat|Zout water zoet maken|Regen maken|Zand uit het water halen voor het strand|Rioolwater zit vol vuil en bacteriën. In de waterzuivering wordt het schoongemaakt, zodat vissen en planten in de sloot er niet ziek van worden.',
+ '3|aarde|Waarom zijn de duinen belangrijk voor Nederland?|Ze beschermen het land tegen de zee|Ze maken het land warmer|Ze vangen regenwater voor de zee|Ze zijn er alleen om te wandelen|Een groot deel van Nederland ligt lager dan de zee. De zandheuvels van de duinen houden bij storm het zeewater tegen.',
  '3|aarde|Welke grondstof is NIET hernieuwbaar?|Aardolie|Hout uit duurzaam bos|Wind|Zonlicht|Aardolie is in miljoenen jaren ontstaan en raakt op.',
  '3|aarde|Waarom zijn er in Groningen aardbevingen?|Door het winnen van aardgas uit de bodem|Door vulkanen|Door de zee|Door windmolens|Door de gaswinning zakt de bodem en ontstaan bevingen.',
  // zon, maan en heelal
@@ -2385,7 +2385,7 @@ vragen('A',[
  '2|heelal|Welke planeet is het warmst, door een dikke laag broeikasgassen?|Venus|Mercurius|Mars|Neptunus|Venus heeft een dikke dampkring die de warmte vasthoudt.',
  '2|heelal|Welke ster staat het dichtst bij de aarde?|De zon|De Poolster|De maan|Mars|De zon is de dichtstbijzijnde ster.',
  '3|heelal|Waarom zweven astronauten in het ruimtestation?|Ze vallen samen met het station steeds om de aarde heen|Er is helemaal geen zwaartekracht in de ruimte|Ze dragen magneten|Ze zijn heel licht|Het station en de astronauten vallen samen rond de aarde.',
- '3|heelal|Waarom is er op de maan geen geluid te horen?|Er is bijna geen lucht|Het is er te koud|Het is er altijd donker|De maan is te klein|Geluid heeft lucht nodig.',
+ '3|heelal|Waarom is er op de maan geen geluid te horen?|Er is bijna geen lucht|Het is er te koud|Het is er altijd donker|De maan is te klein|Geluid is trillende lucht. Op de maan is bijna geen lucht, dus er is niets dat de trilling kan doorgeven.',
  '3|heelal|Waarom zie je altijd dezelfde kant van de maan?|De maan draait even snel om haar as als om de aarde|De maan draait helemaal niet|De andere kant is altijd zwart|De aarde draait niet|Daardoor kijkt steeds dezelfde kant naar ons.',
  '3|heelal|Welke planeten zijn gasreuzen?|Jupiter, Saturnus, Uranus en Neptunus|Mercurius, Venus, Aarde en Mars|Alleen de aarde|De zon en de maan|De buitenste planeten zijn groot en bestaan vooral uit gas.',
  '3|heelal|Hoe vaak is het ongeveer vloed op een dag?|Twee keer|Eén keer per week|Tien keer|Nooit|Het water stijgt en zakt ongeveer twee keer per dag.',
@@ -2488,15 +2488,15 @@ vragen('T',[
  '2|onderzoek|Je onderzoekt of planten beter groeien met meer water. Wat moet gelijk blijven?|Het soort plant, de pot, de grond en het licht|De hoeveelheid water|Niets|Alleen de kleur van de pot|Je verandert alleen de hoeveelheid water.',
  '2|onderzoek|Welke zin is een mening?|Een cactus is de mooiste plant|Een cactus bewaart water|Een cactus heeft stekels|Een cactus groeit in droge gebieden|Een mening kun je niet meten of bewijzen.',
  '2|onderzoek|Waarmee meet je hoeveel water er in een beker zit?|Met een maatbeker|Met een liniaal|Met een thermometer|Met een stopwatch|Met een maatbeker meet je volume in milliliter.',
- '2|onderzoek|Waarom schrijf je je metingen meteen op?|Zodat je ze niet vergeet en later kunt vergelijken|Omdat het moet van de juf|Om het mooi te maken|Dat hoeft niet|Opschrijven maakt je onderzoek betrouwbaar.',
+ '2|onderzoek|Waarom schrijf je je metingen meteen op?|Zodat je ze niet vergeet en later kunt vergelijken|Omdat het moet van de juf|Om het mooi te maken|Dat hoeft niet|Wat je onthoudt, verandert snel. Als je meteen opschrijft, kun je later eerlijk vergelijken en kan een ander je onderzoek controleren.',
  '3|onderzoek|Je onderzoekt of de temperatuur invloed heeft op hoe snel suiker oplost. Wat is de onafhankelijke variabele?|De temperatuur van het water|De tijd tot de suiker is opgelost|De hoeveelheid suiker|Het soort beker|Wat je zelf verandert, is de onafhankelijke variabele.',
  '3|onderzoek|Welke grafiek gebruik je om de lengte van leerlingen in je klas te vergelijken?|Een staafgrafiek|Een lijngrafiek|Een cirkeldiagram met tijd|Geen grafiek|Met staven vergelijk je losse waarden.',
  '3|onderzoek|Waarom is het slim om een proef met meer dan één plant te doen?|Eén plant kan toevallig afwijken|Dan is het sneller klaar|Dan hoeft het niet eerlijk|Dan heb je minder werk|Meer metingen maken je uitkomst betrouwbaarder.',
  '3|onderzoek|Wat doet een natuurkundige?|Onderzoekt krachten, energie, licht en materie|Onderzoekt alleen planten|Geneest zieke mensen|Ontwerpt kleding|Natuurkunde gaat over hoe de natuur werkt.',
- '4|onderzoek|Wat betekent het dat een meting betrouwbaar is?|Bij herhalen krijg je ongeveer hetzelfde resultaat|Je hebt maar één keer gemeten|Het resultaat klopt met je mening|De meting is duur|Betrouwbaar betekent herhaalbaar.',
+ '4|onderzoek|Wat betekent het dat een meting betrouwbaar is?|Bij herhalen krijg je ongeveer hetzelfde resultaat|Je hebt maar één keer gemeten|Het resultaat klopt met je mening|De meting is duur|Een meting is betrouwbaar als je bij herhalen ongeveer hetzelfde meet. Daarom meet je vaker en neem je het gemiddelde.',
  '4|onderzoek|Wat betekent het dat een onderzoek valide is?|Je meet echt wat je wilt meten|Je hebt heel veel gemeten|Je hebt een mooie grafiek|Je hypothese klopte|Een valide onderzoek meet het goede.',
  '4|onderzoek|IJsverkoop en verdrinkingen stijgen allebei in de zomer. Wat kun je concluderen?|Er is een verband, maar ijs eten is niet de oorzaak: de warmte speelt mee|IJs eten veroorzaakt verdrinkingen|Verdrinkingen maken dat mensen ijs kopen|Er is geen enkel verband|Een correlatie is nog geen oorzaak.',
- '4|onderzoek|Waarom laten wetenschappers hun onderzoek nakijken door andere wetenschappers?|Zo worden fouten eerder ontdekt|Zo wordt het onderzoek duurder|Zo hoeft er niet gemeten te worden|Zo blijft het geheim|Dat heet peer review.',
+ '4|onderzoek|Waarom laten wetenschappers hun onderzoek nakijken door andere wetenschappers?|Zo worden fouten eerder ontdekt|Zo wordt het onderzoek duurder|Zo hoeft er niet gemeten te worden|Zo blijft het geheim|Iedereen maakt weleens een fout. Andere deskundigen kijken kritisch mee (peer review), zodat fouten worden gevonden voordat het onderzoek verschijnt.',
  // ontwerpen en maken
  '1|ontwerp|Je wilt een huisje van karton maken dat niet omvalt. Wat helpt?|Een stevige, brede bodem|Een heel smalle bodem|Geen bodem|Een rond dak van papier|Hoe breder de onderkant, hoe steviger.',
  '1|ontwerp|Welk materiaal laat geen water door, voor een bootje?|Plastic|Papier|Wc-papier|Stof|Plastic wordt niet nat en zacht.',
@@ -2510,18 +2510,18 @@ vragen('T',[
  '2|ontwerp|Waarom maak je eerst een schets?|Om je idee snel te laten zien en te bespreken|Omdat het verplicht is|Om tijd te verspillen|Om het ontwerp duurder te maken|Een schets is een snelle eerste tekening.',
  '2|ontwerp|Welk materiaal kies je voor een stevige brug van een kartonnen doos over een sloot van een speelgoedstad?|Stevig karton met vouwen of driehoeken|Wc-papier|Een dun stuk folie|Een natte doek|Vouwen en driehoeken maken karton stijver.',
  '2|ontwerp|Wat doe je als je ontwerp niet aan alle eisen voldoet?|Je past het ontwerp aan en test opnieuw|Je verandert de eisen stiekem|Je stopt|Je zegt dat het toch goed is|Zo doorloop je de ontwerpcyclus opnieuw.',
- '3|ontwerp|Waarom heeft een schaar zachte handvatten?|Zodat hij prettig in je hand ligt|Om beter te knippen|Om zwaarder te zijn|Om sneller te slijten|Dat is ergonomie.',
+ '3|ontwerp|Waarom heeft een schaar zachte handvatten?|Zodat hij prettig in je hand ligt|Om beter te knippen|Om zwaarder te zijn|Om sneller te slijten|Een product moet passen bij het lichaam van de gebruiker. Zachte, ronde handvatten drukken minder in je hand. Dat heet ergonomie.',
  '3|ontwerp|Waarom is een I-balk (in de vorm van een I) zo stevig?|Het materiaal zit boven en onder, waar het meeste moet worden opgevangen|Hij is van plastic|Hij is hol|Hij is rond|Zo heb je met weinig materiaal veel stevigheid.',
  '3|ontwerp|Wat staat er op een technische tekening dat NIET op een schets hoeft?|Precieze maten|Je idee|Een vorm|De naam van het voorwerp|Met maten kan iemand het precies maken.',
  '3|ontwerp|Je ontwerpt een tas voor een rolstoelgebruiker. Wat doe je eerst?|Vragen wat de gebruiker nodig heeft|Direct gaan naaien|Een tas kopen|De duurste stof kiezen|Een ontwerp begint bij de gebruiker.',
  '3|ontwerp|Waarom gebruiken ontwerpers steeds vaker een 3D-printer voor een prototype?|Ze kunnen snel en goedkoop een proefmodel maken|Het eindproduct is altijd beter|Het is verplicht|Een 3D-printer tekent alleen|Zo kunnen ze vaker testen en verbeteren.',
  '3|ontwerp|Waarom heeft een fietsframe vaak driehoeken?|Driehoeken maken het frame stevig en toch licht|Om mooier te zijn|Om sneller te remmen|Om de ketting te beschermen|Met driehoeken heb je weinig materiaal nodig.',
- '4|ontwerp|Een telefoon moet licht én onbreekbaar zijn. Wat moet de ontwerper doen?|Een compromis zoeken tussen de eisen|Alleen naar de prijs kijken|De eisen negeren|Altijd het zwaarste materiaal kiezen|Eisen kunnen elkaar tegenwerken.',
+ '4|ontwerp|Een telefoon moet licht én onbreekbaar zijn. Wat moet de ontwerper doen?|Een compromis zoeken tussen de eisen|Alleen naar de prijs kijken|De eisen negeren|Altijd het zwaarste materiaal kiezen|Sterk materiaal is vaak zwaarder. De ontwerper zoekt de beste balans tussen de eisen: een compromis.',
  '4|ontwerp|Waarom ontwerpen bedrijven producten die makkelijk te repareren zijn?|Zo gaan ze langer mee en ontstaat er minder afval|Zo gaan ze sneller kapot|Zo zijn ze duurder te maken|Dat is niet nodig|Repareren past bij een circulaire economie.',
  '4|ontwerp|Wat is het voordeel van een computersimulatie bij het ontwerpen van een brug?|Je kunt veel varianten testen zonder iets te bouwen|De brug wordt dan vanzelf gebouwd|Je hoeft niets meer te rekenen|Je hebt geen eisen nodig|Zo spaar je tijd en materiaal.',
  '4|ontwerp|Wat is duurzaam ontwerpen?|Ontwerpen met zo min mogelijk schade voor mens en milieu, van grondstof tot afval|Zo goedkoop mogelijk ontwerpen|Zo snel mogelijk ontwerpen|Alleen mooie ontwerpen maken|Je kijkt naar de hele levensloop van een product.',
  '4|ontwerp|Waarom maakt een ontwerper een gebruikersscenario?|Om te beschrijven hoe iemand het product stap voor stap gebruikt|Om de prijs te bepalen|Om de fabriek te bouwen|Om de kleur te kiezen|Zo ontdek je waar een gebruiker tegenaan loopt.',
- '4|ontwerp|Wat betekent het als een product ontworpen is voor demontage?|Je kunt het makkelijk uit elkaar halen om onderdelen te hergebruiken|Het gaat snel kapot|Het is aan elkaar gelijmd|Het kan niet gerepareerd worden|Zo worden materialen beter gerecycled.',
+ '4|ontwerp|Wat betekent het als een product ontworpen is voor demontage?|Je kunt het makkelijk uit elkaar halen om onderdelen te hergebruiken|Het gaat snel kapot|Het is aan elkaar gelijmd|Het kan niet gerepareerd worden|Als je onderdelen los kunt schroeven in plaats van lijmen, kun je ze vervangen of hergebruiken. Zo wordt er minder weggegooid.',
  // techniek om je heen
  '1|techniek|Waarvoor gebruik je een zaag?|Om hout door te zagen|Om te knippen|Om te lijmen|Om te meten|Met een zaag maak je hout korter.',
  '1|techniek|Wat doet een wasmachine?|Kleren wassen|Eten koken|Muziek maken|Licht geven|Een wasmachine maakt je kleren schoon.',
@@ -2529,14 +2529,14 @@ vragen('T',[
  '1|techniek|Wat doet een kraan?|Water laten stromen als je hem opendraait|Water koken|Water bevriezen|Water kleuren|Met een kraan regel je het water.',
  '1|techniek|Welk gereedschap gebruik je om een schroef vast te draaien?|Een schroevendraaier|Een hamer|Een schaar|Een kwast|Een schroef draai je met een schroevendraaier.',
  '1|techniek|Wat doet een lift?|Mensen naar boven en beneden brengen|Eten koud houden|Kleren wassen|Licht maken|Een lift is een soort bak die omhoog en omlaag gaat.',
- '2|techniek|Waarom heeft een kruiwagen een wiel vooraan?|Hij werkt als een hefboom, zodat je zware dingen makkelijk verplaatst|Om hem mooier te maken|Om hem zwaarder te maken|Om sneller te remmen|Het wiel is het draaipunt.',
- '2|techniek|Wat doet een bewegingssensor bij een buitenlamp?|Hij zet de lamp aan als iemand langsloopt|Hij maakt de lamp feller|Hij meet de temperatuur|Hij maakt geluid|De sensor merkt beweging op.',
- '2|techniek|Hoe werkt een sluis?|Het water wordt hoger of lager gezet, zodat schepen een hoogteverschil kunnen overbruggen|Hij pompt de zee leeg|Hij maakt stroom van water|Hij zuivert water|Nederland heeft veel sluizen.',
+ '2|techniek|Waarom heeft een kruiwagen een wiel vooraan?|Hij werkt als een hefboom, zodat je zware dingen makkelijk verplaatst|Om hem mooier te maken|Om hem zwaarder te maken|Om sneller te remmen|Het wiel is het draaipunt. De last zit dicht bij het wiel en jouw handen ver weg, dus je hebt maar weinig kracht nodig.',
+ '2|techniek|Wat doet een bewegingssensor bij een buitenlamp?|Hij zet de lamp aan als iemand langsloopt|Hij maakt de lamp feller|Hij meet de temperatuur|Hij maakt geluid|De sensor meet warmte of beweging (invoer). Het systeem beslist dan om de lamp aan te zetten (uitvoer).',
+ '2|techniek|Hoe werkt een sluis?|Het water wordt hoger of lager gezet, zodat schepen een hoogteverschil kunnen overbruggen|Hij pompt de zee leeg|Hij maakt stroom van water|Hij zuivert water|Een sluis heeft twee deuren. Tussen de deuren wordt het water hoger of lager gezet tot het gelijk is aan de andere kant, dan gaat de deur open.',
  '2|techniek|Waarom heeft een fiets versnellingen?|Om makkelijker heuvelop of harder vlak te kunnen fietsen|Om mooier te zijn|Om te remmen|Om de bel te laten werken|Met een andere versnelling verander je hoe zwaar het trappen is.',
  '2|techniek|Wat is programmeren?|Een computer of robot een stappenplan geven|Een computer schoonmaken|Een robot verven|Een computer uitzetten|Met een programma zeg je precies wat er moet gebeuren.',
  '3|techniek|Wat is de invoer bij een automatische deur?|De sensor die iemand ziet aankomen|De deur die opengaat|De motor|Het glas|De sensor neemt waar, de motor zorgt voor de uitvoer.',
  '3|techniek|Waarom is de uitvinding van de stoommachine belangrijk geweest?|Machines konden het zware werk doen, en fabrieken en treinen ontstonden|Mensen konden ermee bellen|Hij maakte stroom uit zonlicht|Hij maakte het weer beter|Dat was het begin van de industriële revolutie.',
- '3|techniek|Wat zet een elektromotor in een elektrische fiets om?|Elektrische energie in beweging|Beweging in elektrische energie|Licht in warmte|Warmte in beweging|De motor helpt je trappen.',
+ '3|techniek|Wat zet een elektromotor in een elektrische fiets om?|Elektrische energie in beweging|Beweging in elektrische energie|Licht in warmte|Warmte in beweging|De accu levert elektrische energie. De motor zet die om in bewegingsenergie, zodat de wielen extra hard draaien.',
  '3|techniek|Hoe werkt een stofzuiger?|Een motor zuigt lucht aan, en het stof blijft achter in een zak of bak|Hij blaast het stof weg|Hij maakt het stof nat|Hij trekt stof aan met een magneet|De lucht gaat door een filter.',
  '3|techniek|Een robot moet stoppen voor een muur. Welke regel past?|Als de sensor een muur ziet, dan stoppen|Altijd rechtdoor rijden|Als het licht is, dan sneller|Nooit stoppen|Een als-dan-regel laat een robot reageren.',
  '3|techniek|Waarom heeft een huis zonnepanelen en een omvormer?|De omvormer maakt van de stroom van de panelen stroom die in huis bruikbaar is|De omvormer maakt warm water|De omvormer draait de panelen naar de zon|De omvormer is een soort batterij|Zonnepanelen geven gelijkstroom; in huis gebruik je wisselstroom.',
@@ -2544,7 +2544,7 @@ vragen('T',[
  '4|techniek|Wat doet kunstmatige intelligentie (AI) bij het herkennen van foto\'s?|Een computer leert patronen uit heel veel voorbeelden|De computer kijkt met echte ogen|De computer weet alles vanzelf|Een mens tekent elk antwoord|AI kan ook fouten maken; controleer belangrijke uitkomsten.',
  '4|techniek|Waarom gebruiken we hoogspanning voor stroom over grote afstanden?|Er gaat dan minder energie verloren in de draden|Hoogspanning is veiliger in huis|Dan heb je geen draden nodig|Dan wordt de stroom groener|Bij het stopcontact wordt de spanning weer omlaag getransformeerd.',
  '4|techniek|Wat is een nadeel van veel elektronica?|Er zijn zeldzame grondstoffen voor nodig en het geeft e-waste|Het gebruikt nooit stroom|Het gaat altijd honderd jaar mee|Het kan niet kapot|Daarom is recyclen van elektronica belangrijk.',
- '4|techniek|Hoe weet een cv-ketel wanneer hij moet stoppen met stoken?|De thermostaat meet dat de gewenste temperatuur bereikt is|De ketel raadt het|De radiator geeft een seintje met licht|Hij stopt na precies een uur|Dat is terugkoppeling.'
+ '4|techniek|Hoe weet een cv-ketel wanneer hij moet stoppen met stoken?|De thermostaat meet dat de gewenste temperatuur bereikt is|De ketel raadt het|De radiator geeft een seintje met licht|Hij stopt na precies een uur|De thermostaat meet steeds de temperatuur en geeft dat door aan de ketel. Is het warm genoeg, dan stopt de ketel. Dat heet terugkoppeling.'
 ]);
 
 // ---------- invulvragen (vanaf groep 5) ----------
@@ -2770,6 +2770,69 @@ vragen('T',[
  '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N|25 N|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
 ]);
 
+// ===== Grafieken en tabellen met meetgegevens (lezen, verband zien, conclusie trekken) =====
+// Zelfde woorden als bij Rekenen: lijngrafiek, staafgrafiek, de as, de schaal. Elke grafiek heeft een beschrijving.
+function lijnGrafiek(label,xn,yn,pts,ymax,stap){
+  const W=380,H=240,L=52,R=16,T=18,B=46, pw=W-L-R, ph=H-T-B, xs=i=>L+i*pw/(pts.length-1), ys=v=>T+ph-v*ph/ymax;
+  let g=''; for(let v=0;v<=ymax;v+=stap) g+=`<line x1="${L}" y1="${ys(v)}" x2="${W-R}" y2="${ys(v)}" class="rast"/><text x="${L-6}" y="${ys(v)+5}" text-anchor="end" style="font-size:13px">${v}</text>`;
+  pts.forEach(([x],i)=>g+=`<text x="${xs(i)}" y="${H-B+18}" text-anchor="middle" style="font-size:13px">${x}</text>`);
+  return svg(W,H,label,`${g}<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" class="ax"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" class="ax"/>
+    <polyline points="${pts.map(([,v],i)=>xs(i)+','+ys(v)).join(' ')}" fill="none" stroke="#2E7D32" stroke-width="3"/>${pts.map(([,v],i)=>`<circle cx="${xs(i)}" cy="${ys(v)}" r="4.5" fill="#2E7D32"/>`).join('')}
+    <text x="${L+pw/2}" y="${H-6}" text-anchor="middle" class="zacht" style="font-size:13px">${xn}</text><text x="12" y="${T+ph/2}" text-anchor="middle" class="zacht" style="font-size:13px" transform="rotate(-90 12 ${T+ph/2})">${yn}</text>`);
+}
+function staafGrafiek(label,yn,staven,ymax,stap){
+  const W=380,H=240,L=52,R=16,T=18,B=40, pw=W-L-R, ph=H-T-B, bw=pw/staven.length, ys=v=>T+ph-v*ph/ymax;
+  let g=''; for(let v=0;v<=ymax;v+=stap) g+=`<line x1="${L}" y1="${ys(v)}" x2="${W-R}" y2="${ys(v)}" class="rast"/><text x="${L-6}" y="${ys(v)+5}" text-anchor="end" style="font-size:13px">${v}</text>`;
+  staven.forEach(([n,v],i)=>g+=`<rect x="${L+i*bw+bw*.2}" y="${ys(v)}" width="${bw*.6}" height="${T+ph-ys(v)}" fill="#1b8fb0"/><text x="${L+i*bw+bw/2}" y="${H-B+18}" text-anchor="middle" style="font-size:13px">${n}</text>`);
+  return svg(W,H,label,`${g}<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" class="ax"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" class="ax"/>
+    <text x="12" y="${T+ph/2}" text-anchor="middle" class="zacht" style="font-size:13px" transform="rotate(-90 12 ${T+ph/2})">${yn}</text>`);
+}
+const meetTabel = (titel,kop,rijen) => `<table class="meettabel"><caption>${titel}</caption><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+SCHEMA.gTemp = lijnGrafiek('Lijngrafiek van de temperatuur op een dag: 6 uur 8 graden, 9 uur 12, 12 uur 17, 15 uur 19, 18 uur 15, 21 uur 11','tijd (uur)','temperatuur (°C)',[[6,8],[9,12],[12,17],[15,19],[18,15],[21,11]],20,5);
+SCHEMA.gHart = lijnGrafiek('Lijngrafiek van de hartslag na een minuut springen: minuut 0: 140, 1: 120, 2: 105, 3: 95, 4: 88, 5: 82 slagen per minuut','minuten na het springen','hartslag (slagen per minuut)',[[0,140],[1,120],[2,105],[3,95],[4,88],[5,82]],160,20);
+SCHEMA.gPlant = lijnGrafiek('Lijngrafiek van de lengte van een plant: week 0: 0 cm, week 1: 2, week 2: 5, week 3: 9, week 4: 14','week','lengte (cm)',[[0,0],[1,2],[2,5],[3,9],[4,14]],15,5);
+SCHEMA.gSmelt = staafGrafiek('Staafgrafiek: hoe lang het duurt tot een ijsblokje gesmolten is. Met zout 6 minuten, in de zon 9 minuten, gewoon 15 minuten','smelttijd (minuten)',[['met zout',6],['in de zon',9],['gewoon',15]],16,4);
+SCHEMA.gRol = staafGrafiek('Staafgrafiek: hoe ver een knikker rolt na dezelfde duw. Op tapijt 40 cm, op een houten vloer 120 cm, op een gladde tafel 190 cm','afstand (cm)',[['tapijt',40],['houten vloer',120],['gladde tafel',190]],200,50);
+SCHEMA.tSlinger = meetTabel('Metingen met een slinger',['lengte touw','gewicht','tijd voor één keer heen en weer'],[['25 cm','sleutel','1,0 s'],['50 cm','sleutel','1,4 s'],['100 cm','sleutel','2,0 s'],['50 cm','sleutelbos (zwaarder)','1,4 s']]);
+SCHEMA.tIsoleer = meetTabel('Temperatuur van warm water in drie potjes (°C)',['tijd','met sok','met folie','zonder jasje'],[['0 min','50','50','50'],['10 min','45','43','41'],['20 min','41','37','34'],['30 min','38','33','29']]);
+
+vragen('A',[
+ '2|weer|{gTemp}Hoe warm was het om 12 uur?|17 °C|12 °C|19 °C|15 °C|Zoek 12 op de onderste as, ga recht omhoog naar de lijn en lees links de temperatuur af.',
+ '2|weer|{gTemp}Hoe laat was het op deze dag het warmst?|Om 15 uur|Om 12 uur|Om 21 uur|Om 6 uur|Het hoogste punt van de lijn staat bij 15 uur: 19 °C.',
+ '3|weer|{gTemp}Tussen welke twee tijden steeg de temperatuur het meest?|Tussen 9 en 12 uur|Tussen 6 en 9 uur|Tussen 12 en 15 uur|Tussen 15 en 18 uur|Van 12 naar 17 °C is 5 graden erbij. Dat is het steilste stuk omhoog.',
+ '3|weer|{gTemp}Hoeveel graden koelde het af tussen 15 en 21 uur?|8 graden|4 graden|11 graden|19 graden|Van 19 °C naar 11 °C is 8 graden kouder.',
+]);
+vragen('M',[
+ '3|gezond|{gHart}Hoe hoog was de hartslag direct na het springen?|140 slagen per minuut|82 slagen per minuut|120 slagen per minuut|160 slagen per minuut|Direct na het springen is minuut 0. Daar staat de lijn op 140.',
+ '3|gezond|{gHart}Wat laat deze grafiek zien?|Na het springen wordt de hartslag langzaam weer lager|De hartslag blijft na het springen even hoog|De hartslag gaat na het springen steeds verder omhoog|Springen maakt de hartslag lager|De lijn daalt: je hart pompt minder snel als je spieren minder zuurstof nodig hebben.',
+ '4|gezond|{gHart}Na hoeveel minuten was de hartslag voor het eerst onder de 100?|Na 3 minuten|Na 1 minuut|Na 2 minuten|Na 5 minuten|Bij minuut 2 is het 105, bij minuut 3 is het 95.',
+ '4|gezond|{gHart}Wanneer daalde de hartslag het snelst?|Tussen minuut 0 en 1|Tussen minuut 2 en 3|Tussen minuut 4 en 5|Elke minuut even snel|Van 140 naar 120 is 20 slagen minder, daarna daalt het steeds minder snel.',
+]);
+vragen('D',[
+ '2|plant|{gPlant}Hoe lang was de plant na week 3?|9 cm|5 cm|14 cm|3 cm|Zoek week 3 op de onderste as en lees bij de lijn links de lengte af.',
+ '3|plant|{gPlant}Groeide de plant elke week evenveel?|Nee, hij groeide elke week sneller|Ja, elke week 2 cm|Nee, hij groeide steeds langzamer|Ja, elke week 5 cm|De lijn wordt steeds steiler: 2, 3, 4 en 5 cm per week.',
+ '3|plant|{gPlant}Hoeveel cm groeide de plant in week 4?|5 cm|14 cm|9 cm|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
+]);
+vragen('S',[
+ '2|fase|{gSmelt}Welk ijsblokje was het eerst gesmolten?|Het ijsblokje met zout|Het ijsblokje in de zon|Het gewone ijsblokje|Ze smolten tegelijk|De kortste staaf hoort bij de kortste smelttijd: met zout, 6 minuten.',
+ '2|fase|{gSmelt}Hoeveel minuten langer deed het gewone ijsblokje erover dan het blokje met zout?|9 minuten|6 minuten|15 minuten|21 minuten|15 − 6 = 9 minuten.',
+ '3|fase|{gSmelt}Wat moest gelijk zijn om deze proef eerlijk te maken?|Even grote ijsblokjes|Evenveel zon voor alle blokjes|Alle blokjes met zout|Het moest buiten regenen|Alleen wat je onderzoekt mag verschillen. De blokjes moeten even groot zijn.',
+ '3|eigen|{tIsoleer}Welk potje bleef het langst warm?|Het potje met de sok|Het potje met folie|Het potje zonder jasje|Ze bleven even warm|Na 30 minuten was het potje met de sok nog 38 °C, de andere waren kouder.',
+ '4|eigen|{tIsoleer}Hoeveel graden koelde het potje zonder jasje af in 30 minuten?|21 graden|29 graden|12 graden|9 graden|Van 50 °C naar 29 °C is 21 graden.',
+ '4|eigen|{tIsoleer}Wat is de beste conclusie uit deze metingen?|De sok houdt de warmte het best vast|!jaswarm!De sok maakt warmte, daarom blijft dat potje warmer|Folie houdt het best warm|Alle potjes koelen evenveel af|Alle potjes koelen af. Om het potje met de sok gaat de warmte het langzaamst weg.',
+]);
+vragen('K',[
+ '2|kracht|{gRol}Op welke ondergrond rolde de knikker het verst?|Op de gladde tafel|Op het tapijt|Op de houten vloer|Overal even ver|De hoogste staaf hoort bij de gladde tafel: 190 cm.',
+ '3|kracht|{gRol}Waarom rolde de knikker op het tapijt het minst ver, met dezelfde duw?|Tapijt geeft de meeste wrijving|!duwbeweging!Op tapijt was de kracht van de duw sneller op|Tapijt trekt de knikker aan|De knikker is op tapijt zwaarder|Wrijving remt de knikker af. Hoe ruwer de ondergrond, hoe meer wrijving.',
+ '4|kracht|{tSlinger}Wat is de beste conclusie uit deze metingen?|De slingertijd hangt af van de lengte, niet van het gewicht|!zwaarvalt!Een zwaarder gewicht slingert sneller|De slingertijd hangt af van het gewicht|Een langer touw slingert sneller|Bij 50 cm is de tijd 1,4 s, met een licht en met een zwaar gewicht.',
+]);
+vragen('T',[
+ '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
+ '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is|Zodat het sneller gaat|Dat maakt niet uit|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
+ '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd|Een cirkeldiagram, want het zijn delen van een geheel|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
+]);
+
 // Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Denkfoutenlijn: bekende denkfouten (misconcepties) bij natuur en techniek =====
 // Elke denkfout heeft een weerlegging: noem de denkfout één keer en geef direct de juiste uitleg met het waarom
@@ -2936,7 +2999,7 @@ vragen('S',[
  '4|reactie|Hoe kun je laten zien dat opgeloste suiker niet verdwenen is?|Indampen: dan blijft de suiker over|!oplossen!Dat kan niet, opgeloste stoffen bestaan niet meer|Door te filteren|Door het water te bevriezen|Bij oplossen verdelen de deeltjes zich tussen de waterdeeltjes.',
 ]);
 vragen('M',[
- '2|gezond|Je bent verkouden. Helpt een antibioticum?|Nee, verkoudheid komt door een virus|!antibiotica!Ja, antibiotica helpen tegen elke ziekte|Ja, als je het snel neemt|Alleen als je koorts hebt|Antibiotica werken alleen tegen bacteriën.',
+ '2|gezond|Je bent verkouden. Helpt een antibioticum?|Nee, verkoudheid komt door een virus|!antibiotica!Ja, antibiotica helpen tegen elke ziekte|Ja, als je het snel neemt|Alleen als je koorts hebt|Verkoudheid komt door een virus. Antibiotica werken alleen tegen bacteriën, dus je wordt er niet sneller beter van.',
  '3|gezond|Waartegen werken antibiotica?|Bacteriën|!antibiotica!Virussen, zoals griep|Allergieën|Gebroken botten|Tegen virussen helpen antibiotica niet. Soms helpt een vaccin wel.',
  '4|gezond|Waarom is het slecht om antibiotica te slikken tegen griep?|Ze helpen niet en bacteriën kunnen ertegen bestand raken|!antibiotica!Ze maken het griepvirus juist sterker|Ze werken pas na een jaar|Ze zijn alleen voor dieren|Bij te veel gebruik worden bacteriën resistent.',
  '3|gezond|Welke ziekte kan de dokter met een antibioticum behandelen?|Een blaasontsteking door bacteriën|!antibiotica!Griep|Waterpokken|Een verkoudheid|Griep, waterpokken en verkoudheid komen door virussen.',
