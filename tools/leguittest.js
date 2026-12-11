@@ -29,7 +29,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     document.querySelectorAll('.lgVink').forEach(x=>x.click()); lgKlaar('onweer'); u.alles=/Sterk! Alle kernpunten/.test(document.body.textContent);
     S.niv=10; go('leguit'); u.vo=document.querySelectorAll('.begriprij').length;
     // na een overwonnen denkfout: uitnodiging om het zelf uit te leggen
-    u.denk=LEGUIT.filter(x=>x.denk).every(x=>DENKFOUTEN[x.denk])&&LEGUIT.filter(x=>x.denk).length>=10&&new Set(LEGUIT.filter(x=>x.denk).map(x=>x.denk)).size===LEGUIT.filter(x=>x.denk).length;
+    u.denk=LEGUIT.filter(x=>x.denk).every(x=>DENKFOUTEN[x.denk])&&LEGUIT.filter(x=>x.denk).length>=10&&Object.keys(DENKFOUTEN).every(id=>LEGUIT.some(x=>x.denk===id))&&new Set(LEGUIT.filter(x=>x.denk).map(x=>x.denk)).size===LEGUIT.filter(x=>x.denk).length;
     dfSchrijf({condens:{n:2,g:DF_OVERWONNEN,t:1}}); go('fouten');
     const knopDf=[...document.querySelectorAll('#denkfoutenkaart button')].find(x=>/Leg uit hoe het echt zit/.test(x.textContent));
     u.dfKnop=!!knopDf; if(knopDf) knopDf.click();
@@ -54,7 +54,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!r.opslag,'getypte tekst wordt nergens bewaard');
   ok(r.hardop&&r.alles,'hardop uitleggen kan ook; alles aangevinkt geeft een compliment');
   ok(r.vo===r.n,'klas 1 tot en met 3 ziet alle verschijnselen');
-  ok(r.denk,'denkfout-koppeling: minstens 10 verschijnselen horen bij een bestaande denkfout, elk een andere');
+  ok(r.denk,'denkfout-koppeling: elke denkfout heeft een verschijnsel om uit te leggen, elk een andere');
   ok(r.dfKnop&&r.dfBanner,'overwonnen denkfout: knop bij Jouw denkfouten opent Leg het uit met felicitatie');
   ok(r.dfUitgelegd&&r.dfNaUitleg,'na uitleggen: lokaal onthouden, knop wordt "Nog een keer uitleggen"');
   ok(r.felicitatie,'in de feedback: felicitatie bij een net overwonnen denkfout');
