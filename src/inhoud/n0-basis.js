@@ -11,7 +11,7 @@ function MC(def){
   const d=Object.assign({
     gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,DENKFOUTEN[id].weerleg,id]:[f,false,v.fb||'',v.tag||def.tag||''] })),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,DENKFOUTEN[id].weerleg,id]:v.ofb&&v.ofb[f]?[f,false,v.ofb[f],v.tag||def.tag||'']:[f,false,v.fb||'',v.tag||def.tag||''] })),
     goedUitleg:v=>v.uitleg||'',
     fig:v=>v.schema&&SCHEMA[v.schema]||''
   },def);
@@ -28,8 +28,10 @@ function vragen(dom,regels){
   VRAGEN[dom]=(VRAGEN[dom]||[]).concat(regels.map(x=>{ const d=x.split('|').map(y=>y.trim());
     if(d.length!==8) throw new Error('Vraag met '+d.length+' delen in '+dom+': '+x);
     const sm=d[2].match(/^\{(\w+)\}\s*(.*)$/); if(sm) d[2]=sm[2];
-    const denk={}; const fout=d.slice(4,7).map(f=>{ const m=f.match(/^!(\w+)!(.*)$/); if(!m) return f; denk[m[2]]=m[1]; return m[2] });
-    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout,uitleg:d[7],denk:Object.keys(denk).length?denk:null,schema:sm?sm[1]:null} }));
+    // fout antwoord: '!id!tekst' = bekende denkfout; 'tekst § uitleg' = eigen uitleg waarom dit antwoord niet klopt
+    const denk={}, ofb={}; const fout=d.slice(4,7).map(f=>{ const m=f.match(/^!(\w+)!(.*)$/); if(m){ denk[m[2]]=m[1]; f=m[2] }
+      const [t,u]=f.split('§').map(y=>y.trim()); if(u) ofb[t]=u; return t });
+    return {dom,b:+d[0],sub:d[1],vraag:d[2],goed:d[3],fout,uitleg:d[7],denk:Object.keys(denk).length?denk:null,ofb:Object.keys(ofb).length?ofb:null,schema:sm?sm[1]:null} }));
 }
 // ===== Schema's bij vragen (zie n8zx-schemas.js): een vraag die begint met '{id}' krijgt de tekening SCHEMA[id] erbij =====
 const SCHEMA = {};

@@ -92,42 +92,42 @@ SCHEMA.keten = svg(420,120,'Voedselketen: gras, pijl naar konijn, pijl naar vos'
    ${SVG_P(112,60,155,60)}${SVG_P(262,60,305,60)}`);
 
 vragen('D',[
- '1|plant|{plant}Met welk deel neemt de plant water op uit de grond?|D, de wortels|A, de bloem|B, het blad|C, de stengel|De wortels zuigen water op uit de grond.',
+ '1|plant|{plant}Met welk deel neemt de plant water op uit de grond?|D, de wortels|A, de bloem|B, het blad|C, de stengel § De stengel brengt het water omhoog, maar opnemen doen de wortels in de grond.|De wortels zuigen water op uit de grond.',
  '2|plant|{plant}In welk deel maakt de plant met zonlicht zijn voedsel?|B, het blad|A, de bloem|C, de stengel|!plantvoedsel!D, de wortels|In het groene blad maakt de plant suiker met zonlicht, water en koolstofdioxide.',
- '2|plant|{plant}Uit welk deel groeien later de zaadjes?|A, de bloem|B, het blad|C, de stengel|D, de wortels|Na de bestuiving groeien uit de bloem vruchten met zaadjes.',
- '1|plant|{plant}Welk deel brengt het water van de wortels naar boven?|C, de stengel|A, de bloem|B, het blad|D, de grond|Door de stengel gaat het water naar het blad en de bloem.',
- '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop|C, het achterlijf|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
- '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht|Vier|Tien|Een insect heeft zes poten.',
- '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee|Vier|Eén|Kop, borststuk en achterlijf: drie delen.',
+ '2|plant|{plant}Uit welk deel groeien later de zaadjes?|A, de bloem|B, het blad|C, de stengel § De stengel draagt de bloem. De zaadjes groeien in de bloem.|D, de wortels|Na de bestuiving groeien uit de bloem vruchten met zaadjes.',
+ '1|plant|{plant}Welk deel brengt het water van de wortels naar boven?|C, de stengel|A, de bloem|B, het blad § In het blad wordt voedsel gemaakt. Het water gaat via de stengel omhoog.|D, de grond|Door de stengel gaat het water naar het blad en de bloem.',
+ '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop § Aan de kop zitten de ogen en voelsprieten. De poten zitten aan het borststuk.|C, het achterlijf|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
+ '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht § Acht poten heeft een spin. Een insect heeft er zes.|Vier|Tien|Een insect heeft zes poten.',
+ '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee § Kop, borststuk en achterlijf: dat zijn drie delen.|Vier|Eén|Kop, borststuk en achterlijf: drie delen.',
  '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|!pijlketen!Eet|Is groter dan|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
- '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn|De vos|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
- '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen|Er verandert niets|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
+ '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn § Het konijn eet het gras. Het gras maakt zelf voedsel: dat is de producent.|De vos|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
+ '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen § Minder vossen betekent minder konijnen die worden opgegeten. Er komen er dus meer.|Er verandert niets|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
 ]);
 vragen('A',[
- '2|aarde|{water}Wat gebeurt er bij pijl A?|Water uit de zee verdampt|Het regent|Water bevriest|Een rivier stroomt naar zee|Door de warmte van de zon wordt water waterdamp.',
+ '2|aarde|{water}Wat gebeurt er bij pijl A?|Water uit de zee verdampt|Het regent § Regen valt uit de wolk. Bij pijl A gaat water van de zee omhoog.|Water bevriest|Een rivier stroomt naar zee|Door de warmte van de zon wordt water waterdamp.',
  '3|aarde|{water}Bij B wordt waterdamp een wolk. Hoe heet dat?|Condenseren|Verdampen|Smelten|!stoomzien!Zo heet het niet, een wolk is gewoon waterdamp|Waterdamp koelt af en wordt kleine waterdruppeltjes: een wolk.',
- '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Verdamping: water wordt waterdamp|Een wolk ontstaat boven zee|De zon verwarmt het water|Uit de wolk valt regen of sneeuw.',
- '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier naar de wolk|Regen valt in zee en stroomt de berg op|De zee stroomt via de rivier de berg op|Zo is de kringloop rond: van zee naar wolk, naar land en terug.',
- '1|heelal|{dagnacht}Is het bij punt A dag of nacht?|Dag|Nacht|Je kunt het niet weten|Het is altijd schemer|De kant van de aarde die naar de zon gekeerd is, heeft dag.',
+ '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Verdamping: water wordt waterdamp § Verdampen gaat omhoog, van zee naar de lucht. Pijl C gaat naar beneden.|Een wolk ontstaat boven zee|De zon verwarmt het water|Uit de wolk valt regen of sneeuw.',
+ '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier naar de wolk § Water verdampt omhoog. Pijl D loopt over de grond van de berg naar zee.|Regen valt in zee en stroomt de berg op|De zee stroomt via de rivier de berg op|Zo is de kringloop rond: van zee naar wolk, naar land en terug.',
+ '1|heelal|{dagnacht}Is het bij punt A dag of nacht?|Dag|Nacht § Punt A ligt aan de kant van de zon. Daar is het licht, dus dag.|Je kunt het niet weten|Het is altijd schemer|De kant van de aarde die naar de zon gekeerd is, heeft dag.',
  '2|heelal|{dagnacht}Waarom is het bij punt B nacht?|Die kant van de aarde is van de zon af gedraaid|!dagnacht!De zon is naar de andere kant van de aarde gegaan|De zon is uit|Er hangt een wolk voor de zon|De aarde draait om haar as. Wat van de zon af gedraaid is, heeft nacht.',
- '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand|Ongeveer een jaar|Ongeveer een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
+ '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand § De aarde draait in een dag om haar as. Na ongeveer een halve dag is B weer bij de zon.|Ongeveer een jaar|Ongeveer een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
 ]);
 vragen('K',[
- '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd|Stroom loopt alleen in een gesloten kring.',
- '1|energie|{kringdicht}Wat gebeurt er met het lampje als je de schakelaar open zet?|Het gaat uit|Het gaat feller branden|Het blijft branden|Het gaat knipperen|Met een open schakelaar is de kring niet meer gesloten.',
+ '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd § De batterij zit goed. Het lampje brandt niet omdat de schakelaar open is.|Stroom loopt alleen in een gesloten kring.',
+ '1|energie|{kringdicht}Wat gebeurt er met het lampje als je de schakelaar open zet?|Het gaat uit|Het gaat feller branden|Het blijft branden § Een open schakelaar onderbreekt de kring. Het lampje kan dan niet blijven branden.|Het gaat knipperen|Met een open schakelaar is de kring niet meer gesloten.',
  '2|energie|{kringdicht}Wat gebeurt er met de stroom bij pijl A, na het lampje?|Die gaat verder terug naar de batterij|!stroomop!Daar is de stroom op|Die gaat de lucht in|Die stroomt terug naar het lampje|De stroom gaat de hele kring rond. Het lampje zet energie om in licht.',
- '2|energie|{kringopen}Wat moet je doen zodat het lampje gaat branden?|De schakelaar dichtdoen|Een tweede lampje erbij zetten|De batterij omdraaien|Een draad weghalen|Pas als de kring gesloten is, loopt er stroom.',
+ '2|energie|{kringopen}Wat moet je doen zodat het lampje gaat branden?|De schakelaar dichtdoen|Een tweede lampje erbij zetten|De batterij omdraaien § Omdraaien helpt niet. De kring is open, dus de schakelaar moet dicht.|Een draad weghalen|Pas als de kring gesloten is, loopt er stroom.',
 ]);
 vragen('S',[
- '3|fase|{fasen}Welk bakje laat de deeltjes van een gas zien?|C|A|B|Geen van de drie|In een gas zitten de deeltjes ver uit elkaar en bewegen ze snel.',
- '3|fase|{fasen}Welk bakje laat de deeltjes van een vaste stof zien?|A|B|C|Geen van de drie|In een vaste stof zitten de deeltjes dicht op elkaar op een vaste plek.',
- '4|fase|{fasen}Wat gebeurt er met de deeltjes als een stof van A naar B gaat?|Ze komen los van hun vaste plek: de stof smelt|Ze worden groter|Ze verdwijnen|Ze gaan verder uit elkaar en vliegen weg: de stof verdampt|Bij smelten blijven de deeltjes dicht bij elkaar, maar kunnen ze langs elkaar bewegen.',
- '4|fase|{fasen}Bij welk bakje kun je de stof het makkelijkst samenpersen?|C|A|B|Bij alle drie even makkelijk|Tussen de deeltjes van een gas zit veel lege ruimte.',
+ '3|fase|{fasen}Welk bakje laat de deeltjes van een gas zien?|C|A|B § In B liggen de deeltjes nog dicht bij elkaar. Dat is een vloeistof.|Geen van de drie|In een gas zitten de deeltjes ver uit elkaar en bewegen ze snel.',
+ '3|fase|{fasen}Welk bakje laat de deeltjes van een vaste stof zien?|A|B § In B liggen de deeltjes door elkaar. Dat is een vloeistof, geen vaste stof.|C|Geen van de drie|In een vaste stof zitten de deeltjes dicht op elkaar op een vaste plek.',
+ '4|fase|{fasen}Wat gebeurt er met de deeltjes als een stof van A naar B gaat?|Ze komen los van hun vaste plek: de stof smelt|Ze worden groter|Ze verdwijnen|Ze gaan verder uit elkaar en vliegen weg: de stof verdampt § Dat gebeurt van B naar C. Van A naar B gaan de deeltjes alleen los van hun plek.|Bij smelten blijven de deeltjes dicht bij elkaar, maar kunnen ze langs elkaar bewegen.',
+ '4|fase|{fasen}Bij welk bakje kun je de stof het makkelijkst samenpersen?|C|A|B § In B zitten de deeltjes al dicht tegen elkaar. In C is veel lege ruimte.|Bij alle drie even makkelijk|Tussen de deeltjes van een gas zit veel lege ruimte.',
 ]);
 vragen('T',[
- '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last|Het krachtpunt|De arm|Een hefboom draait om het draaipunt.',
- '3|techniek|{hefboom}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand|Precies in het midden|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
- '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N|25 N|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
+ '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last § De last is de steen bij A. B is het steuntje waar de plank om draait.|Het krachtpunt|De arm|Een hefboom draait om het draaipunt.',
+ '3|techniek|{hefboom}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand § Dicht bij je hand maakt jouw arm juist kort. Dan heb je meer kracht nodig.|Precies in het midden|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
+ '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N § Een langere arm vergroot je kracht. 4 keer zo lang geeft 4 x 100 = 400 N.|25 N|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
 ]);
 
 // ===== Grafieken en tabellen met meetgegevens (lezen, verband zien, conclusie trekken) =====
@@ -158,39 +158,39 @@ SCHEMA.tSlinger = meetTabel('Metingen met een slinger',['lengte touw','gewicht',
 SCHEMA.tIsoleer = meetTabel('Temperatuur van warm water in drie potjes (°C)',['tijd','met sok','met folie','zonder jasje'],[['0 min','50','50','50'],['10 min','45','43','41'],['20 min','41','37','34'],['30 min','38','33','29']]);
 
 vragen('A',[
- '2|weer|{gTemp}Hoe warm was het om 12 uur?|17 °C|12 °C|19 °C|15 °C|Zoek 12 op de onderste as, ga recht omhoog naar de lijn en lees links de temperatuur af.',
- '2|weer|{gTemp}Hoe laat was het op deze dag het warmst?|Om 15 uur|Om 12 uur|Om 21 uur|Om 6 uur|Het hoogste punt van de lijn staat bij 15 uur: 19 °C.',
- '3|weer|{gTemp}Tussen welke twee tijden steeg de temperatuur het meest?|Tussen 9 en 12 uur|Tussen 6 en 9 uur|Tussen 12 en 15 uur|Tussen 15 en 18 uur|Van 12 naar 17 °C is 5 graden erbij. Dat is het steilste stuk omhoog.',
- '3|weer|{gTemp}Hoeveel graden koelde het af tussen 15 en 21 uur?|8 graden|4 graden|11 graden|19 graden|Van 19 °C naar 11 °C is 8 graden kouder.',
+ '2|weer|{gTemp}Hoe warm was het om 12 uur?|17 °C|12 °C § 12 °C was het om 9 uur. Zoek 12 uur op de onderste as en kijk omhoog.|19 °C|15 °C|Zoek 12 op de onderste as, ga recht omhoog naar de lijn en lees links de temperatuur af.',
+ '2|weer|{gTemp}Hoe laat was het op deze dag het warmst?|Om 15 uur|Om 12 uur § Om 12 uur was het 17 °C. Om 15 uur was het met 19 °C nog warmer.|Om 21 uur|Om 6 uur|Het hoogste punt van de lijn staat bij 15 uur: 19 °C.',
+ '3|weer|{gTemp}Tussen welke twee tijden steeg de temperatuur het meest?|Tussen 9 en 12 uur|Tussen 6 en 9 uur|Tussen 12 en 15 uur § Van 12 naar 15 uur ging het maar van 17 naar 19 graden. Van 9 naar 12 uur steeg het 5 graden.|Tussen 15 en 18 uur|Van 12 naar 17 °C is 5 graden erbij. Dat is het steilste stuk omhoog.',
+ '3|weer|{gTemp}Hoeveel graden koelde het af tussen 15 en 21 uur?|8 graden|4 graden § Om 15 uur 19 °C en om 21 uur 11 °C: 19 - 11 = 8 graden.|11 graden|19 graden|Van 19 °C naar 11 °C is 8 graden kouder.',
 ]);
 vragen('M',[
- '3|gezond|{gHart}Hoe hoog was de hartslag direct na het springen?|140 slagen per minuut|82 slagen per minuut|120 slagen per minuut|160 slagen per minuut|Direct na het springen is minuut 0. Daar staat de lijn op 140.',
- '3|gezond|{gHart}Wat laat deze grafiek zien?|Na het springen wordt de hartslag langzaam weer lager|De hartslag blijft na het springen even hoog|De hartslag gaat na het springen steeds verder omhoog|Springen maakt de hartslag lager|De lijn daalt: je hart pompt minder snel als je spieren minder zuurstof nodig hebben.',
- '4|gezond|{gHart}Na hoeveel minuten was de hartslag voor het eerst onder de 100?|Na 3 minuten|Na 1 minuut|Na 2 minuten|Na 5 minuten|Bij minuut 2 is het 105, bij minuut 3 is het 95.',
- '4|gezond|{gHart}Wanneer daalde de hartslag het snelst?|Tussen minuut 0 en 1|Tussen minuut 2 en 3|Tussen minuut 4 en 5|Elke minuut even snel|Van 140 naar 120 is 20 slagen minder, daarna daalt het steeds minder snel.',
+ '3|gezond|{gHart}Hoe hoog was de hartslag direct na het springen?|140 slagen per minuut|82 slagen per minuut|120 slagen per minuut|160 slagen per minuut § De grafiek begint bij 140, niet bij 160. Kijk naar minuut 0.|Direct na het springen is minuut 0. Daar staat de lijn op 140.',
+ '3|gezond|{gHart}Wat laat deze grafiek zien?|Na het springen wordt de hartslag langzaam weer lager|De hartslag blijft na het springen even hoog § De lijn gaat na het springen steeds omlaag. De hartslag daalt dus.|De hartslag gaat na het springen steeds verder omhoog|Springen maakt de hartslag lager|De lijn daalt: je hart pompt minder snel als je spieren minder zuurstof nodig hebben.',
+ '4|gezond|{gHart}Na hoeveel minuten was de hartslag voor het eerst onder de 100?|Na 3 minuten|Na 1 minuut|Na 2 minuten § Na 2 minuten was het nog 105. Pas na 3 minuten kwam het onder de 100.|Na 5 minuten|Bij minuut 2 is het 105, bij minuut 3 is het 95.',
+ '4|gezond|{gHart}Wanneer daalde de hartslag het snelst?|Tussen minuut 0 en 1|Tussen minuut 2 en 3|Tussen minuut 4 en 5|Elke minuut even snel § De lijn is eerst steil en daarna vlakker. Eerst daalt hij dus het snelst.|Van 140 naar 120 is 20 slagen minder, daarna daalt het steeds minder snel.',
 ]);
 vragen('D',[
- '2|plant|{gPlant}Hoe lang was de plant na week 3?|9 cm|5 cm|14 cm|3 cm|Zoek week 3 op de onderste as en lees bij de lijn links de lengte af.',
- '3|plant|{gPlant}Groeide de plant elke week evenveel?|Nee, hij groeide elke week sneller|Ja, elke week 2 cm|Nee, hij groeide steeds langzamer|Ja, elke week 5 cm|De lijn wordt steeds steiler: 2, 3, 4 en 5 cm per week.',
- '3|plant|{gPlant}Hoeveel cm groeide de plant in week 4?|5 cm|14 cm|9 cm|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
+ '2|plant|{gPlant}Hoe lang was de plant na week 3?|9 cm|5 cm|14 cm § 14 cm was na week 4. Na week 3 was het 9 cm.|3 cm|Zoek week 3 op de onderste as en lees bij de lijn links de lengte af.',
+ '3|plant|{gPlant}Groeide de plant elke week evenveel?|Nee, hij groeide elke week sneller|Ja, elke week 2 cm § De stappen zijn 2, 3, 4 en 5 cm. Hij groeide elke week een beetje meer.|Nee, hij groeide steeds langzamer|Ja, elke week 5 cm|De lijn wordt steeds steiler: 2, 3, 4 en 5 cm per week.',
+ '3|plant|{gPlant}Hoeveel cm groeide de plant in week 4?|5 cm|14 cm § 14 cm is de hele lengte. In week 4 kwam er 14 - 9 = 5 cm bij.|9 cm|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
 ]);
 vragen('S',[
- '2|fase|{gSmelt}Welk ijsblokje was het eerst gesmolten?|Het ijsblokje met zout|Het ijsblokje in de zon|Het gewone ijsblokje|Ze smolten tegelijk|De kortste staaf hoort bij de kortste smelttijd: met zout, 6 minuten.',
- '2|fase|{gSmelt}Hoeveel minuten langer deed het gewone ijsblokje erover dan het blokje met zout?|9 minuten|6 minuten|15 minuten|21 minuten|15 − 6 = 9 minuten.',
- '3|fase|{gSmelt}Wat moest gelijk zijn om deze proef eerlijk te maken?|Even grote ijsblokjes|Evenveel zon voor alle blokjes|Alle blokjes met zout|Het moest buiten regenen|Alleen wat je onderzoekt mag verschillen. De blokjes moeten even groot zijn.',
- '3|eigen|{tIsoleer}Welk potje bleef het langst warm?|Het potje met de sok|Het potje met folie|Het potje zonder jasje|Ze bleven even warm|Na 30 minuten was het potje met de sok nog 38 °C, de andere waren kouder.',
- '4|eigen|{tIsoleer}Hoeveel graden koelde het potje zonder jasje af in 30 minuten?|21 graden|29 graden|12 graden|9 graden|Van 50 °C naar 29 °C is 21 graden.',
+ '2|fase|{gSmelt}Welk ijsblokje was het eerst gesmolten?|Het ijsblokje met zout|Het ijsblokje in de zon § In de zon duurde het 9 minuten, met zout maar 6 minuten.|Het gewone ijsblokje|Ze smolten tegelijk|De kortste staaf hoort bij de kortste smelttijd: met zout, 6 minuten.',
+ '2|fase|{gSmelt}Hoeveel minuten langer deed het gewone ijsblokje erover dan het blokje met zout?|9 minuten|6 minuten|15 minuten|21 minuten § 21 is 15 + 6. Je zoekt het verschil: 15 - 6 = 9 minuten.|15 − 6 = 9 minuten.',
+ '3|fase|{gSmelt}Wat moest gelijk zijn om deze proef eerlijk te maken?|Even grote ijsblokjes|Evenveel zon voor alle blokjes § De zon was juist iets wat je vergeleek. Gelijk moest zijn: even grote blokjes.|Alle blokjes met zout|Het moest buiten regenen|Alleen wat je onderzoekt mag verschillen. De blokjes moeten even groot zijn.',
+ '3|eigen|{tIsoleer}Welk potje bleef het langst warm?|Het potje met de sok|Het potje met folie § Met folie was het na 30 minuten 33 °C, met de sok nog 38 °C.|Het potje zonder jasje|Ze bleven even warm|Na 30 minuten was het potje met de sok nog 38 °C, de andere waren kouder.',
+ '4|eigen|{tIsoleer}Hoeveel graden koelde het potje zonder jasje af in 30 minuten?|21 graden|29 graden § 29 graden is de eindtemperatuur. Hij koelde 50 - 29 = 21 graden af.|12 graden|9 graden|Van 50 °C naar 29 °C is 21 graden.',
  '4|eigen|{tIsoleer}Wat is de beste conclusie uit deze metingen?|De sok houdt de warmte het best vast|!jaswarm!De sok maakt warmte, daarom blijft dat potje warmer|Folie houdt het best warm|Alle potjes koelen evenveel af|Alle potjes koelen af. Om het potje met de sok gaat de warmte het langzaamst weg.',
 ]);
 vragen('K',[
- '2|kracht|{gRol}Op welke ondergrond rolde de knikker het verst?|Op de gladde tafel|Op het tapijt|Op de houten vloer|Overal even ver|De hoogste staaf hoort bij de gladde tafel: 190 cm.',
+ '2|kracht|{gRol}Op welke ondergrond rolde de knikker het verst?|Op de gladde tafel|Op het tapijt|Op de houten vloer § Op de houten vloer rolde hij 120 cm, op de gladde tafel 190 cm.|Overal even ver|De hoogste staaf hoort bij de gladde tafel: 190 cm.',
  '3|kracht|{gRol}Waarom rolde de knikker op het tapijt het minst ver, met dezelfde duw?|Tapijt geeft de meeste wrijving|!duwbeweging!Op tapijt was de kracht van de duw sneller op|Tapijt trekt de knikker aan|De knikker is op tapijt zwaarder|Wrijving remt de knikker af. Hoe ruwer de ondergrond, hoe meer wrijving.',
  '4|kracht|{tSlinger}Wat is de beste conclusie uit deze metingen?|De slingertijd hangt af van de lengte, niet van het gewicht|!zwaarvalt!Een zwaarder gewicht slingert sneller heen en weer|De slingertijd hangt af van het gewicht, niet van de lengte|Een langer touw slingert sneller dan een kort touw|Bij 50 cm is de tijd 1,4 s, met een licht en met een zwaar gewicht.',
 ]);
 vragen('T',[
- '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
- '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is|Zodat het sneller gaat|Dat maakt niet uit|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
- '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd|Een cirkeldiagram, want het zijn delen van een geheel|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
+ '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk § Als je alles tegelijk bekijkt, verandert de lengte ook. Vergelijk alleen het gewicht bij 50 cm.|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
+ '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is|Zodat het sneller gaat|Dat maakt niet uit § Als het ene potje warmer begint, kun je niet eerlijk vergelijken.|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
+ '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd § Het gaat niet om tijd die verloopt. Je vergelijkt drie losse proefjes met staven.|Een cirkeldiagram, want het zijn delen van een geheel|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
 ]);
 
 // Ronde 3: tekeningen van het oog, het oor, de bloedsomloop en de standen van de maan.
@@ -238,23 +238,23 @@ SCHEMA.maan = svg(400,230,'Links de zon. Rechts de aarde met de maan op vier ple
    ${SVG_L(272,30,'A')}${SVG_L(355,115,'B')}${SVG_L(272,200,'C')}${SVG_L(160,78,'D')}`);
 
 vragen('M',[
- '3|zintuig|{oog}Door welk deel komt het licht je oog binnen?|A, de pupil|B, de lens|C, het netvlies|D, de oogzenuw|De pupil is een opening in de gekleurde iris. Daardoor valt het licht je oog in.',
- '3|zintuig|{oog}Wat gebeurt er met de pupil (A) als je in het donker komt?|Hij wordt groter, zodat er meer licht binnenkomt|Hij wordt kleiner, zodat je minder ziet|Hij blijft even groot|Hij gaat helemaal dicht|In het donker is er weinig licht. Een grotere pupil laat meer licht door, zodat je toch iets ziet.',
- '3|zintuig|{oog}Op welk deel valt het beeld van wat je ziet?|C, het netvlies|A, de pupil|B, de lens|D, de oogzenuw|Op het netvlies zitten cellen die licht opvangen. Daar komt het beeld terecht.',
- '4|zintuig|{oog}Welk deel zorgt ervoor dat het beeld scherp op het netvlies valt?|B, de lens|A, de pupil|C, het netvlies|D, de oogzenuw|De lens buigt de lichtstralen zo dat ze precies op het netvlies samenkomen. Daardoor zie je scherp.',
+ '3|zintuig|{oog}Door welk deel komt het licht je oog binnen?|A, de pupil|B, de lens|C, het netvlies § Het netvlies zit achterin. Het licht komt binnen via de pupil.|D, de oogzenuw|De pupil is een opening in de gekleurde iris. Daardoor valt het licht je oog in.',
+ '3|zintuig|{oog}Wat gebeurt er met de pupil (A) als je in het donker komt?|Hij wordt groter, zodat er meer licht binnenkomt|Hij wordt kleiner, zodat je minder ziet § In het donker wordt de pupil juist groter, zodat er meer licht in kan.|Hij blijft even groot|Hij gaat helemaal dicht|In het donker is er weinig licht. Een grotere pupil laat meer licht door, zodat je toch iets ziet.',
+ '3|zintuig|{oog}Op welk deel valt het beeld van wat je ziet?|C, het netvlies|A, de pupil|B, de lens § De lens breekt het licht. Het beeld valt op het netvlies.|D, de oogzenuw|Op het netvlies zitten cellen die licht opvangen. Daar komt het beeld terecht.',
+ '4|zintuig|{oog}Welk deel zorgt ervoor dat het beeld scherp op het netvlies valt?|B, de lens|A, de pupil § De pupil laat licht binnen, maar maakt het beeld niet scherp. Dat doet de lens.|C, het netvlies|D, de oogzenuw|De lens buigt de lichtstralen zo dat ze precies op het netvlies samenkomen. Daardoor zie je scherp.',
  '4|zintuig|{oog}Wat gaat er door de oogzenuw (D) naar je hersenen?|Signalen van het netvlies|!zienogen!Lichtstralen die je ogen uitzenden|Bloed met zuurstof|Een klein plaatje van wat je ziet|Het netvlies maakt van licht signalen. De oogzenuw brengt die naar je hersenen, en daar ontstaat wat je ziet.',
- '3|zintuig|{oor}Welk deel vangt het geluid op en leidt het je oor in?|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|D, het slakkenhuis|De oorschelp werkt als een trechter: hij vangt geluid op en stuurt het de gehoorgang in.',
- '3|zintuig|{oor}Welk dun vliesje gaat trillen als het geluid binnenkomt?|B, het trommelvlies|A, de oorschelp|C, de gehoorbeentjes|D, het slakkenhuis|Geluid is trillende lucht. Die trillingen laten het trommelvlies meetrillen.',
- '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht en sturen het je oor in|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid als je je hoofd beweegt|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
- '4|zintuig|{oor}In welk deel worden trillingen omgezet in signalen voor je hersenen?|D, het slakkenhuis|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|In het slakkenhuis zitten haarcellen. Die bewegen mee met de trilling en maken er signalen van voor de gehoorzenuw.',
- '3|lichaam|{bloed}Welke pijl laat bloed zien dat net zuurstof heeft gekregen?|D|A|B|C|In de longen neemt het bloed zuurstof op. Pijl D brengt dat bloed van de longen naar het hart.',
- '3|lichaam|{bloed}Welke pijl brengt bloed met veel zuurstof naar je spieren?|A|B|C|D|Het hart pompt zuurstofrijk bloed langs pijl A naar je lichaam. Je spieren hebben die zuurstof nodig om te werken.',
+ '3|zintuig|{oor}Welk deel vangt het geluid op en leidt het je oor in?|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes § Het trommelvlies zit binnen in je oor. De oorschelp vangt het geluid op.|D, het slakkenhuis|De oorschelp werkt als een trechter: hij vangt geluid op en stuurt het de gehoorgang in.',
+ '3|zintuig|{oor}Welk dun vliesje gaat trillen als het geluid binnenkomt?|B, het trommelvlies|A, de oorschelp § De oorschelp is van kraakbeen en trilt niet mee. Het trommelvlies wel.|C, de gehoorbeentjes|D, het slakkenhuis|Geluid is trillende lucht. Die trillingen laten het trommelvlies meetrillen.',
+ '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht en sturen het je oor in § Opvangen doet de oorschelp. De beentjes geven de trilling door.|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid als je je hoofd beweegt|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
+ '4|zintuig|{oor}In welk deel worden trillingen omgezet in signalen voor je hersenen?|D, het slakkenhuis|A, de oorschelp|B, het trommelvlies § Het trommelvlies trilt alleen. In het slakkenhuis worden signalen gemaakt.|C, de gehoorbeentjes|In het slakkenhuis zitten haarcellen. Die bewegen mee met de trilling en maken er signalen van voor de gehoorzenuw.',
+ '3|lichaam|{bloed}Welke pijl laat bloed zien dat net zuurstof heeft gekregen?|D|A § Pijl A gaat van het hart naar het lichaam. Pijl D komt net uit de longen.|B|C|In de longen neemt het bloed zuurstof op. Pijl D brengt dat bloed van de longen naar het hart.',
+ '3|lichaam|{bloed}Welke pijl brengt bloed met veel zuurstof naar je spieren?|A|B|C|D § Pijl C is blauw en gaat naar de longen om zuurstof op te halen.|Het hart pompt zuurstofrijk bloed langs pijl A naar je lichaam. Je spieren hebben die zuurstof nodig om te werken.',
  '3|lichaam|{bloed}Waarom zijn pijl B en C blauw getekend?|Dat bloed heeft weinig zuurstof meer|!blauwbloed!Dat bloed is echt blauw|Dat bloed is koud|Dat bloed gaat niet door het hart|Op tekeningen kleuren we bloed met weinig zuurstof blauw. Echt bloed is altijd rood; bloed met weinig zuurstof is donkerrood.',
- '4|lichaam|{bloed}Hoe vaak gaat je bloed door het hart als het één keer langs de longen én het lichaam gaat?|Twee keer|Eén keer|Drie keer|Vier keer|Eén keer na de longen en één keer na het lichaam. Daarom heet dit de dubbele bloedsomloop.',
+ '4|lichaam|{bloed}Hoe vaak gaat je bloed door het hart als het één keer langs de longen én het lichaam gaat?|Twee keer|Eén keer § Het bloed komt twee keer in het hart: na de longen en na het lichaam.|Drie keer|Vier keer|Eén keer na de longen en één keer na het lichaam. Daarom heet dit de dubbele bloedsomloop.',
 ]);
 vragen('A',[
- '3|heelal|{maan}Bij welke stand van de maan is het volle maan?|B|A|C|D|Bij B staat de aarde tussen de zon en de maan. Vanaf de aarde kijk je dan precies naar de verlichte kant.',
- '3|heelal|{maan}Bij welke stand van de maan is het nieuwe maan?|D|A|B|C|Bij D staat de maan tussen de aarde en de zon. De verlichte kant wijst van ons af, dus je ziet bijna niets.',
+ '3|heelal|{maan}Bij welke stand van de maan is het volle maan?|B|A|C|D § Bij D staat de maan tussen aarde en zon. Dan is het juist nieuwe maan.|Bij B staat de aarde tussen de zon en de maan. Vanaf de aarde kijk je dan precies naar de verlichte kant.',
+ '3|heelal|{maan}Bij welke stand van de maan is het nieuwe maan?|D|A|B § Bij B staat de aarde tussen zon en maan. Dan is het juist volle maan.|C|Bij D staat de maan tussen de aarde en de zon. De verlichte kant wijst van ons af, dus je ziet bijna niets.',
  '4|heelal|{maan}De zon verlicht altijd de helft van de maan. Waarom zien we niet altijd een volle maan?|Vanaf de aarde zien we bij elke stand een ander deel van de verlichte helft|!maanfasen!De schaduw van de aarde valt steeds op een ander stuk van de maan|De maan geeft zelf minder licht als hij ver weg is|Wolken bedekken altijd een deel van de maan|De maan draait om de aarde. Daardoor kijken we steeds onder een andere hoek naar de verlichte helft.',
- '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Ongeveer een dag|Ongeveer een week|Ongeveer een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
+ '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Ongeveer een dag § In een dag draait de aarde om haar as. Een rondje van de maan duurt een maand.|Ongeveer een week|Ongeveer een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
 ]);

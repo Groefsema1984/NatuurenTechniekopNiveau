@@ -26,7 +26,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(!pool.length) continue;
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
-    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
+    maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:r.shuffle(kp).slice(0,4).map(x=>[x.l,x.r])});
   // volgorde: een reeks uit het onderdeel

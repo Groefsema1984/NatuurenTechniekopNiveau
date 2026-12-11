@@ -7,7 +7,7 @@ const map=path.join(__dirname,'..','src','inhoud'); let n=0,l=0; const groep={};
 for(const f of fs.readdirSync(map).filter(f=>f.endsWith('.js'))){
   for(const m of fs.readFileSync(path.join(map,f),'utf8').matchAll(/^\s*'(\d\|[a-z]+\|[^\n]*)',?\s*$/gm)){
     const d=m[1].split('|'); if(d.length!==8) continue;
-    const L=d.slice(3,7).map(x=>x.replace(/^!\w+!/,'').replace(/\\'/g,"'").length); if(Math.max(...L)<12) continue;
+    const L=d.slice(3,7).map(x=>x.replace(/^!\w+!/,'').replace(/\s*§.*$/,'').replace(/\\'/g,"'").length); if(Math.max(...L)<12) continue;
     const k=`${d[1]} band ${d[0]}`, g=groep[k]||(groep[k]={n:0,l:0}); n++; g.n++;
     if(L[0]>=1.25*Math.max(...L.slice(1))){ l++; g.l++ }
   }

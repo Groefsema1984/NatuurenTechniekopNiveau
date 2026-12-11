@@ -74,6 +74,7 @@ Extra in deze app:
 
 ## Testen
 
+- `node tools/feedbackmeting.js --min 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)

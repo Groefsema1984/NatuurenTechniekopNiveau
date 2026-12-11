@@ -34,6 +34,13 @@ for(const ld of LDS){ if(!ld.opties||ld.open) continue;
       ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg,ld.id+': feedback is de weerlegging');
       ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
 for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
+// uitleg per fout antwoord ('tekst § uitleg'): de leerling ziet de tekst zonder §, en krijgt bij die keuze de eigen uitleg
+let ofbGezien=0; for(const dom in VRAGEN) for(const q of VRAGEN[dom]){ ok(![q.goed,...q.fout].some(t=>t.includes('§')),'§ staat nog in een antwoord: '+q.vraag);
+  for(const [f,u] of Object.entries(q.ofb||{})){ ok(q.fout.includes(f),'uitleg hoort niet bij een fout antwoord: '+q.vraag); ok(u.length>=20,'uitleg te kort: '+q.vraag) } }
+for(const ld of LDS){ if(!ld.opties||ld.open) continue;
+  for(let s=1;s<=40;s++){ let it; try{ it=maakItem(ld.id,{seed:s*6151+3,vorm:'mc',trede:3}) }catch(e){ break }
+    for(const o of it.opties||[]){ ok(!String(o.t).includes('§'),ld.id+': § zichtbaar in antwoord'); if(!o.goed&&o.fb&&!DENKFOUTEN[o.tag]) ofbGezien++ } } }
+ok(ofbGezien>100,'eigen uitleg bij foute keuzes komt voor in gemaakte opgaven ('+ofbGezien+')');
 // schema's
 const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&(/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema])||/^<table class="meettabel"><caption>[^<]{5,}<\/caption>[\s\S]*<\/table>$/.test(SCHEMA[q.schema])),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
 for(const id in SCHEMA) ok(schemaVragen.some(q=>q.schema===id),'tekening '+id+' wordt door geen vraag gebruikt');

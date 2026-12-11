@@ -49,6 +49,13 @@ Weerleggende teksten helpen leerlingen beter een denkfout los te laten dan gewon
 ([Schroeder & Kucera, 2022](https://link.springer.com/article/10.1007/s10648-021-09656-z)). De docent ziet per klas welke
 denkfouten het vaakst voorkomen, met een tip voor een korte instructie. Controle: `node tools/denkfouttest.js`.
 
+Ook bij de andere meerkeuzevragen krijgt een leerling die fout kiest uitleg over díe keuze: waarom dat antwoord niet klopt en
+wat wel klopt, in één of twee korte zinnen (`'tekst § uitleg'` in de vraagbestanden). Zo is bij alle meerkeuzevragen minstens
+één foute keuze voorzien van eigen uitleg; de meest verleidelijke foute keuze krijgt die uitleg. Uitgewerkte feedback die
+ingaat op het gekozen antwoord werkt beter dan alleen "goed" of "fout" laten zien
+([Van der Kleij, Feskens & Eggen, 2015](https://journals.sagepub.com/doi/10.3102/0034654314564881)).
+Controle: `node tools/feedbackmeting.js --min 90` (in de automatische controle).
+
 ### Proefjes met een vaste onderzoekscyclus
 
 Elk proefje (30, van groep 3 tot klas 3) volgt dezelfde stappen: onderzoeksvraag, eerst je eigen verwachting kiezen, de proef
