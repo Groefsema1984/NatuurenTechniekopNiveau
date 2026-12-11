@@ -53,6 +53,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .minirij{display:grid;grid-template-columns:96px 1fr 46px auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .minirij b{text-align:right;font-family:var(--kop)}
 .minirij .plus{color:var(--goed);font-weight:800}.minirij .min{color:var(--fout);font-weight:800}
+.groeimeter{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center}
+.groeimeter b{text-align:right;font-family:var(--kop)}
+.groeimeter .balk{height:14px}
 .melden{border-left:5px solid var(--acc);margin-bottom:18px}
 
 /* domeinpagina: wiel + to-do */
