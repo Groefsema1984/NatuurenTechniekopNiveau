@@ -57,3 +57,4 @@ jobs:
           node tools/voorpaginatest.js
           node tools/installtest.js
           node tools/instaptest.js
+          node tools/noodremtest.js
