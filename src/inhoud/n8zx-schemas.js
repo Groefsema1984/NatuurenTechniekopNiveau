@@ -192,3 +192,69 @@ vragen('T',[
  '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is|Zodat het sneller gaat|Dat maakt niet uit|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
  '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd|Een cirkeldiagram, want het zijn delen van een geheel|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
 ]);
+
+// Ronde 3: tekeningen van het oog, het oor, de bloedsomloop en de standen van de maan.
+const LIJN = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d3a6e" stroke-width="2"/>`;
+SCHEMA.oog = svg(400,220,'Doorsnede van een oog van opzij. A: de opening voorin, B: het doorzichtige bolletje achter de opening, C: de binnenkant achterin het oog, D: de zenuw die naar achteren loopt',
+  `<path d="M276 100 L360 90 L360 134 L276 122 Z" fill="#ffcc80" stroke="#333" stroke-width="2"/>
+   <circle cx="200" cy="110" r="80" fill="#ffffff" stroke="#333" stroke-width="3"/>
+   <path d="M226 39 A76 76 0 0 1 226 181" fill="none" stroke="#e57373" stroke-width="6"/>
+   <path d="M135 64 Q98 110 135 156" fill="#e3f2fd" stroke="#333" stroke-width="2"/>
+   <line x1="135" y1="66" x2="135" y2="98" stroke="#6d4c41" stroke-width="6"/><line x1="135" y1="122" x2="135" y2="154" stroke="#6d4c41" stroke-width="6"/>
+   <ellipse cx="152" cy="110" rx="9" ry="24" fill="#bbdefb" stroke="#333" stroke-width="2"/>
+   ${SVG_L(60,40,'A')}${LIJN(71,48,132,108)}
+   ${SVG_L(120,200,'B')}${LIJN(126,188,149,135)}
+   ${SVG_L(290,200,'C')}${LIJN(281,190,260,160)}
+   ${SVG_L(372,50,'D')}${LIJN(366,62,345,96)}`);
+
+SCHEMA.oor = svg(400,220,'Doorsnede van een oor. A: het deel buiten aan je hoofd, B: een dun vliesje aan het eind van de gang, C: drie kleine botjes, D: een opgerold buisje',
+  `<path d="M60 40 C 10 60, 10 170, 60 200 C 80 190, 70 150, 85 132 L85 100 C 75 80, 90 50, 60 40 Z" fill="#ffcc99" stroke="#333" stroke-width="2"/>
+   <rect x="85" y="100" width="110" height="32" fill="#fde0c5" stroke="#333" stroke-width="2"/>
+   <line x1="195" y1="92" x2="195" y2="140" stroke="#c62828" stroke-width="4"/>
+   <path d="M199 116 L222 100 L240 120 L258 112" fill="none" stroke="#795548" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M301 116 A6 6 0 0 0 289 116 A12 12 0 0 0 313 116 A18 18 0 0 0 277 116 A24 24 0 0 0 325 116" fill="none" stroke="#7e57c2" stroke-width="4"/>
+   <line x1="322" y1="100" x2="372" y2="66" stroke="#ffb74d" stroke-width="6"/>
+   ${SVG_L(28,24,'A')}${LIJN(36,35,44,58)}
+   ${SVG_L(195,40,'B')}${LIJN(195,53,195,90)}
+   ${SVG_L(232,190,'C')}${LIJN(232,177,229,112)}
+   ${SVG_L(320,190,'D')}${LIJN(316,177,303,142)}`);
+
+SCHEMA.bloed = svg(360,260,'De bloedsomloop: bovenaan de longen, in het midden het hart, onderaan het lichaam. Vier pijlen: A rood van het hart naar het lichaam, B blauw van het lichaam naar het hart, C blauw van het hart naar de longen, D rood van de longen naar het hart',
+  `<rect x="120" y="12" width="120" height="44" rx="12" fill="#f8bbd0" stroke="#333" stroke-width="2"/><text x="180" y="40" text-anchor="middle" fill="#222" style="font-size:15px">longen</text>
+   <rect x="135" y="110" width="90" height="50" rx="12" fill="#ef9a9a" stroke="#333" stroke-width="2"/><line x1="180" y1="110" x2="180" y2="160" stroke="#333" stroke-width="2"/><text x="180" y="181" text-anchor="middle" class="zacht" style="font-size:14px">hart</text>
+   <rect x="105" y="204" width="150" height="44" rx="12" fill="#ffe0b2" stroke="#333" stroke-width="2"/><text x="180" y="232" text-anchor="middle" fill="#222" style="font-size:15px">lichaam</text>
+   ${SVG_P(212,160,212,200,'#c62828')}${SVG_L(250,182,'A')}
+   ${SVG_P(148,204,148,164,'#1565c0')}${SVG_L(110,182,'B')}
+   ${SVG_P(148,110,148,60,'#1565c0')}${SVG_L(110,84,'C')}
+   ${SVG_P(212,56,212,106,'#c62828')}${SVG_L(250,84,'D')}`);
+
+const MAAN = (x,y) => `<circle cx="${x}" cy="${y}" r="13" fill="#455a64" stroke="#333" stroke-width="1.5"/><path d="M${x} ${y-13} A13 13 0 0 0 ${x} ${y+13} Z" fill="#fff59d"/>`;
+SCHEMA.maan = svg(400,230,'Links de zon. Rechts de aarde met de maan op vier plekken eromheen: A boven de aarde, B rechts van de aarde (van de zon af), C onder de aarde, D links van de aarde (tussen aarde en zon). De kant van de maan naar de zon is steeds verlicht',
+  `<circle cx="30" cy="115" r="26" fill="#fdd835"/>
+   <g stroke="#f9a825" stroke-width="2" stroke-dasharray="6 6"><line x1="62" y1="80" x2="120" y2="80"/><line x1="62" y1="115" x2="120" y2="115"/><line x1="62" y1="150" x2="120" y2="150"/></g>
+   <circle cx="240" cy="115" r="80" fill="none" stroke="#9fb4c7" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <circle cx="240" cy="115" r="20" fill="#4fa3d1" stroke="#333" stroke-width="1.5"/><path d="M232 104 q8 -4 12 4 q-6 8 -12 2 z M246 118 q6 4 2 10 q-8 -2 -2 -10 z" fill="#66bb6a"/>
+   ${MAAN(240,35)}${MAAN(320,115)}${MAAN(240,195)}${MAAN(160,115)}
+   ${SVG_L(272,30,'A')}${SVG_L(355,115,'B')}${SVG_L(272,200,'C')}${SVG_L(160,78,'D')}`);
+
+vragen('M',[
+ '3|zintuig|{oog}Door welk deel komt het licht je oog binnen?|A, de pupil|B, de lens|C, het netvlies|D, de oogzenuw|De pupil is een opening in de gekleurde iris. Daardoor valt het licht je oog in.',
+ '3|zintuig|{oog}Wat gebeurt er met de pupil (A) als je in het donker komt?|Hij wordt groter, zodat er meer licht binnenkomt|Hij wordt kleiner, zodat je minder ziet|Hij blijft even groot|Hij gaat helemaal dicht|In het donker is er weinig licht. Een grotere pupil laat meer licht door, zodat je toch iets ziet.',
+ '3|zintuig|{oog}Op welk deel valt het beeld van wat je ziet?|C, het netvlies|A, de pupil|B, de lens|D, de oogzenuw|Op het netvlies zitten cellen die licht opvangen. Daar komt het beeld terecht.',
+ '4|zintuig|{oog}Welk deel zorgt ervoor dat het beeld scherp op het netvlies valt?|B, de lens|A, de pupil|C, het netvlies|D, de oogzenuw|De lens buigt de lichtstralen zo dat ze precies op het netvlies samenkomen. Daardoor zie je scherp.',
+ '4|zintuig|{oog}Wat gaat er door de oogzenuw (D) naar je hersenen?|Signalen van het netvlies|!zienogen!Lichtstralen die je ogen uitzenden|Bloed met zuurstof|Een klein plaatje van wat je ziet|Het netvlies maakt van licht signalen. De oogzenuw brengt die naar je hersenen, en daar ontstaat wat je ziet.',
+ '3|zintuig|{oor}Welk deel vangt het geluid op en leidt het je oor in?|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|D, het slakkenhuis|De oorschelp werkt als een trechter: hij vangt geluid op en stuurt het de gehoorgang in.',
+ '3|zintuig|{oor}Welk dun vliesje gaat trillen als het geluid binnenkomt?|B, het trommelvlies|A, de oorschelp|C, de gehoorbeentjes|D, het slakkenhuis|Geluid is trillende lucht. Die trillingen laten het trommelvlies meetrillen.',
+ '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
+ '4|zintuig|{oor}In welk deel worden trillingen omgezet in signalen voor je hersenen?|D, het slakkenhuis|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|In het slakkenhuis zitten haarcellen. Die bewegen mee met de trilling en maken er signalen van voor de gehoorzenuw.',
+ '3|lichaam|{bloed}Welke pijl laat bloed zien dat net zuurstof heeft gekregen?|D|A|B|C|In de longen neemt het bloed zuurstof op. Pijl D brengt dat bloed van de longen naar het hart.',
+ '3|lichaam|{bloed}Welke pijl brengt bloed met veel zuurstof naar je spieren?|A|B|C|D|Het hart pompt zuurstofrijk bloed langs pijl A naar je lichaam. Je spieren hebben die zuurstof nodig om te werken.',
+ '3|lichaam|{bloed}Waarom zijn pijl B en C blauw getekend?|Dat bloed heeft weinig zuurstof meer|!blauwbloed!Dat bloed is echt blauw|Dat bloed is koud|Dat bloed gaat niet door het hart|Op tekeningen kleuren we bloed met weinig zuurstof blauw. Echt bloed is altijd rood; bloed met weinig zuurstof is donkerrood.',
+ '4|lichaam|{bloed}Hoe vaak gaat je bloed door het hart als het één keer langs de longen én het lichaam gaat?|Twee keer|Eén keer|Drie keer|Vier keer|Eén keer na de longen en één keer na het lichaam. Daarom heet dit de dubbele bloedsomloop.',
+]);
+vragen('A',[
+ '3|heelal|{maan}Bij welke stand van de maan is het volle maan?|B|A|C|D|Bij B staat de aarde tussen de zon en de maan. Vanaf de aarde kijk je dan precies naar de verlichte kant.',
+ '3|heelal|{maan}Bij welke stand van de maan is het nieuwe maan?|D|A|B|C|Bij D staat de maan tussen de aarde en de zon. De verlichte kant wijst van ons af, dus je ziet bijna niets.',
+ '4|heelal|{maan}De zon verlicht altijd de helft van de maan. Waarom zien we niet altijd een volle maan?|Vanaf de aarde zien we bij elke stand een ander deel van de verlichte helft|!maanfasen!De schaduw van de aarde valt steeds op een ander stuk van de maan|De maan geeft zelf minder licht als hij ver weg is|Wolken bedekken altijd een deel van de maan|De maan draait om de aarde. Daardoor kijken we steeds onder een andere hoek naar de verlichte helft.',
+ '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Een dag|Een week|Een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
+]);

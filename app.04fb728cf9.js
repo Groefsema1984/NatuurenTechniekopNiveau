@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7c5ba23a22';
+const BOUW = '04fb728cf9';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1794,7 +1794,7 @@ vragen('M',[
  '3|lichaam|Wat doet je dikke darm vooral?|Water uit de etensresten opnemen|Zuurstof opnemen|Bloed rondpompen|Gal maken|In de dikke darm wordt water teruggehaald. De rest verlaat je lichaam als ontlasting.',
  '3|lichaam|Waarom is je hartspier nooit moe?|Hij is gemaakt om de hele dag door te werken|Hij rust elke nacht helemaal uit|Hij werkt alleen als je beweegt|Hij is geen spier|Je hartspier werkt je hele leven lang zonder te stoppen.',
  '3|lichaam|Wat is je pols?|Het kloppen van je bloed in een slagader|Een bot in je arm|Een spier in je hand|Een zenuw in je vinger|Bij elke hartslag duwt je hart bloed door je slagaders. Dat voel je als je pols.',
- '3|lichaam|Waar komt de koolstofdioxide vandaan die je uitademt?|Van je cellen, die energie maken|Uit de lucht die je inademt|Uit je maag|Uit je botten|Je cellen gebruiken zuurstof om energie te maken. Daarbij ontstaat koolstofdioxide, dat je uitademt.',
+ '3|lichaam|Waar komt het koolstofdioxide vandaan dat je uitademt?|Van je cellen, die energie maken|Uit de lucht die je inademt|Uit je maag|Uit je botten|Je cellen gebruiken zuurstof om energie te maken. Daarbij ontstaat koolstofdioxide, dat je uitademt.',
  '3|lichaam|Welk orgaanstelsel zorgt voor het vervoer door je lichaam?|De bloedsomloop|Het skelet|Het verteringsstelsel|De zintuigen|Hart, bloedvaten en bloed samen vormen de bloedsomloop.',
  '4|lichaam|Wat is een orgaanstelsel?|Organen die samenwerken voor één taak|Eén cel met een kern|Een groep gelijke cellen|Een deel van een cel|Bijvoorbeeld het verteringsstelsel: mond, maag, darmen, lever en alvleesklier werken samen.',
  '4|lichaam|Wat doen mitochondriën in een cel?|Ze maken energie vrij uit voedingsstoffen|Ze bewaren het DNA|Ze vormen de celwand|Ze maken bloed|Mitochondriën zijn de energiecentrales van de cel.',
@@ -2831,6 +2831,72 @@ vragen('T',[
  '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
  '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is|Zodat het sneller gaat|Dat maakt niet uit|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
  '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd|Een cirkeldiagram, want het zijn delen van een geheel|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
+]);
+
+// Ronde 3: tekeningen van het oog, het oor, de bloedsomloop en de standen van de maan.
+const LIJN = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d3a6e" stroke-width="2"/>`;
+SCHEMA.oog = svg(400,220,'Doorsnede van een oog van opzij. A: de opening voorin, B: het doorzichtige bolletje achter de opening, C: de binnenkant achterin het oog, D: de zenuw die naar achteren loopt',
+  `<path d="M276 100 L360 90 L360 134 L276 122 Z" fill="#ffcc80" stroke="#333" stroke-width="2"/>
+   <circle cx="200" cy="110" r="80" fill="#ffffff" stroke="#333" stroke-width="3"/>
+   <path d="M226 39 A76 76 0 0 1 226 181" fill="none" stroke="#e57373" stroke-width="6"/>
+   <path d="M135 64 Q98 110 135 156" fill="#e3f2fd" stroke="#333" stroke-width="2"/>
+   <line x1="135" y1="66" x2="135" y2="98" stroke="#6d4c41" stroke-width="6"/><line x1="135" y1="122" x2="135" y2="154" stroke="#6d4c41" stroke-width="6"/>
+   <ellipse cx="152" cy="110" rx="9" ry="24" fill="#bbdefb" stroke="#333" stroke-width="2"/>
+   ${SVG_L(60,40,'A')}${LIJN(71,48,132,108)}
+   ${SVG_L(120,200,'B')}${LIJN(126,188,149,135)}
+   ${SVG_L(290,200,'C')}${LIJN(281,190,260,160)}
+   ${SVG_L(372,50,'D')}${LIJN(366,62,345,96)}`);
+
+SCHEMA.oor = svg(400,220,'Doorsnede van een oor. A: het deel buiten aan je hoofd, B: een dun vliesje aan het eind van de gang, C: drie kleine botjes, D: een opgerold buisje',
+  `<path d="M60 40 C 10 60, 10 170, 60 200 C 80 190, 70 150, 85 132 L85 100 C 75 80, 90 50, 60 40 Z" fill="#ffcc99" stroke="#333" stroke-width="2"/>
+   <rect x="85" y="100" width="110" height="32" fill="#fde0c5" stroke="#333" stroke-width="2"/>
+   <line x1="195" y1="92" x2="195" y2="140" stroke="#c62828" stroke-width="4"/>
+   <path d="M199 116 L222 100 L240 120 L258 112" fill="none" stroke="#795548" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M301 116 A6 6 0 0 0 289 116 A12 12 0 0 0 313 116 A18 18 0 0 0 277 116 A24 24 0 0 0 325 116" fill="none" stroke="#7e57c2" stroke-width="4"/>
+   <line x1="322" y1="100" x2="372" y2="66" stroke="#ffb74d" stroke-width="6"/>
+   ${SVG_L(28,24,'A')}${LIJN(36,35,44,58)}
+   ${SVG_L(195,40,'B')}${LIJN(195,53,195,90)}
+   ${SVG_L(232,190,'C')}${LIJN(232,177,229,112)}
+   ${SVG_L(320,190,'D')}${LIJN(316,177,303,142)}`);
+
+SCHEMA.bloed = svg(360,260,'De bloedsomloop: bovenaan de longen, in het midden het hart, onderaan het lichaam. Vier pijlen: A rood van het hart naar het lichaam, B blauw van het lichaam naar het hart, C blauw van het hart naar de longen, D rood van de longen naar het hart',
+  `<rect x="120" y="12" width="120" height="44" rx="12" fill="#f8bbd0" stroke="#333" stroke-width="2"/><text x="180" y="40" text-anchor="middle" fill="#222" style="font-size:15px">longen</text>
+   <rect x="135" y="110" width="90" height="50" rx="12" fill="#ef9a9a" stroke="#333" stroke-width="2"/><line x1="180" y1="110" x2="180" y2="160" stroke="#333" stroke-width="2"/><text x="180" y="181" text-anchor="middle" class="zacht" style="font-size:14px">hart</text>
+   <rect x="105" y="204" width="150" height="44" rx="12" fill="#ffe0b2" stroke="#333" stroke-width="2"/><text x="180" y="232" text-anchor="middle" fill="#222" style="font-size:15px">lichaam</text>
+   ${SVG_P(212,160,212,200,'#c62828')}${SVG_L(250,182,'A')}
+   ${SVG_P(148,204,148,164,'#1565c0')}${SVG_L(110,182,'B')}
+   ${SVG_P(148,110,148,60,'#1565c0')}${SVG_L(110,84,'C')}
+   ${SVG_P(212,56,212,106,'#c62828')}${SVG_L(250,84,'D')}`);
+
+const MAAN = (x,y) => `<circle cx="${x}" cy="${y}" r="13" fill="#455a64" stroke="#333" stroke-width="1.5"/><path d="M${x} ${y-13} A13 13 0 0 0 ${x} ${y+13} Z" fill="#fff59d"/>`;
+SCHEMA.maan = svg(400,230,'Links de zon. Rechts de aarde met de maan op vier plekken eromheen: A boven de aarde, B rechts van de aarde (van de zon af), C onder de aarde, D links van de aarde (tussen aarde en zon). De kant van de maan naar de zon is steeds verlicht',
+  `<circle cx="30" cy="115" r="26" fill="#fdd835"/>
+   <g stroke="#f9a825" stroke-width="2" stroke-dasharray="6 6"><line x1="62" y1="80" x2="120" y2="80"/><line x1="62" y1="115" x2="120" y2="115"/><line x1="62" y1="150" x2="120" y2="150"/></g>
+   <circle cx="240" cy="115" r="80" fill="none" stroke="#9fb4c7" stroke-width="1.5" stroke-dasharray="4 5"/>
+   <circle cx="240" cy="115" r="20" fill="#4fa3d1" stroke="#333" stroke-width="1.5"/><path d="M232 104 q8 -4 12 4 q-6 8 -12 2 z M246 118 q6 4 2 10 q-8 -2 -2 -10 z" fill="#66bb6a"/>
+   ${MAAN(240,35)}${MAAN(320,115)}${MAAN(240,195)}${MAAN(160,115)}
+   ${SVG_L(272,30,'A')}${SVG_L(355,115,'B')}${SVG_L(272,200,'C')}${SVG_L(160,78,'D')}`);
+
+vragen('M',[
+ '3|zintuig|{oog}Door welk deel komt het licht je oog binnen?|A, de pupil|B, de lens|C, het netvlies|D, de oogzenuw|De pupil is een opening in de gekleurde iris. Daardoor valt het licht je oog in.',
+ '3|zintuig|{oog}Wat gebeurt er met de pupil (A) als je in het donker komt?|Hij wordt groter, zodat er meer licht binnenkomt|Hij wordt kleiner, zodat je minder ziet|Hij blijft even groot|Hij gaat helemaal dicht|In het donker is er weinig licht. Een grotere pupil laat meer licht door, zodat je toch iets ziet.',
+ '3|zintuig|{oog}Op welk deel valt het beeld van wat je ziet?|C, het netvlies|A, de pupil|B, de lens|D, de oogzenuw|Op het netvlies zitten cellen die licht opvangen. Daar komt het beeld terecht.',
+ '4|zintuig|{oog}Welk deel zorgt ervoor dat het beeld scherp op het netvlies valt?|B, de lens|A, de pupil|C, het netvlies|D, de oogzenuw|De lens buigt de lichtstralen zo dat ze precies op het netvlies samenkomen. Daardoor zie je scherp.',
+ '4|zintuig|{oog}Wat gaat er door de oogzenuw (D) naar je hersenen?|Signalen van het netvlies|!zienogen!Lichtstralen die je ogen uitzenden|Bloed met zuurstof|Een klein plaatje van wat je ziet|Het netvlies maakt van licht signalen. De oogzenuw brengt die naar je hersenen, en daar ontstaat wat je ziet.',
+ '3|zintuig|{oor}Welk deel vangt het geluid op en leidt het je oor in?|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|D, het slakkenhuis|De oorschelp werkt als een trechter: hij vangt geluid op en stuurt het de gehoorgang in.',
+ '3|zintuig|{oor}Welk dun vliesje gaat trillen als het geluid binnenkomt?|B, het trommelvlies|A, de oorschelp|C, de gehoorbeentjes|D, het slakkenhuis|Geluid is trillende lucht. Die trillingen laten het trommelvlies meetrillen.',
+ '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
+ '4|zintuig|{oor}In welk deel worden trillingen omgezet in signalen voor je hersenen?|D, het slakkenhuis|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|In het slakkenhuis zitten haarcellen. Die bewegen mee met de trilling en maken er signalen van voor de gehoorzenuw.',
+ '3|lichaam|{bloed}Welke pijl laat bloed zien dat net zuurstof heeft gekregen?|D|A|B|C|In de longen neemt het bloed zuurstof op. Pijl D brengt dat bloed van de longen naar het hart.',
+ '3|lichaam|{bloed}Welke pijl brengt bloed met veel zuurstof naar je spieren?|A|B|C|D|Het hart pompt zuurstofrijk bloed langs pijl A naar je lichaam. Je spieren hebben die zuurstof nodig om te werken.',
+ '3|lichaam|{bloed}Waarom zijn pijl B en C blauw getekend?|Dat bloed heeft weinig zuurstof meer|!blauwbloed!Dat bloed is echt blauw|Dat bloed is koud|Dat bloed gaat niet door het hart|Op tekeningen kleuren we bloed met weinig zuurstof blauw. Echt bloed is altijd rood; bloed met weinig zuurstof is donkerrood.',
+ '4|lichaam|{bloed}Hoe vaak gaat je bloed door het hart als het één keer langs de longen én het lichaam gaat?|Twee keer|Eén keer|Drie keer|Vier keer|Eén keer na de longen en één keer na het lichaam. Daarom heet dit de dubbele bloedsomloop.',
+]);
+vragen('A',[
+ '3|heelal|{maan}Bij welke stand van de maan is het volle maan?|B|A|C|D|Bij B staat de aarde tussen de zon en de maan. Vanaf de aarde kijk je dan precies naar de verlichte kant.',
+ '3|heelal|{maan}Bij welke stand van de maan is het nieuwe maan?|D|A|B|C|Bij D staat de maan tussen de aarde en de zon. De verlichte kant wijst van ons af, dus je ziet bijna niets.',
+ '4|heelal|{maan}De zon verlicht altijd de helft van de maan. Waarom zien we niet altijd een volle maan?|Vanaf de aarde zien we bij elke stand een ander deel van de verlichte helft|!maanfasen!De schaduw van de aarde valt steeds op een ander stuk van de maan|De maan geeft zelf minder licht als hij ver weg is|Wolken bedekken altijd een deel van de maan|De maan draait om de aarde. Daardoor kijken we steeds onder een andere hoek naar de verlichte helft.',
+ '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Een dag|Een week|Een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
 ]);
 
 // Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
@@ -5030,7 +5096,7 @@ function natuurKaart(){
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.
 const PROEFJES = [
- {id:'drijf',ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
+ {id:'drijf',meet:{rij:'Ding',rijen:['kurk','sleutel','appel','knikker','plastic dopje','lepel'],kies:['Drijft','Zinkt']},ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
   stappen:['Leg alle spullen op tafel.','Raad eerst bij elk ding: drijft het of zinkt het? Leg ze in twee groepjes.','Leg ze een voor een in het water.','Klopte je verwachting?'],
   waarom:'Of iets drijft, hangt niet af van hoe groot of zwaar het is, maar van hoe zwaar het is voor zijn grootte (de dichtheid). Een appel is groot maar licht voor zijn grootte en drijft.',
   vraag:'Kun je een bolletje klei laten drijven? Probeer er eens een bootje van te maken.'},
@@ -5038,11 +5104,11 @@ const PROEFJES = [
   stappen:['Maak het keukenpapier nat en leg het tegen de binnenkant van de pot.','Stop de bonen tussen het papier en het glas.','Houd het papier steeds een beetje nat.','Kijk elke dag en teken wat je ziet.'],
   waarom:'In een boon zit een klein plantje met voedsel. Met water en warmte gaat het groeien: eerst komt het worteltje, daarna het stengeltje met de eerste blaadjes.',
   vraag:'Wat gebeurt er als je een pot in de koelkast zet?'},
- {id:'schaduw',ovraag:'Hoe verandert je schaduw tijdens de dag?',verwacht:['Hij blijft even lang','Hij is midden op de dag het kortst','Hij is midden op de dag het langst'],denk:'dagnacht',b:1,dom:'K',titel:'Schaduwen meten',nodig:'Stoep- of schoolplein, krijt, een zonnige dag',
+ {id:'schaduw',meet:{rij:'Moment',rijen:['Ochtend','12 uur','Middag'],kol:['Lengte schaduw (voeten)'],graf:'staaf',yn:'voeten'},ovraag:'Hoe verandert je schaduw tijdens de dag?',verwacht:['Hij blijft even lang','Hij is midden op de dag het kortst','Hij is midden op de dag het langst'],denk:'dagnacht',b:1,dom:'K',titel:'Schaduwen meten',nodig:'Stoep- of schoolplein, krijt, een zonnige dag',
   stappen:['Ga \'s ochtends op een vaste plek staan en laat iemand je schaduw omtrekken met krijt.','Doe dat rond 12 uur nog een keer op dezelfde plek.','En nog een keer aan het eind van de middag.','Vergelijk de drie schaduwen.'],
   waarom:'Als de zon laag staat, zijn schaduwen lang. Midden op de dag staat de zon het hoogst en is je schaduw het kortst. De schaduw draait mee met de zon.',
   vraag:'Aan welke kant valt je schaduw \'s ochtends?'},
- {id:'smelt',ovraag:'Wat laat ijs sneller smelten: zout, warmte of niets?',verwacht:['Zout','Warmte','Ze smelten allemaal even snel'],b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
+ {id:'smelt',meet:{rij:'IJsblokje',rijen:['Met zout','In de warmte','Gewoon'],kol:['Gesmolten na (minuten)'],graf:'staaf',yn:'minuten'},ovraag:'Wat laat ijs sneller smelten: zout, warmte of niets?',verwacht:['Zout','Warmte','Ze smelten allemaal even snel'],b:1,dom:'S',titel:'Welk ijsblokje smelt het eerst?',nodig:'Drie ijsblokjes, drie schoteltjes, een beetje zout',
   stappen:['Leg op elk schoteltje een ijsblokje.','Strooi zout op het eerste, zet het tweede in de zon of bij de verwarming, laat het derde gewoon staan.','Kijk om de vijf minuten.','Welk blokje is het eerst gesmolten?'],
   waarom:'Warmte laat ijs smelten. Zout verlaagt het smeltpunt van ijs: daarom strooien ze in de winter zout op de weg.',
   vraag:'Waarom moet je de blokjes even groot nemen?'},
@@ -5050,15 +5116,15 @@ const PROEFJES = [
   stappen:['Doe een flinke scheut kleurstof in het water.','Snijd het steeltje schuin af en zet de bloem erin.','Wacht een dag.','Kijk naar de blaadjes en snijd de stengel door.'],
   waarom:'Een plant zuigt water op door kleine buisjes in de stengel (vaatbundels). Het gekleurde water gaat helemaal naar de bloemblaadjes.',
   vraag:'Lukt het ook met een stengel die je in tweeën splijt en in twee kleuren zet?'},
- {id:'kring',ovraag:'Welke voorwerpen laten stroom door?',verwacht:['Alleen metalen dingen','Alle harde dingen','Niets, alleen het snoer'],denk:'stroomop',b:2,dom:'K',titel:'Een stroomkring maken',nodig:'Een platte batterij van 4,5 volt, een lampje van 3,5 volt in een fitting, twee snoertjes, paperclip, gum, sleutel, potlood',
+ {id:'kring',meet:{rij:'Voorwerp',rijen:['paperclip','gum','sleutel'],kies:['Lampje brandt','Brandt niet']},ovraag:'Welke voorwerpen laten stroom door?',verwacht:['Alleen metalen dingen','Alle harde dingen','Niets, alleen het snoer'],denk:'stroomop',b:2,dom:'K',titel:'Een stroomkring maken',nodig:'Een platte batterij van 4,5 volt, een lampje van 3,5 volt in een fitting, twee snoertjes, paperclip, gum, sleutel, potlood',
   stappen:['Maak een kring: batterij, snoertje, lampje, snoertje, terug naar de batterij.','Brandt het lampje? Dan is de kring gesloten.','Maak de kring open en zet er een voorwerp tussen.','Welke voorwerpen laten de stroom door?'],
   waarom:'Stroom loopt alleen door een gesloten kring. Metalen geleiden stroom, plastic, hout en rubber niet (isolatoren). Het grafiet van een potlood geleidt een beetje.',
   vraag:'Werk nooit met het stopcontact: dat is levensgevaarlijk. Waarom zit er plastic om snoeren?'},
- {id:'eerlijk',ovraag:'Welke bal stuitert het hoogst?',verwacht:['De zwaarste bal','De lichtste bal','De bal met de meeste lucht en het zachtste rubber'],denk:'eerlijkeproef',b:2,dom:'T',titel:'Eerlijke proef: welke bal stuitert het hoogst?',nodig:'Drie verschillende ballen, een meetlint, een maatje',
+ {id:'eerlijk',meet:{rij:'Bal',rijen:['Bal 1','Bal 2','Bal 3'],kol:['Keer 1 (cm)','Keer 2 (cm)','Keer 3 (cm)'],gem:true,graf:'staaf',yn:'cm (gemiddeld)'},ovraag:'Welke bal stuitert het hoogst?',verwacht:['De zwaarste bal','De lichtste bal','De bal met de meeste lucht en het zachtste rubber'],denk:'eerlijkeproef',b:2,dom:'T',titel:'Eerlijke proef: welke bal stuitert het hoogst?',nodig:'Drie verschillende ballen, een meetlint, een maatje',
   stappen:['Laat elke bal van precies dezelfde hoogte vallen (bijvoorbeeld 1 meter).','Laat je maatje kijken hoe hoog de bal terugkomt.','Doe dat drie keer per bal en schrijf alles op in een tabel.','Neem per bal het gemiddelde.'],
   waarom:'In een eerlijke proef verander je maar één ding (de bal) en houd je de rest gelijk (hoogte, vloer). Door vaker te meten, weet je het zekerder.',
   vraag:'Wat gebeurt er als je de valhoogte verandert, maar dezelfde bal gebruikt?'},
- {id:'brug',ovraag:'Welke vorm papier houdt de meeste muntjes?',verwacht:['Een plat vel','Een harmonica','Een koker'],b:2,dom:'T',titel:'De sterkste papieren brug',nodig:'Een paar A4-papiertjes, twee stapels boeken, muntjes',
+ {id:'brug',meet:{rij:'Vorm',rijen:['Plat','Harmonica','Koker'],kol:['Aantal muntjes'],graf:'staaf',yn:'muntjes'},ovraag:'Welke vorm papier houdt de meeste muntjes?',verwacht:['Een plat vel','Een harmonica','Een koker'],b:2,dom:'T',titel:'De sterkste papieren brug',nodig:'Een paar A4-papiertjes, twee stapels boeken, muntjes',
   stappen:['Leg de stapels 15 cm uit elkaar.','Leg een plat vel papier erover en zet er muntjes op. Hoeveel houdt hij?','Vouw het papier als een harmonica, of rol het tot een koker, en test opnieuw.','Welke vorm is het sterkst?'],
   waarom:'De vorm bepaalt hoe sterk iets is. Geplooid of opgerold papier buigt veel minder door. Daarom hebben golfkarton en bruggen zulke vormen.',
   vraag:'Hoe zou je je brug nog sterker maken met dezelfde hoeveelheid papier?'},
@@ -5074,7 +5140,7 @@ const PROEFJES = [
   stappen:['Teken op de zak een zon, wolken en golven.','Doe een laagje gekleurd water in de zak en sluit hem goed.','Plak de zak tegen een zonnig raam.','Kijk na een paar uur en de volgende dag.'],
   waarom:'De zon verwarmt het water: het verdampt. Tegen het koelere plastic bovenin condenseert de waterdamp tot druppels, die naar beneden glijden: regen. Zo werkt de waterkringloop.',
   vraag:'Waarom wordt het water in de zak niet minder?'},
- {id:'hart',ovraag:'Wat doet je hartslag als je een minuut springt?',verwacht:['Hij gaat omhoog','Hij gaat omlaag','Hij blijft gelijk'],b:3,dom:'M',titel:'Je hartslag meten',nodig:'Een klok met secondewijzer of een stopwatch',
+ {id:'hart',meet:{rij:'Moment',rijen:['Rust','Na springen','1 min later','2 min later','3 min later'],kol:['Slagen per minuut'],graf:'lijn',xn:'moment',yn:'slagen per minuut'},ovraag:'Wat doet je hartslag als je een minuut springt?',verwacht:['Hij gaat omhoog','Hij gaat omlaag','Hij blijft gelijk'],b:3,dom:'M',titel:'Je hartslag meten',nodig:'Een klok met secondewijzer of een stopwatch',
   stappen:['Leg twee vingers in je hals naast je luchtpijp, of aan de binnenkant van je pols.','Tel 15 seconden je hartslag en doe dat keer 4.','Spring één minuut op en neer en meet opnieuw.','Meet elke minuut tot je weer rustig bent.'],
   waarom:'Als je beweegt, hebben je spieren meer zuurstof en energie nodig. Je hart pompt dan sneller. Hoe fitter je bent, hoe sneller je hartslag weer rustig wordt.',
   vraag:'Maak een lijngrafiek van je metingen. Wat zie je?'},
@@ -5086,15 +5152,15 @@ const PROEFJES = [
   stappen:['Knip een strook van het koffiefilter.','Zet 2 cm van de onderkant een dikke stip met een stift.','Hang de strook in het glas: de stip boven het water.','Kijk hoe het water omhoog kruipt.'],
   waarom:'Zwarte inkt is een mengsel van kleurstoffen. Elke kleurstof wordt anders meegenomen door het water en komt op een andere hoogte terecht.',
   vraag:'Hebben stiften van verschillende merken dezelfde kleurstoffen?'},
- {id:'slinger',ovraag:'Waar hangt de slingertijd van af?',verwacht:['Van het gewicht','Van de lengte van het touw','Van allebei'],denk:'zwaarvalt',b:4,dom:'K',titel:'Een slinger onderzoeken',nodig:'Touw, een gewichtje (bijvoorbeeld een sleutelbos), een stopwatch, een meetlint',
-  stappen:['Hang het gewichtje aan een touw van 50 cm.','Laat het slingeren en meet de tijd van 10 heen-en-weer-bewegingen. Deel door 10.','Herhaal met 25 cm en met 100 cm touw.','Herhaal met een zwaarder gewicht en dezelfde lengte.'],
+ {id:'slinger',meet:{rij:'Lengte touw',rijen:['25 cm','50 cm','75 cm','100 cm'],kol:['Tijd voor 10 keer (s)'],graf:'lijn',xn:'lengte touw',yn:'seconden'},ovraag:'Waar hangt de slingertijd van af?',verwacht:['Van het gewicht','Van de lengte van het touw','Van allebei'],denk:'zwaarvalt',b:4,dom:'K',titel:'Een slinger onderzoeken',nodig:'Touw, een gewichtje (bijvoorbeeld een sleutelbos), een stopwatch, een meetlint',
+  stappen:['Hang het gewichtje aan een touw van 50 cm.','Laat het slingeren en meet de tijd van 10 heen-en-weer-bewegingen. Deel door 10.','Herhaal met 25 cm, 75 cm en 100 cm touw.','Herhaal met een zwaarder gewicht en dezelfde lengte.'],
   waarom:'De slingertijd hangt af van de lengte van het touw, niet van het gewicht. Door 10 slingeringen te meten en te delen, meet je nauwkeuriger.',
   vraag:'Wat is hier de onafhankelijke en wat de afhankelijke variabele?'},
  {id:'luchtglas',b:1,dom:'S',ovraag:'Kun je een papiertje droog onder water houden?',verwacht:['Nee, het wordt nat','Ja, als er lucht omheen zit','Alleen als het papier dik is'],denk:'luchtniets',titel:'Een droog papiertje onder water',nodig:'Een bak water, een glas, een propje keukenpapier',
   stappen:['Prop het papiertje en duw het onderin het glas, zodat het blijft zitten.','Draai het glas om.','Duw het glas recht naar beneden in de bak water, helemaal onder.','Haal het glas er recht weer uit en voel aan het papier.'],
   waarom:'In het glas zit lucht. Lucht neemt ruimte in, dus het water kan het glas niet in. Daarom blijft het papiertje droog.',
   vraag:'Wat gebeurt er als je het glas scheef houdt onder water? Kijk naar de bubbels.'},
- {id:'isoleer',b:3,dom:'S',ovraag:'Welke jas houdt warm water het langst warm?',verwacht:['De dikste jas, want die maakt warmte','Een wollen sjaal, want die houdt warmte vast','Geen jas, dan blijft het warmer'],denk:'jaswarm',titel:'Welk jasje houdt het warmst?',nodig:'Drie gelijke flesjes of potjes met warm kraanwater (niet kokend), een wollen sok, aluminiumfolie, een thermometer',
+ {id:'isoleer',meet:{rij:'Potje',rijen:['Sok','Folie','Bloot'],kol:['Begin (°C)','10 min (°C)','20 min (°C)','30 min (°C)'],graf:'staaf',yn:'°C na 30 minuten'},b:3,dom:'S',ovraag:'Welke jas houdt warm water het langst warm?',verwacht:['De dikste jas, want die maakt warmte','Een wollen sjaal, want die houdt warmte vast','Geen jas, dan blijft het warmer'],denk:'jaswarm',titel:'Welk jasje houdt het warmst?',nodig:'Drie gelijke flesjes of potjes met warm kraanwater (niet kokend), een wollen sok, aluminiumfolie, een thermometer',
   stappen:['Vul de drie potjes met evenveel water van dezelfde temperatuur. Meet de temperatuur.','Doe om het eerste potje de sok, om het tweede folie, het derde blijft bloot.','Meet na 10, 20 en 30 minuten de temperatuur van elk potje.','Zet je metingen in een tabel en vergelijk.'],
   waarom:'Een jasje maakt zelf geen warmte. Het houdt de warmte van het water vast, zodat die minder snel naar de lucht weglekt. Stilstaande lucht tussen de wolvezels isoleert goed.',
   vraag:'Wat zou er gebeuren als je ijsklontjes in een sok stopt? Smelten ze sneller of langzamer?'},
@@ -5109,17 +5175,51 @@ const PROEFJES = [
 ];
 // Onderzoekscyclus bij elk proefje (voorspellen, waarnemen, verklaren): eerst de onderzoeksvraag en je verwachting,
 // dan de proef, en pas daarna de uitleg. Je keuze blijft alleen op dit scherm (niets bewaard).
-const PJ={keuze:{},gedaan:{}};
-function pjKies(id,i){ PJ.keuze[id]=i; go('proefjes',{id}) }
-function pjGedaan(id){ PJ.gedaan[id]=true; go('proefjes',{id}) }
+const PJ={keuze:{},gedaan:{},meet:{}};
+// Meetkaart: de leerling schrijft eigen metingen op en maakt er een eigen grafiek van.
+// Alles staat alleen in het geheugen van dit scherm; er wordt niets bewaard of verstuurd.
+const pjGetal = t => { const v=parseFloat(String(t==null?'':t).replace(',','.')); return isFinite(v)?v:null };
+function pjWaarde(x,r){ const m=x.meet, st=PJ.meet[x.id]||{};
+  if(m.gem){ const v=m.kol.map((c,i)=>pjGetal(st[r+'_'+i])).filter(v=>v!=null); return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null }
+  return pjGetal(st[r+'_'+(m.kol.length-1)]) }
+function pjMeet(id,r,c,t){ const st=PJ.meet[id]||(PJ.meet[id]={}); st[r+'_'+c]=t; const x=PROEFJES.find(p=>p.id===id);
+  if(x.meet.gem){ const el=document.getElementById(`pjg-${id}-${r}`), v=pjWaarde(x,r); if(el) el.textContent=v==null?'':String(v).replace('.',',') } }
+function pjMeetKies(id,r,i){ const st=PJ.meet[id]||(PJ.meet[id]={}); st[r+'_k']=i; pjHer(id) }
+function pjGraf(id){ const st=PJ.meet[id]||(PJ.meet[id]={}); st.g=true; pjHer(id) }
+function pjSchaal(max){ const raw=Math.max(max*1.1,1); for(const s of [1,2,5,10,20,25,50,100,200,500]) if(Math.ceil(raw/s)<=6) return [Math.ceil(raw/s)*s,s]; return [Math.ceil(raw/1000)*1000,1000] }
+function pjGrafiek(x){ const m=x.meet, pts=m.rijen.map((n,r)=>[n,pjWaarde(x,r)]).filter(([,v])=>v!=null);
+  if(pts.length<2) return '<p class="zacht klein">Vul minstens twee metingen in, dan teken ik je grafiek.</p>';
+  const [ymax,stap]=pjSchaal(Math.max(...pts.map(([,v])=>v))), label=`Jouw grafiek: ${m.yn} per ${m.rij.toLowerCase()}`;
+  if(pts.some(([,v])=>v<0)) return '<p class="zacht klein">Een grafiek met getallen onder nul teken ik niet. Kijk goed naar je tabel.</p>';
+  return `<div class="figuur">${m.graf==='lijn'?lijnGrafiek(label,m.xn,m.yn,pts,ymax,stap):staafGrafiek(label,m.yn,pts,ymax,stap)}</div>`;
+}
+function meetKaart(x){ const m=x.meet, st=PJ.meet[x.id]||{};
+  const kop=m.kies?['Wat zag je?']:m.kol.concat(m.gem?['Gemiddeld']:[]);
+  const rij=(n,r)=>m.kies
+    ?`<td><div class="pjkeus">${m.kies.map((k,i)=>`<button class="knop klein${st[r+'_k']===i?'':' zacht'}" onclick="pjMeetKies('${x.id}',${r},${i})">${esc(k)}</button>`).join('')}</div></td>`
+    :m.kol.map((c,i)=>`<td><input class="meetin" type="text" inputmode="decimal" maxlength="6" aria-label="${esc(n+', '+c)}" value="${esc(st[r+'_'+i]||'')}" oninput="pjMeet('${x.id}',${r},${i},this.value)"></td>`).join('')
+     +(m.gem?`<td id="pjg-${x.id}-${r}">${(v=>v==null?'':String(v).replace('.',','))(pjWaarde(x,r))}</td>`:'');
+  return `<div class="meetkaart"><table class="meettabel"><caption>Mijn meetkaart</caption><thead><tr><th>${esc(m.rij)}</th>${kop.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead>
+    <tbody>${m.rijen.map((n,r)=>`<tr><td>${esc(n)}</td>${rij(n,r)}</tr>`).join('')}</tbody></table>
+    ${m.graf?(st.g?pjGrafiek(x):''):''}
+    ${m.graf?`<button class="knop zacht klein" onclick="pjGraf('${x.id}')">${st.g?'Teken opnieuw':'Maak mijn grafiek'}</button>`:''}
+    <p class="zacht klein">Je meetkaart wordt niet bewaard. Schrijf je metingen ook op papier als je ze wilt houden.</p></div>`;
+}
+function pjLees(x){ const m=x.meet; if(!m) return '';
+  if(m.kies) return '<p><b>Kijk naar je meetkaart:</b> wat hebben de dingen in dezelfde groep met elkaar gemeen?</p>';
+  return m.graf==='lijn'?'<p><b>Kijk naar je grafiek:</b> gaat de lijn omhoog, omlaag of blijft hij gelijk? Wat betekent dat?</p>'
+    :'<p><b>Kijk naar je grafiek:</b> welke staaf is het hoogst? Past dat bij wat je verwachtte?</p>' }
+const pjHer = id => { const y=window.scrollY; go('proefjes',{id}); window.scrollTo(0,y) };   // zelfde plek houden na een tik
+function pjKies(id,i){ PJ.keuze[id]=i; pjHer(id) }
+function pjGedaan(id){ PJ.gedaan[id]=true; pjHer(id) }
 function proefCyclus(x){
   const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
   const stap=(n,t,inh,uit)=>`<div class="pjstap${uit?' uit':''}"><span class="pjnr">${n}</span><div><h3>${t}</h3>${inh}</div></div>`;
   return `<div class="pjcyclus">
     ${stap(1,'Onderzoeksvraag',`<p>${esc(x.ovraag)}</p>`)}
     ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
-    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
-    ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p><p>${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
+    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
+    ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p>${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
     ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
   </div>
   <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button><button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button></div>`;

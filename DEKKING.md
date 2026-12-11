@@ -196,9 +196,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 
 | Leerdoel | Domein | Vragen | Vormen |
 |---|---|---|---|
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 29 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 27 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -224,7 +224,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -237,9 +237,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 
 | Leerdoel | Domein | Vragen | Vormen |
 |---|---|---|---|
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 29 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 27 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -265,7 +265,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -278,9 +278,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 
 | Leerdoel | Domein | Vragen | Vormen |
 |---|---|---|---|
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 29 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 27 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -306,7 +306,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -322,9 +322,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Rekenen met dichtheid | Stoffen en materialen | 89 | mc, open |
 | Rekenen met snelheid | Krachten en energie | 78 | mc, open |
 | Rekenen met vermogen en energie | Krachten en energie | 111 | mc, open |
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 30 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 32 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -350,7 +350,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -367,9 +367,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Rekenen met snelheid | Krachten en energie | 78 | mc, open |
 | Rekenen met vermogen en energie | Krachten en energie | 111 | mc, open |
 | Rekenen met druk | Krachten en energie | 164 | mc, open |
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 30 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 32 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -395,7 +395,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -412,9 +412,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Rekenen met snelheid | Krachten en energie | 130 | mc, open |
 | Rekenen met vermogen en energie | Krachten en energie | 111 | mc, open |
 | Rekenen met druk | Krachten en energie | 164 | mc, open |
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 30 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 32 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -440,7 +440,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -457,9 +457,9 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Rekenen met snelheid | Krachten en energie | 130 | mc, open |
 | Rekenen met vermogen en energie | Krachten en energie | 111 | mc, open |
 | Rekenen met druk | Krachten en energie | 164 | mc, open |
-| Bouw van je lichaam | Mens en gezondheid | 26 | mc, volgorde, koppel |
+| Bouw van je lichaam | Mens en gezondheid | 30 | mc, volgorde, koppel |
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
+| Zintuigen, zenuwen en bewegen | Mens en gezondheid | 32 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
@@ -485,7 +485,7 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
+| Zon, maan en heelal | Aarde en heelal | 37 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |

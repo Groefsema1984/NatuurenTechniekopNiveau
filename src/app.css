@@ -440,3 +440,8 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .pjkeus{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pjdenk{background:#fff8e1;border-left:4px solid #f9a825;padding:8px 10px;border-radius:6px}
 .meettabel{border-collapse:collapse;margin:4px 0;font-size:.95rem;min-width:280px}.meettabel caption{text-align:left;font-weight:700;margin-bottom:6px}
 .meettabel th,.meettabel td{border:1px solid var(--lijn);padding:6px 10px;text-align:left}.meettabel th{background:#e8f5e9}
+.meetkaart{margin:10px 0}.meetkaart .meettabel td{vertical-align:middle}.meetkaart .pjkeus{margin:0}
+.meetkaart input.meetin{width:4.5em;max-width:4.5em;min-width:0;padding:6px 8px;font:inherit;border:1px solid var(--lijn);border-radius:8px;background:var(--kaart,#fff);color:inherit}
+.meetkaart .figuur{margin:10px 0}
+@media (max-width:520px){.meetkaart{overflow-x:auto}.meetkaart .meettabel{min-width:0}.meetkaart input.meetin{width:3.6em;max-width:3.6em}}
+.meetkaart .meettabel td:first-child{white-space:nowrap}
