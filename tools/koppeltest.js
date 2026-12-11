@@ -2,6 +2,7 @@
 // - ?koppel=CODE koppelt dit apparaat meteen (app=natuur), daarna ingelogd als gezin
 // - al gekoppeld + koppellink: niet opnieuw koppelen
 // - ?schil=1&test=1: gratis instaptoets als Gast (er gaat niets naar de server), knop "Alle vakken" met voortgang (vg=natuur~...)
+// - schoolkaartje (?school=KU): inloggen bij het scholenplatform (school?app=natuur), voornaam blijft op het apparaat
 // - winkel-app (user-agent OpNiveauApp): geen links naar prijzen, aanmelden of het ouderportaal
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/koppeltest.js
 const {chromium}=require('playwright');
@@ -15,6 +16,8 @@ async function ctx(b,opt={}){
   await c.route(/unsplash|script\.google|texttospeech/,r=>r.abort());
   await c.route(/supabase\.co/,async r=>{ const u=r.request().url(); let body={}; try{ body=JSON.parse(r.request().postData()||'{}') }catch(e){}
     aanvragen.push({u,body});
+    if(body.actie==='activeer') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'L7',code:'LC',naam:'Leerling 7',klas:'groep 6',school:'De Testschool',klasnaam:'groep 6A'})});
+    if(body.actie==='koppel'&&body.code==='VERL-OPEN') return r.fulfill({status:400,contentType:'application/json',body:JSON.stringify({ok:false,fout:'Deze koppelcode klopt niet of is verlopen.'})});
     if(body.actie==='koppel') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'G1',code:'GC',naam:'Kim',klas:'groep 6',toegang:{ok:true,tot:Date.now()+864e5}})});
     return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sv:1})}) });
   return {c,aanvragen};
@@ -32,6 +35,12 @@ async function ctx(b,opt={}){
     ok(s.gezin&&s.naam==='Kim','na koppelen is dit apparaat van het gezin (Kim)');
     ok(s.zoek==='','de code verdwijnt uit het adres');
     ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
+    await c.close(); }
+  // 1b. verlopen koppellink: de fout blijft op het scherm staan
+  { const {c}=await ctx(b); const p=await c.newPage();
+    await p.goto(URL+'?koppel=VERL-OPEN'); await p.waitForTimeout(8000);
+    const u=await p.evaluate(()=>(document.getElementById('gzUitleg')||{}).textContent||'');
+    ok(/klopt niet of is verlopen/.test(u)&&!/Even geduld/.test(u),'verlopen link: de fout blijft zichtbaar, geen "Even geduld" meer');
     await c.close(); }
   // 2. al gekoppeld: de link koppelt niet nog eens
   { const {c,aanvragen}=await ctx(b,{staat:Object.assign({},STAAT,{gezin:true,srv:'x'})}); const p=await c.newPage();
@@ -51,7 +60,26 @@ async function ctx(b,opt={}){
     const h=await p.evaluate(()=>{ const a=document.getElementById('opnAlle'); return a&&!a.hidden?a.getAttribute('href'):'' });
     ok(/^https:\/\/op-niveau\.nl\/app\/\?vg=natuur~4~\d+~\d+(\.\d+){5}~\d+$/.test(h),'knop Alle vakken met voortgang (vg=natuur~niveau~procent~6 domeinen~herhalen): '+h);
     await c.close(); }
-  // 4. winkel-app: geen prijzen of aanmelden
+  // 4. schoolkaartje
+  { const {c,aanvragen}=await ctx(b); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.goto(URL+'?school=KU'); await p.waitForTimeout(1000);
+    ok(await p.evaluate(()=>!!document.getElementById('sCode')),'?school=KU toont het inlogveld voor het kaartje');
+    await p.fill('#sCode','ABCDE-FGHJK'); await p.click('#sStart'); await p.waitForTimeout(1200);
+    const a=aanvragen.find(x=>x.body.actie==='activeer');
+    ok(a&&/functions\/v1\/school\?app=natuur$/.test(a.u),'inloggen gaat naar het scholenplatform met app=natuur');
+    const s=await p.evaluate(()=>({school:S&&S.school,naam:S&&S.naam}));
+    ok(s.school&&s.school.naam==='De Testschool'&&s.naam==='Leerling 7','ingelogd met schoolaccount (alleen een nummer, geen naam van de server)');
+    await p.evaluate(()=>go('account')); 
+    ok(await p.evaluate(()=>!!document.getElementById('sNaam')),'account toont de school en een eigen voornaam op dit apparaat');
+    await p.fill('#sNaam','Sam'); await p.evaluate(()=>schoolEigenNaam()); await p.waitForTimeout(300);
+    const st=await p.evaluate(()=>({naam:S.naam,uit:JSON.stringify(Object.assign({},S,{naam:'',eigenNaam:''}))}));
+    ok(st.naam==='Sam','eigen voornaam staat op dit apparaat');
+    aanvragen.length=0; await p.evaluate(()=>sync(true)); await p.waitForTimeout(800);
+    const sy=aanvragen.filter(x=>x.body.actie==='sync2').map(x=>JSON.stringify(x.body));
+    ok(sy.length&&sy.every(x=>!x.includes('Sam')),'de voornaam gaat niet mee naar de server');
+    ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
+    await c.close(); }
+  // 5. winkel-app: geen prijzen of aanmelden
   { const {c}=await ctx(b,{ua:'Mozilla/5.0 (iPad) OpNiveauApp',staat:Object.assign({},STAAT,{gezin:true,srv:'x'})}); const p=await c.newPage();
     await p.goto(URL); await p.waitForTimeout(1200);
     const zicht=await p.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(l=>/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href'))&&l.offsetParent!==null).map(l=>l.getAttribute('href')));
