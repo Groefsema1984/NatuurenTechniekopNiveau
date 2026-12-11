@@ -1,5 +1,5 @@
 // ===== Natuurflits: ronde van 2 minuten met korte vragen uit alle domeinen (snel en foutloos) =====
-// Wie de basisbegrippen vlot kent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// Wie de basisbegrippen vlot kent, heeft een stevig kader om nieuwe kennis aan te koppelen.
 // De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
 const FIT_TIJD = 120;
 let FIT=null;
