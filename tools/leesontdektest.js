@@ -102,6 +102,10 @@ const {chromium}=require('playwright');
       const z=[]; const e3=aoedeLees; aoedeLees=st=>z.push(st.map(x=>x.t).join(' ')); loLeesVraag(); aoedeLees=e3;
       u.plaatje=labels&&plek.size>=2&&(z[0]||'').includes(t.vragen[qi].zin)&&!/\p{Extended_Pictographic}/u.test(z[0]||'');
       loMc(t.vragen[qi].o.findIndex(o=>o.ok)); u.plaatjeGoed=/Goed!/.test($('#loVraag').textContent); u.plaatjeWjhn=t.vragen.filter(q=>q.plaatje).length===1; }
+    // bij Natuur buiten: tekst over het gebied, knop vanuit het gebied en terug naar het gebied
+    { const mg=LO_TEKSTEN.filter(t=>t.gebied); u.gebiedTeksten=mg.length>=6&&mg.every(t=>GEBIEDEN[t.gebied]);
+      LO=null; buitenKies('biesbosch'); u.gebiedKnop=/Lees eerst: De bever is terug/.test(document.body.textContent);
+      const tb=LO_TEKSTEN.find(t=>t.id==='nt-bever'); LO={t:tb,i:tb.vragen.length,goed:0,antw:null}; go('leesontdek',{id:'nt-bever'}); u.terugGebied=/Ga naar Hollandse Biesbosch/.test($('#loVraag').textContent); }
     LO=null;
     S.niv=1; go('home'); u.kijkKnop=/Kijk en ontdek/.test(document.body.textContent);
     go('leesontdek'); u.kijk=/Kijk en ontdek/.test(document.querySelector('h1').textContent)&&loBeschikbaar().every(t=>t.niv===1)&&loBeschikbaar().length>=3;
@@ -121,6 +125,7 @@ const {chromium}=require('playwright');
   t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
   t(r.plaatje&&r.plaatjeGoed,'plaatje aanwijzen: zin voorgelezen, plaatjes niet, goede plaatje op wisselende plek');
+  t(r.gebiedTeksten&&r.gebiedKnop&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout(en) in Lees en ontdek`:`✓ Lees en ontdek: ${LO_TEKSTEN.length} teksten, ${LO_TEKSTEN.reduce((a,t)=>a+t.vragen.length,0)} vragen`); process.exit(fouten?1:0);

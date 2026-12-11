@@ -662,6 +662,7 @@ SCHERMEN.buiten=function(p={}){
     <p>${esc(b===1?G.jong:G.kort)}</p>
     <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
     ${(l=>l.length?`<div class="kaart nutezien"><h3 style="margin:0 0 6px">Nu te zien in de ${esc(sz.naam)}</h3><ul class="buitenregels">${l.map(([ic,w])=>`<li><span aria-hidden="true">${ic}</span> ${esc(w)}</li>`).join('')}</ul></div>`:'')(nuTeZien(g,sz))}
+    ${(t=>t?`<p class="geenprint"><button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">📖 Lees eerst: ${esc(t.titel)}</button></p>`:'')(typeof LO_TEKSTEN!=='undefined'&&LO_TEKSTEN.find(x=>x.gebied===g))}
     <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
     <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
     <h2 class="sectie">Opdrachten voor ${esc(lft.naam)}</h2>
