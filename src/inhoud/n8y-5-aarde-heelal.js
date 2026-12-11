@@ -30,7 +30,7 @@ intro('A','heelal',4,'Onze zon is een van de miljarden sterren in de Melkweg, en
 vragen('A',[
  // weer en klimaat
  '1|weer|In welk seizoen is het het warmst?|In de zomer|In de winter § In de winter is het juist het koudst. De zomer is het warmst.|In de herfst|In de lente|In de zomer schijnt de zon lang en hoog.',
- '1|weer|Wat trek je aan als het regent?|Een regenjas|Een zwembroek|Een zonnehoed § Een zonnehoed houdt de regen niet goed tegen. Een regenjas wel.|Slippers|Een regenjas houdt je droog.',
+ '1|weer|{p_regen}Wat trek je aan als het regent?|Een regenjas|Een zwembroek|Een zonnehoed § Een zonnehoed houdt de regen niet goed tegen. Een regenjas wel.|Slippers|Een regenjas houdt je droog.',
  '1|weer|Wat zie je soms als het onweert?|Bliksem|Sneeuw|Een regenboog in de nacht|Sterren § Sterren zie je bij een heldere lucht. Bij onweer zie je bliksem.|Bij onweer flitst de bliksem en hoor je de donder.',
  '1|weer|In welk seizoen komen de eerste bloemen en blaadjes?|In de lente|In de herfst § In de herfst vallen de blaadjes juist af. In de lente komen ze.|In de winter|Nooit|In de lente wordt het warmer en gaat alles groeien.',
  '1|weer|Waaraan zie je dat het gevroren heeft?|Er ligt ijs op de plassen|De bomen staan in bloei § Bomen bloeien in de lente, als het warmer wordt. Vorst zie je aan ijs.|Het is buiten heel warm|Er vliegen veel vlinders|Als het vriest, wordt water ijs.',
@@ -64,7 +64,7 @@ vragen('A',[
  // zon, maan en heelal
  '1|heelal|Wat zie je \'s nachts aan de lucht?|De maan en sterren|De zon § De zon zie je overdag. \'s Nachts zie je de maan en sterren.|Een regenboog|Wolken van zand|\'s Nachts zie je soms de maan en sterren.',
  '1|heelal|Waar gaat de zon onder?|In het westen|In het oosten § In het oosten komt de zon op. Hij gaat onder in het westen.|In het noorden|Hij gaat nooit onder|De zon komt op in het oosten en gaat onder in het westen.',
- '1|heelal|Wie reist er met een raket naar de ruimte?|Een astronaut|Een piloot van een vliegtuig § Een piloot vliegt in de lucht, niet in de ruimte. Een astronaut gaat de ruimte in.|Een kapitein van een schip|Een buschauffeur|Astronauten werken in de ruimte.',
+ '1|heelal|{p_raket}Wie reist er met een raket naar de ruimte?|Een astronaut|Een piloot van een vliegtuig § Een piloot vliegt in de lucht, niet in de ruimte. Een astronaut gaat de ruimte in.|Een kapitein van een schip|Een buschauffeur|Astronauten werken in de ruimte.',
  '1|heelal|Wat is groter: de zon of de aarde?|De zon|De aarde § De aarde is heel veel kleiner dan de zon. Er passen meer dan een miljoen aardes in.|Ze zijn even groot|De maan|De zon is veel groter. Hij lijkt klein omdat hij ver weg is.',
  '1|heelal|Waarom lijkt de zon zo klein?|Hij staat heel ver weg|Hij is echt heel klein § De zon is enorm groot. Hij lijkt klein omdat hij heel ver weg staat.|Hij staat achter de wolken|Hij is kleiner dan de maan|Dingen die ver weg zijn, lijken klein.',
  '1|heelal|Waar is de zon \'s nachts?|Hij schijnt aan de andere kant van de aarde|Hij gaat slapen in een hol achter de horizon|Hij gaat uit en morgenvroeg weer aan § De zon gaat nooit uit. Hij schijnt dan aan de andere kant van de aarde.|Hij zit de hele nacht verstopt achter de maan|De aarde draait. \'s Nachts is onze kant van de zon af gedraaid.',

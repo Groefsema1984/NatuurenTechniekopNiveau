@@ -55,7 +55,7 @@ vragen('A',[
  // ---------- zon, maan en heelal ----------
  '1|heelal|Wanneer zie je de sterren?|\'s Nachts als het donker en helder is|Midden op de dag als de zon schijnt § Overdag zijn de sterren er wel, maar de zon is veel feller.|Alleen als het regent en bewolkt is|Alleen in de winter als het sneeuwt|Overdag is de zon te fel om de sterren te zien.',
  '1|heelal|Waarom is het \'s nachts donker?|Onze kant van de aarde is van de zon af gedraaid|De zon gaat \'s avonds uit en \'s ochtends weer aan § De zon gaat nooit uit. De aarde draait, en wij draaien van de zon weg.|De maan schuift \'s avonds voor de zon|De wolken worden \'s nachts zwart|De aarde draait in één dag één keer rond.',
- '1|heelal|Wat is de zon?|Een ster|Een planeet § Een planeet geeft zelf geen licht. De zon wel, dus de zon is een ster.|Een maan|Een wolk|De zon is de ster die het dichtst bij ons staat.',
+ '1|heelal|{p_zon}Wat is de zon?|Een ster|Een planeet § Een planeet geeft zelf geen licht. De zon wel, dus de zon is een ster.|Een maan|Een wolk|De zon is de ster die het dichtst bij ons staat.',
  '1|heelal|Waar komt de zon op?|In het oosten|In het westen § In het westen gaat de zon onder. Ze komt op in het oosten.|In het noorden|Op elke plek|De zon komt op in het oosten en gaat onder in het westen.',
  '1|heelal|Mag je recht in de zon kijken?|Nee, dat is slecht voor je ogen|Ja, dat is gezond|Ja, met je ogen half dicht § Ook met je ogen half dicht beschadigt het felle licht je ogen.|Ja, als het warm is|Het felle licht kan je ogen beschadigen.',
  '1|heelal|Op welke planeet wonen wij?|De aarde|Mars|De maan § De maan is geen planeet. Ze draait om de aarde, en daar wonen wij.|De zon|De aarde is de enige planeet waarvan we weten dat er leven is.',

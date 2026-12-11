@@ -753,6 +753,9 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .begriplijst{display:grid;gap:8px;margin-top:12px}
 .begriprij{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--lijn);border-radius:12px;background:var(--kaart,#fff);font:inherit;color:inherit;cursor:pointer}
 .begriprij:hover{border-color:var(--acc)}
+/* plaatjes bij vragen voor groep 3 en 4 (n8zy-plaatjes.js) */
+.fig text.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.fig[aria-label]:has(text.emoji){max-width:240px}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -831,7 +834,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.86470045b0.js"></script>
+<script src="app.a1f4533ca2.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

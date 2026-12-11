@@ -1,0 +1,43 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Plaatjes bij vragen voor groep 3 en 4: het onderwerp van de vraag als plaatje, zodat jonge lezers meteen zien
+// waar de vraag over gaat. Het plaatje laat nooit het antwoord zien. Zelfde opzet als de schema's: vraag '{p_id}tekst'.
+const beeld = (tekens,label) => svg(240,110,'Plaatje: '+label.charAt(0).toLowerCase()+label.slice(1),`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><text x="120" y="76" text-anchor="middle" class="emoji" style="font-size:60px">${tekens}</text>`);
+SCHEMA.p_bal = beeld('⚽','Een bal in een hand');
+SCHEMA.p_ijs = beeld('⛸️','Een schaats op het ijs');
+SCHEMA.p_trommel = beeld('🥁','Een trommel');
+SCHEMA.p_regenboog = beeld('🌈','Een regenboog');
+SCHEMA.p_zaklamp = beeld('🔦','Een zaklamp');
+SCHEMA.p_schaap = beeld('🐑','Een schaap');
+SCHEMA.p_ijsje = beeld('🍦 ☀️','Een ijsje en de zon');
+SCHEMA.p_kampvuur = beeld('🔥','Een kampvuur');
+SCHEMA.p_appel = beeld('🍎','Een appel');
+SCHEMA.p_fietsregen = beeld('🚲 🌧️','Een fiets in de regen');
+SCHEMA.p_koe = beeld('🐄','Een koe');
+SCHEMA.p_vis = beeld('🐟','Een vis');
+SCHEMA.p_konijn = beeld('🐇','Een konijn');
+SCHEMA.p_uil = beeld('🦉','Een uil');
+SCHEMA.p_eekhoorn = beeld('🐿️','Een eekhoorn');
+SCHEMA.p_hond = beeld('🐕','Een hond');
+SCHEMA.p_vos = beeld('🦊','Een vos');
+SCHEMA.p_rups = beeld('🐛','Een rups');
+SCHEMA.p_mees = beeld('🐦','Een vogeltje');
+SCHEMA.p_citroen = beeld('🍋','Een citroen');
+SCHEMA.p_niezen = beeld('🤧','Iemand die moet niezen');
+SCHEMA.p_petzon = beeld('🧢 ☀️','Een pet en de zon');
+SCHEMA.p_fruit = beeld('🥕 🍎','Een wortel en een appel');
+SCHEMA.p_tanden = beeld('🪥','Een tandenborstel');
+SCHEMA.p_beestje = beeld('🐞','Een lieveheersbeestje');
+SCHEMA.p_paraplu = beeld('☂️','Een paraplu in de regen');
+SCHEMA.p_schaar = beeld('✂️','Een schaar');
+SCHEMA.p_fietsbel = beeld('🚲 🔔','Een fiets en een bel');
+SCHEMA.p_zon = beeld('☀️','De zon');
+SCHEMA.p_regen = beeld('🌧️','Een regenwolk');
+SCHEMA.p_raket = beeld('🚀','Een raket');
+SCHEMA.p_slee = beeld('🛷','Een slee');
+SCHEMA.p_voetbal = beeld('⚽ 👟','Een voetbal en een schoen');
+SCHEMA.p_sleutel = beeld('🔑','Een sleutel');
+SCHEMA.p_sneeuwpop = beeld('⛄','Een sneeuwpop');
+SCHEMA.p_ei = beeld('🥚','Een ei');
+SCHEMA.p_brood = beeld('🍞','Een boterham');
+SCHEMA.p_dolfijn = beeld('🐬','Een dolfijn');
+SCHEMA.p_jas = beeld('🧥 ❄️','Een winterjas en sneeuw');
