@@ -16,7 +16,7 @@ function MC(def){
     fig:v=>v.schema&&SCHEMA[v.schema]||''
   },def);
   // invulvraag: zelf typen (open), met meerkeuze als tikvorm voor jonge leerlingen en in de toets
-  if(def.open){ d.antw=v=>v.open; d.alt=v=>(v.alt||[]).filter(Boolean); d.fouten=v=>v.fout.map(f=>[f,v.fb||'Dat klopt niet. Kijk nog eens naar de uitleg.']); d.tikfout=true }
+  if(def.open){ d.antw=v=>v.open; d.alt=v=>(v.alt||[]).filter(Boolean); d.fouten=v=>v.fout.map(f=>[f,v.ofb&&v.ofb[f]||v.fb||'Dat klopt niet. Kijk nog eens naar de uitleg.']); d.tikfout=true }
   return L(d);
 }
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);

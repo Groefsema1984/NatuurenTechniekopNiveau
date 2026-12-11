@@ -29,7 +29,6 @@ VOLGORDE.push(...[
  '3|A|aarde|Zet de stappen bij het droogmaken van een meer in de goede volgorde.|een ringvaart graven en een ringdijk aanleggen > het water met molens wegmalen > sloten graven > het land gebruiken als weiland of akker'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} }));
 INVUL.push(...[
- '2|D|samen|Hoe heet het stugge gras dat het zand van de duinen vasthoudt?|helm|helmgras|riet;mos;klaver|Helm groeit door als het onder het zand raakt.',
- '3|A|aarde|Hoe heet laag land waar het water uit wordt gepompt?|polder|een polder;de polder|duin;dijk;delta|Nederland heeft heel veel polders.'
-].map(x=>{ const d=x.split('|'); if(d.length!==8) throw new Error('INVUL: '+x);
-  return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],antw:d[4],alt:d[5]?d[5].split(';'):[],fout:d[6].split(';'),uitleg:d[7]} }));
+ '2|D|samen|Hoe heet het stugge gras dat het zand van de duinen vasthoudt?|helm|helmgras|riet § Riet groeit bij water. Op de droge duinen groeit helm.;mos;klaver|Helm groeit door als het onder het zand raakt.',
+ '3|A|aarde|Hoe heet laag land waar het water uit wordt gepompt?|polder|een polder;de polder|duin;dijk § Een dijk ligt om de polder heen. Het lage land zelf heet polder.;delta|Nederland heeft heel veel polders.'
+].map(invulRegel));
