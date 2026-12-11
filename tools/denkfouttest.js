@@ -42,6 +42,7 @@ for(const ld of LDS){ if(!ld.opties||ld.open) continue;
     for(const o of it.opties||[]){ ok(!String(o.t).includes('§'),ld.id+': § zichtbaar in antwoord'); if(!o.goed&&o.fb&&!DENKFOUTEN[o.tag]) ofbGezien++ } } }
 // invulvragen: 'fout § uitleg' geeft die uitleg als de leerling precies dat foute antwoord typt
 for(const q of INVUL){ ok(!q.fout.some(t=>t.includes('§')),'§ staat nog in een invulantwoord: '+q.vraag); for(const u of Object.values(q.ofb||{})) ok(u.length>=20,'invuluitleg te kort: '+q.vraag) }
+{ const gezien=new Set(); for(const q of INVUL){ ok(!gezien.has(q.vraag),'dubbele invulvraag: '+q.vraag); gezien.add(q.vraag) } }
 let invulFb=0; for(const ld of LDS){ if(!ld.open||!ld.fouten) continue; for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{seed:s*389+1}) }catch(e){ break }
   const q=INVUL.find(x=>x.vraag===it.v.vraag); if(q&&q.ofb) for(const [f,fb] of ld.fouten(it.v)) if(q.ofb[f]){ ok(fb===q.ofb[f],ld.id+': invuluitleg komt niet door'); invulFb++ } } }
 ok(invulFb>50,'eigen uitleg bij foute invulantwoorden komt voor in gemaakte opgaven ('+invulFb+')'); if(process.env.TOON) console.log('invul',invulFb,'mc',ofbGezien);
