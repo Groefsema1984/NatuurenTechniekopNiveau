@@ -36,6 +36,7 @@ const loLees = t => aoedeLees([{taal:'nl',t}],{tempo:typeof leesTempo==='functio
 function loLeesTekst(){ if(LO) loLees(LO.t.titel+'. '+LO.t.al.map(a=>a.join(' ')).join(' ')) }
 function loLeesVraag(){ if(!LO) return; const q=LO.t.vragen[LO.i]; if(!q) return;
   const zin=x=>/[.!?:]$/.test(x)?x:x+'.';
+  if(q.plaatje){ loLees(zin(q.v)+' '+zin(q.zin)); return }
   const keuzes=q.vorm==='mc'?(LO.volg||q.o.map((o,i)=>i)).map(i=>zin(q.o[i].t)).join(' '):q.vorm==='wn'?(LO.t.niv>1?'Waar, niet waar, of staat er niet in de tekst?':'Waar of niet waar?'):(q.doel==='zin'?'Klik op de zin in de tekst.':'Klik op het woord in de tekst.');
   loLees(zin(q.v)+' '+keuzes) }
 function loTekstHtml(){
@@ -55,10 +56,14 @@ function loVraagHtml(){
   if(LO.i>=n){ const g=LO.goed; loMarkeer(t.id);
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
       <p><b>In één zin:</b> ${esc(t.sam)}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${loProefKnop(t)}${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${loProefKnop(t)}${t.gebied&&typeof buitenKies==='function'&&typeof GEBIEDEN!=='undefined'&&GEBIEDEN[t.gebied]?`<button class="knop zacht" onclick="LO=null;buitenKies('${t.gebied}')">🌳 Ga naar ${esc(GEBIEDEN[t.gebied].naam)}</button>`:''}${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
   const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 6px">${esc(q.v)}</h3>${LO.antw?'':`<button class="knop zacht klein" style="margin-bottom:10px" onclick="loLeesVraag()">🔊 Lees de vraag voor</button>`}`;
   if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;
   const hint=`<details style="margin-top:10px"><summary>Hint</summary><p class="zacht">${esc(q.hint||'')}</p></details>`;
+  // Kijk en ontdek (groep 3): welk plaatje past bij de zin? De zin mag voorgelezen worden, de plaatjes niet (vaste regel).
+  // Alle plaatjes even groot, de volgorde wisselt elke keer, en de knoppen heten voor schermlezers alleen "plaatje 1, 2, 3".
+  if(q.plaatje){ if(!LO.volg) LO.volg=shuffle(q.o.map((o,i)=>i));
+    return kop+`<p class="lozin">“${esc(q.zin)}”</p><div class="loopties lobeelden">${LO.volg.map((i,n)=>`<button class="knop zacht loknop lobeeldknop" aria-label="Plaatje ${n+1}" onclick="loMc(${i})"><span aria-hidden="true">${esc(q.o[i].t)}</span></button>`).join('')}</div>`+hint; }
   if(q.vorm==='mc'){ if(!LO.volg) LO.volg=shuffle(q.o.map((o,i)=>i));
     return kop+`<div class="loopties">${LO.volg.map(i=>`<button class="knop zacht loknop" onclick="loMc(${i})">${esc(q.o[i].t)}</button>`).join('')}</div>`+hint; }
   if(q.vorm==='wn') return kop+`<div class="loopties"><button class="knop zacht loknop" onclick="loWn('waar')">Waar</button><button class="knop zacht loknop" onclick="loWn('niet')">Niet waar</button>${t.niv>1?`<button class="knop zacht loknop" onclick="loWn('staat')">Staat er niet</button>`:''}</div>`+hint;
@@ -91,7 +96,7 @@ function loWeetJeHetNog(it){
   if(!it||it.bron!=='onderhoud') return '';
   const t=LO_TEKSTEN.find(x=>x.dom===it.dom&&x.sub===it.sub&&loGelezen().includes(x.id));
   if(!t||LO_WJHN.has(t.id)) return '';
-  const kies=t.vragen.filter(q=>q.vorm==='wn'||q.vorm==='mc'); if(!kies.length) return '';
+  const kies=t.vragen.filter(q=>(q.vorm==='wn'||q.vorm==='mc')&&!q.plaatje); if(!kies.length) return '';
   LO_WJHN.add(t.id); const q=kies[Math.floor(Math.random()*kies.length)];
   LO_WQ={t,q,volg:q.vorm==='mc'?shuffle(q.o.map((o,i)=>i)):null};
   const knop=(arg,tekst)=>`<button class="knop zacht klein loknop" onclick="loWjhnAntw(${arg})">${esc(tekst)}</button>`;

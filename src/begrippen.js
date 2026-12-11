@@ -117,3 +117,9 @@ SCHERMEN.begrippenspel=function(){
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('begrippen',{dom:'${BS.dom}'})">← Begrippen</button><h1>Begrippenspel</h1></div>
     <div id="bspel">${bsHtml()}</div></div>${VOET()}`;
 };
+
+// proefjes: begrippen in de uitleg "Hoe komt dat?" aantikbaar maken (zonder ui.js aan te passen)
+const _goZonderBegrippen = go;
+go = function(naam,p){ const r=_goZonderBegrippen.apply(this,arguments);
+  if(naam==='proefjes') try{ document.querySelectorAll('.pjwaarom').forEach(e=>markeerBegrippen(e,4)) }catch(e){}
+  return r };
