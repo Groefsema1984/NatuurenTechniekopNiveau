@@ -99,18 +99,18 @@ vragen('D',[
  '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop|C, het achterlijf|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
  '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht|Vier|Tien|Een insect heeft zes poten.',
  '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee|Vier|Eén|Kop, borststuk en achterlijf: drie delen.',
- '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|Eet|Is groter dan|Woont naast|De pijl wijst van het voedsel naar wie het eet.',
+ '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|Eet|Is groter dan|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
  '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn|De vos|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
  '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen|Er verandert niets|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
 ]);
 vragen('A',[
  '2|aarde|{water}Wat gebeurt er bij pijl A?|Water uit de zee verdampt|Het regent|Water bevriest|Een rivier stroomt naar zee|Door de warmte van de zon wordt water waterdamp.',
  '3|aarde|{water}Bij B wordt waterdamp een wolk. Hoe heet dat?|Condenseren|Verdampen|Smelten|!stoomzien!Zo heet het niet, een wolk is gewoon waterdamp|Waterdamp koelt af en wordt kleine waterdruppeltjes: een wolk.',
- '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Water verdampt|Een wolk ontstaat|De zon schijnt|Uit de wolk valt regen of sneeuw.',
- '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier|Regen valt in zee|De zee stroomt de berg op|Zo is de kringloop rond: van zee naar wolk, naar land en terug.',
+ '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Verdamping: water wordt waterdamp|Een wolk ontstaat boven zee|De zon verwarmt het water|Uit de wolk valt regen of sneeuw.',
+ '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier naar de wolk|Regen valt in zee en stroomt de berg op|De zee stroomt via de rivier de berg op|Zo is de kringloop rond: van zee naar wolk, naar land en terug.',
  '1|heelal|{dagnacht}Is het bij punt A dag of nacht?|Dag|Nacht|Je kunt het niet weten|Het is altijd schemer|De kant van de aarde die naar de zon gekeerd is, heeft dag.',
  '2|heelal|{dagnacht}Waarom is het bij punt B nacht?|Die kant van de aarde is van de zon af gedraaid|!dagnacht!De zon is naar de andere kant van de aarde gegaan|De zon is uit|Er hangt een wolk voor de zon|De aarde draait om haar as. Wat van de zon af gedraaid is, heeft nacht.',
- '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Een maand|Een jaar|Een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
+ '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand|Ongeveer een jaar|Ongeveer een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
 ]);
 vragen('K',[
  '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd|Stroom loopt alleen in een gesloten kring.',
@@ -125,7 +125,7 @@ vragen('S',[
  '4|fase|{fasen}Bij welk bakje kun je de stof het makkelijkst samenpersen?|C|A|B|Bij alle drie even makkelijk|Tussen de deeltjes van een gas zit veel lege ruimte.',
 ]);
 vragen('T',[
- '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last|De kracht|De arm|Een hefboom draait om het draaipunt.',
+ '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last|Het krachtpunt|De arm|Een hefboom draait om het draaipunt.',
  '3|techniek|{hefboom}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand|Precies in het midden|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
  '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N|25 N|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
 ]);
@@ -185,7 +185,7 @@ vragen('S',[
 vragen('K',[
  '2|kracht|{gRol}Op welke ondergrond rolde de knikker het verst?|Op de gladde tafel|Op het tapijt|Op de houten vloer|Overal even ver|De hoogste staaf hoort bij de gladde tafel: 190 cm.',
  '3|kracht|{gRol}Waarom rolde de knikker op het tapijt het minst ver, met dezelfde duw?|Tapijt geeft de meeste wrijving|!duwbeweging!Op tapijt was de kracht van de duw sneller op|Tapijt trekt de knikker aan|De knikker is op tapijt zwaarder|Wrijving remt de knikker af. Hoe ruwer de ondergrond, hoe meer wrijving.',
- '4|kracht|{tSlinger}Wat is de beste conclusie uit deze metingen?|De slingertijd hangt af van de lengte, niet van het gewicht|!zwaarvalt!Een zwaarder gewicht slingert sneller|De slingertijd hangt af van het gewicht|Een langer touw slingert sneller|Bij 50 cm is de tijd 1,4 s, met een licht en met een zwaar gewicht.',
+ '4|kracht|{tSlinger}Wat is de beste conclusie uit deze metingen?|De slingertijd hangt af van de lengte, niet van het gewicht|!zwaarvalt!Een zwaarder gewicht slingert sneller heen en weer|De slingertijd hangt af van het gewicht, niet van de lengte|Een langer touw slingert sneller dan een kort touw|Bij 50 cm is de tijd 1,4 s, met een licht en met een zwaar gewicht.',
 ]);
 vragen('T',[
  '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
@@ -245,7 +245,7 @@ vragen('M',[
  '4|zintuig|{oog}Wat gaat er door de oogzenuw (D) naar je hersenen?|Signalen van het netvlies|!zienogen!Lichtstralen die je ogen uitzenden|Bloed met zuurstof|Een klein plaatje van wat je ziet|Het netvlies maakt van licht signalen. De oogzenuw brengt die naar je hersenen, en daar ontstaat wat je ziet.',
  '3|zintuig|{oor}Welk deel vangt het geluid op en leidt het je oor in?|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|D, het slakkenhuis|De oorschelp werkt als een trechter: hij vangt geluid op en stuurt het de gehoorgang in.',
  '3|zintuig|{oor}Welk dun vliesje gaat trillen als het geluid binnenkomt?|B, het trommelvlies|A, de oorschelp|C, de gehoorbeentjes|D, het slakkenhuis|Geluid is trillende lucht. Die trillingen laten het trommelvlies meetrillen.',
- '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
+ '4|zintuig|{oor}Wat doen de gehoorbeentjes (C)?|Ze geven de trillingen van het trommelvlies door en maken ze sterker|Ze vangen het geluid op uit de lucht en sturen het je oor in|Ze maken van trillingen signalen voor je hersenen|Ze maken zelf geluid als je je hoofd beweegt|De drie botjes werken als hefboompjes: ze geven de trilling door aan het slakkenhuis en maken hem sterker.',
  '4|zintuig|{oor}In welk deel worden trillingen omgezet in signalen voor je hersenen?|D, het slakkenhuis|A, de oorschelp|B, het trommelvlies|C, de gehoorbeentjes|In het slakkenhuis zitten haarcellen. Die bewegen mee met de trilling en maken er signalen van voor de gehoorzenuw.',
  '3|lichaam|{bloed}Welke pijl laat bloed zien dat net zuurstof heeft gekregen?|D|A|B|C|In de longen neemt het bloed zuurstof op. Pijl D brengt dat bloed van de longen naar het hart.',
  '3|lichaam|{bloed}Welke pijl brengt bloed met veel zuurstof naar je spieren?|A|B|C|D|Het hart pompt zuurstofrijk bloed langs pijl A naar je lichaam. Je spieren hebben die zuurstof nodig om te werken.',
@@ -256,5 +256,5 @@ vragen('A',[
  '3|heelal|{maan}Bij welke stand van de maan is het volle maan?|B|A|C|D|Bij B staat de aarde tussen de zon en de maan. Vanaf de aarde kijk je dan precies naar de verlichte kant.',
  '3|heelal|{maan}Bij welke stand van de maan is het nieuwe maan?|D|A|B|C|Bij D staat de maan tussen de aarde en de zon. De verlichte kant wijst van ons af, dus je ziet bijna niets.',
  '4|heelal|{maan}De zon verlicht altijd de helft van de maan. Waarom zien we niet altijd een volle maan?|Vanaf de aarde zien we bij elke stand een ander deel van de verlichte helft|!maanfasen!De schaduw van de aarde valt steeds op een ander stuk van de maan|De maan geeft zelf minder licht als hij ver weg is|Wolken bedekken altijd een deel van de maan|De maan draait om de aarde. Daardoor kijken we steeds onder een andere hoek naar de verlichte helft.',
- '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Een dag|Een week|Een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
+ '4|heelal|{maan}Hoe lang duurt het ongeveer voordat de maan van stand D weer bij stand D is?|Ongeveer een maand|Ongeveer een dag|Ongeveer een week|Ongeveer een jaar|Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen. Daar komt het woord maand vandaan.',
 ]);

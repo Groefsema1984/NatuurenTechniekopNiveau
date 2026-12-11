@@ -74,6 +74,7 @@ Extra in deze app:
 
 ## Testen
 
+- `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)
 - `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)

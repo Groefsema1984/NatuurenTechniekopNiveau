@@ -29,6 +29,8 @@ jobs:
         run: node tools/kerndoelen.js --check
       - name: Denkfoutenlijn (minstens 4 vragen per denkfout, weerlegging)
         run: node tools/denkfouttest.js
+      - name: Lengtecheck meerkeuze (goede antwoord niet opvallend het langst)
+        run: node tools/lengtecheck.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: index.html is opnieuw gebouwd uit src/
