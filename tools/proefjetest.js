@@ -39,8 +39,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const pl=await p2.evaluate(()=>{ const met=PROEFJES.filter(x=>x.pl); go('proefjes',{id:'drijf'}); pjKies('drijf',0);
     const sp=[...document.querySelectorAll('#pj-drijf .pjpl')]; let gelezen='';
     { const k=document.querySelector('#pj-drijf .pjplaatjes').cloneNode(true); k.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove()); gelezen=k.textContent }   // zoals voorleesTekst (VOORLEZEN-STANDAARD)
-    return {n:met.length, goed:met.every(x=>x.pl.length===x.stappen.length&&x.pl.every(e=>!/\p{L}/u.test(e))), sp:sp.length, verborgen:sp.every(e=>e.getAttribute('aria-hidden')==='true'), gelezen} });
-  ok(pl.n>=5&&pl.goed,'stappenplaatjes bij minstens 5 proefjes, één per stap, zonder woorden ('+pl.n+')');
+    return {n:met.length, jong:PROEFJES.filter(x=>x.b<=2).every(x=>x.pl), goed:met.every(x=>x.pl.length===x.stappen.length&&x.pl.every(e=>!/\p{L}/u.test(e))), sp:sp.length, verborgen:sp.every(e=>e.getAttribute('aria-hidden')==='true'), gelezen} });
+  ok(pl.n>=15&&pl.jong&&pl.goed,'stappenplaatjes bij alle proefjes van groep 3-6 (band 1-2), één per stap, zonder woorden ('+pl.n+')');
   ok(pl.sp===4&&pl.verborgen&&pl.gelezen!=='?'&&!/\p{Extended_Pictographic}/u.test(pl.gelezen),'stappenplaatjes verborgen voor voorlezen en schermlezer');
   const m=await p2.evaluate(()=>{ go('proefjes',{id:'zout'}); pjKies('zout',2); pjMeetKies('zout',0,0); pjGedaan('zout'); const t=document.body.textContent;
     const metKaart=PROEFJES.filter(x=>x.meet).length;

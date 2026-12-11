@@ -87,7 +87,8 @@ const {chromium}=require('playwright');
     document.body.insertAdjacentHTML('beforeend','<div id="qfb"></div>');
     const h=loWeetJeHetNog({bron:'onderhoud',dom:'M',sub:'lichaam'}); $('#qfb').innerHTML=h;
     u.wjVraag=/Weet je het nog\?/.test(h)&&/Wat je skelet/.test(h)&&!!document.querySelector('#loWjhn .loknop');
-    document.querySelector('#loWjhn .loknop').click(); u.wjUitleg=/Goed onthouden|Bijna/.test($('#loWjhnUit').textContent);
+    const mbOud=markeerBegrippen; let mbUit=0; markeerBegrippen=(el,...a)=>{ if(el&&el.id==='loWjhnUit') mbUit++; return mbOud(el,...a) }; document.querySelector('#loWjhn .loknop').click(); markeerBegrippen=mbOud; u.wjUitleg=/Goed onthouden|Bijna/.test($('#loWjhnUit').textContent);
+    u.wjBegrip=mbUit; u.wjKnopBegrip=!!document.querySelector('#loWjhn button .begrip');
     u.wjEenmaal=loWeetJeHetNog({bron:'onderhoud',dom:'M',sub:'lichaam'})==='';
     u.wjNiets=JSON.stringify(localStorage)===voorW; $('#qfb').remove();
     // begrippen uit begrippen.json aantikbaar in de tekst, nooit het woord waar een woordvraag over gaat
@@ -132,7 +133,7 @@ const {chromium}=require('playwright');
   t(r.woordknoppen&&r.v2fout,'klik op woord: fout woord geeft Nog niet en de juiste plek licht op');
   t(r.v3,'waar / niet waar'); t(r.v4,'klik op zin'); t(r.eind,'uitkomst 4 van de 5 en de samenvatting');
   t(r.leesKnoppen&&r.leesTekst&&r.leesVraag,'voorlezen: knop voor de tekst en voor de vraag met alle keuzes');
-  t(r.wjGeen&&r.wjVraag&&r.wjUitleg&&r.wjEenmaal&&r.wjNiets,'Weet je het nog: alleen op een herhaalmoment bij een gelezen tekst, één keer, met uitleg, niets bewaard'); t(r.kijkKnop&&r.kijk&&r.beeld&&r.beeldStil,'Kijk en ontdek voor groep 3: eigen naam, alleen niveau 1, plaatje wordt niet voorgelezen'); t(r.niets,'alleen bewaard welke tekst is uitgelezen (geen antwoorden of score)'); t(r.vinkje,'vinkje bij een gelezen tekst en teller in de lijst'); t(r.vo,'klas 3 ziet alle teksten');
+  t(r.wjGeen&&r.wjVraag&&r.wjUitleg&&r.wjEenmaal&&r.wjNiets,'Weet je het nog: alleen op een herhaalmoment bij een gelezen tekst, één keer, met uitleg, niets bewaard');  t(r.wjBegrip>0&&!r.wjKnopBegrip,'Weet je het nog: begrippen aantikbaar in de uitleg, niet in de knoppen ('+r.wjBegrip+')'); t(r.kijkKnop&&r.kijk&&r.beeld&&r.beeldStil,'Kijk en ontdek voor groep 3: eigen naam, alleen niveau 1, plaatje wordt niet voorgelezen'); t(r.niets,'alleen bewaard welke tekst is uitgelezen (geen antwoorden of score)'); t(r.vinkje,'vinkje bij een gelezen tekst en teller in de lijst'); t(r.vo,'klas 3 ziet alle teksten');
   t(r.begrip&&r.begripKaart,'begrippen in de tekst aantikbaar, met uitlegkaart');
   t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');

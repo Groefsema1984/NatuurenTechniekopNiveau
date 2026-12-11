@@ -129,7 +129,10 @@ function loWjhnAntw(k){
   if(!LO_WQ) return; const {t,q}=LO_WQ, goed=q.vorm==='mc'?!!q.o[k].ok:k===q.ok;
   document.querySelectorAll('#loWjhn .loknop').forEach(b=>b.disabled=true);
   const v=$('#loWjhnUit'); if(v) v.innerHTML=`<p class="pasmelding" role="status">${goed?'✅ Goed onthouden!':'Bijna.'} ${esc(q.uitleg)}</p><button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">Lees de tekst nog eens</button>`;
-  LO_WQ=null;
+  LO_WQ=null; loWjhnBegrippen(v,q);
 }
+// Begrippen aantikbaar in Weet je het nog? (zelfde begrippen.json als in de tekst). Bij een woordvraag pas na het antwoord,
+// anders verklapt de uitleg van het begrip het antwoord. Knoppen worden nooit gemarkeerd (zie markeerBegrippen).
+function loWjhnBegrippen(el,q){ if(!el||typeof markeerBegrippen!=='function') return; try{ markeerBegrippen(el,3) }catch(e){} }
 const _toonFeedbackZonderWeetJeHetNog = toonFeedback;
-toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) }catch(e){} };
+toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb){ fb.insertAdjacentHTML('beforeend',h); const q=LO_WQ&&LO_WQ.q; if(q&&q.vh!=='woord') loWjhnBegrippen($('#loWjhn p+p'),q) } }catch(e){} };
