@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2005205c99';
+const BOUW = '95adfde05b';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7602,6 +7602,18 @@ go = function (naam, p) {
 // opstart: een koppelcode uit de link of het cookie gaat via gezinOpstart (al gekoppeld: gewoon verder of terug naar op-niveau.nl)
 const _startZonderOpn = start;
 start = function () {
+  // gratis instaptoets (opnapp.js): een Gast-toestand op dit apparaat mag de gewone site niet overnemen
+  try {
+    const metTest = /[?&]test=1/.test(location.search);
+    laad();
+    if (S && S.opnTest && !metTest) {
+      // Uitleg of de gewone site: geen instaptoets, gewoon de voorpagina (de uitslag blijft bewaard)
+      OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { }
+      S = null; return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom');
+    }
+    // opnieuw naar de instaptoets terwijl de vorige nog niet af was: altijd opnieuw beginnen met groep of klas kiezen
+    if (S && S.opnTest && metTest && !S.niv) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } }
+  } catch (e) { }
   if (GEZIN_KOPPEL && GEZIN.url) {
     laad();
     if (gezinOpstart()) return;
