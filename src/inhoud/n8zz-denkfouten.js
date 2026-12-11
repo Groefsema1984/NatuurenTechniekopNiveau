@@ -164,7 +164,7 @@ vragen('S',[
  '4|reactie|Hoe kun je laten zien dat opgeloste suiker niet verdwenen is?|Indampen: dan blijft de suiker over|!oplossen!Dat kan niet, opgeloste stoffen bestaan niet meer|Door te filteren|Door het water te bevriezen|Bij oplossen verdelen de deeltjes zich tussen de waterdeeltjes.',
 ]);
 vragen('M',[
- '2|gezond|Je bent verkouden. Helpt een antibioticum?|Nee, verkoudheid komt door een virus|!antibiotica!Ja, antibiotica helpen tegen elke ziekte|Ja, als je het snel neemt|Alleen als je koorts hebt|Antibiotica werken alleen tegen bacteriën.',
+ '2|gezond|Je bent verkouden. Helpt een antibioticum?|Nee, verkoudheid komt door een virus|!antibiotica!Ja, antibiotica helpen tegen elke ziekte|Ja, als je het snel neemt|Alleen als je koorts hebt|Verkoudheid komt door een virus. Antibiotica werken alleen tegen bacteriën, dus je wordt er niet sneller beter van.',
  '3|gezond|Waartegen werken antibiotica?|Bacteriën|!antibiotica!Virussen, zoals griep|Allergieën|Gebroken botten|Tegen virussen helpen antibiotica niet. Soms helpt een vaccin wel.',
  '4|gezond|Waarom is het slecht om antibiotica te slikken tegen griep?|Ze helpen niet en bacteriën kunnen ertegen bestand raken|!antibiotica!Ze maken het griepvirus juist sterker|Ze werken pas na een jaar|Ze zijn alleen voor dieren|Bij te veel gebruik worden bacteriën resistent.',
  '3|gezond|Welke ziekte kan de dokter met een antibioticum behandelen?|Een blaasontsteking door bacteriën|!antibiotica!Griep|Waterpokken|Een verkoudheid|Griep, waterpokken en verkoudheid komen door virussen.',

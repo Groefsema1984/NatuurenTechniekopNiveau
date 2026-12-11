@@ -60,6 +60,8 @@ Extra in deze app:
   (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
 - **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 19 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
   de proef, en pas daarna de uitleg (met de denkfout als die erbij hoort). Rooktest controleert de volgorde.
+- **Grafieken en tabellen lezen**: 5 grafieken (lijn en staaf) en 2 meettabellen met meetgegevens uit proefjes, bij 23 vragen:
+  aflezen (groep 5-6), verband zien (groep 7-8), conclusie en eerlijke proef (klas 1-3). Zelfde woorden als Rekenen.
 - **Voorlezen met de stem Aoede** (`src/aoede.js`, hetzelfde bestand als in de andere vakken) en een meeloopbalk.
 
 ## Bestanden

@@ -81,23 +81,23 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 6 | mc, open |
 | Dieren | Dieren en planten | 33 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 6 | mc, open |
-| Planten | Dieren en planten | 30 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 31 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 6 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 25 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 6 | mc, open |
 | Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 24 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 26 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 6 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Krachten en bewegen | Krachten en energie | 27 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 6 | mc, open |
 | Licht en geluid | Krachten en energie | 25 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 6 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 28 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 6 | mc, open |
-| Weer en klimaat | Aarde en heelal | 23 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 6 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 6 | mc, open |
@@ -122,23 +122,23 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 6 | mc, open |
 | Dieren | Dieren en planten | 33 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 6 | mc, open |
-| Planten | Dieren en planten | 30 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 31 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 6 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 25 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 6 | mc, open |
 | Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 24 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 26 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 6 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Krachten en bewegen | Krachten en energie | 27 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 6 | mc, open |
 | Licht en geluid | Krachten en energie | 25 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 6 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 28 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 6 | mc, open |
-| Weer en klimaat | Aarde en heelal | 23 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 6 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 6 | mc, open |
@@ -163,23 +163,23 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 6 | mc, open |
 | Dieren | Dieren en planten | 33 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 6 | mc, open |
-| Planten | Dieren en planten | 30 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 31 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 6 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 25 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 6 | mc, open |
 | Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 24 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 26 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 6 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 6 | mc, open |
-| Krachten en bewegen | Krachten en energie | 27 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 6 | mc, open |
 | Licht en geluid | Krachten en energie | 25 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 6 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 28 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 6 | mc, open |
-| Weer en klimaat | Aarde en heelal | 23 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 6 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 6 | mc, open |
@@ -200,33 +200,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 29 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 31 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 29 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 32 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 27 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 31 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 32 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 28 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 24 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 27 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 24 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 28 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -241,33 +241,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 29 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 31 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 29 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 32 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 27 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 31 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 32 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 28 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 24 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 27 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 24 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 28 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -282,33 +282,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 22 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 29 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 31 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 31 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 29 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 32 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 27 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 31 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 32 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 28 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 24 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 27 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 24 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 28 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 35 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 29 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -326,33 +326,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 35 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 28 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 26 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 28 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 26 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 33 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 22 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 24 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -371,33 +371,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 35 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 28 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 26 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 28 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 26 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 33 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 22 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 24 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -416,33 +416,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 35 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 28 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 26 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 28 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 26 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 33 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 22 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 24 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
@@ -461,33 +461,33 @@ Leerdoelen met minder dan 6 verschillende vragen: **0**.
 | Bouw van je lichaam: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Zintuigen, zenuwen en bewegen | Mens en gezondheid | 23 | mc, volgorde, koppel |
 | Zintuigen, zenuwen en bewegen: zelf invullen | Mens en gezondheid | 12 | mc, open |
-| Gezond leven en groeien | Mens en gezondheid | 35 | mc, volgorde, koppel |
+| Gezond leven en groeien | Mens en gezondheid | 39 | mc, volgorde, koppel |
 | Gezond leven en groeien: zelf invullen | Mens en gezondheid | 12 | mc, open |
 | Dieren | Dieren en planten | 28 | mc, volgorde, koppel |
 | Dieren: zelf invullen | Dieren en planten | 12 | mc, open |
-| Planten | Dieren en planten | 26 | mc, volgorde, koppel |
+| Planten | Dieren en planten | 28 | mc, volgorde, koppel |
 | Planten: zelf invullen | Dieren en planten | 12 | mc, open |
 | Samenleven in de natuur | Dieren en planten | 26 | mc, volgorde, koppel |
 | Samenleven in de natuur: zelf invullen | Dieren en planten | 12 | mc, open |
-| Eigenschappen van stoffen | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Eigenschappen van stoffen | Stoffen en materialen | 33 | mc, volgorde, koppel |
 | Eigenschappen van stoffen: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Vast, vloeibaar en gas | Stoffen en materialen | 30 | mc, volgorde, koppel |
+| Vast, vloeibaar en gas | Stoffen en materialen | 31 | mc, volgorde, koppel |
 | Vast, vloeibaar en gas: zelf invullen | Stoffen en materialen | 12 | mc, open |
 | Mengen, scheiden en reacties | Stoffen en materialen | 23 | mc, volgorde, koppel |
 | Mengen, scheiden en reacties: zelf invullen | Stoffen en materialen | 12 | mc, open |
-| Krachten en bewegen | Krachten en energie | 28 | mc, volgorde, koppel |
+| Krachten en bewegen | Krachten en energie | 30 | mc, volgorde, koppel |
 | Krachten en bewegen: zelf invullen | Krachten en energie | 12 | mc, open |
 | Licht en geluid | Krachten en energie | 22 | mc, volgorde, koppel |
 | Licht en geluid: zelf invullen | Krachten en energie | 12 | mc, open |
 | Energie en elektriciteit | Krachten en energie | 24 | mc, volgorde, koppel |
 | Energie en elektriciteit: zelf invullen | Krachten en energie | 12 | mc, open |
-| Weer en klimaat | Aarde en heelal | 25 | mc, volgorde, koppel |
+| Weer en klimaat | Aarde en heelal | 27 | mc, volgorde, koppel |
 | Weer en klimaat: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Aarde, water en duurzaamheid | Aarde en heelal | 22 | mc, volgorde, koppel |
 | Aarde, water en duurzaamheid: zelf invullen | Aarde en heelal | 12 | mc, open |
 | Zon, maan en heelal | Aarde en heelal | 33 | mc, volgorde, koppel |
 | Zon, maan en heelal: zelf invullen | Aarde en heelal | 12 | mc, open |
-| Onderzoeken en proefjes | Techniek en onderzoek | 27 | mc, volgorde, koppel |
+| Onderzoeken en proefjes | Techniek en onderzoek | 30 | mc, volgorde, koppel |
 | Onderzoeken en proefjes: zelf invullen | Techniek en onderzoek | 12 | mc, open |
 | Ontwerpen en maken | Techniek en onderzoek | 24 | mc, volgorde, koppel |
 | Ontwerpen en maken: zelf invullen | Techniek en onderzoek | 12 | mc, open |
