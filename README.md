@@ -79,6 +79,7 @@ Extra in deze app:
 
 - `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 824 van 824, 60% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 432 van 432
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
+- `node tools/dubbelcheck.js` (browser): geen bijna-dubbele vragen in hetzelfde onderdeel en aangrenzende banden, ook niet meerkeuze tegen invul. Bewuste tegenstellingen (slagader/ader) staan in `tools/dubbel-akkoord.txt`
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)
 - `node tools/controleer.js`: elke vraag, 300 keer per leerdoel (precies één goed antwoord, geen dubbele opties, dekking per niveau)

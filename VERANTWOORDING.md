@@ -141,3 +141,14 @@ Jonge kinderen lezen nog moeizaam. Woord en beeld samen helpen om te begrijpen w
 *Multimedia Learning*). Daarom tonen 42 vragen van groep 3 en 4 het onderwerp als plaatje: een koe bij "Hoe heet een jonge koe?",
 een citroen bij "Hoe proeft een citroen?". Het plaatje laat nooit het antwoord zien; vragen waarbij je het antwoord op het
 plaatje kunt tellen (zoals de poten van een spin) hebben daarom geen plaatje. Elk plaatje heeft een beschrijving voor schermlezers.
+
+## Geen bijna-dubbele vragen
+
+Een leerdoel oefent zijn eigen band én de band eronder. Twee vragen die hetzelfde feit met bijna dezelfde woorden vragen, kunnen
+dan vlak na elkaar komen; de tweede overhoort niets nieuws en het kind kan het antwoord van het scherm ervoor overnemen. Een
+invulvraag verschijnt op lage niveaus bovendien ook als meerkeuze. `tools/dubbelcheck.js` zoekt daarom in elk onderdeel en in
+aangrenzende banden naar vragen met veel dezelfde woorden of met hetzelfde antwoord en een gelijke aanwijzing. In ronde 8 zijn zo
+ruim vijftig vragen vervangen of vanuit een andere kant gevraagd (bijvoorbeeld "Welke planeet heeft een enorme storm, de Grote
+Rode Vlek?" in plaats van een tweede keer "Welke planeet is de grootste?"). Hetzelfde feit vanuit een andere aanwijzing
+ophalen versterkt het onthouden juist (gevarieerd oefenen). Bewuste tegenstellingen, zoals slagader en ader, staan op een
+nagekeken lijst.

@@ -88,11 +88,11 @@ vragen('A',[
 
 // ---------- invulvragen (vanaf groep 5) ----------
 INVUL.push(...[
- '2|A|weer|Hoe heten regen, hagel en sneeuw samen?|neerslag|de neerslag|bewolking § Wolken horen bij het weer, maar regen, hagel en sneeuw samen heten neerslag.;luchtdruk;wind|Neerslag meet je met een regenmeter.',
+ '2|A|weer|Hoe heet de luchtlaag om de aarde heen?|dampkring|de dampkring;atmosfeer;de atmosfeer|ozonlaag § De ozonlaag is maar een dun deel van de dampkring.;wolken;ruimte|In de dampkring zit de lucht die wij inademen.',
  '2|A|weer|Welk seizoen komt na de zomer?|herfst|de herfst|lente;winter § De winter komt na de herfst. Na de zomer komt eerst de herfst.;voorjaar|Na de zomer komt de herfst.',
  '3|A|weer|Wat meet je met een regenmeter?|neerslag|regen;de neerslag|temperatuur § Temperatuur meet je met een thermometer. Een regenmeter meet neerslag.;wind;luchtdruk|Je leest af hoeveel millimeter regen er is gevallen.',
  '3|A|weer|Hoe heet het effect waardoor gassen warmte bij de aarde vasthouden?|broeikaseffect|het broeikaseffect|klimaat § Klimaat is het gemiddelde weer. Warmte vasthouden heet het broeikaseffect.;golfstroom;smeltwater|Broeikasgassen werken als een deken.',
- '3|A|weer|In welke klimaatzone ligt Nederland?|gematigde zone|gematigd;gematigde;de gematigde zone|tropische zone;poolzone;subtropische zone § Subtropisch is warmer, zoals rond de Middellandse Zee. Nederland ligt in de gematigde zone.|Niet heel heet en niet heel koud.',
+ '3|A|weer|In welke klimaatzone liggen landen met vier seizoenen en zachte zomers?|gematigde zone|gematigd;gematigde;de gematigde zone|tropische zone;poolzone;subtropische zone § Subtropisch is warmer, zoals rond de Middellandse Zee. Nederland ligt in de gematigde zone.|Niet heel heet en niet heel koud.',
  '3|A|weer|Hoe heten bevroren regendruppels uit een buienwolk?|hagel|hagelstenen;hagelbollen|sneeuw;rijp;ijzel § IJzel is regen die op de koude grond bevriest. IJsbolletjes uit een buienwolk: hagel.|Hagel valt vaak bij een onweersbui.',
  '3|A|weer|Hoe heet een wolk die op de grond hangt?|mist|de mist;nevel|dauw § Dauw zijn druppels op het gras. Een wolk op de grond heet mist.;rijp;hagel|In de mist kun je niet ver kijken.',
  '3|A|weer|Welk instituut maakt in Nederland de weerberichten en geeft weeralarm?|KNMI|het KNMI|NASA;RIVM § Het RIVM gaat over gezondheid en milieu. Het weer doet het KNMI.;ANWB|Het KNMI geeft codes geel, oranje en rood.',
@@ -107,8 +107,8 @@ INVUL.push(...[
  '3|A|aarde|Hoe heet de buitenste laag van de aarde?|aardkorst|de aardkorst;korst|mantel;kern;dampkring § De dampkring is lucht. De buitenste laag steen heet de aardkorst.|De aardkorst is opgedeeld in platen.',
  '4|A|aarde|Hoe heet het afbrokkelen van gesteente door water, ijs of planten?|verwering|de verwering|erosie § Erosie is het wegvoeren. Het afbrokkelen zelf heet verwering.;sedimentatie;verzuring|Daarna kan erosie het losse materiaal wegvoeren.',
  '4|A|aarde|Hoe heet het wegvoeren van losgeraakt materiaal door water, wind of ijs?|erosie|de erosie|verwering § Verwering is het afbrokkelen. Het wegvoeren heet erosie.;sedimentatie;inklinking|Rivieren en wind zorgen voor erosie.',
- '2|A|heelal|Welke planeet staat het dichtst bij de zon?|Mercurius|mercurius|Venus § Venus is de tweede planeet. Mercurius staat het dichtst bij de zon.;Mars;Aarde|Mercurius is ook de kleinste planeet.',
- '2|A|heelal|Hoe heet het als je de hele ronde maan ziet?|volle maan|volle maan;de volle maan|nieuwe maan § Bij nieuwe maan zie je juist bijna niets. De hele ronde maan is volle maan.;halve maan;maansverduistering|Bij volle maan staat de aarde tussen zon en maan.',
+ '2|A|heelal|Welke planeet heeft de kortste baan om de zon?|Mercurius|mercurius|Venus § Venus is de tweede planeet. Mercurius staat het dichtst bij de zon.;Mars;Aarde|Mercurius is ook de kleinste planeet.',
+ '2|A|heelal|Hoe heet de maan als je een helemaal ronde, lichte bol ziet?|volle maan|volle maan;de volle maan|nieuwe maan § Bij nieuwe maan zie je juist bijna niets. De hele ronde maan is volle maan.;halve maan;maansverduistering|Bij volle maan staat de aarde tussen zon en maan.',
  '3|A|heelal|Welke kracht houdt de planeten in hun baan om de zon?|zwaartekracht|de zwaartekracht|wrijving;magnetisme § Magnetisme houdt de planeten niet vast. Dat doet de zwaartekracht van de zon.;spierkracht|De zon trekt de planeten aan.',
  '3|A|heelal|Hoe heet het als de maan voor de zon schuift?|zonsverduistering|een zonsverduistering|maansverduistering § Bij een maansverduistering staat de aarde ertussen. Maan voor de zon: zonsverduistering.;eclips van de maan;volle maan|Het wordt dan even donker overdag.',
  '3|A|heelal|Welke planeet heeft opvallende ringen van ijs en steen?|Saturnus|saturnus|Jupiter § Jupiter heeft alleen heel dunne ringen. De opvallende ringen zijn van Saturnus.;Mars;Venus|Ook andere gasreuzen hebben ringen, maar die van Saturnus zie je het best.',
@@ -116,7 +116,7 @@ INVUL.push(...[
  '3|A|heelal|Hoe heet het stijgen van het zeewater door de maan?|vloed|de vloed|eb § Bij eb zakt het water juist. Stijgen heet vloed.;golf;tsunami|Bij eb zakt het water weer.',
  '3|A|heelal|Hoe heet een stukje steen dat opbrandt in de dampkring?|meteoor|vallende ster;een meteoor|komeet § Een komeet is een grote bol ijs en stof met een staart. Een opbrandend steentje is een meteoor.;satelliet;planeet|Je ziet het als een lichtstreep.',
  '4|A|heelal|Hoe heet een voorwerp dat in een baan om een planeet draait?|satelliet|een satelliet;maan|komeet § Een komeet draait om de zon, niet om een planeet. Om een planeet: satelliet.;meteoor;ster|De maan is een natuurlijke satelliet.',
- '4|A|heelal|In welk sterrenstelsel ligt ons zonnestelsel?|Melkweg|de Melkweg;melkweg|Andromeda § Andromeda is een ander sterrenstelsel. Wij liggen in de Melkweg.;Orion;Grote Beer|De Melkweg heeft miljarden sterren.'
+ '4|A|heelal|Hoe heet een plek in de ruimte met zoveel zwaartekracht dat zelfs licht niet kan ontsnappen?|zwart gat|een zwart gat|supernova § Een supernova is een ontploffende ster. Wat erna kan overblijven, is een zwart gat.;nevel;komeet § Een komeet is een brok ijs en stof met een staart.|Een zwart gat ontstaat soms als een heel zware ster aan het eind van haar leven ineenstort.'
 ].map(invulRegel));
 
 // ---------- koppelen en volgorde ----------
