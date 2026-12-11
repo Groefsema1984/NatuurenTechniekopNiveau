@@ -113,12 +113,17 @@ koppeling staat uit tot de lancering.
 ## Begrippenlijst
 
 Vaktaal is voor veel leerlingen de grootste drempel bij natuuronderwijs; begrippen expliciet uitleggen en herhalen helpt
-(Wellington & Osborne, 2001, *Language and Literacy in Science Education*). De app heeft daarom een begrippenlijst met 167
+(Wellington & Osborne, 2001, *Language and Literacy in Science Education*). De app heeft daarom een begrippenlijst met 221
 vakbegrippen, elk met een uitleg van hoogstens 20 woorden in kindertaal, het eerste niveau waarop het begrip voorkomt en het
 domein. In de uitleg na een antwoord zijn hoogstens drie begrippen aantikbaar; een tik toont de uitleg, die de app kan
 voorlezen. Woorden met een tweede betekenis (zoals *weer* en *vast*) worden niet vanzelf aantikbaar gemaakt.
 De lijst staat in `begrippen/begrippen.json` in de vakoverstijgende vorm van Op Niveau (veld `ook`: andere vakken die het
-begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* bij Topo). Controle: `node tools/begrippentest.js`.
+begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* bij Topo). Voor klas 1 tot en met 3 staan er 59
+begrippen in de lijst (zoals *enzym*, *rendement*, *katalysator* en *sterrenstelsel*): vaktaal is bij de overstap naar het
+voortgezet onderwijs een grote drempel. Elk van die begrippen komt ook echt in de vragen voor. Opzoeken alleen is niet genoeg: wie een woord zelf ophaalt,
+onthoudt het beter (Roediger & Karpicke, 2006). Daarom is er een begrippenspel waarin je woord en uitleg koppelt, in drie
+rondes van vier paren uit je eigen band en de band eronder. In één ronde noemt geen uitleg een ander woord uit die ronde,
+zodat er maar één goede koppeling is. Het spel bewaart niets. Controle: `node tools/begrippentest.js`.
 
 ## Jouw denkfouten
 

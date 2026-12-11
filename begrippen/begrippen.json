@@ -10,6 +10,12 @@
    "dom": "A",
    "ook": []
   },
+  "aardkorst": {
+   "uitleg": "De buitenste, harde laag van de aarde waar wij op leven.",
+   "niv": 6,
+   "dom": "A",
+   "ook": []
+  },
   "ademhaling": {
    "uitleg": "Lucht in- en uitademen. In je longen gaat zuurstof je bloed in en koolstofdioxide eruit.",
    "niv": 4,
@@ -19,6 +25,18 @@
   "ader": {
    "uitleg": "Een bloedvat dat bloed naar je hart toe voert.",
    "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "adrenaline": {
+   "uitleg": "Een hormoon dat je lichaam klaarmaakt voor actie als je schrikt of spannend bezig bent.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "afweer": {
+   "uitleg": "Alles in je lichaam dat ziekteverwekkers zoals bacteriën en virussen opruimt.",
+   "niv": 3,
    "dom": "M",
    "ook": []
   },
@@ -38,6 +56,12 @@
    "uitleg": "Een dier dat in het water begint en later ook op het land leeft, zoals een kikker.",
    "niv": 3,
    "dom": "D",
+   "ook": []
+  },
+  "ampère": {
+   "uitleg": "De eenheid van stroomsterkte.",
+   "niv": 9,
+   "dom": "K",
    "ook": []
   },
   "antistof": {
@@ -78,6 +102,12 @@
    "dom": "K",
    "ook": []
   },
+  "beginstof": {
+   "uitleg": "Een stof waarmee een chemische reactie begint.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "bestuiving": {
    "uitleg": "Stuifmeel komt van een meeldraad op de stamper van een bloem.",
    "niv": 4,
@@ -96,10 +126,22 @@
    "dom": "D",
    "ook": []
   },
+  "bloedplaatje": {
+   "uitleg": "Een klein deeltje in je bloed dat helpt een wondje te dichten.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "bloedsomloop": {
    "uitleg": "De weg die je bloed door je lichaam aflegt: van je hart door je lichaam en weer terug.",
    "niv": 6,
    "dom": "M",
+   "ook": []
+  },
+  "brandpunt": {
+   "uitleg": "Het punt waar lichtstralen samenkomen nadat ze door een bolle lens zijn gegaan.",
+   "niv": 9,
+   "dom": "K",
    "ook": []
   },
   "breking": {
@@ -132,10 +174,28 @@
    "dom": "M",
    "ook": []
   },
+  "celmembraan": {
+   "uitleg": "Het dunne vliesje om een cel dat bepaalt welke stoffen erin en eruit gaan.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "celwand": {
+   "uitleg": "De stevige laag om een plantencel, buiten het celmembraan.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
   "chemische reactie": {
    "uitleg": "Stoffen veranderen in nieuwe stoffen, zoals hout dat verbrandt tot as en gassen.",
    "niv": 8,
    "dom": "S",
+   "ook": []
+  },
+  "compromis": {
+   "uitleg": "Een keuze waarbij je een beetje van de ene eis opgeeft om een andere eis te halen.",
+   "niv": 9,
+   "dom": "T",
    "ook": []
   },
   "conclusie": {
@@ -156,9 +216,33 @@
    "dom": "D",
    "ook": []
   },
+  "correlatie": {
+   "uitleg": "Twee dingen die samen veranderen. Dat betekent nog niet dat het ene het andere veroorzaakt.",
+   "niv": 9,
+   "dom": "T",
+   "ook": []
+  },
+  "dampkring": {
+   "uitleg": "De laag lucht om de aarde heen.",
+   "niv": 3,
+   "dom": "A",
+   "ook": []
+  },
+  "decibel": {
+   "uitleg": "De eenheid waarmee je meet hoe hard een geluid is.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
   "deeltje": {
    "uitleg": "Een heel klein bouwsteentje van een stof, veel te klein om te zien.",
    "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
+  "deeltjesmodel": {
+   "uitleg": "Een manier om stoffen te verklaren: alles bestaat uit heel kleine deeltjes die bewegen.",
+   "niv": 9,
    "dom": "S",
    "ook": []
   },
@@ -170,10 +254,22 @@
     "topo"
    ]
   },
+  "destilleren": {
+   "uitleg": "Een vloeistof scheiden door hem te laten verdampen en de damp weer af te koelen.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "dichtheid": {
    "uitleg": "Hoe zwaar een stof is voor zijn grootte: de massa van één kubieke centimeter.",
    "niv": 6,
    "dom": "S",
+   "ook": []
+  },
+  "dissimilatie": {
+   "uitleg": "Het verbranden van voedingsstoffen in je cellen, waarbij energie vrijkomt.",
+   "niv": 9,
+   "dom": "M",
    "ook": []
   },
   "DNA": {
@@ -260,6 +356,12 @@
    "dom": "S",
    "ook": []
   },
+  "eisprong": {
+   "uitleg": "Het moment waarop een eicel vrijkomt uit de eierstok.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
   "element": {
    "uitleg": "Een stof die uit maar één soort atoom bestaat, zoals goud of zuurstof.",
    "niv": 10,
@@ -270,6 +372,12 @@
    "uitleg": "Wat nodig is om iets te laten bewegen, warm te maken of licht te geven.",
    "niv": 6,
    "dom": "K",
+   "ook": []
+  },
+  "enzym": {
+   "uitleg": "Een eiwit in je lichaam dat een stof sneller laat veranderen, bijvoorbeeld bij het verteren van eten.",
+   "niv": 9,
+   "dom": "M",
    "ook": []
   },
   "erosie": {
@@ -352,6 +460,12 @@
    "dom": "D",
    "ook": []
   },
+  "gesteente": {
+   "uitleg": "Steen waaruit de aardkorst bestaat, zoals graniet of zandsteen.",
+   "niv": 6,
+   "dom": "A",
+   "ook": []
+  },
   "gewerveld": {
    "uitleg": "Een dier met een ruggengraat heet gewerveld.",
    "niv": 3,
@@ -362,6 +476,18 @@
    "uitleg": "De plek waar twee botten beweeglijk aan elkaar zitten, zoals je knie of elleboog.",
    "niv": 3,
    "dom": "M",
+   "ook": []
+  },
+  "glucose": {
+   "uitleg": "Een soort suiker die je cellen gebruiken als brandstof.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "golfstroom": {
+   "uitleg": "Een warme zeestroom die warm water naar onze kant van de oceaan brengt.",
+   "niv": 6,
+   "dom": "A",
    "ook": []
   },
   "grafiek": {
@@ -408,10 +534,22 @@
    "dom": "T",
    "ook": []
   },
+  "indicator": {
+   "uitleg": "Een stof die van kleur verandert en zo laat zien of iets zuur of basisch is.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "insect": {
    "uitleg": "Een klein dier met zes poten en een lijf in drie delen: kop, borststuk en achterlijf.",
    "niv": 2,
    "dom": "D",
+   "ook": []
+  },
+  "insuline": {
+   "uitleg": "Een hormoon dat ervoor zorgt dat suiker uit je bloed in je cellen komt.",
+   "niv": 9,
+   "dom": "M",
    "ook": []
   },
   "isolator": {
@@ -420,10 +558,28 @@
    "dom": "S",
    "ook": []
   },
+  "joule": {
+   "uitleg": "De eenheid van energie.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
+  "katalysator": {
+   "uitleg": "Een stof die een reactie sneller laat gaan, zonder zelf op te raken.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "katrol": {
    "uitleg": "Een wiel met een touw erover om iets makkelijker op te hijsen.",
    "niv": 6,
    "dom": "K",
+   "ook": []
+  },
+  "kernfusie": {
+   "uitleg": "Kleine atoomkernen die samensmelten tot grotere. Zo maakt de zon licht en warmte.",
+   "niv": 9,
+   "dom": "A",
    "ook": []
   },
   "kiemen": {
@@ -456,6 +612,12 @@
    "dom": "K",
    "ook": []
   },
+  "legering": {
+   "uitleg": "Een mengsel van metalen, zoals brons of staal.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "lens": {
    "uitleg": "Een gebogen stuk glas of plastic dat licht afbuigt, zoals in een bril of vergrootglas.",
    "niv": 7,
@@ -472,6 +634,12 @@
    "uitleg": "De afstand die licht in één jaar aflegt. Dat is ongeveer 9,5 biljoen kilometer.",
    "niv": 9,
    "dom": "A",
+   "ook": []
+  },
+  "longblaasje": {
+   "uitleg": "Een piepklein blaasje in je longen waar zuurstof je bloed in gaat.",
+   "niv": 6,
+   "dom": "M",
    "ook": []
   },
   "luchtdruk": {
@@ -510,6 +678,12 @@
    "dom": "S",
    "ook": []
   },
+  "melkweg": {
+   "uitleg": "Het sterrenstelsel waar onze zon bij hoort, met miljarden sterren.",
+   "niv": 9,
+   "dom": "A",
+   "ook": []
+  },
   "mengsel": {
    "uitleg": "Twee of meer stoffen door elkaar, die elk hetzelfde blijven.",
    "niv": 6,
@@ -526,6 +700,12 @@
    "uitleg": "Een deeltje dat bestaat uit twee of meer atomen die aan elkaar vastzitten.",
    "niv": 9,
    "dom": "S",
+   "ook": []
+  },
+  "mutatie": {
+   "uitleg": "Een verandering in het DNA, waardoor een eigenschap anders kan worden.",
+   "niv": 9,
+   "dom": "D",
    "ook": []
   },
   "natuurlijke selectie": {
@@ -564,6 +744,18 @@
    "dom": "T",
    "ook": []
   },
+  "oogzenuw": {
+   "uitleg": "De zenuw die signalen van je netvlies naar je hersenen brengt.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "oplosmiddel": {
+   "uitleg": "De vloeistof waarin een andere stof oplost, zoals water bij suiker.",
+   "niv": 6,
+   "dom": "S",
+   "ook": []
+  },
   "oplossen": {
    "uitleg": "Een stof verdeelt zich zo fijn in een vloeistof dat je hem niet meer ziet, zoals suiker in thee.",
    "niv": 3,
@@ -580,6 +772,12 @@
    "uitleg": "Een groep organen die samen één taak doen, zoals het verteringsstelsel.",
    "niv": 9,
    "dom": "M",
+   "ook": []
+  },
+  "ozonlaag": {
+   "uitleg": "Een laag hoog in de dampkring die veel uv-straling van de zon tegenhoudt.",
+   "niv": 6,
+   "dom": "A",
    "ook": []
   },
   "parallelschakeling": {
@@ -656,6 +854,12 @@
    "dom": "M",
    "ook": []
   },
+  "reactieproduct": {
+   "uitleg": "Een nieuwe stof die bij een chemische reactie ontstaat.",
+   "niv": 9,
+   "dom": "S",
+   "ook": []
+  },
   "recyclen": {
    "uitleg": "Van oud materiaal nieuwe spullen maken.",
    "niv": 4,
@@ -672,6 +876,12 @@
    "uitleg": "Een snelle beweging die vanzelf gaat, zonder dat je erover nadenkt.",
    "niv": 7,
    "dom": "M",
+   "ook": []
+  },
+  "rendement": {
+   "uitleg": "Welk deel van de energie nuttig wordt gebruikt, bijvoorbeeld als licht en niet als warmte.",
+   "niv": 9,
+   "dom": "K",
    "ook": []
   },
   "reptiel": {
@@ -700,6 +910,12 @@
    "dom": "D",
    "ook": []
   },
+  "ruggenmerg": {
+   "uitleg": "De dikke zenuwstreng in je ruggengraat die je hersenen verbindt met de rest van je lichaam.",
+   "niv": 3,
+   "dom": "M",
+   "ook": []
+  },
   "satelliet": {
    "uitleg": "Een voorwerp dat in een baan om een planeet draait, zoals de maan of een weersatelliet.",
    "niv": 7,
@@ -713,6 +929,12 @@
    "ook": [
     "rekenen"
    ]
+  },
+  "schaalmodel": {
+   "uitleg": "Een kleiner of groter model dat precies dezelfde verhoudingen heeft als het echte ding.",
+   "niv": 9,
+   "dom": "T",
+   "ook": []
   },
   "schaduw": {
    "uitleg": "Een donkere plek achter iets wat het licht tegenhoudt.",
@@ -732,6 +954,12 @@
    "dom": "A",
    "ook": []
   },
+  "selectie": {
+   "uitleg": "Dieren of planten die het best passen bij hun omgeving overleven vaker en krijgen meer nakomelingen.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "sensor": {
    "uitleg": "Een onderdeel dat iets uit de omgeving meet, zoals licht, warmte of beweging.",
    "niv": 7,
@@ -744,6 +972,12 @@
    "dom": "K",
    "ook": []
   },
+  "simulatie": {
+   "uitleg": "Een computermodel waarmee je nabootst wat er in het echt zou gebeuren.",
+   "niv": 9,
+   "dom": "T",
+   "ook": []
+  },
   "skelet": {
    "uitleg": "Alle botten van je lichaam samen. Je skelet geeft steun en beschermt je organen.",
    "niv": 3,
@@ -752,6 +986,12 @@
   },
   "slagader": {
    "uitleg": "Een bloedvat dat bloed van je hart af voert.",
+   "niv": 6,
+   "dom": "M",
+   "ook": []
+  },
+  "slakkenhuis": {
+   "uitleg": "Het opgerolde deel in je binnenoor dat trillingen omzet in signalen voor je hersenen.",
    "niv": 6,
    "dom": "M",
    "ook": []
@@ -798,6 +1038,12 @@
    "dom": "A",
    "ook": []
   },
+  "sterrenstelsel": {
+   "uitleg": "Een enorme groep sterren, gas en stof die bij elkaar horen.",
+   "niv": 9,
+   "dom": "A",
+   "ook": []
+  },
   "stollen": {
    "uitleg": "Een vloeistof wordt vast, zoals water dat ijs wordt. Bij water heet het ook bevriezen.",
    "niv": 3,
@@ -822,6 +1068,18 @@
    "dom": "D",
    "ook": []
   },
+  "successie": {
+   "uitleg": "Het langzaam veranderen van een stuk natuur, bijvoorbeeld van kale zandvlakte naar bos.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
+  "symbiose": {
+   "uitleg": "Twee soorten die samenleven en waarbij ze er allebei voordeel van hebben.",
+   "niv": 9,
+   "dom": "D",
+   "ook": []
+  },
   "tabel": {
    "uitleg": "Een overzicht met rijen en kolommen waarin je je metingen netjes opschrijft.",
    "niv": 4,
@@ -842,10 +1100,28 @@
    "dom": "A",
    "ook": []
   },
+  "terugkaatsing": {
+   "uitleg": "Licht of geluid dat tegen iets botst en terugkomt, zoals bij een spiegel of echo.",
+   "niv": 3,
+   "dom": "K",
+   "ook": []
+  },
+  "terugkoppeling": {
+   "uitleg": "Een systeem meet zijn eigen uitvoer en stuurt zichzelf daarmee bij, zoals een thermostaat.",
+   "niv": 9,
+   "dom": "T",
+   "ook": []
+  },
   "thermostaat": {
    "uitleg": "Een apparaat dat de temperatuur meet en de verwarming aan of uit zet.",
    "niv": 7,
    "dom": "T",
+   "ook": []
+  },
+  "transformator": {
+   "uitleg": "Een apparaat dat de spanning van wisselstroom hoger of lager maakt.",
+   "niv": 9,
+   "dom": "K",
    "ook": []
   },
   "trilling": {
@@ -890,10 +1166,22 @@
    "dom": "S",
    "ook": []
   },
+  "vermogen": {
+   "uitleg": "Hoeveel energie een apparaat per seconde gebruikt. Je meet het in watt.",
+   "niv": 6,
+   "dom": "K",
+   "ook": []
+  },
   "vertering": {
    "uitleg": "Het fijnmaken van je eten tot stofjes die je lichaam kan opnemen.",
    "niv": 4,
    "dom": "M",
+   "ook": []
+  },
+  "verwering": {
+   "uitleg": "Het langzaam kapotgaan van steen door regen, vorst, wind of planten.",
+   "niv": 9,
+   "dom": "A",
    "ook": []
   },
   "virus": {
@@ -950,10 +1238,28 @@
    "dom": "A",
    "ook": []
   },
+  "warmtepomp": {
+   "uitleg": "Een apparaat dat warmte uit de lucht, bodem of water haalt om een huis te verwarmen.",
+   "niv": 9,
+   "dom": "K",
+   "ook": []
+  },
   "waterkringloop": {
    "uitleg": "Water verdampt, vormt wolken, valt als regen en stroomt terug naar zee.",
    "niv": 7,
    "dom": "A",
+   "ook": []
+  },
+  "waterstof": {
+   "uitleg": "Het lichtste gas dat er bestaat. Als het verbrandt, ontstaat water.",
+   "niv": 3,
+   "dom": "S",
+   "ook": []
+  },
+  "watt": {
+   "uitleg": "De eenheid van vermogen: hoeveel energie per seconde.",
+   "niv": 9,
+   "dom": "K",
    "ook": []
   },
   "weefsel": {
@@ -986,9 +1292,27 @@
    "dom": "K",
    "ook": []
   },
+  "zaadcel": {
+   "uitleg": "De voortplantingscel van een man of mannetjesdier.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
   "zenuw": {
    "uitleg": "Een draad in je lichaam die signalen doorgeeft tussen je hersenen en de rest van je lichaam.",
    "niv": 7,
+   "dom": "M",
+   "ook": []
+  },
+  "zenuwcel": {
+   "uitleg": "Een lange cel die signalen doorgeeft, bijvoorbeeld van je zintuigen naar je hersenen.",
+   "niv": 9,
+   "dom": "M",
+   "ook": []
+  },
+  "zetmeel": {
+   "uitleg": "Een stof in bijvoorbeeld brood en aardappels, gemaakt van heel veel aan elkaar vastzittende suikers.",
+   "niv": 6,
    "dom": "M",
    "ook": []
   },

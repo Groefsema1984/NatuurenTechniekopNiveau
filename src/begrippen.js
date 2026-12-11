@@ -64,6 +64,56 @@ SCHERMEN.begrippen=function(p){
     <p class="zacht">Woorden die je bij natuur en techniek tegenkomt, met een korte uitleg. Tik op een woord om het te laten voorlezen. Ook in de uitleg na een vraag kun je op zulke woorden tikken.</p>
     <div class="pjkeus" style="margin:10px 0"><button class="knop klein${dom?' zacht':''}" onclick="go('begrippen')">Alles</button>${DOMEINEN.map(d=>`<button class="knop klein${dom===d.id?'':' zacht'}" onclick="go('begrippen',{dom:'${d.id}'})">${d.ic} ${esc(d.kort)}</button>`).join('')}</div>
     <input type="search" placeholder="Zoek een woord" value="${esc(zoek)}" aria-label="Zoek een begrip" onchange="go('begrippen',{dom:'${dom}',zoek:this.value})" style="max-width:320px;width:100%;padding:10px 12px;font:inherit;border:1px solid var(--lijn);border-radius:10px">
+    ${bsKandidaten(dom).length>=BS_PAREN?`<div style="margin:12px 0"><button class="knop" onclick="startBegrippenspel('${dom}')">🧩 Oefen begrippen: koppel woord en uitleg</button></div>`:''}
     <div class="begriplijst">${nu.map(rij).join('')||'<p class="zacht">Geen begrippen gevonden.</p>'}</div>
     ${later.length?`<details style="margin-top:14px"><summary>Voor later (${later.length})</summary><div class="begriplijst">${later.map(rij).join('')}</div></details>`:''}</div>${VOET()}`;
+};
+
+// ---------- Begrippenspel: koppel woord en uitleg (zelf ophalen in plaats van opzoeken) ----------
+// Drie rondes van vier paren uit je eigen band en de band eronder (of eerder). Het spel bewaart niets en telt niet mee
+// in je voortgang: het is een snelle oefening met vaktaal naast het gewone oefenen.
+const BS_PAREN = 4, BS_RONDES = 3;
+let BS = null;
+function bsKandidaten(dom){ const n=S&&S.niv||1, b=band(n);
+  return Object.entries(BEGRIPPEN).filter(([w,x])=>x.niv<=n&&(!dom||x.dom===dom)&&band(x.niv)>=b-1) }
+function startBegrippenspel(dom){
+  BS={dom:dom||'',ronde:0,inEen:0,totaal:0,gehad:[]}; bsNieuweRonde(); go('begrippenspel');
+}
+function bsNieuweRonde(){
+  let k=bsKandidaten(BS.dom).filter(([w])=>!BS.gehad.includes(w)); if(k.length<BS_PAREN) k=bsKandidaten(BS.dom);
+  // geen twijfel: de uitleg van het ene paar mag geen ander woord uit dezelfde ronde noemen (zoals watt bij vermogen)
+  const botst=(a,b)=>a[1].uitleg.toLowerCase().includes(b[0].toLowerCase())||b[1].uitleg.toLowerCase().includes(a[0].toLowerCase());
+  const paren=[]; for(const x of shuffle(k)){ if(paren.every(y=>!botst(x,y))) paren.push(x); if(paren.length>=BS_PAREN) break }
+  BS.gehad.push(...paren.map(x=>x[0]));
+  BS.paren=paren.map(([w,x])=>[w,x.uitleg]); BS.rechts=shuffle(BS.paren.map((p,i)=>i)); BS.klaar={}; BS.fout={}; BS.links=null; BS.melding='';
+}
+function bsTik(kant,i){
+  if(BS.klaar[i]&&kant==='l') return;
+  if(kant==='l'){ BS.links=i; BS.melding='' }
+  else if(BS.links===null){ BS.melding='Tik eerst links op een woord.' }
+  else if(BS.klaar[i]){ return }
+  else if(i===BS.links){ BS.klaar[i]=true; BS.totaal++; if(!BS.fout[i]) BS.inEen++; BS.links=null; BS.melding='Goed!' }
+  else { BS.fout[BS.links]=true; BS.melding='Dat past niet. Lees de uitleg nog eens en probeer het opnieuw.'; BS.links=null }
+  bsTeken();
+}
+function bsVolgende(){ BS.ronde++; if(BS.ronde<BS_RONDES) bsNieuweRonde(); bsTeken() }
+function bsHtml(){
+  if(BS.ronde>=BS_RONDES){ const max=BS_RONDES*BS_PAREN;
+    return `<div class="kaart mid"><div class="groot">${BS.inEen>=max-2?'🚀':'💪'}</div><h2 style="margin-top:0">${BS.inEen} van de ${max} in één keer goed</h2>
+      <p class="zacht">Vaktaal leer je door de woorden steeds weer zelf op te halen. Speel het spel vaker, dan onthoud je ze beter.</p>
+      <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('begrippen',{dom:'${BS.dom}'})">Naar de begrippen</button><button class="knop" onclick="startBegrippenspel('${BS.dom}')">Nog een keer</button></div></div>` }
+  const alles=Object.keys(BS.klaar).length===BS.paren.length;
+  const kb=i=>`<span class="kb" style="background:${BS.klaar[i]?'var(--goed)':BS.links===i?'var(--ink)':'transparent'}"></span>`;
+  return `<div class="voortgang">${Array.from({length:BS_RONDES},(_,i)=>`<i class="${i<BS.ronde?'g':i===BS.ronde?'nu':''}"></i>`).join('')}</div>
+    <div class="kaart"><div class="vraag">Koppel elk woord aan de goede uitleg.</div><p class="zacht">Tik links op een woord, dan rechts op de uitleg.</p>
+    <div class="koppelgrid"><div>${BS.paren.map((p,i)=>`<button class="kp links${BS.klaar[i]?' goed':BS.links===i?' kies':''}" data-i="${i}" onclick="bsTik('l',${i})"${BS.klaar[i]?' disabled':''}>${kb(i)}<b>${esc(p[0])}</b></button>`).join('')}</div>
+    <div>${BS.rechts.map(i=>`<button class="kp rechts${BS.klaar[i]?' goed':''}" data-i="${i}" onclick="bsTik('r',${i})"${BS.klaar[i]?' disabled':''}>${BS.klaar[i]?kb(i):''}${esc(BS.paren[i][1])}</button>`).join('')}</div></div>
+    <p class="klein" role="status" style="min-height:1.4em;margin:10px 0 0">${esc(BS.melding)}</p>
+    ${alles?`<div class="voet" style="justify-content:flex-end"><button class="knop" onclick="bsVolgende()">${BS.ronde+1<BS_RONDES?'Volgende ronde':'Klaar'}</button></div>`:''}</div>`;
+}
+function bsTeken(){ const el=document.getElementById('bspel'); if(el) el.innerHTML=bsHtml() }
+SCHERMEN.begrippenspel=function(){
+  if(!BS) return SCHERMEN.begrippen({});
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('begrippen',{dom:'${BS.dom}'})">← Begrippen</button><h1>Begrippenspel</h1></div>
+    <div id="bspel">${bsHtml()}</div></div>${VOET()}`;
 };
