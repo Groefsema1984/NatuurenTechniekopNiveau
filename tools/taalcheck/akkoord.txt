@@ -71,6 +71,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | poolzone | De poolzone ligt veel noordelijker, waar het bijna altijd koud is. Nederland ligt in de gematigde zone.
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
