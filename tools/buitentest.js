@@ -29,5 +29,10 @@ for(const id of ids){ const g=GEBIEDEN[id]; ok(!!g,id+': gebied bestaat'); if(!g
     for(const l of LEEFTIJDEN) ok(stapVoor(o,l.b).length>=2,id+'/'+o.id+': stappen voor '+l.naam) }
 }
 ok(BUITEN_OPDRACHTEN.length>=6,'de creatieve basisopdrachten');
+const nacht=BUITEN_OPDRACHTEN.find(o=>o.id==='nacht');
+ok(nacht&&Object.values(nacht.stappen).every(st=>/volwassene/.test(st[0])),'nachtwandeling: elke leeftijd begint met "met een volwassene"');
+ok(ctx.X.BUITEN_REGELS.some(r=>/donker/.test(r[1])&&/dicht/.test(r[2])),'regel: in het donker alleen waar het mag (gebieden zijn vaak dicht)');
+ok(new Set(ids.flatMap(id=>GEBIEDEN[id].landschap)).size>=5,'gebieden in minstens vijf van de zes Topo-landschappen');
+ok(REGIOS.filter(r=>r.gebieden.length).length>=3,'gebieden in minstens drie provincies');
 ok(/localStorage\.setItem\(PASPOORT_KEY,JSON\.stringify\(\{s:PAS\.s\}\)\)/.test(bron)&&!/PAS\.s\[[^\]]+\]\s*=\s*[^;]*(Date|toISOString)/.test(bron),'natuurpaspoort: eigen sleutel, alleen opdracht en seizoen, geen datum');
 console.log(fout?`\n${fout} fout(en) in natuur buiten`:`✓ natuur buiten: ${ids.length} gebieden, ${BUITEN_OPDRACHTEN.length} basisopdrachten`); process.exit(fout?1:0);
