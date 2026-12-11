@@ -56,6 +56,11 @@ async function ctx(b,opt={}){
     const s=await p.evaluate(()=>({scherm,naam:S&&S.naam,test:S&&S.opnTest}));
     ok(s.test&&s.naam==='Gast'&&s.scherm==='klasKiezen','gratis instaptoets begint als Gast met groep of klas kiezen');
     ok(!aanvragen.some(a=>a.body.actie),'de gratis instaptoets stuurt niets naar de server');
+    await p.evaluate(()=>{ S.klas='groep 5'; bewaar(false); go('instapIntro') });
+    await p.goto(URL); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='welkom','daarna via Uitleg (zonder ?test=1): de voorpagina, niet de instaptoets');
+    await p.goto(URL+'?schil=1&test=1'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='klasKiezen','opnieuw naar de instaptoets: begint weer met groep of klas kiezen');
     await c.close(); }
   { const {c}=await ctx(b,{staat:Object.assign({},STAAT)}); const p=await c.newPage();
     await p.goto(URL+'?schil=1'); await p.waitForTimeout(1200);
