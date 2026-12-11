@@ -54,6 +54,8 @@ wat wel klopt, in één of twee korte zinnen (`'tekst § uitleg'` in de vraagbes
 één foute keuze voorzien van eigen uitleg; de meest verleidelijke foute keuze krijgt die uitleg. Uitgewerkte feedback die
 ingaat op het gekozen antwoord werkt beter dan alleen "goed" of "fout" laten zien
 ([Van der Kleij, Feskens & Eggen, 2015](https://journals.sagepub.com/doi/10.3102/0034654314564881)).
+Bij invulvragen werkt het net zo: typt een leerling een veelgemaakt fout antwoord (bijvoorbeeld "magma" waar "lava" hoort),
+dan legt de app uit waarom dat woord hier niet past. Dat geldt voor alle 324 invulvragen.
 Controle: `node tools/feedbackmeting.js --min 90` (in de automatische controle).
 
 ### Proefjes met een vaste onderzoekscyclus

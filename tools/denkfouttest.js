@@ -11,8 +11,8 @@ const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFi
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{},ontsmet:s=>s};
 vm.createContext(ctx);
 const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f))).concat([path.join(src,'misconcepties.js')]);
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.X={LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA};',ctx);
-const {LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA}=ctx.X;
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.X={LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA,INVUL,LD};',ctx);
+const {LDS,maakItem,VRAGEN,DENKFOUTEN,MISCONCEPTIES,misTag,SCHEMA,INVUL,LD}=ctx.X;
 let fout=0; const ok=(c,t)=>{ if(!c){ fout++; if(fout<60) console.log('✗ '+t) } };
 const telling={}; for(const id in DENKFOUTEN) telling[id]=0;
 for(const dom in VRAGEN) for(const q of VRAGEN[dom]) for(const [f,id] of Object.entries(q.denk||{})){
@@ -40,6 +40,11 @@ let ofbGezien=0; for(const dom in VRAGEN) for(const q of VRAGEN[dom]){ ok(![q.go
 for(const ld of LDS){ if(!ld.opties||ld.open) continue;
   for(let s=1;s<=40;s++){ let it; try{ it=maakItem(ld.id,{seed:s*6151+3,vorm:'mc',trede:3}) }catch(e){ break }
     for(const o of it.opties||[]){ ok(!String(o.t).includes('§'),ld.id+': § zichtbaar in antwoord'); if(!o.goed&&o.fb&&!DENKFOUTEN[o.tag]) ofbGezien++ } } }
+// invulvragen: 'fout § uitleg' geeft die uitleg als de leerling precies dat foute antwoord typt
+for(const q of INVUL){ ok(!q.fout.some(t=>t.includes('§')),'§ staat nog in een invulantwoord: '+q.vraag); for(const u of Object.values(q.ofb||{})) ok(u.length>=20,'invuluitleg te kort: '+q.vraag) }
+let invulFb=0; for(const ld of LDS){ if(!ld.open||!ld.fouten) continue; for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{seed:s*389+1}) }catch(e){ break }
+  const q=INVUL.find(x=>x.vraag===it.v.vraag); if(q&&q.ofb) for(const [f,fb] of ld.fouten(it.v)) if(q.ofb[f]){ ok(fb===q.ofb[f],ld.id+': invuluitleg komt niet door'); invulFb++ } } }
+ok(invulFb>50,'eigen uitleg bij foute invulantwoorden komt voor in gemaakte opgaven ('+invulFb+')'); if(process.env.TOON) console.log('invul',invulFb,'mc',ofbGezien);
 ok(ofbGezien>100,'eigen uitleg bij foute keuzes komt voor in gemaakte opgaven ('+ofbGezien+')');
 // schema's
 const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&(/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema])||/^<table class="meettabel"><caption>[^<]{5,}<\/caption>[\s\S]*<\/table>$/.test(SCHEMA[q.schema])),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
