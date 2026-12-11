@@ -1,3 +1,4 @@
-# Natuur & Techniek op Niveau is nog niet gelanceerd: niet indexeren.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://natuurentechniekopniveau.nl/sitemap.xml
