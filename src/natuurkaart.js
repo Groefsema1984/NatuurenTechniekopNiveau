@@ -13,7 +13,7 @@ function natuurKaart(){
   return `<div class="kaart tijdlijn"><div class="tlkop"><h3 class="kaartkop">Jouw natuurkaart</h3><span class="zacht klein">Niveau ${n}: ${af} van 6 domeinen beheerst · ${ond} van 18 onderdelen</span></div>
     <div class="tlrijen">${DOMEINEN.map(rij).join('')}</div>
     <p class="tllegenda zacht klein"><span><i class="af"></i>onderdeel beheerst</span><span><i class="bezig"></i>mee bezig</span><span><i class="nog"></i>nog niet geoefend</span>
-    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button><button class="knop zacht klein" onclick="go('begrippen')">📖 Begrippen</button></p></div>`;
+    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button><button class="knop zacht klein" onclick="go('begrippen')">📖 Begrippen</button>${band(n)>=2?`<button class="knop zacht klein" onclick="go('leguit')">💬 Leg het uit</button>`:''}</p></div>`;
 }
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.

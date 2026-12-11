@@ -1,0 +1,77 @@
+// ===== Leg het uit: zelf een verschijnsel uitleggen en daarna jezelf nakijken (groep 5 tot en met klas 3) =====
+// Zelfuitleg werkt: wie in eigen woorden uitlegt waarom iets gebeurt, onthoudt het beter en ziet zelf wat hij nog niet
+// snapt (Chi e.a., self-explanation effect; Fiorella & Mayer, learning by explaining). De leerling typt of zegt de uitleg,
+// vinkt daarna zelf aan welke kernpunten erin zaten en ziet dan hoe je het kunt uitleggen.
+// Anoniem door ontwerp: de getypte tekst blijft alleen op het scherm. Hij wordt nergens bewaard of verstuurd
+// (niet in S, niet in localStorage) en is weg zodra je het scherm verlaat.
+// Vorm: {id, dom, b (band vanaf), vraag, kern:[2 tot 4 korte zinnen]}. De uitleg is de kernpunten achter elkaar.
+const LEGUIT = [
+  {id:'proeven', dom:'M', b:2, vraag:'Waarom proef je minder als je verkouden bent?', kern:['Je neus zit dicht, dus je ruikt minder','Ruiken en proeven werken samen bij de smaak van eten','Ruik je minder, dan proef je dus ook minder']},
+  {id:'zweten', dom:'M', b:2, vraag:'Waarom ga je zweten als je hard rent?', kern:['Je spieren maken warmte als ze hard werken','Zweet op je huid verdampt','Het verdampen neemt warmte mee, zo koel je af']},
+  {id:'ademen', dom:'M', b:3, vraag:'Waarom ga je sneller ademen als je sport?', kern:['Je spieren hebben meer zuurstof nodig','Je bloed brengt zuurstof van je longen naar je spieren','Daarom adem je sneller en klopt je hart sneller']},
+  {id:'handen', dom:'M', b:3, vraag:'Waarom was je je handen voor het eten?', kern:['Op je handen kunnen bacteriën en virussen zitten','Zeep en water halen ze van je handen','Zo komen ze niet via je eten in je mond']},
+  {id:'vaccin', dom:'M', b:4, vraag:'Hoe beschermt een vaccin je tegen een ziekte?', kern:['Een vaccin bevat een onschadelijk stukje of een verzwakte vorm van de ziekteverwekker','Je afweer leert die herkennen en maakt antistoffen','Komt de echte ziekteverwekker later, dan reageert je lichaam veel sneller']},
+  {id:'herfstblad', dom:'D', b:2, vraag:'Waarom laten loofbomen in de herfst hun bladeren vallen?', kern:['Via de bladeren verliest een boom water','In de winter kan een boom moeilijk water opnemen, want de grond is koud of bevroren','Zonder bladeren verliest de boom in de winter minder water']},
+  {id:'worm', dom:'D', b:2, vraag:'Waarom is een regenworm goed voor de grond?', kern:['Regenwormen eten dode bladeren en maken er mest van','Hun gangen maken de grond luchtig','Daardoor komen water en lucht beter bij de wortels']},
+  {id:'fotosynthese', dom:'D', b:3, vraag:'Waarom heeft een plant licht nodig?', kern:['Een plant maakt zelf zijn voedsel (suikers) in de bladeren','Daarvoor gebruikt hij licht, water en koolstofdioxide','Daarbij komt zuurstof vrij']},
+  {id:'vossen', dom:'D', b:3, vraag:'Wat gebeurt er met de planten in een duingebied als alle vossen verdwijnen?', kern:['Vossen eten konijnen','Zonder vossen komen er veel meer konijnen','Die konijnen eten veel meer planten op, dus er blijven minder planten over']},
+  {id:'erfelijk', dom:'D', b:4, vraag:'Waarom lijken kinderen op hun ouders, maar zijn ze geen kopie?', kern:['In je cellen zit DNA met erfelijke eigenschappen','Je krijgt de helft van je DNA van je moeder en de helft van je vader','Daardoor heb je eigenschappen van allebei, in een nieuwe mengeling']},
+  {id:'glasdruppels', dom:'S', b:2, vraag:'Waarom komen er druppels aan de buitenkant van een koud glas limonade?', kern:['In de lucht zit onzichtbare waterdamp','Tegen het koude glas koelt die waterdamp af','Dan condenseert hij tot waterdruppels: het komt niet door het glas heen']},
+  {id:'kaars', dom:'S', b:2, vraag:'Waarom gaat een kaarsje uit als je er een glas overheen zet?', kern:['Vuur heeft zuurstof nodig om te branden','Onder het glas komt geen nieuwe lucht bij','Als de zuurstof op is, gaat het kaarsje uit']},
+  {id:'ijsdrijft', dom:'S', b:3, vraag:'Waarom drijft een ijsblokje op water?', kern:['Als water bevriest, zet het uit','Daardoor heeft ijs een kleinere dichtheid dan water','Iets met een kleinere dichtheid dan water drijft']},
+  {id:'roest', dom:'S', b:3, vraag:'Waarom roest een fiets die buiten staat?', kern:['Roest ontstaat als ijzer reageert met water en zuurstof','Buiten krijgt de fiets regen en lucht','Roest is een nieuwe stof: dat is een blijvende verandering']},
+  {id:'strooizout', dom:'S', b:4, vraag:'Waarom strooien ze zout op de weg als het gaat vriezen?', kern:['Zout lost op in het water op de weg','Zout water bevriest pas bij een lagere temperatuur dan 0 °C','Daardoor ontstaat er minder snel ijs']},
+  {id:'onweer', dom:'K', b:2, vraag:'Waarom zie je eerst de bliksem en hoor je daarna pas de donder?', kern:['Bliksem en donder ontstaan op hetzelfde moment','Licht gaat veel sneller dan geluid','Het geluid doet er dus langer over om bij jou te komen']},
+  {id:'stroomkring', dom:'K', b:2, vraag:'Waarom gaat een lampje uit als je één draadje losmaakt?', kern:['Stroom kan alleen lopen in een gesloten kring','Met een los draadje is de kring open','Dan loopt er geen stroom meer door het lampje']},
+  {id:'glijbaan', dom:'K', b:3, vraag:'Waarom glijd je harder van een natte glijbaan?', kern:['Wrijving remt je af','Water tussen jou en de glijbaan maakt de wrijving kleiner','Met minder wrijving ga je sneller']},
+  {id:'spiegel', dom:'K', b:3, vraag:'Hoe komt het dat je jezelf in een spiegel ziet?', kern:['Licht dat van jou komt, valt op de spiegel','De gladde spiegel kaatst het licht terug','Dat teruggekaatste licht komt in je ogen']},
+  {id:'lepel', dom:'K', b:4, vraag:'Waarom wordt een metalen lepel in hete thee snel heet, en een houten lepel niet?', kern:['Metaal geleidt warmte goed','Hout geleidt warmte slecht: het is een isolator','Daarom gaat de warmte snel door de metalen lepel naar je hand']},
+  {id:'schaduw', dom:'A', b:2, vraag:'Waarom is je schaduw aan het eind van de dag heel lang?', kern:['Je schaduw ontstaat doordat jij het zonlicht tegenhoudt','Aan het eind van de dag staat de zon laag','Licht dat schuin van laag komt, maakt een lange schaduw']},
+  {id:'seizoen', dom:'A', b:2, vraag:'Waarom is het in de zomer warmer dan in de winter?', kern:['In de zomer staat de zon hoger aan de hemel','Het zonlicht valt dan steiler op de grond en verwarmt meer','De dagen zijn langer, dus de zon schijnt langer']},
+  {id:'regen', dom:'A', b:3, vraag:'Hoe ontstaat regen?', kern:['Water verdampt uit zee, meren en planten','De waterdamp stijgt op en koelt af','Hij condenseert tot kleine druppeltjes: een wolk','Worden de druppels groot en zwaar, dan vallen ze als regen']},
+  {id:'dagnacht', dom:'A', b:3, vraag:'Waarom is het dag en nacht?', kern:['De aarde draait om haar eigen as','Ze draait één keer rond in 24 uur','De kant naar de zon toe heeft dag, de andere kant heeft nacht']},
+  {id:'broeikas', dom:'A', b:4, vraag:'Waarom wordt het warmer op aarde als er meer koolstofdioxide in de lucht komt?', kern:['Koolstofdioxide is een broeikasgas','Broeikasgassen houden een deel van de warmte vast die de aarde uitstraalt','Met meer broeikasgas blijft er meer warmte, dus wordt het warmer']},
+  {id:'herhalen', dom:'T', b:2, vraag:'Waarom doe je een proef liever een paar keer?', kern:['Bij één keer kan er toevallig iets misgaan','Als je vaker meet, zie je of de uitkomst steeds hetzelfde is','Dan weet je zekerder dat je conclusie klopt']},
+  {id:'driehoek', dom:'T', b:2, vraag:'Waarom zitten er driehoeken in een brug of een hoogspanningsmast?', kern:['Een vierkant kun je scheef duwen','Een driehoek houdt zijn vorm, tenzij een stang breekt of buigt','Daardoor is een bouwwerk met driehoeken heel stevig']},
+  {id:'eerlijk', dom:'T', b:3, vraag:'Wat is een eerlijke proef, en waarom is dat belangrijk?', kern:['Je verandert maar één ding','Alle andere dingen houd je gelijk','Dan weet je zeker dat het verschil door dat ene ding komt']},
+  {id:'isolatie', dom:'T', b:3, vraag:'Waarom heeft een huis isolatie in de muren en het dak?', kern:['Warmte gaat van warm naar koud, dus in de winter naar buiten','Isolatiemateriaal geleidt warmte slecht','Zo blijft de warmte binnen en hoef je minder te stoken']},
+  {id:'tandwiel', dom:'T', b:4, vraag:'Waarom ga je hard met een groot tandwiel voor en een klein tandwiel achter op je fiets?', kern:['De ketting verbindt de twee tandwielen','Bij één rondje trappen draait het kleine tandwiel achter een paar rondjes','Het achterwiel draait dus vaker rond dan de trappers: je gaat harder, maar trappen is zwaarder']}
+];
+const lgZin = t => /[.!?]$/.test(t)?t:t+'.';
+const lgBeschikbaar = () => { const b=band(S&&S.niv||1); return LEGUIT.filter(x=>x.b<=Math.max(2,b)) };
+SCHERMEN.leguit=function(p={}){
+  const x=LEGUIT.find(i=>i.id===p.id);
+  if(!x){
+    const lijst=lgBeschikbaar(), dom=p.dom||'';
+    const toon=lijst.filter(i=>!dom||i.dom===dom);
+    return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Leg het uit</h1></div>
+      <p class="zacht">Kies iets wat je wilt uitleggen. Schrijf of zeg in je eigen woorden <b>waarom</b> het zo gaat. Daarna kijk je jezelf na. Uitleggen is een van de beste manieren om iets echt te snappen en te onthouden.</p>
+      <div class="pjkeus" style="margin:10px 0"><button class="knop klein${dom?' zacht':''}" onclick="go('leguit')">Alles</button>${DOMEINEN.filter(d=>lijst.some(i=>i.dom===d.id)).map(d=>`<button class="knop klein${dom===d.id?'':' zacht'}" onclick="go('leguit',{dom:'${d.id}'})">${d.ic} ${esc(d.naam)}</button>`).join('')}</div>
+      <div class="begriplijst">${toon.map(i=>`<button class="begriprij" onclick="go('leguit',{id:'${i.id}'})"><b>${esc(i.vraag)}</b><span class="zacht klein">${esc((DOMEINEN.find(d=>d.id===i.dom)||{}).naam||'')}</span></button>`).join('')}</div>
+      <p class="zacht klein" style="margin-top:16px">Wat je typt, blijft alleen op dit scherm. Het wordt nergens bewaard of verstuurd.</p></div>${VOET()}`;
+  }
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('leguit')">← Leg het uit</button><h1>Leg het uit</h1></div>
+    <div class="kaart"><h2 style="margin-top:0">${esc(x.vraag)}</h2>
+      <label for="lgTekst" class="zacht klein">Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.</label>
+      <textarea id="lgTekst" rows="5" autocomplete="off" style="width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c9d3c9;border-radius:10px"></textarea>
+      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="lgCheck('${x.id}')">Klaar, kijk mezelf na</button><button class="knop zacht" onclick="lgCheck('${x.id}',1)">Ik heb het hardop uitgelegd</button></div>
+      <div id="lgCheck"></div></div></div>${VOET()}`;
+};
+// Nakijken gebeurt op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
+function lgCheck(id,hardop){
+  const x=LEGUIT.find(i=>i.id===id), t=$('#lgTekst'), v=$('#lgCheck'); if(!x||!v) return;
+  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<4){ v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
+  if(t) t.readOnly=true; const k=$('#lgKnop'); if(k) k.remove();
+  v.innerHTML=`<h3>Kijk jezelf na</h3><p class="zacht klein" style="margin-top:0">Lees je uitleg nog eens. Vink aan wat erin zat, ook als je het met andere woorden zei.</p>
+    <div class="lgkern">${x.kern.map((z,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="lgVink" value="${i}"> ${esc(lgZin(z))}</label>`).join('')}</div>
+    <button class="knop" onclick="lgKlaar('${x.id}')">Laat zien hoe je het kunt uitleggen</button>`;
+}
+function lgKlaar(id){
+  const x=LEGUIT.find(i=>i.id===id), v=$('#lgCheck'); if(!x||!v) return;
+  const n=document.querySelectorAll('.lgVink:checked').length, tot=x.kern.length;
+  document.querySelectorAll('.lgVink').forEach(c=>c.disabled=true); const knop=v.querySelector('button'); if(knop) knop.remove();
+  const oordeel=n===tot?'Sterk! Alle kernpunten zaten in je uitleg.':n>=tot-1?`Goed bezig: ${n} van ${tot} kernpunten. Lees wat je nog miste en leg het straks nog een keer uit.`:`Je had ${n} van ${tot} kernpunten. Lees de uitleg hieronder goed en probeer het daarna nog een keer in je eigen woorden.`;
+  const ander=lgBeschikbaar().filter(i=>i.id!==id); const volg=ander[Math.floor(Math.random()*ander.length)];
+  v.insertAdjacentHTML('beforeend',`<p class="pasmelding" role="status">${esc(oordeel)}</p><p><b>Zo kun je het uitleggen:</b> ${esc(x.kern.map(lgZin).join(' '))}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="go('leguit',{id:'${id}'})">Nog een keer</button>${volg?`<button class="knop zacht" onclick="go('leguit',{id:'${volg.id}'})">Iets anders uitleggen</button>`:''}</div>`);
+}
