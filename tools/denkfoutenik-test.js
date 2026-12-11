@@ -35,7 +35,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     kies(true); kies(true); go('fouten'); const t2=document.body.textContent;
     const naam=DENKFOUTEN.drijven.naam;
     return {t1:t1.includes('Jouw denkfouten')&&t1.includes(naam)&&/2 keer gekozen/.test(t1),knop,inS,inOpslag,eigen:eigen.T1&&eigen.T1.drijven&&eigen.T1.drijven.n===2,
-      t2:/Overwonnen \(1\)/.test(t2)&&/daarna 2 keer goed/.test(t2),oefKnop,r1,tekort};
+      t2:/Overwonnen \(1\)|Leg uit hoe het echt zit/.test(t2)&&/daarna 2 keer goed/.test(t2),oefKnop,r1,tekort};
   });
   if(r.geen){ ok(false,'geen opgave met denkfout drijven gevonden') } else {
   ok(r.t1,'na 2 keer dezelfde denkfout: kaart "Jouw denkfouten" op de foutenbank-pagina');

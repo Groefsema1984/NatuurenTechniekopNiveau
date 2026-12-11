@@ -11,23 +11,31 @@ function dfNoteer(it,res){
   if(!res.goed){ const id=res.mis; if(id&&DENKFOUTEN[id]){ const x=d[id]||{n:0,g:0}; d[id]={n:x.n+1,g:0,t:nu}; dfSchrijf(d) } return }
   const ids=[...new Set((it.opties||[]).map(o=>o.tag).filter(t=>t&&DENKFOUTEN[t]&&d[t]))];
   if(ids.length){ ids.forEach(id=>{ d[id].g=(d[id].g||0)+1 }); dfSchrijf(d) }
+  return ids.filter(id=>d[id].g===DF_OVERWONNEN);   // net overwonnen
 }
+// Net overwonnen? Dan een felicitatie onder de feedback, met de uitnodiging om het later zelf uit te leggen (Leg het uit).
+// We sturen het kind niet midden in de oefenronde weg: de knop staat bij Jouw denkfouten.
+function dfOverwonnenHtml(ids){ return ids.map(id=>{ const lg=typeof lgVanDenkfout==='function'&&lgVanDenkfout(id);
+  return `<p class="pasmelding dfweg" role="status">🏆 Je hebt de denkfout <b>${esc(DENKFOUTEN[id].naam.toLowerCase())}</b> overwonnen!${lg?' Bij <b>Jouw denkfouten</b> kun je straks zelf uitleggen hoe het echt zit.':''}</p>` }).join('') }
 const _toonFeedbackZonderDenkfouten = toonFeedback;
-toonFeedback = function(it,res){ _toonFeedbackZonderDenkfouten(it,res); try{ dfNoteer(it,res) }catch(e){} };
+toonFeedback = function(it,res){ _toonFeedbackZonderDenkfouten(it,res); try{ const weg=dfNoteer(it,res)||[], fb=$('#qfb'); if(weg.length&&fb) fb.insertAdjacentHTML('beforeend',dfOverwonnenHtml(weg)) }catch(e){} };
 function denkfoutenKaart(){
   const d=dfLees(), rij=Object.entries(d).filter(([id])=>DENKFOUTEN[id]);
   if(!rij.length) return '';
   const lastig=rij.filter(([,x])=>(x.g||0)<DF_OVERWONNEN).sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t), weg=rij.filter(([,x])=>(x.g||0)>=DF_OVERWONNEN);
+  const nieuw=weg.filter(([id,x])=>!x.u&&typeof lgVanDenkfout==='function'&&lgVanDenkfout(id));   // overwonnen, nog niet uitgelegd: bovenaan
   const pj=id=>(typeof PROEFJES!=='undefined'?PROEFJES:[]).find(p=>p.denk===id);
   const item=([id,x],ok)=>{ const df=DENKFOUTEN[id], p=pj(id);
     return `<div class="rij"><span class="fbicoon${ok?' ok':''}">${ok?'✓':'?'}</span><div style="flex:1"><b>${esc(df.naam)}</b>
       <br><small class="zacht">${ok?`Overwonnen: daarna ${x.g} keer goed.`:`${x.n} keer gekozen${x.g?`, daarna ${x.g} keer goed`:''}. Nog ${DF_OVERWONNEN-(x.g||0)} keer goed om hem te overwinnen.`}</small>
       ${ok?'':`<p class="klein" style="margin:6px 0 0">${esc(df.weerleg)}</p>`}
       ${!ok&&dfVragen(id).length?`<button class="knop klein" style="margin-top:6px;margin-right:6px" onclick="startDenkfout('${id}')">🎯 Oefen deze denkfout</button>`:''}
+      ${ok&&typeof lgVanDenkfout==='function'&&lgVanDenkfout(id)?`<button class="knop${x.u?' zacht':''} klein" style="margin-top:6px" onclick="go('leguit',{id:'${lgVanDenkfout(id).id}',df:'${id}'})">🗣️ ${x.u?'Nog een keer uitleggen':'Leg uit hoe het echt zit'}</button>`:''}
       ${!ok&&p?`<button class="knop zacht klein" style="margin-top:6px" onclick="go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>`:''}</div></div>` };
   return `<div class="kaart" id="denkfoutenkaart"><h3 class="kaartkop">Jouw denkfouten</h3>
     <p class="klein zacht" style="margin:0 0 10px">Een denkfout is een idee dat logisch lijkt, maar niet klopt. Veel mensen hebben ze. Dit overzicht staat alleen op dit apparaat.</p>
-    ${lastig.map(x=>item(x,false)).join('')}${weg.length?`<details style="margin-top:8px"><summary>Overwonnen (${weg.length})</summary>${weg.map(x=>item(x,true)).join('')}</details>`:''}</div>`;
+    ${nieuw.map(x=>item(x,true)).join('')}
+    ${lastig.map(x=>item(x,false)).join('')}${weg.length>nieuw.length?`<details style="margin-top:8px"><summary>Overwonnen (${weg.length-nieuw.length})</summary>${weg.filter(x=>!nieuw.includes(x)).map(x=>item(x,true)).join('')}</details>`:''}</div>`;
 }
 // op de foutenbank-pagina, boven de voettekst
 const _foutenScherm = SCHERMEN.fouten;

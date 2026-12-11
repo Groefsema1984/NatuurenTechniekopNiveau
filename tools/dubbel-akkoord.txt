@@ -4,6 +4,9 @@ Een stof heeft een dichtheid van 7,9 g/cm³. Welke stof kan het zijn? ⇔ Welke 
 Hoe heet een bloedvat dat bloed naar het hart toe voert? ⇔ Hoe heet een bloedvat dat bloed van het hart af voert?
 Hoe heet een dier met een ruggengraat? ⇔ Hoe heet een dier zonder ruggengraat?
 Hoe heet het als een gas direct een vaste stof wordt, zoals bij rijp op het gras? ⇔ Hoe heet het als een vaste stof direct een gas wordt, zoals droogijs?
+K:condenseren|gas wordt vloeibaar ⇔ K:verdampen|vloeibaar wordt gas
+K:lamp|stroom wordt licht ⇔ K:zonnepaneel|licht wordt stroom
+K:smelten|vast wordt vloeibaar ⇔ K:stollen|vloeibaar wordt vast
 Wat betekent de pijl in: gras → konijn? ⇔ Wat betekent een pijl in deze voedselketen?
 Wat doe je NIET bij een proefje? ⇔ Wat doe je na een proefje?
 Wat doet je pupil in het donker? ⇔ Wat gebeurt er met de pupil (A) als je in het donker komt?

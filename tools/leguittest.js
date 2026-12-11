@@ -28,6 +28,19 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     go('leguit',{id:'onweer'}); lgCheck('onweer',1); u.hardop=document.querySelectorAll('.lgVink').length===3;
     document.querySelectorAll('.lgVink').forEach(x=>x.click()); lgKlaar('onweer'); u.alles=/Sterk! Alle kernpunten/.test(document.body.textContent);
     S.niv=10; go('leguit'); u.vo=document.querySelectorAll('.begriprij').length;
+    // na een overwonnen denkfout: uitnodiging om het zelf uit te leggen
+    u.denk=LEGUIT.filter(x=>x.denk).every(x=>DENKFOUTEN[x.denk])&&LEGUIT.filter(x=>x.denk).length>=10&&new Set(LEGUIT.filter(x=>x.denk).map(x=>x.denk)).size===LEGUIT.filter(x=>x.denk).length;
+    dfSchrijf({condens:{n:2,g:DF_OVERWONNEN,t:1}}); go('fouten');
+    const knopDf=[...document.querySelectorAll('#denkfoutenkaart button')].find(x=>/Leg uit hoe het echt zit/.test(x.textContent));
+    u.dfKnop=!!knopDf; if(knopDf) knopDf.click();
+    u.dfBanner=/overwonnen/.test(document.body.textContent)&&!!document.querySelector('#lgTekst')&&LG_DF==='condens';
+    lgCheck('glasdruppels',1); document.querySelectorAll('.lgVink').forEach(x=>x.click()); lgKlaar('glasdruppels');
+    u.dfUitgelegd=dfLees().condens.u===1; go('fouten');
+    u.dfNaUitleg=[...document.querySelectorAll('#denkfoutenkaart button')].some(x=>/Nog een keer uitleggen/.test(x.textContent));
+    u.felicitatie=/overwonnen!/.test(dfOverwonnenHtml(['condens']))&&/Jouw denkfouten/.test(dfOverwonnenHtml(['condens']));
+    // voorlezen met Aoede: knop bij de vraag en bij de uitleg
+    go('leguit',{id:'kaars'}); u.leesVraag=[...document.querySelectorAll('button')].some(x=>/Lees voor/.test(x.textContent));
+    lgCheck('kaars',1); lgKlaar('kaars'); u.leesUitleg=[...document.querySelectorAll('button')].some(x=>/Lees de uitleg voor/.test(x.textContent))&&typeof aoedeLees==='function';
     return u;
   });
   ok(r.n>=30&&r.ids,'minstens 30 verschijnselen, elk met een eigen id ('+r.n+')');
@@ -41,6 +54,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!r.opslag,'getypte tekst wordt nergens bewaard');
   ok(r.hardop&&r.alles,'hardop uitleggen kan ook; alles aangevinkt geeft een compliment');
   ok(r.vo===r.n,'klas 1 tot en met 3 ziet alle verschijnselen');
+  ok(r.denk,'denkfout-koppeling: minstens 10 verschijnselen horen bij een bestaande denkfout, elk een andere');
+  ok(r.dfKnop&&r.dfBanner,'overwonnen denkfout: knop bij Jouw denkfouten opent Leg het uit met felicitatie');
+  ok(r.dfUitgelegd&&r.dfNaUitleg,'na uitleggen: lokaal onthouden, knop wordt "Nog een keer uitleggen"');
+  ok(r.felicitatie,'in de feedback: felicitatie bij een net overwonnen denkfout');
+  ok(r.leesVraag&&r.leesUitleg,'voorlezen met Aoede bij de vraag en bij de uitleg');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout(en)`:'Leg het uit werkt'); process.exit(fouten?1:0);

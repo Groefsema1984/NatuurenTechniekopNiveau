@@ -126,7 +126,7 @@ KOPPEL.push(...[
  '1|K|kracht|bal loslaten|valt naar beneden','1|K|kracht|ijs|glad, je glijdt uit','1|K|kracht|duwen|iets gaat van je af','1|K|kracht|trekken|iets komt naar je toe','1|K|kracht|hoge glijbaan|je gaat harder naar beneden',
  '3|K|kracht|katrol|wiel met touw om te hijsen','3|K|kracht|evenwicht|krachten heffen elkaar op','3|K|kracht|sneeuwschoenen|gewicht over een groot oppervlak','3|K|kracht|veerunster|meet een kracht','3|K|kracht|kompas|naald wijst naar het noorden',
  '1|K|licht|zon|schijnt overdag','1|K|licht|trommel|vel trilt als je erop slaat','1|K|licht|regenboog|zon en regen tegelijk','1|K|licht|reflector|maakt je fiets zichtbaar in het donker','1|K|licht|oren|daarmee hoor je geluid',
- '3|K|licht|wit licht|alle kleuren samen','3|K|licht|rode appel|kaatst rood licht terug','3|K|licht|ruimte|geen lucht, dus geen geluid','3|K|licht|oordopjes|beschermen tegen hard geluid','3|K|licht|toonhoogte|hoog of laag geluid',
+ '3|K|licht|wit licht|alle kleuren samen','3|K|licht|rode appel|kaatst alleen rood licht terug','3|K|licht|ruimte|geen lucht, dus geen geluid','3|K|licht|oordopjes|beschermen tegen hard geluid','3|K|licht|toonhoogte|hoog of laag geluid',
  '1|K|energie|zaklamp|werkt op een batterij','1|K|energie|stopcontact|nooit iets in steken','1|K|energie|eten|geeft jou energie','1|K|energie|wieken|draaien door de wind','1|K|energie|lichtknop|uitdoen als je weggaat',
  '3|K|energie|serieschakeling|één weg voor de stroom','3|K|energie|parallelschakeling|meer wegen voor de stroom','3|K|energie|elektromagneet|spoel met stroom om ijzer','3|K|energie|fossiele brandstof|aardgas, aardolie en steenkool','3|K|energie|dynamo|maakt stroom op je fiets'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} }));
