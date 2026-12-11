@@ -1,0 +1,63 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Browsertest koppelen met de ouderomgeving en de Op Niveau-app.
+// - ?koppel=CODE koppelt dit apparaat meteen (app=natuur), daarna ingelogd als gezin
+// - al gekoppeld + koppellink: niet opnieuw koppelen
+// - ?schil=1&test=1: gratis instaptoets als Gast (er gaat niets naar de server), knop "Alle vakken" met voortgang (vg=natuur~...)
+// - winkel-app (user-agent OpNiveauApp): geen links naar prijzen, aanmelden of het ouderportaal
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/koppeltest.js
+const {chromium}=require('playwright');
+const URL='http://127.0.0.1:8765/index.html';
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+const STAAT={id:'G1',code:'GC',naam:'Kim',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()};
+async function ctx(b,opt={}){
+  const c=await b.newContext(Object.assign({viewport:{width:900,height:900}},opt.ua?{userAgent:opt.ua}:{}));
+  const aanvragen=[];
+  await c.addInitScript(s=>{ window.TON_ENDPOINT=''; if(s) localStorage.setItem('ntniveau-v1',JSON.stringify(s)) }, opt.staat||null);
+  await c.route(/unsplash|script\.google|texttospeech/,r=>r.abort());
+  await c.route(/supabase\.co/,async r=>{ const u=r.request().url(); let body={}; try{ body=JSON.parse(r.request().postData()||'{}') }catch(e){}
+    aanvragen.push({u,body});
+    if(body.actie==='koppel') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'G1',code:'GC',naam:'Kim',klas:'groep 6',toegang:{ok:true,tot:Date.now()+864e5}})});
+    return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sv:1})}) });
+  return {c,aanvragen};
+}
+(async()=>{
+  const b=await chromium.launch();
+  // 1. koppellink op een nieuw apparaat
+  { const {c,aanvragen}=await ctx(b); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.goto(URL+'?koppel=abcd-efgh'); await p.waitForTimeout(1500);
+    const k=aanvragen.find(a=>a.body.actie==='koppel');
+    ok(!!k,'de koppellink stuurt een koppelaanvraag naar de ouderomgeving');
+    ok(k&&/functions\/v1\/app\?app=natuur$/.test(k.u),'aanvraag gaat naar app=natuur');
+    ok(k&&k.body.code==='ABCD-EFGH','de code uit de link wordt gebruikt (hoofdletters)');
+    const s=await p.evaluate(()=>({gezin:S&&S.gezin,naam:S&&S.naam,scherm,zoek:location.search}));
+    ok(s.gezin&&s.naam==='Kim','na koppelen is dit apparaat van het gezin (Kim)');
+    ok(s.zoek==='','de code verdwijnt uit het adres');
+    ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
+    await c.close(); }
+  // 2. al gekoppeld: de link koppelt niet nog eens
+  { const {c,aanvragen}=await ctx(b,{staat:Object.assign({},STAAT,{gezin:true,srv:'x'})}); const p=await c.newPage();
+    await p.goto(URL+'?koppel=ABCD-EFGH'); await p.waitForTimeout(1200);
+    ok(!aanvragen.some(a=>a.body.actie==='koppel'),'al gekoppeld: geen tweede koppelaanvraag');
+    ok(await p.evaluate(()=>scherm)==='home','al gekoppeld: gewoon naar het dashboard');
+    await c.close(); }
+  // 3. startscherm op-niveau.nl/app: gratis instaptoets als Gast en knop terug met voortgang
+  { const {c,aanvragen}=await ctx(b); const p=await c.newPage();
+    await p.goto(URL+'?schil=1&test=1'); await p.waitForTimeout(1200);
+    const s=await p.evaluate(()=>({scherm,naam:S&&S.naam,test:S&&S.opnTest}));
+    ok(s.test&&s.naam==='Gast'&&s.scherm==='klasKiezen','gratis instaptoets begint als Gast met groep of klas kiezen');
+    ok(!aanvragen.some(a=>a.body.actie),'de gratis instaptoets stuurt niets naar de server');
+    await c.close(); }
+  { const {c}=await ctx(b,{staat:Object.assign({},STAAT)}); const p=await c.newPage();
+    await p.goto(URL+'?schil=1'); await p.waitForTimeout(1200);
+    const h=await p.evaluate(()=>{ const a=document.getElementById('opnAlle'); return a&&!a.hidden?a.getAttribute('href'):'' });
+    ok(/^https:\/\/op-niveau\.nl\/app\/\?vg=natuur~4~\d+~\d+(\.\d+){5}~\d+$/.test(h),'knop Alle vakken met voortgang (vg=natuur~niveau~procent~6 domeinen~herhalen): '+h);
+    await c.close(); }
+  // 4. winkel-app: geen prijzen of aanmelden
+  { const {c}=await ctx(b,{ua:'Mozilla/5.0 (iPad) OpNiveauApp',staat:Object.assign({},STAAT,{gezin:true,srv:'x'})}); const p=await c.newPage();
+    await p.goto(URL); await p.waitForTimeout(1200);
+    const zicht=await p.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(l=>/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href'))&&l.offsetParent!==null).map(l=>l.getAttribute('href')));
+    ok(!zicht.length,'winkel-app: geen zichtbare links naar prijzen, aanmelden of het ouderportaal '+zicht.join(' '));
+    ok(await p.evaluate(()=>!!document.getElementById('opnAlle')),'winkel-app: knop Alle vakken');
+    await c.close(); }
+  await b.close();
+  console.log(fouten?fouten+' fout(en)':'alles goed'); process.exit(fouten?1:0);
+})();

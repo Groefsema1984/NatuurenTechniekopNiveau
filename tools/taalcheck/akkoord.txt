@@ -13,6 +13,7 @@ EIGENNAMEN_PLAATSEN | de wilgen | Vroeger knotten mensen de wilgen in de griende
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
@@ -102,6 +103,7 @@ NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
 NL_SIMPLE_REPLACE_IS_NIET | is NIET | Welke grondstof is NIET hernieuwbaar?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wat doe je NIET bij een proefje?
 NL_SIMPLE_REPLACE_NIET_OP | NIET op | Welke energiebron raakt NIET op?
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
