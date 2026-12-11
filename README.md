@@ -41,6 +41,9 @@ Extra in deze app:
 - **Leg het uit** (`src/leguit.js`, vanaf groep 5): 30 verschijnselen (5 per domein). Het kind legt in eigen woorden uit waarom iets
   gebeurt (typen of hardop), vinkt daarna zelf de kernpunten aan en ziet hoe je het kunt uitleggen. De getypte tekst wordt nergens
   bewaard of verstuurd.
+- **Lees en ontdek** (`src/leesontdek.js`, teksten in `src/leesontdek-teksten.js`, vanaf groep 5): korte vakteksten met
+  vragen in het formaat van Begrijpend Lezen op Niveau (leesniveau, vraaghandeling, meerkeuze, waar/niet waar/staat er niet,
+  klik de zin of het woord). Na een vraag licht de bewijszin op. Er wordt niets bewaard.
 - **Plaatjes voor groep 3 tot en met 6** (`src/inhoud/n8zy-plaatjes.js`): 87 vragen tonen het onderwerp als plaatje (`{p_id}vraag`), nooit het antwoord.
 - **Begrippen** (`src/begrippen.js`, lijst in `begrippen/begrippen.json`): 221 vakbegrippen (59 voor klas 1-3) met korte uitleg en voorlezen; in de uitleg na een antwoord aantikbaar. Met het begrippenspel koppel je woord en uitleg (3 rondes van 4, bewaart niets). Test: `node tools/begrippentest.js`.
 - **Jouw denkfouten** (`src/denkfoutenik.js`): op de pagina "Leer van je fouten" een kaart met de denkfouten die je vaker maakte, met de weerlegging, een passend proefje en de knop "Oefen deze denkfout" (3 vragen waarin die denkfout als keuze staat; elke denkfout heeft vanaf groep 5 minstens 3 vragen). Alleen op het apparaat (eigen sleutel `ntniveau-denkfouten`), gaat nooit naar de server. Test: `node tools/denkfoutenik-test.js`.
@@ -84,6 +87,7 @@ Extra in deze app:
 
 - `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 824 van 824, 60% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 432 van 432
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
+- `node tools/leesontdektest.js` (browser + statisch): BL-formaat, leesniveau, afwisseling vraagvormen, lengte goed antwoord, Lees en ontdek-scherm
 - `node tools/leguittest.js` (browser): Leg het uit (30 verschijnselen, zelf nakijken, getypte tekst nergens bewaard)
 - `node tools/dubbelcheck.js` (browser): geen bijna-dubbele vragen in hetzelfde onderdeel en aangrenzende banden, ook niet meerkeuze tegen invul. Bewuste tegenstellingen (slagader/ader) staan in `tools/dubbel-akkoord.txt`
 - `node tools/denkfouttest.js`: de denkfoutenlijn

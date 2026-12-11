@@ -1,0 +1,55 @@
+// ===== Lees en ontdek: een korte vaktekst lezen en er vragen over beantwoorden (groep 5 tot en met klas 3) =====
+// Begrijpend lezen groeit het meest met kennisrijke teksten over echte onderwerpen; natuur en techniek levert die kennis.
+// De teksten (leesontdek-teksten.js) hebben het formaat van Begrijpend Lezen, met dezelfde vraagsoorten:
+// meerkeuze, waar / niet waar / staat er niet, en klikken op een zin of woord in de tekst.
+// Niets wordt bewaard of verstuurd: de score is alleen voor de leerling zelf, op het scherm.
+// Leesniveau: N&T-niveau → BL-leesniveau (groep 5 = 3 ... groep 8 = 6, klas 1 = 7, klas 2 = 8, klas 3 = 9).
+const LO_BLNIV = n => n<=2?n:n<=3?3:n<=5?4:n<=7?5:n===8?6:n===9?7:n===10?8:9;
+const loBeschikbaar = () => { const m=LO_BLNIV(S&&S.niv||1); return LO_TEKSTEN.filter(t=>t.niv<=m) };
+let LO = null;   // {t, i, goed, gedaan, antw}
+const loNorm = w => String(w||'').toLowerCase().replace(/[’']/g,'’').replace(/[^a-zà-ÿ’0-9-]/g,'');
+const LO_VH = {woord:'Woordbetekenis',verwijzen:'Verwijswoorden',signaal:'Signaalwoorden',structuur:'Hoofdzaak en opbouw',infereren:'Afleiden',bewaken:'Precies lezen',kritisch:'Kritisch lezen'};
+function loStart(id){ const t=LO_TEKSTEN.find(x=>x.id===id); if(!t) return; LO={t,i:0,goed:0,antw:null}; go('leesontdek',{id}) }
+SCHERMEN.leesontdek=function(p={}){
+  if(!p.id||!LO||LO.t.id!==p.id){
+    const lijst=loBeschikbaar();
+    return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Lees en ontdek</h1></div>
+      <p class="zacht">Lees een korte tekst over natuur of techniek en beantwoord de vragen. Je leert er iets nieuws van én je wordt beter in lezen. Lees de tekst eerst rustig helemaal. Je mag bij elke vraag terugkijken.</p>
+      <div class="begriplijst">${lijst.map(t=>{ const d=DOMEINEN.find(x=>x.id===t.dom)||{}; return `<button class="begriprij" onclick="loStart('${t.id}')"><b>${esc(t.titel)}</b><span class="zacht klein">${d.ic||''} ${esc(d.naam||'')} · ${t.vragen.length} vragen</span></button>` }).join('')||'<p class="zacht">Lees en ontdek begint in groep 5.</p>'}</div>
+      <p class="zacht klein" style="margin-top:16px">Je antwoorden worden nergens bewaard.</p></div>${VOET()}`;
+  }
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LO=null;go('leesontdek')">← Lees en ontdek</button><h1>${esc(LO.t.titel)}</h1></div>
+    <div class="kaart lotekst" id="loTekst">${loTekstHtml()}</div>
+    <div class="kaart" id="loVraag" style="margin-top:12px">${loVraagHtml()}</div></div>${VOET()}`;
+};
+function loTekstHtml(){
+  const t=LO.t, q=LO.t.vragen[LO.i], klik=q&&q.vorm==='klik'&&!LO.antw, plek=LO.antw&&LO.antw.bw;
+  return t.al.map((al,a)=>`<p>${al.map((z,i)=>{
+    const licht=plek&&plek[0]===a&&plek[1]===i?' lolicht':'';
+    if(klik&&q.doel==='zin'&&(q.al==null||q.al===a)) return `<button type="button" class="loklik${licht}" onclick="loKlik(${a},${i})">${esc(z)}</button>`;
+    if(klik&&q.doel==='woord'&&(q.al==null||q.al===a)) return `<span class="${licht}">${z.split(' ').map(w=>`<button type="button" class="loklik lowoord" onclick="loKlik(${a},${i},this.textContent)">${esc(w)}</button>`).join(' ')}</span>`;
+    return `<span class="${licht.trim()}">${esc(z)}</span>`; }).join(' ')}</p>`).join('');
+}
+function loVraagHtml(){
+  const t=LO.t, n=t.vragen.length;
+  if(LO.i>=n){ const g=LO.goed;
+    return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
+      <p><b>In één zin:</b> ${esc(t.sam)}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
+  const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 10px">${esc(q.v)}</h3>`;
+  if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;
+  const hint=`<details style="margin-top:10px"><summary>Hint</summary><p class="zacht">${esc(q.hint||'')}</p></details>`;
+  if(q.vorm==='mc'){ if(!LO.volg) LO.volg=shuffle(q.o.map((o,i)=>i));
+    return kop+`<div class="loopties">${LO.volg.map(i=>`<button class="knop zacht loknop" onclick="loMc(${i})">${esc(q.o[i].t)}</button>`).join('')}</div>`+hint; }
+  if(q.vorm==='wn') return kop+`<div class="loopties"><button class="knop zacht loknop" onclick="loWn('waar')">Waar</button><button class="knop zacht loknop" onclick="loWn('niet')">Niet waar</button>${t.niv>1?`<button class="knop zacht loknop" onclick="loWn('staat')">Staat er niet</button>`:''}</div>`+hint;
+  if(q.vorm==='klik') return kop+`<p class="zacht klein" style="margin:0">Klik in de tekst hierboven op ${q.doel==='zin'?'de zin':'het woord'}.</p>`+hint;
+  return kop;
+}
+function loAntwoord(goed){ LO.antw={goed,bw:LO.t.vragen[LO.i].bw||null}; if(goed) LO.goed++; loTeken() }
+function loMc(i){ if(LO.antw) return; const q=LO.t.vragen[LO.i]; loAntwoord(!!q.o[i].ok) }
+function loWn(k){ if(LO.antw) return; const q=LO.t.vragen[LO.i]; loAntwoord(k===q.ok) }
+function loKlik(a,z,w){ if(LO.antw) return; const q=LO.t.vragen[LO.i];
+  const goed=(q.ok||[]).some(o=>o[0]===a&&o[1]===z&&(q.doel==='zin'||loNorm(o[2])===loNorm(w)));
+  const o=(q.ok||[])[0]; LO.antw={goed,bw:o?[o[0],o[1]]:null}; if(goed) LO.goed++; loTeken() }
+function loVolgende(){ LO.i++; LO.antw=null; LO.volg=null; loTeken(); const v=$('#loVraag'); if(v&&v.scrollIntoView) v.scrollIntoView({block:'nearest'}) }
+function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=loTekstHtml(); if(b) b.innerHTML=loVraagHtml() }

@@ -473,3 +473,10 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .pasmijl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.pasmijl span{background:#eef7ee;border:1px solid #2E7D32;border-radius:999px;padding:3px 10px;font-size:14px}
 .pasmelding{background:#eef7ee;border-left:4px solid #2E7D32;padding:8px 12px;border-radius:8px}
 .alleenprint{display:none}@media print{.alleenprint{display:block}}
+/* Lees en ontdek (src/leesontdek.js) */
+.lotekst p{line-height:1.7;margin:0 0 12px}
+.loklik{font:inherit;color:inherit;background:#f3f8f3;border:1px dashed #9bb89d;border-radius:6px;padding:1px 3px;margin:1px 0;cursor:pointer;text-align:left}
+.loklik:hover,.loklik:focus{background:#e1efe1;border-color:#2E7D32}
+.lowoord{padding:0 2px}
+.lolicht{background:#fff4c2;border-radius:4px;box-shadow:0 0 0 2px #f2d45c}
+.loopties{display:flex;flex-direction:column;gap:8px}.loknop{text-align:left;justify-content:flex-start}
