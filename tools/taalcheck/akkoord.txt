@@ -9,6 +9,7 @@ DUBBEL_WOORD | het het | Het materiaal zit aan de buitenkant, waar het het meest
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 DUTCH_WRONG_WORD_IN_CONTEXT_RIJZEN_REIZEN | rijzen | Welk klein levend wezen gebruik je om brood te laten rijzen?
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+EIGENNAMEN_PLAATSEN | de wilgen | Vroeger knotten mensen de wilgen in de grienden. De lange rechte takken gebruikten ze voor manden, hekken en dijken. Een bever eet bast en takjes, vooral van wi
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
@@ -28,6 +29,9 @@ MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Eilandspolder | De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk 
 MORFOLOGIK_RULE_NL_NL | Eilandspolder | Polders rond Alkmaar: de Schermer en de Eilandspolder
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De Biesbosch is een van de grootste zoetwatergetijdengebieden van Europa. Het water is zoet, want het komt van de rivieren. Toch gaat het water nog een beetje o
+MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De rivieren stromen hier naar zee. Bij vloed duwt de zee het water terug, zodat het rivierwater even hoger komt te staan. Bij eb zakt het weer. Het water blijft
+MORFOLOGIK_RULE_NL_NL | Haringvlietdam | Leg uit waarom het getij hier kleiner is geworden na de bouw van de Haringvlietdam.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
 MORFOLOGIK_RULE_NL_NL | Jekerdal | aan de zuidkant van Maastricht, tussen de Maas en het Jekerdal
