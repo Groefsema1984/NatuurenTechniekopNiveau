@@ -59,3 +59,4 @@ jobs:
           node tools/instaptest.js
           node tools/noodremtest.js
           node tools/proefjetest.js
+          node tools/begrippentest.js
