@@ -19,6 +19,8 @@ start = function () {
       OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { }
       S = null; return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom');
     }
+    // demo ("Probeer de demo"): er wordt niets bewaard, dus bij opnieuw openen begint de site weer bij de voorpagina
+    if (S && S.demo && !S.opnTest) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom'); }
     // opnieuw naar de instaptoets terwijl de vorige nog niet af was: altijd opnieuw beginnen met groep of klas kiezen
     if (S && S.opnTest && metTest && !S.niv) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } }
   } catch (e) { }
@@ -57,3 +59,6 @@ sync = async function () {
   try { return await _syncZonderSchool.apply(this, arguments); }
   finally { if (bew && S && S.id) { Object.assign(S, bew); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } }
 };
+// demo begint, net als de instaptoets, met groep of klas kiezen (niet vast op groep 7)
+const _demoStartVast = demoStart;
+demoStart = function () { _demoStartVast.apply(this, arguments); if (S && S.demo) { S.klas = ''; bewaar(false); go('klasKiezen'); } };

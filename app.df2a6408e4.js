@@ -196,7 +196,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1a8da31470';
+const BOUW = 'df2a6408e4';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7458,7 +7458,7 @@ api=function(actie,data,url){
 const VP = {
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Ontdekken hoe de wereld werkt',
   intro: 'Natuur & Techniek op Niveau is een online oefenprogramma voor groep 3 tot en met klas 3. Leerlingen leren over hun lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek, precies op hun eigen niveau en met uitleg bij elke fout. Met proefjes voor thuis en in de klas.',
   usp: ['Op jouw niveau', 'Van groep 3 tot klas 3', 'Proefjes voor thuis'],
@@ -7619,6 +7619,8 @@ start = function () {
       OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { }
       S = null; return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom');
     }
+    // demo ("Probeer de demo"): er wordt niets bewaard, dus bij opnieuw openen begint de site weer bij de voorpagina
+    if (S && S.demo && !S.opnTest) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom'); }
     // opnieuw naar de instaptoets terwijl de vorige nog niet af was: altijd opnieuw beginnen met groep of klas kiezen
     if (S && S.opnTest && metTest && !S.niv) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } }
   } catch (e) { }
@@ -7657,3 +7659,6 @@ sync = async function () {
   try { return await _syncZonderSchool.apply(this, arguments); }
   finally { if (bew && S && S.id) { Object.assign(S, bew); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } }
 };
+// demo begint, net als de instaptoets, met groep of klas kiezen (niet vast op groep 7)
+const _demoStartVast = demoStart;
+demoStart = function () { _demoStartVast.apply(this, arguments); if (S && S.demo) { S.klas = ''; bewaar(false); go('klasKiezen'); } };
