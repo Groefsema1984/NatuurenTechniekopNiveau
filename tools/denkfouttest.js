@@ -50,6 +50,10 @@ ok(ofbGezien>100,'eigen uitleg bij foute keuzes komt voor in gemaakte opgaven ('
 // schema's
 const schemaVragen=[]; for(const dom in VRAGEN) for(const q of VRAGEN[dom]) if(q.schema){ schemaVragen.push(q); ok(SCHEMA[q.schema]&&(/^<svg[\s\S]*<\/svg>$/.test(SCHEMA[q.schema])||/^<table class="meettabel"><caption>[^<]{5,}<\/caption>[\s\S]*<\/table>$/.test(SCHEMA[q.schema])),'onbekende of kapotte tekening '+q.schema+' bij: '+q.vraag) }
 for(const id in SCHEMA) ok(schemaVragen.some(q=>q.schema===id),'tekening '+id+' wordt door geen vraag gebruikt');
+// plaatjes (p_*) tonen het onderwerp, nooit het antwoord: geen woord (≥ 4 letters) uit het goede antwoord in de beschrijving, tenzij het ook in de vraag staat
+{ const w=t=>String(t).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').split(/\s+/).filter(x=>x.length>=4);
+  for(const q of schemaVragen.filter(q=>q.schema.startsWith('p_'))){ const lab=(SCHEMA[q.schema].match(/aria-label="([^"]*)"/)||[,''])[1].toLowerCase();
+    const vr=q.vraag.toLowerCase(), bot=w(q.goed).filter(x=>lab.includes(x)&&!vr.includes(x)); ok(!bot.length,'plaatje '+q.schema+' verraadt het antwoord ('+bot.join(', ')+'): '+q.vraag) } }
 ok(Object.values(SCHEMA).every(x=>/aria-label="[^"]{10,}"/.test(x)||/^<table[^>]*><caption>/.test(x)),'elke tekening heeft een beschrijving (aria-label) voor schermlezers');
 let metFig=0; for(const ld of LDS){ if(!ld.opties||ld.open) continue; for(let s=1;s<=60;s++){ let it; try{ it=maakItem(ld.id,{seed:s*104729+7,vorm:'mc',trede:3}) }catch(e){ break } if(it.fig&&/<svg|<table/.test(it.fig)) metFig++ } }
 ok(metFig>0,'een opgave met schema krijgt de tekening mee');

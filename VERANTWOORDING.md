@@ -135,12 +135,17 @@ meteen drie vragen waarin die denkfout als keuze staat: eerst de weerlegging, da
 het best als de leerling het nieuwe idee daarna gebruikt (Schroeder & Kucera, 2022, *Educational Psychology Review*). Deze lijst staat alleen op het apparaat en gaat
 nooit naar de server of naar het leerlingdossier. Controle: `node tools/denkfoutenik-test.js`.
 
-## Plaatjes voor groep 3 en 4
+## Plaatjes voor groep 3 tot en met 6
 
 Jonge kinderen lezen nog moeizaam. Woord en beeld samen helpen om te begrijpen waar een vraag over gaat (Mayer,
 *Multimedia Learning*). Daarom tonen 42 vragen van groep 3 en 4 het onderwerp als plaatje: een koe bij "Hoe heet een jonge koe?",
 een citroen bij "Hoe proeft een citroen?". Het plaatje laat nooit het antwoord zien; vragen waarbij je het antwoord op het
 plaatje kunt tellen (zoals de poten van een spin) hebben daarom geen plaatje. Elk plaatje heeft een beschrijving voor schermlezers.
+
+In ronde 8 kregen ook 45 vragen voor groep 5 en 6 een plaatje, vooral waarom-vragen over iets uit het dagelijks leven: een
+skateboard bij de vraag over een helm, een kompas bij de kompasnaald, een glijbaan bij wrijving. Vragen waarbij het plaatje het
+antwoord geeft (een longvleugel bij "Welk orgaan haalt zuurstof uit de lucht?", Saturnus bij de planeet met ringen) hebben geen
+plaatje. De test controleert dat de beschrijving van een plaatje geen woord uit het goede antwoord bevat dat niet al in de vraag staat.
 
 ## Geen bijna-dubbele vragen
 

@@ -38,7 +38,7 @@ eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 Extra in deze app:
 
 - **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
-- **Plaatjes voor groep 3 en 4** (`src/inhoud/n8zy-plaatjes.js`): 42 vragen tonen het onderwerp als plaatje (`{p_id}vraag`), nooit het antwoord.
+- **Plaatjes voor groep 3 tot en met 6** (`src/inhoud/n8zy-plaatjes.js`): 87 vragen tonen het onderwerp als plaatje (`{p_id}vraag`), nooit het antwoord.
 - **Begrippen** (`src/begrippen.js`, lijst in `begrippen/begrippen.json`): 221 vakbegrippen (59 voor klas 1-3) met korte uitleg en voorlezen; in de uitleg na een antwoord aantikbaar. Met het begrippenspel koppel je woord en uitleg (3 rondes van 4, bewaart niets). Test: `node tools/begrippentest.js`.
 - **Jouw denkfouten** (`src/denkfoutenik.js`): op de pagina "Leer van je fouten" een kaart met de denkfouten die je vaker maakte, met de weerlegging, een passend proefje en de knop "Oefen deze denkfout" (3 vragen waarin die denkfout als keuze staat; elke denkfout heeft vanaf groep 5 minstens 3 vragen). Alleen op het apparaat (eigen sleutel `ntniveau-denkfouten`), gaat nooit naar de server. Test: `node tools/denkfoutenik-test.js`.
 - **Proefjes**: dertig veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven. Een gedaan proefje telt mee als oefentijd (echte tijd, hoogstens 15 minuten, één keer per proefje per dag) en daarna volgt een check van 5 vragen.
