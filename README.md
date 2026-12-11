@@ -38,7 +38,7 @@ eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 Extra in deze app:
 
 - **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
-- **Leg het uit** (`src/leguit.js`, vanaf groep 5): 30 verschijnselen (5 per domein). Het kind legt in eigen woorden uit waarom iets
+- **Leg het uit** (`src/leguit.js`, vanaf groep 5): 38 verschijnselen (minstens 5 per domein), waarvan 21 bij een bekende denkfout. Het kind legt in eigen woorden uit waarom iets
   gebeurt (typen of hardop), vinkt daarna zelf de kernpunten aan en ziet hoe je het kunt uitleggen. De getypte tekst wordt nergens
   bewaard of verstuurd.
 - **Lees en ontdek** (`src/leesontdek.js`, teksten in `src/leesontdek-teksten.js`, vanaf groep 5): korte vakteksten met
@@ -88,7 +88,7 @@ Extra in deze app:
 - `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 824 van 824, 60% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 432 van 432
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
 - `node tools/leesontdektest.js` (browser + statisch): BL-formaat, leesniveau, afwisseling vraagvormen, lengte goed antwoord, Lees en ontdek-scherm
-- `node tools/leguittest.js` (browser): Leg het uit (30 verschijnselen, zelf nakijken, getypte tekst nergens bewaard)
+- `node tools/leguittest.js` (browser): Leg het uit (38 verschijnselen, zelf nakijken, getypte tekst nergens bewaard)
 - `node tools/dubbelcheck.js` (browser): geen bijna-dubbele vragen in hetzelfde onderdeel en aangrenzende banden, ook niet meerkeuze tegen invul. Bewuste tegenstellingen (slagader/ader) staan in `tools/dubbel-akkoord.txt`
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)

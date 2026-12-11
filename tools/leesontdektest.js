@@ -56,6 +56,12 @@ const {chromium}=require('playwright');
     go('home'); u.knop=/Lees en ontdek/.test(document.body.textContent);
     go('leesontdek'); u.lijst=document.querySelectorAll('.begriprij').length; u.passend=loBeschikbaar().every(t=>t.niv<=4);
     loStart('nt-skelet'); u.tekst=/Wat je skelet allemaal doet/.test(document.body.textContent);
+    // voorlezen: altijd twee knoppen (tekst, vraag met keuzes), net als Begrijpend Lezen
+    const gelezen=[]; const echt=aoedeLees; aoedeLees=(st)=>{ gelezen.push(st.map(x=>x.t).join(' ')) };
+    u.leesKnoppen=/Lees de tekst voor/.test(document.body.textContent)&&/Lees de vraag voor/.test(document.body.textContent);
+    loLeesTekst(); loLeesVraag(); aoedeLees=echt;
+    u.leesTekst=/^Wat je skelet allemaal doet\./.test(gelezen[0]||'')&&LO.t.al.every(al=>al.every(z=>gelezen[0].includes(z)));
+    u.leesVraag=LO.t.vragen[0].o.every(o=>(gelezen[1]||'').includes(o.t))&&(gelezen[1]||'').includes(LO.t.vragen[0].v);
     // vraag 1 mc: goed antwoord kiezen
     const q1=LO.t.vragen[0]; const goedIdx=q1.o.findIndex(o=>o.ok); loMc(goedIdx); u.v1=/Goed!/.test($('#loVraag').textContent); loVolgende();
     // vraag 2 klik woord: eerst fout woord
@@ -73,6 +79,7 @@ const {chromium}=require('playwright');
   t(r.tekst,'tekst opent'); t(r.v1,'meerkeuze: goed antwoord geeft Goed');
   t(r.woordknoppen&&r.v2fout,'klik op woord: fout woord geeft Nog niet en de juiste plek licht op');
   t(r.v3,'waar / niet waar'); t(r.v4,'klik op zin'); t(r.eind,'uitkomst 4 van de 5 en de samenvatting');
+  t(r.leesKnoppen&&r.leesTekst&&r.leesVraag,'voorlezen: knop voor de tekst en voor de vraag met alle keuzes');
   t(r.niets,'niets bewaard'); t(r.vo,'klas 3 ziet alle teksten');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();

@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a463ef98b2';
+const BOUW = '7a0e858b99';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -6279,6 +6279,14 @@ const LEGUIT = [
   {id:'driehoek', dom:'T', b:2, vraag:'Waarom zitten er driehoeken in een brug of een hoogspanningsmast?', kern:['Een vierkant kun je scheef duwen','Een driehoek houdt zijn vorm, tenzij een stang breekt of buigt','Daardoor is een bouwwerk met driehoeken heel stevig']},
   {id:'eerlijk', denk:'eerlijkeproef', dom:'T', b:3, vraag:'Wat is een eerlijke proef, en waarom is dat belangrijk?', kern:['Je verandert maar één ding','Alle andere dingen houd je gelijk','Dan weet je zeker dat het verschil door dat ene ding komt']},
   {id:'isolatie', denk:'jaswarm', dom:'T', b:3, vraag:'Waarom heeft een huis isolatie in de muren en het dak?', kern:['Warmte gaat van warm naar koud, dus in de winter naar buiten','Isolatiemateriaal geleidt warmte slecht','Zo blijft de warmte binnen en hoef je minder te stoken']},
+  {id:'veer', denk:'zwaarvalt', dom:'K', b:3, vraag:'Waarom valt een veer langzamer dan een knikker?', kern:['De zwaartekracht trekt aan allebei','De lucht remt een lichte, brede veer veel meer af dan een kleine, zware knikker','Zonder lucht, zoals op de maan, vallen ze even snel']},
+  {id:'rollen', denk:'duwbeweging', dom:'K', b:3, vraag:'Waarom rolt een bal op een gladde vloer nog lang door als je hem niet meer duwt?', kern:['Iets wat beweegt, blijft bewegen tot een kracht het afremt','Op een gladde vloer is de wrijving klein','Daardoor remt de bal heel langzaam af en rolt hij lang door']},
+  {id:'astronaut', denk:'ruimtezweven', dom:'K', b:4, vraag:'Waarom zweven astronauten in het ruimtestation, terwijl daar wel zwaartekracht is?', kern:['Op die hoogte trekt de aarde nog bijna even hard als op de grond','Het ruimtestation en de astronauten vallen samen steeds om de aarde heen','Omdat alles even snel valt, lijken ze te zweven']},
+  {id:'luchtglas', denk:'luchtniets', dom:'S', b:3, vraag:'Hoe kun je laten zien dat lucht ruimte inneemt?', kern:['Lucht is een stof, ook al zie je hem niet','Duw je een omgekeerd glas recht onder water, dan komt het water niet tot boven in het glas','De lucht in het glas neemt die ruimte in: lucht is dus niet niets']},
+  {id:'maanzien', denk:'maanlicht', dom:'A', b:2, vraag:'Waarom kun je de maan zien, terwijl hij zelf geen licht geeft?', kern:['De zon schijnt op de maan','De maan kaatst dat zonlicht terug','Dat teruggekaatste licht komt in je ogen']},
+  {id:'maanvorm', denk:'maanfasen', dom:'A', b:3, vraag:'Waarom zie je de maan niet altijd helemaal rond?', kern:['De zon verlicht altijd de helft van de maan','De maan draait in ongeveer een maand om de aarde','Daardoor zie je vanaf de aarde steeds een ander deel van die verlichte helft']},
+  {id:'spin', denk:'spininsect', dom:'D', b:2, vraag:'Waarom is een spin geen insect?', kern:['Een insect heeft zes poten en een lijf in drie delen','Een spin heeft acht poten en een lijf in twee delen','Een spin hoort daarom bij een andere groep: de spinachtigen']},
+  {id:'suiker', denk:'oplossen', dom:'S', b:2, vraag:'Waar blijft de suiker als je die door je thee roert?', kern:['De suiker valt uiteen in heel kleine deeltjes','Die deeltjes zitten tussen het water en zijn te klein om te zien','De suiker is er nog: je proeft hem, en als het water verdampt, blijft hij over']},
   {id:'tandwiel', dom:'T', b:4, vraag:'Waarom ga je hard met een groot tandwiel voor en een klein tandwiel achter op je fiets?', kern:['De ketting verbindt de twee tandwielen','Bij één rondje trappen draait het kleine tandwiel achter een paar rondjes','Het achterwiel draait dus vaker rond dan de trappers: je gaat harder, maar trappen is zwaarder']}
 ];
 // Voorlezen met Aoede (aoede.js), met de meeloopbalk; zelfde tempo-instellingen als de begrippenlijst.
@@ -6549,9 +6557,18 @@ SCHERMEN.leesontdek=function(p={}){
       <p class="zacht klein" style="margin-top:16px">Je antwoorden worden nergens bewaard.</p></div>${VOET()}`;
   }
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LO=null;go('leesontdek')">← Lees en ontdek</button><h1>${esc(LO.t.titel)}</h1></div>
+    <div class="geenprint" style="margin-bottom:8px"><button class="knop zacht klein" onclick="loLeesTekst()">🔊 Lees de tekst voor</button></div>
     <div class="kaart lotekst" id="loTekst">${loTekstHtml()}</div>
     <div class="kaart" id="loVraag" style="margin-top:12px">${loVraagHtml()}</div></div>${VOET()}`;
 };
+// Voorlezen mag altijd, net als bij Begrijpend Lezen: we toetsen het begrijpen, niet het technisch lezen. Zo hoeven kinderen
+// met leesproblemen niets aan te zetten. Twee aparte knoppen: de tekst, en de vraag met de keuzes. Stem: Aoede (aoede.js).
+const loLees = t => aoedeLees([{taal:'nl',t}],{tempo:typeof leesTempo==='function'?leesTempo():1,aoedeTempo:typeof roosTempo==='function'?roosTempo():1});
+function loLeesTekst(){ if(LO) loLees(LO.t.titel+'. '+LO.t.al.map(a=>a.join(' ')).join(' ')) }
+function loLeesVraag(){ if(!LO) return; const q=LO.t.vragen[LO.i]; if(!q) return;
+  const zin=x=>/[.!?:]$/.test(x)?x:x+'.';
+  const keuzes=q.vorm==='mc'?(LO.volg||q.o.map((o,i)=>i)).map(i=>zin(q.o[i].t)).join(' '):q.vorm==='wn'?(LO.t.niv>1?'Waar, niet waar, of staat er niet in de tekst?':'Waar of niet waar?'):(q.doel==='zin'?'Klik op de zin in de tekst.':'Klik op het woord in de tekst.');
+  loLees(zin(q.v)+' '+keuzes) }
 function loTekstHtml(){
   const t=LO.t, q=LO.t.vragen[LO.i], klik=q&&q.vorm==='klik'&&!LO.antw, plek=LO.antw&&LO.antw.bw;
   return t.al.map((al,a)=>`<p>${al.map((z,i)=>{
@@ -6566,7 +6583,7 @@ function loVraagHtml(){
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
       <p><b>In één zin:</b> ${esc(t.sam)}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
-  const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 10px">${esc(q.v)}</h3>`;
+  const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 6px">${esc(q.v)}</h3>${LO.antw?'':`<button class="knop zacht klein" style="margin-bottom:10px" onclick="loLeesVraag()">🔊 Lees de vraag voor</button>`}`;
   if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;
   const hint=`<details style="margin-top:10px"><summary>Hint</summary><p class="zacht">${esc(q.hint||'')}</p></details>`;
   if(q.vorm==='mc'){ if(!LO.volg) LO.volg=shuffle(q.o.map((o,i)=>i));
