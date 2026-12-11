@@ -492,3 +492,4 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .lobeeldknop{width:88px;height:88px;min-width:88px;padding:0;font-size:46px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 
 .pjplaatjes li{margin-bottom:6px}.pjpl{display:inline-block;min-width:3.2em;font-size:1.5em;margin-right:8px;vertical-align:middle}
+.pjveilig{background:#FFF4E5;border-left:4px solid #E65100;padding:8px 12px;border-radius:8px;margin:8px 0}

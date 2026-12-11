@@ -17,6 +17,7 @@ function natuurKaart(){
 }
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // pl = stappenplaatjes (alleen ter ondersteuning, aria-hidden, worden niet voorgelezen), één per stap
+// seizoen = 'w': winterproefje, staat in de winter bij "Nu te zien" in Natuur buiten; veilig = Let op-regel, altijd zichtbaar bij de proef
 // b = vanaf welke band (1 = groep 3–4, 2 = groep 5–6, 3 = groep 7–8, 4 = klas 1–3); dom = het domein waar het bij hoort.
 const PROEFJES = [
  {id:'drijf',pl:['🍎🔑🧸','🤔','💧','✅'],meet:{rij:'Ding',rijen:['kurk','sleutel','appel','knikker','plastic dopje','lepel'],kies:['Drijft','Zinkt']},ovraag:'Welke spullen drijven en welke zinken?',verwacht:['Zware dingen zinken, lichte drijven','Grote dingen drijven, kleine zinken','Het hangt van iets anders af'],denk:'drijven',b:1,dom:'S',titel:'Drijft het of zinkt het?',nodig:'Een bak water, een kurk, een sleutel, een appel, een knikker, een plastic dopje, een lepel',
@@ -155,6 +156,16 @@ const PROEFJES = [
   stappen:['Wikkel de draad tien keer om de spijker. Laat de uiteinden vrij.','Houd de uiteinden tegen de polen van de batterij, nooit langer dan 10 seconden: de draad wordt warm.','Tel hoeveel paperclips de spijker optilt.','Doe hetzelfde met 20, 30 en 40 windingen.'],
   waarom:'Stroom door een draad maakt een magnetisch veld. Met meer windingen tellen die velden bij elkaar op, en de ijzeren spijker maakt het veld nog sterker. Haal je de stroom weg, dan is de magneet uit. Elektromagneten zitten in deurbellen, luidsprekers en kranen op de schroothoop.',
   vraag:'Werkt het ook met een houten stokje in plaats van een spijker?'}
+ ,{id:'sneeuw',seizoen:'w',veilig:'Ga nooit op het ijs van een sloot of vijver staan. Wil je de sneeuw sneller laten smelten met warm water of op het fornuis? Doe dat alleen met een volwassene erbij.',pl:['🥛❄️','✏️','🏠⏳','📏'],b:1,dom:'S',ovraag:'Als sneeuw smelt, blijft er dan evenveel water over?',verwacht:['Ja, het glas blijft vol','Nee, er blijft veel minder water over','Er blijft helemaal niets over'],titel:'Hoeveel water zit er in sneeuw?',nodig:'Een glas, verse sneeuw (geen sneeuw? schraap ijs uit de vriezer), een stift, een liniaal',
+  meet:{rij:'Meting',rijen:['Sneeuw bij het begin','Water na het smelten'],kol:['Hoogte (cm)'],graf:'staaf',yn:'cm'},
+  stappen:['Doe het glas buiten vol met sneeuw. Druk de sneeuw niet aan.','Zet met de stift een streepje bij de bovenkant van de sneeuw.','Zet het glas binnen en wacht tot alle sneeuw gesmolten is.','Meet hoe hoog het water nu staat.'],
+  waarom:'Tussen de sneeuwvlokjes zit veel lucht. Als de sneeuw smelt, gaat die lucht eruit. Daarom blijft er veel minder water over dan je sneeuw had.',
+  vraag:'Waarom moet je de sneeuw niet aandrukken?'}
+ ,{id:'ijsbak',seizoen:'w',veilig:'Ga nooit op het ijs van een sloot of vijver staan: je ziet niet hoe dik het is. Heet water of vuur gebruik je alleen met een volwassene erbij.',pl:['🥣❄️','👀','🥄📏','🌙🔁'],b:2,dom:'S',ovraag:'Waar begint water te bevriezen: bovenaan, onderaan of overal tegelijk?',verwacht:['Bovenaan','Onderaan','Overal tegelijk'],titel:'Waar begint ijs?',nodig:'Een bakje (bijvoorbeeld van ijs of boter), kraanwater, een lepel, een liniaal, een avond waarop het vriest',
+  meet:{rij:'Ochtend',rijen:['Na 1 nacht','Na 2 nachten'],kol:['Dikte ijs (mm)'],graf:'staaf',yn:'mm'},
+  stappen:['Vul het bakje met kraanwater en zet het buiten op een avond dat het vriest.','Kijk de volgende ochtend: zit het ijs bovenaan of onderaan?','Prik met de lepel voorzichtig een gaatje en meet hoe dik het ijs is.','Zet het bakje nog een nacht buiten en meet opnieuw.'],
+  waarom:'Water bevriest eerst bovenaan, waar de koude lucht is. IJs is lichter dan water en blijft drijven. Daarom kunnen vissen onder het ijs van een sloot blijven leven. Maar ga nooit op het ijs van een sloot of vijver staan: je ziet niet hoe dik het is.',
+  vraag:'Waarom wordt het ijs na twee nachten dikker?'}
 ];
 // Onderzoekscyclus bij elk proefje (voorspellen, waarnemen, verklaren): eerst de onderzoeksvraag en je verwachting,
 // dan de proef, en pas daarna de uitleg. Je keuze blijft alleen op dit scherm (niets bewaard).
@@ -221,7 +232,7 @@ function proefCyclus(x){
   return `<div class="pjcyclus">
     ${stap(1,'Onderzoeksvraag',`<p>${esc(x.ovraag)}</p>`)}
     ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
-    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
+    ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}${x.veilig?`<p class="pjveilig" role="note"><b>Let op:</b> ${esc(x.veilig)}</p>`:''}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
     ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p class="pjwaarom">${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
     ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
   </div>
