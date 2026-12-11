@@ -38,7 +38,7 @@ eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 Extra in deze app:
 
 - **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
-- **Proefjes**: vijftien veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven.
+- **Proefjes**: dertig veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven. Een gedaan proefje telt mee als oefentijd (echte tijd, hoogstens 15 minuten, één keer per proefje per dag) en daarna volgt een check van 5 vragen.
 - **Natuur buiten**: praktijkopdrachten per natuurgebied voor ouders en scholen (`src/natuurbuiten.js`). Kies een gebied en een
   leeftijdsgroep (groep 3–4, 5–6, 7–8, klas 1–3); je krijgt een seizoenszoekkaart om te printen, een sporendetective, luisteren in de
   natuur, water onderzoeken (bij gebieden met water), een natuurdagboek op papier, een terugkom-opdracht en de natuurregels, plus
@@ -58,7 +58,7 @@ Extra in deze app:
 - **Schema's bij vragen**: 9 eigen tekeningen (plant, waterkringloop, stroomkring open en dicht, dag en nacht, insect, deeltjes in
   vast/vloeibaar/gas, hefboom, voedselketen) bij 28 vragen. Een vraag die begint met `{id}` krijgt `SCHEMA[id]` erbij
   (`src/inhoud/n8zx-schemas.js`); elke tekening heeft een beschrijving voor schermlezers.
-- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 19 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
+- **Proefjes met onderzoekscyclus** (`src/natuurkaart.js`): 30 proefjes, elk met onderzoeksvraag, eigen verwachting kiezen,
   de proef, en pas daarna de uitleg (met de denkfout als die erbij hoort). Rooktest controleert de volgorde.
 - **Grafieken en tabellen lezen**: 5 grafieken (lijn en staaf) en 2 meettabellen met meetgegevens uit proefjes, bij 23 vragen:
   aflezen (groep 5-6), verband zien (groep 7-8), conclusie en eerlijke proef (klas 1-3). Zelfde woorden als Rekenen.

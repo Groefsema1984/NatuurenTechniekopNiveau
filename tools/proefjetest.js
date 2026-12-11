@@ -1,0 +1,40 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Browsertest: een gedaan proefje telt mee als oefentijd
+// (echte tijd sinds openen, hoogstens 15 minuten, één keer per proefje per dag) en biedt daarna een check van 5 vragen.
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/proefjetest.js
+const {chromium}=require('playwright');
+const URL='http://127.0.0.1:8765/index.html';
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:900}});
+  await c.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('ntniveau-v1')) localStorage.setItem('ntniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
+  await c.route(/unsplash|script\.google|supabase/,r=>r.abort());
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL); await p.waitForTimeout(700);
+  const r=await p.evaluate(()=>{
+    const d=vandaag(), voor=S.dag[d]||0, wk=S.week[weekId()]||0;
+    go('proefjes',{id:'drijf'}); const knopVoor=document.querySelector('.pjcyclus').parentElement.textContent;
+    PJ.start.drijf=Date.now()-6*60*1000;            // 6 minuten geleden geopend
+    pjKies('drijf',2); pjGedaan('drijf');
+    const na1=S.dag[d]||0, knopNa=document.body.textContent;
+    pjGedaan('drijf'); const na2=S.dag[d]||0;        // nog een keer op dezelfde dag: telt niet opnieuw
+    PJ.start.regen=Date.now()-2*3600*1000; pjKies('regen',0); pjGedaan('regen'); const na3=S.dag[d]||0;   // lang open: hoogstens 15 min
+    go('proefjes'); const lijst=document.body.textContent;
+    const opgeslagen=JSON.parse(localStorage.getItem('ntniveau-v1'));
+    return {voor,na1,na2,na3,wk,wkNa:S.week[weekId()],pj:S.pj,knopVoor:/Oefen /.test(knopVoor),check:/Check wat je weet: 5 vragen/.test(knopNa),
+      lijst:/Jij deed al 2 van de \d+ proefjes/.test(lijst)&&/✓ Gedaan/.test(lijst),pjDag:Object.keys(S.pjDag),bewaard:opgeslagen.pj&&opgeslagen.pj.drijf===1};
+  });
+  ok(r.knopVoor,'voor de proef: gewone knop om te oefenen');
+  ok(Math.abs(r.na1-r.voor-360)<=2,'gedaan proefje telt de echte tijd mee als oefentijd (6 minuten)');
+  ok(r.wkNa-r.wk>=360,'ook in de weektijd');
+  ok(r.na2===r.na1,'zelfde proefje op dezelfde dag telt niet nog een keer');
+  ok(r.na3-r.na2===900,'oefentijd per proefje hoogstens 15 minuten');
+  ok(r.pj.drijf===1&&r.pj.regen===1&&r.bewaard,'aantal keer gedaan per proefje bewaard');
+  ok(r.pjDag.every(k=>k.endsWith('@'+new Date().toISOString().slice(0,4))||/@\d{4}-\d\d-\d\d$/.test(k)),'dagregistratie bevat alleen proefje en datum');
+  ok(r.check,'na de proef: check van 5 vragen over het onderwerp');
+  ok(r.lijst,'proefjeslijst toont hoeveel proefjes gedaan en welke');
+  const p2=await c.newPage(); await p2.goto(URL); await p2.waitForTimeout(500);
+  const s=await p2.evaluate(()=>{ go('proefjes',{id:'drijf'}); pjKies('drijf',0); pjGedaan('drijf'); startOefen({modus:'domein',dom:'S',n:5}); return SES.n });
+  ok(s===5,'check start een ronde van 5 vragen');
+  ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
+  await b.close(); console.log(fouten?`${fouten} fout(en)`:'Proefje telt mee'); process.exit(fouten?1:0);
+})();

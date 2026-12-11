@@ -157,7 +157,10 @@ const PROEFJES = [
 ];
 // Onderzoekscyclus bij elk proefje (voorspellen, waarnemen, verklaren): eerst de onderzoeksvraag en je verwachting,
 // dan de proef, en pas daarna de uitleg. Je keuze blijft alleen op dit scherm (niets bewaard).
-const PJ={keuze:{},gedaan:{},meet:{}};
+const PJ={keuze:{},gedaan:{},meet:{},start:{}};
+// Een gedaan proefje telt mee als oefentijd: de echte tijd sinds je het proefje opende (hoogstens 15 minuten),
+// één keer per proefje per dag. In S.pj staat alleen per proefje hoe vaak je het deed (geen namen of antwoorden).
+const PJ_MAX_SEC = 900;
 // Meetkaart: de leerling schrijft eigen metingen op en maakt er een eigen grafiek van.
 // Alles staat alleen in het geheugen van dit scherm; er wordt niets bewaard of verstuurd.
 const pjGetal = t => { const v=parseFloat(String(t==null?'':t).replace(',','.')); return isFinite(v)?v:null };
@@ -202,7 +205,14 @@ function pjLees(x){ const m=x.meet; if(!m) return '';
     :'<p><b>Kijk naar je grafiek:</b> welke staaf is het hoogst? Past dat bij wat je verwachtte?</p>' }
 const pjHer = id => { const y=window.scrollY; go('proefjes',{id}); window.scrollTo(0,y) };   // zelfde plek houden na een tik
 function pjKies(id,i){ PJ.keuze[id]=i; pjHer(id) }
-function pjGedaan(id){ PJ.gedaan[id]=true; pjHer(id) }
+function pjGedaan(id){ PJ.gedaan[id]=true;
+  if(S&&S.id){ const d=vandaag(), sl=id+'@'+d; S.pjDag=S.pjDag||{};
+    if(!S.pjDag[sl]){ const sec=Math.min(PJ_MAX_SEC,Math.max(0,Math.round((Date.now()-(PJ.start[id]||Date.now()))/1000)));
+      S.pjDag={[sl]:1,...Object.fromEntries(Object.entries(S.pjDag).filter(([k])=>k.endsWith('@'+d)))};
+      S.pj=S.pj||{}; S.pj[id]=(S.pj[id]||0)+1;
+      if(sec){ S.tijd=(S.tijd||0)+sec; const w=weekId(); S.week[w]=(S.week[w]||0)+sec; S.dag[d]=(S.dag[d]||0)+sec }
+      bewaar(); if(sec>=60) melding(`Goed gedaan! Je proefje telt mee: ${Math.round(sec/60)} minuten oefentijd.`,4000) } }
+  pjHer(id) }
 function proefCyclus(x){
   const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
   const stap=(n,t,inh,uit)=>`<div class="pjstap${uit?' uit':''}"><span class="pjnr">${n}</span><div><h3>${t}</h3>${inh}</div></div>`;
@@ -213,17 +223,21 @@ function proefCyclus(x){
     ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p>${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
     ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
   </div>
-  <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button><button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button></div>`;
+  <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button>${klaar
+    ?`<button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}',n:5})">Check wat je weet: 5 vragen over ${esc(DOM[x.dom].kort.toLowerCase())}</button>`
+    :`<button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button>`}</div>`;
 }
 SCHERMEN.proefjes=function(p){
-  const b=band(S.niv||1), open=p&&p.id;
+  const b=band(S.niv||1), open=p&&p.id; if(open&&!PJ.start[open]) PJ.start[open]=Date.now();
+  const pjN=S.pj||{}, gedaan=PROEFJES.filter(x=>pjN[x.id]).length;
   const kaart=x=>`<div class="kaart" id="pj-${x.id}" style="margin-top:12px"><span class="eyebrow" style="color:${DOM[x.dom].k}">${DOM[x.dom].ic} ${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</span>
     <h2 style="margin:6px 0">${esc(x.titel)}</h2>
     ${open===x.id?proefCyclus(x)
-     :`<p class="zacht klein" style="margin:0 0 10px">${esc(x.nodig)}</p><button class="knop klein" onclick="go('proefjes',{id:'${x.id}'})">Bekijk het proefje</button>`}</div>`;
+     :`<p class="zacht klein" style="margin:0 0 10px">${pjN[x.id]?'<b>✓ Gedaan</b> · ':''}${esc(x.nodig)}</p><button class="knop klein" onclick="go('proefjes',{id:'${x.id}'})">Bekijk het proefje</button>`}</div>`;
   const nu=PROEFJES.filter(x=>x.b<=b), later=PROEFJES.filter(x=>x.b>b);
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Proefjes</h1></div>
-    <p class="zacht">Proefjes die je thuis of in de klas kunt doen, met gewone spullen. Doe ze met een volwassene in de buurt. Bedenk eerst wat je verwacht, doe dan de proef en kijk of je verwachting klopte.</p>
+    <p class="zacht">Proefjes die je thuis of in de klas kunt doen, met gewone spullen. Doe ze met een volwassene in de buurt. Bedenk eerst wat je verwacht, doe dan de proef en kijk of je verwachting klopte. Een proefje dat je hebt gedaan, telt mee als oefentijd.</p>
+    ${gedaan?`<p class="klein"><b>Jij deed al ${gedaan} van de ${PROEFJES.length} proefjes.</b></p>`:''}
     ${nu.map(kaart).join('')}
     ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}</div>${VOET()}`;
 };
