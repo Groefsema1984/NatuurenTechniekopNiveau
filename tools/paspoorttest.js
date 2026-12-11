@@ -26,6 +26,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     uit.aria=[...document.querySelectorAll('.passtempel.vol')].every(x=>x.getAttribute('aria-label').length>=10);
     PAS.s['nhd/grazers']='lzhw'; pasBewaar(); go('paspoort'); uit.vier=/Vier seizoenen/.test(document.body.textContent);
     go('paspoort',{leeg:1}); document.querySelector('.kaart button[onclick*="PAS={s:{}}"]').click(); uit.leeg=pasAantal()===0;
+    // seizoensproefje: stempel onder proef/<id>, één keer per seizoen, alleen op dit apparaat
+    go('proefjes',{id:'sneeuw'}); pjGedaan('sneeuw'); pjGedaan('sneeuw'); uit.proefStempel=PAS.s['proef/sneeuw']; go('proefjes',{id:'drijf'}); pjGedaan('drijf'); uit.geenGewoon=!PAS.s['proef/drijf'];
+    go('paspoort'); uit.proefPas=/Seizoensproefjes/.test(document.body.textContent)&&/Hoeveel water zit er in sneeuw\?/.test(document.body.textContent); uit.v1b=localStorage.getItem('ntniveau-v1');
     uit.sz=sz; return uit;
   });
   ok(/Noordzeestrand/.test(r.lijst),'strand staat in de lijst van Noord-Holland');
@@ -38,6 +41,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.aantal===2,'dezelfde opdracht in hetzelfde seizoen telt één keer');
   ok(r.opslag===JSON.stringify({s:{'strand/vloedlijn':r.sz,'schoorl/zand':r.sz}}),'paspoort bewaart alleen opdracht en seizoen');
   ok(!/vloedlijn|paspoort/.test(r.v1),'niets van het paspoort in de voortgang die naar de server kan');
+  ok(r.proefStempel===r.sz&&r.geenGewoon&&r.proefPas,'seizoensproefje krijgt één stempel per seizoen in het paspoort, gewone proefjes niet');
+  ok(!/proef\//.test(r.v1b||''),'stempel van een proefje staat niet in de voortgang');
   ok(/2 stempels/.test(r.pas)&&/Eerste stempel/.test(r.pas)&&r.vol===2&&r.aria,'paspoort toont stempels en mijlpaal');
   ok(r.vier,'dezelfde opdracht in vier seizoenen: stempel Vier seizoenen');
   ok(r.leeg,'paspoort leegmaken werkt');

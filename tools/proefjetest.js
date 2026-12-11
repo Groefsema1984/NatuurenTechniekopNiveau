@@ -53,6 +53,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(wi.knop&&wi.zomer,'winterproefjes staan in de winter bij Nu te zien in Natuur buiten, in de zomer niet');
   ok(wi.perSz&&wi.anderVeilig,'seizoensproefjes: minstens 2 per seizoen, elk met een Let op-regel (lente, zomer, herfst: geen giftige planten of dieren aanraken)');
   ok(wi.knopAlle,'seizoensproefjes staan in hun eigen seizoen bij Nu te zien');
+  const pn=await p2.evaluate(()=>{ go('proefjes'); const k=[...document.querySelectorAll('.kaart[id^="pj-"]')]; const sz=seizoenNu().id, b=band(S.niv||1);
+    const eerste=PROEFJES.filter(x=>x.b<=b&&x.seizoen===sz).map(x=>'pj-'+x.id), boven=k.slice(0,eerste.length).map(e=>e.id);
+    return {alle:k.length===PROEFJES.length, boven:eerste.length>0&&eerste.every(id=>boven.includes(id)), label:k.slice(0,eerste.length).every(e=>/Past nu/.test(e.textContent)), anderLabel:k.some(e=>/Het beste in de/.test(e.textContent))} });
+  ok(pn.alle&&pn.boven&&pn.label&&pn.anderLabel,'Past nu: proefjes van dit seizoen bovenaan met label, alle andere proefjes blijven in de lijst');
   ok(pl.n>=15&&pl.jong&&pl.goed,'stappenplaatjes bij alle proefjes van groep 3-6 (band 1-2), één per stap, zonder woorden ('+pl.n+')');
   ok(pl.sp===4&&pl.verborgen&&pl.gelezen!=='?'&&!/\p{Extended_Pictographic}/u.test(pl.gelezen),'stappenplaatjes verborgen voor voorlezen en schermlezer');
   const m=await p2.evaluate(()=>{ go('proefjes',{id:'zout'}); pjKies('zout',2); pjMeetKies('zout',0,0); pjGedaan('zout'); const t=document.body.textContent;

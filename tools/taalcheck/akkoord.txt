@@ -47,6 +47,7 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Seizoensproefjes | Seizoensproefjes 3 van 3
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | als-dan-regels | Waarom wordt een robot geprogrammeerd met als-dan-regels?
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
@@ -84,6 +85,7 @@ MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dod
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | seizoensproefje | Doe een opdracht in Natuur buiten en tik op Gedaan! Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe st
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon

@@ -631,6 +631,19 @@ function pasStempelHtml(g,o,nieuw){
   return `<button class="knop klein" onclick="pasStempel('${g}','${o.id}')">✅ Gedaan! Stempel in mijn paspoort</button> `;
 }
 const PAS_SZ = {l:'🌷',z:'☀️',h:'🍂',w:'❄️'};
+// Seizoensproefjes (PROEFJES[].seizoen) krijgen ook een stempel: sleutel 'proef/<id>', waarde = seizoenen waarin je het deed.
+// Alleen op dit apparaat, net als de andere stempels; geen datum en geen reeks die kan breken.
+const pasProefSeizoenen = id => PAS.s['proef/'+id]||'';
+if(typeof pjGedaan==='function'){ const _pjGedaanZonderStempel=pjGedaan;
+  pjGedaan=function(id){ const p=typeof PROEFJES!=='undefined'&&PROEFJES.find(x=>x.id===id);
+    if(p&&p.seizoen){ const sz=seizoenNu().id, v=pasProefSeizoenen(id); if(!v.includes(sz)){ PAS.s['proef/'+id]=v+sz; pasBewaar() } }
+    _pjGedaanZonderStempel(id);
+    if(p&&p.seizoen&&typeof melding==='function') melding('Gestempeld! Dit proefje staat nu in je natuurpaspoort.',3000) } }
+function pasProefHtml(){ const l=typeof PROEFJES!=='undefined'?PROEFJES.filter(p=>p.seizoen):[]; if(!l.length) return '';
+  const gedaan=l.filter(p=>pasProefSeizoenen(p.id)).length;
+  return `<div class="kaart passtuk" style="margin-top:12px"><h3 style="margin:0 0 8px">Seizoensproefjes <small class="zacht">${gedaan} van ${l.length}</small></h3>
+    <div class="pasraster">${l.map(p=>{ const v=pasProefSeizoenen(p.id);
+      return `<div class="passtempel${v?' vol':''}" role="img" aria-label="${esc(p.titel)}: ${v?'gestempeld in '+v.split('').map(x=>SEIZOENEN.find(s=>s.id===x).naam).join(', '):'nog niet gedaan'}"><span class="pasic" aria-hidden="true">${v?'🔬':'○'}</span><span>${esc(p.titel)}</span><span class="passz" aria-hidden="true">${v.split('').map(x=>PAS_SZ[x]).join('')}</span></div>` }).join('')}</div></div>` }
 SCHERMEN.paspoort=function(p={}){
   const n=pasAantal(), behaald=PAS_MIJLPALEN.filter(m=>n>=m[0]), volgende=PAS_MIJLPALEN.find(m=>n<m[0]);
   const ids=REGIOS.flatMap(r=>r.gebieden);
@@ -644,8 +657,9 @@ SCHERMEN.paspoort=function(p={}){
     <h1 class="alleenprint" style="margin:0">Mijn natuurpaspoort</h1>
     <div class="kaart"><p style="margin:0"><b style="font-size:28px">${n}</b> ${n===1?'stempel':'stempels'}${volgende?` · nog ${volgende[0]-n} tot ${volgende[1]} ${esc(volgende[2])}`:''}</p>
       ${behaald.length||pasVierSeizoenen()?`<p class="pasmijl">${behaald.map(m=>`<span>${m[1]} ${esc(m[2])}</span>`).join('')}${pasVierSeizoenen()?'<span>🌍 Vier seizoenen</span>':''}</p>`:''}
-      <p class="zacht klein" style="margin-bottom:0">Doe een opdracht in Natuur buiten en tik op <b>Gedaan!</b> Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe stempel. Doe je één opdracht in alle vier de seizoenen, dan krijg je de stempel Vier seizoenen.</p></div>
+      <p class="zacht klein" style="margin-bottom:0">Doe een opdracht in Natuur buiten en tik op <b>Gedaan!</b> Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe stempel. Doe je één opdracht in alle vier de seizoenen, dan krijg je de stempel Vier seizoenen. Ook een seizoensproefje dat je deed, krijgt een stempel.</p></div>
     ${(ids.filter(id=>id===BUITEN.g||Object.keys(PAS.s).some(k=>k.startsWith(id+'/'))).length?ids.filter(id=>id===BUITEN.g||Object.keys(PAS.s).some(k=>k.startsWith(id+'/'))):ids.slice(0,1)).map(gebiedHtml).join('')}
+    ${pasProefHtml()}
     <p class="zacht klein">Je ziet hier de gebieden waar je al een stempel hebt, en het gebied dat je nu hebt gekozen.</p>
     <p class="zacht klein" style="margin-top:16px">Je paspoort staat alleen op dit apparaat. We bewaren geen datum, plaats of naam.</p>
     <div class="voet geenprint" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button>${n?`<button class="knop zacht klein" onclick="go('paspoort',{leeg:1})">Paspoort leegmaken</button>`:''}</div>${leeg}</div>${VOET()}`;

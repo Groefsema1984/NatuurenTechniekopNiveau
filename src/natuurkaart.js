@@ -273,11 +273,14 @@ function proefCyclus(x){
 SCHERMEN.proefjes=function(p){
   const b=band(S.niv||1), open=p&&p.id; if(open&&!PJ.start[open]) PJ.start[open]=Date.now();
   const pjN=S.pj||{}, gedaan=PROEFJES.filter(x=>pjN[x.id]).length;
-  const kaart=x=>`<div class="kaart" id="pj-${x.id}" style="margin-top:12px"><span class="eyebrow" style="color:${DOM[x.dom].k}">${DOM[x.dom].ic} ${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</span>
+  // "Past nu": seizoensproefjes van dit seizoen bovenaan met een label; de andere proefjes blijven gewoon in de lijst staan
+  const sz=typeof seizoenNu==='function'?seizoenNu():null, szNaam=id=>((typeof SEIZOENEN!=='undefined'&&SEIZOENEN.find(s=>s.id===id))||{}).naam||'';
+  const szLabel=x=>!x.seizoen?'':x.seizoen===(sz&&sz.id)?`<span class="pjnu">Past nu</span>`:`<span class="pjlater">Het beste in de ${esc(szNaam(x.seizoen))}</span>`;
+  const kaart=x=>`<div class="kaart" id="pj-${x.id}" style="margin-top:12px"><span class="eyebrow" style="color:${DOM[x.dom].k}">${DOM[x.dom].ic} ${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</span> ${szLabel(x)}
     <h2 style="margin:6px 0">${esc(x.titel)}</h2>
     ${open===x.id?proefCyclus(x)
      :`<p class="zacht klein" style="margin:0 0 10px">${pjN[x.id]?'<b>✓ Gedaan</b> · ':''}${esc(x.nodig)}</p><button class="knop klein" onclick="go('proefjes',{id:'${x.id}'})">Bekijk het proefje</button>`}</div>`;
-  const nu=PROEFJES.filter(x=>x.b<=b), later=PROEFJES.filter(x=>x.b>b);
+  const pastNu=x=>!!(sz&&x.seizoen===sz.id), nu=PROEFJES.filter(x=>x.b<=b).sort((a,c)=>pastNu(c)-pastNu(a)), later=PROEFJES.filter(x=>x.b>b);
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Proefjes</h1></div>
     <p class="zacht">Proefjes die je thuis of in de klas kunt doen, met gewone spullen. Doe ze met een volwassene in de buurt. Bedenk eerst wat je verwacht, doe dan de proef en kijk of je verwachting klopte. Een proefje dat je hebt gedaan, telt mee als oefentijd.</p>
     ${gedaan?`<p class="klein"><b>Jij deed al ${gedaan} van de ${PROEFJES.length} proefjes.</b></p>`:''}
