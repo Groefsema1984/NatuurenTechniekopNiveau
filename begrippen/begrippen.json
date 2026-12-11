@@ -470,6 +470,14 @@
    "dom": "S",
    "ook": []
   },
+  "gemaal": {
+   "uitleg": "Een gebouw met pompen dat water uit een polder wegpompt, zodat het land droog blijft.",
+   "niv": 2,
+   "dom": "T",
+   "ook": [
+    "topo"
+   ]
+  },
   "gemiddelde": {
    "uitleg": "Alle metingen bij elkaar opgeteld en gedeeld door het aantal metingen.",
    "niv": 6,
@@ -526,6 +534,12 @@
    "uitleg": "Water dat in de bodem zit, tussen zand en steentjes.",
    "niv": 7,
    "dom": "A",
+   "ook": []
+  },
+  "grutto": {
+   "uitleg": "Een weidevogel met lange poten en een lange snavel. Hij broedt in het voorjaar in het gras.",
+   "niv": 2,
+   "dom": "D",
    "ook": []
   },
   "haarvat": {
@@ -600,6 +614,12 @@
    "dom": "K",
    "ook": []
   },
+  "karekiet": {
+   "uitleg": "Een klein bruin vogeltje dat zijn nest tussen de rietstengels bouwt.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
   "katalysator": {
    "uitleg": "Een stof die een reactie sneller laat gaan, zonder zelf op te raken.",
    "niv": 9,
@@ -624,6 +644,12 @@
    "dom": "D",
    "ook": []
   },
+  "kikkerdril": {
+   "uitleg": "Een klomp gelei met zwarte stipjes in het water: de eitjes van een kikker.",
+   "niv": 1,
+   "dom": "D",
+   "ook": []
+  },
   "klimaat": {
    "uitleg": "Het gemiddelde weer in een gebied over vele jaren.",
    "niv": 6,
@@ -633,6 +659,12 @@
   "knaagdier": {
    "uitleg": "Een zoogdier met grote voortanden die steeds aangroeien, zoals een muis, eekhoorn of bever.",
    "niv": 3,
+   "dom": "D",
+   "ook": []
+  },
+  "konikpaard": {
+   "uitleg": "Een stevig, muisgrijs paard dat in natuurgebieden het hele jaar buiten leeft en gras kort houdt.",
+   "niv": 2,
    "dom": "D",
    "ook": []
   },
@@ -756,6 +788,12 @@
    "dom": "S",
    "ook": []
   },
+  "mossel": {
+   "uitleg": "Een schelpdier met een zwarte schelp dat met draadjes vastzit en eten uit zeewater haalt.",
+   "niv": 2,
+   "dom": "D",
+   "ook": []
+  },
   "mutatie": {
    "uitleg": "Een verandering in het DNA, waardoor een eigenschap anders kan worden.",
    "niv": 9,
@@ -765,6 +803,12 @@
   "natuurlijke selectie": {
    "uitleg": "Wie het best bij de omgeving past, overleeft vaker en krijgt meer jongen.",
    "niv": 8,
+   "dom": "D",
+   "ook": []
+  },
+  "nectar": {
+   "uitleg": "Zoet sap in een bloem. Bijen en vlinders drinken het.",
+   "niv": 3,
    "dom": "D",
    "ook": []
   },
@@ -1374,6 +1418,12 @@
    "uitleg": "Licht of geluid kaatst terug, zoals licht op een spiegel of geluid als echo.",
    "niv": 4,
    "dom": "K",
+   "ook": []
+  },
+  "wiek": {
+   "uitleg": "Een van de grote armen van een molen. De wind laat de wieken draaien.",
+   "niv": 2,
+   "dom": "T",
    "ook": []
   },
   "windkracht": {

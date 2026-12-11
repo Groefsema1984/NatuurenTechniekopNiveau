@@ -166,6 +166,36 @@ const PROEFJES = [
   stappen:['Vul het bakje met kraanwater en zet het buiten op een avond dat het vriest.','Kijk de volgende ochtend: zit het ijs bovenaan of onderaan?','Prik met de lepel voorzichtig een gaatje en meet hoe dik het ijs is.','Zet het bakje nog een nacht buiten en meet opnieuw.'],
   waarom:'Water bevriest eerst bovenaan, waar de koude lucht is. IJs is lichter dan water en blijft drijven. Daarom kunnen vissen onder het ijs van een sloot blijven leven. Maar ga nooit op het ijs van een sloot of vijver staan: je ziet niet hoe dik het is.',
   vraag:'Waarom wordt het ijs na twee nachten dikker?'}
+ ,{id:'kikkerdril',seizoen:'l',veilig:'Ga met een volwassene en blijf op de kant: ga niet op de rand van de sloot staan. Laat het kikkerdril in het water. Raak geen giftige planten of dieren aan.',pl:['🧑‍🤝‍🧑💧','👀','📅','🐸'],b:1,dom:'D',ovraag:'Wat komt er uit een eitje van kikkerdril?',verwacht:['Een kikkervisje','Een klein kikkertje','Een visje'],titel:'Kikkerdril bekijken',nodig:'Een sloot of vijver met kikkerdril (in maart of april), een volwassene',
+  meet:{rij:'Bezoek',rijen:['Eerste keer','Na een week','Na twee weken'],kies:['Eitjes','Kikkervisjes','Kikkervisjes met pootjes'],lees:'Kijk naar je meetkaart: wat zag je na twee weken?'},
+  stappen:['Zoek samen met een volwassene een sloot of vijver met kikkerdril.','Kijk vanaf de kant naar de zwarte stipjes in de gelei.','Kom na een week terug op dezelfde plek.','Kijk wat er uit de eitjes is gekomen.'],
+  waarom:'Een kikker legt in het voorjaar eitjes in het water: kikkerdril. Uit elk eitje komt een kikkervisje. Dat krijgt eerst achterpootjes en later voorpootjes. Zo wordt het een kikker.',
+  vraag:'Waarom kom je steeds op dezelfde plek terug?'}
+ ,{id:'bijen',seizoen:'l',veilig:'Blijf rustig en sla niet naar bijen. Ben je allergisch voor bijen of wespen? Doe dit proefje dan niet. Raak geen giftige planten of dieren aan.',pl:['🌼🌸','🐝⏱️','🔁','⚖️'],b:2,dom:'D',ovraag:'Op welke kleur bloemen komen de meeste bijen en hommels?',verwacht:['Geel','Paars of blauw','Wit'],titel:'Bijen tellen bij bloemen',nodig:'Een plek met bloemen in verschillende kleuren, een klok of telefoon met stopwatch',
+  meet:{rij:'Kleur bloemen',rijen:['Geel','Paars of blauw','Wit'],kol:['Aantal bijen en hommels'],graf:'staaf',yn:'bijen'},
+  stappen:['Zoek een plek met bloemen in verschillende kleuren.','Kijk vijf minuten naar bloemen van één kleur en tel de bijen en hommels.','Doe hetzelfde bij bloemen van een andere kleur.','Vergelijk je tellingen.'],
+  waarom:'Bijen en hommels zoeken nectar en stuifmeel. Ze zien kleuren anders dan wij: blauw en paars vallen voor hen goed op. Daarom zie je ze vaak op paarse en blauwe bloemen, maar ook op andere kleuren.',
+  vraag:'Waarom kijk je bij elke kleur even lang?'}
+ ,{id:'boomschaduw',seizoen:'z',veilig:'Kijk nooit recht in de zon. Drink genoeg water op een warme dag. Raak geen giftige planten of dieren aan, zoals de haren van de eikenprocessierups.',pl:['🌡️☀️','👀','🌡️🌳','⚖️'],b:2,dom:'A',ovraag:'Hoeveel koeler is het in de schaduw van een boom?',verwacht:['Even warm als in de zon','Een beetje koeler','Veel koeler'],titel:'Koel onder een boom',nodig:'Een thermometer, een zonnige dag, een boom met veel bladeren',
+  meet:{rij:'Plek',rijen:['In de zon','In de schaduw van een boom'],kol:['Temperatuur (°C)'],graf:'staaf',yn:'°C'},
+  stappen:['Leg de thermometer 10 minuten in de zon.','Lees af hoe warm het is.','Leg hem daarna 10 minuten in de schaduw van een boom.','Lees weer af en vergelijk.'],
+  waarom:'De bladeren van een boom houden het zonlicht tegen. Ook verdampt er water uit de bladeren. Daardoor is het onder een boom koeler. Daarom zijn bomen in de stad belangrijk op hete dagen.',
+  vraag:'Waarom laat je de thermometer op allebei de plekken even lang liggen?'}
+ ,{id:'verdamp',seizoen:'z',veilig:'Zet de schaaltjes op een plek waar niemand erover kan struikelen. Raak buiten geen giftige planten of dieren aan.',pl:['🥣🥣','☀️🌳','⏳','👀'],b:1,dom:'S',ovraag:'Waar verdwijnt het water het snelst: in de zon of in de schaduw?',verwacht:['In de zon','In de schaduw','Even snel'],titel:'Waar blijft het water?',nodig:'Twee gelijke schaaltjes, water, een zonnige dag',
+  meet:{rij:'Schaaltje',rijen:['In de zon','In de schaduw'],kies:['Bijna leeg','Nog veel water'],lees:'Kijk naar je meetkaart: welk schaaltje was het leegst?'},
+  stappen:['Doe in twee gelijke schaaltjes evenveel water.','Zet één schaaltje in de zon en één in de schaduw.','Kijk na een paar uur hoeveel water er nog in zit.','Welk schaaltje is het leegst?'],
+  waarom:'Warmte laat water verdampen: het water wordt waterdamp en gaat de lucht in. In de zon is het warmer. Daarom verdampt het water daar sneller.',
+  vraag:'Waarom doe je in allebei de schaaltjes evenveel water?'}
+ ,{id:'bladeren',seizoen:'h',veilig:'Pak alleen bladeren van de grond. Raak geen paddenstoelen, bessen of andere giftige planten of dieren aan. Was daarna je handen.',pl:['🌳🍂','📋','🟩🟨','🔢'],b:1,dom:'D',ovraag:'Zien alle bladeren die in de herfst vallen er hetzelfde uit?',verwacht:['Ja, ze lijken allemaal op elkaar','Nee, elke soort boom heeft een eigen blad','Alleen de kleur is anders'],titel:'Herfstbladeren sorteren',nodig:'Gevallen bladeren van verschillende bomen, een tafel',
+  meet:{rij:'Kleur blad',rijen:['Groen','Geel','Oranje of rood','Bruin'],kol:['Aantal bladeren'],graf:'staaf',yn:'bladeren'},
+  stappen:['Zoek onder verschillende bomen gevallen bladeren.','Leg alle bladeren op tafel.','Maak groepjes van bladeren die op elkaar lijken.','Tel hoeveel bladeren je van elke kleur hebt.'],
+  waarom:'Elke soort boom heeft een eigen vorm blad. Aan het blad zie je van welke boom het komt. In de herfst maakt de boom geen bladgroen meer. Dan zie je de gele en oranje kleuren die al in het blad zaten.',
+  vraag:'Hoe kun je aan een blad zien van welke boom het komt?'}
+ ,{id:'sporenprint',seizoen:'h',veilig:'Gebruik alleen een champignon uit de winkel. Raak buiten geen paddenstoelen aan: sommige zijn giftig. Raak ook geen andere giftige planten of dieren aan. Was daarna je handen.',pl:['🍄✂️','📄','🥛⬇️','👀'],b:2,dom:'D',ovraag:'Wat komt er uit de onderkant van een paddenstoel?',verwacht:['Niets','Heel kleine sporen','Zaadjes, net als bij een plant'],titel:'Een afdruk van een paddenstoel',nodig:'Een champignon uit de winkel met een open hoed (bijvoorbeeld een kastanjechampignon), een vel wit papier, een glas',
+  meet:{rij:'Wat zie je?',rijen:['Een afdruk op het papier','Lijntjes als een waaier'],kies:['Ja','Nee'],lees:'Kijk naar je meetkaart: wat liet de paddenstoel achter op het papier?'},
+  stappen:['Haal het steeltje van de champignon.','Leg de hoed met de onderkant op het witte papier.','Zet er een glas omgekeerd overheen en wacht een nacht.','Haal de hoed voorzichtig weg en kijk naar het papier.'],
+  waarom:'Een paddenstoel heeft geen zaadjes. Onder de hoed zitten plaatjes met heel veel kleine sporen. Die vallen eruit en maken een afdruk. Uit een spore kan een nieuwe schimmel groeien.',
+  vraag:'Waarom zet je er een glas overheen?'}
 ];
 // Onderzoekscyclus bij elk proefje (voorspellen, waarnemen, verklaren): eerst de onderzoeksvraag en je verwachting,
 // dan de proef, en pas daarna de uitleg. Je keuze blijft alleen op dit scherm (niets bewaard).
