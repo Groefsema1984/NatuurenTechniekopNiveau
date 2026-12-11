@@ -270,10 +270,10 @@ function pjLegUitCheck(id){ const x=PROEFJES.find(p=>p.id===id), ta=document.get
   if(t.trim().split(/\s+/).filter(Boolean).length<4){ uit.innerHTML='<p class="klein">Schrijf eerst een paar zinnen. Wat zag je, en hoe komt dat?</p>'; return }
   uit.innerHTML=`${k.length?`<p class="klein" style="margin:6px 0 2px">Gebruikte je deze woorden?</p><ul class="klein">${k.map(b=>`<li>${t.includes(b.toLowerCase())?'✅':'○'} ${esc(b)}</li>`).join('')}</ul>`:''}<p class="klein"><b>Zo leggen wij het uit:</b> ${esc(x.waarom)}</p>` }
 // ---------- Printbare proefjeskaart voor de klas: geen namen, geen invulvakken voor leerlinggegevens, geen links of prijzen ----------
-function pjPrintKaart(x){ const m=x.meet;
+function pjPrintInhoud(x){ const m=x.meet;
   const tabel=!m?'':m.kies?`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kies.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kies.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`
     :`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kol.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kol.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
-  return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes',{id:'${x.id}'})">← Terug</button></div>
+  return `<div class="pjprintblad">
     <h1 style="margin:0">${esc(x.titel)}</h1><p class="zacht">${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</p>
     <h2>Onderzoeksvraag</h2><p>${esc(x.ovraag)}</p>
     <h2>Wat denk je?</h2><ul class="pjprintkeus">${x.verwacht.map(v=>`<li>☐ ${esc(v)}</li>`).join('')}</ul>
@@ -282,6 +282,15 @@ function pjPrintKaart(x){ const m=x.meet;
     <h2>Zo doe je de proef</h2><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>
     ${tabel?`<h2>Meettabel</h2>${tabel}`:''}
     <h2>Hoe komt dat?</h2><div class="lijnen"></div>
+</div>` }
+function pjPrintKaart(x){ return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes',{id:'${x.id}'})">← Terug</button></div>
+    ${pjPrintInhoud(x)}
+    <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>` }
+// Klassenset: alle proefjes van één domein in één printopdracht (elk proefje op een eigen blad), dezelfde eisen als de printkaart.
+function pjKlassenset(dom){ const l=PROEFJES.filter(x=>x.dom===dom); if(!DOM[dom]||!l.length) return '';
+  return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes')">← Proefjes</button><h1>Klassenset ${esc(DOM[dom].naam)}</h1></div>
+    <p class="zacht geenprint">${l.length} proefjes, elk op een eigen blad.</p>
+    ${l.map(pjPrintInhoud).join('')}
     <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>` }
 function proefCyclus(x){
   const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
@@ -299,6 +308,7 @@ function proefCyclus(x){
 }
 SCHERMEN.proefjes=function(p){
   if(p&&p.print&&p.id){ const x=PROEFJES.find(q=>q.id===p.id); if(x) return pjPrintKaart(x) }
+  if(p&&p.set){ const h=pjKlassenset(p.set); if(h) return h }
   const b=band(S.niv||1), open=p&&p.id; if(open&&!PJ.start[open]) PJ.start[open]=Date.now();
   const pjN=S.pj||{}, gedaan=PROEFJES.filter(x=>pjN[x.id]).length;
   // "Past nu": seizoensproefjes van dit seizoen bovenaan met een label; de andere proefjes blijven gewoon in de lijst staan
@@ -313,5 +323,7 @@ SCHERMEN.proefjes=function(p){
     <p class="zacht">Proefjes die je thuis of in de klas kunt doen, met gewone spullen. Doe ze met een volwassene in de buurt. Bedenk eerst wat je verwacht, doe dan de proef en kijk of je verwachting klopte. Een proefje dat je hebt gedaan, telt mee als oefentijd.</p>
     ${gedaan?`<p class="klein"><b>Jij deed al ${gedaan} van de ${PROEFJES.length} proefjes.</b></p>`:''}
     ${nu.map(kaart).join('')}
-    ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}</div>${VOET()}`;
+    ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}
+    <h2 class="sectie">Klassenset printen</h2><p class="zacht klein">Voor de leerkracht: alle proefjes van een domein in één keer printen, elk op een eigen blad.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${DOMEINEN.filter(d=>PROEFJES.some(x=>x.dom===d.id)).map(d=>`<button class="knop zacht klein" onclick="go('proefjes',{set:'${d.id}'})">🖨️ ${esc(d.naam)}</button>`).join('')}</div></div>${VOET()}`;
 };

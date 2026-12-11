@@ -498,3 +498,4 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .pjprinttabel{border-collapse:collapse;width:100%;margin:6px 0}.pjprinttabel th,.pjprinttabel td{border:1px solid #888;padding:6px 8px;text-align:left;min-width:60px;height:22px}
 .pjprintkeus{list-style:none;padding-left:0}.pjprint h2{font-size:18px;margin:14px 0 4px}
 .pjprint .lijnen{height:96px;background:repeating-linear-gradient(transparent 0 31px,#bbb 31px 32px);margin-bottom:12px}
+@media print{.pjprintblad{break-after:page}.pjprintblad:last-of-type{break-after:auto}}

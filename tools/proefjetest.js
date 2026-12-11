@@ -66,6 +66,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     if(ta){ ta.value=tekst; pjLegUitCheck('smelt') } const u=document.getElementById('pjlgu-smelt'); uit.check=!!u&&/Zo leggen wij het uit/.test(u.textContent);
     uit.nietBewaard=!JSON.stringify(localStorage).includes('smolt het snelst')&&!JSON.stringify(S).includes('smolt het snelst')&&!(typeof outbox==='function'&&JSON.stringify(outbox()).includes('smolt het snelst'));
     return uit });
+  const ks=await p2.evaluate(()=>{ go('proefjes'); const knop=!!document.querySelector('button[onclick*="set:\'D\'"]'); go('proefjes',{set:'D'}); const h=document.querySelector('.pjprint');
+    const bl=h?h.querySelectorAll('.pjprintblad').length:0; return {knop, aantal:bl===PROEFJES.filter(x=>x.dom==='D').length&&bl>1, schoon:!!h&&!h.querySelector('input,a')&&!/€|prijs|naam/i.test(h.innerText), veilig:!!h&&h.querySelectorAll('.pjveilig').length===PROEFJES.filter(x=>x.dom==='D'&&x.veilig).length} });
+  ok(ks.knop&&ks.aantal&&ks.schoon&&ks.veilig,'klassenset per domein: elk proefje op een eigen blad, met Let op-regels, zonder naamvakken, links of prijzen');
   ok(pr.print&&pr.geenNaam,'printbare proefjeskaart: vraag, Let op-regel, stappen en lege meettabel; geen naamvakken, links of prijzen');
   ok(pr.leguit&&pr.check&&pr.nietBewaard,'Leg het uit na een proefje: vergelijken met de uitleg, tekst wordt nergens bewaard');
   ok(pl.n>=15&&pl.jong&&pl.goed,'stappenplaatjes bij alle proefjes van groep 3-6 (band 1-2), één per stap, zonder woorden ('+pl.n+')');
