@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cbf53966d1';
+const BOUW = '69c934882c';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -5659,10 +5659,10 @@ function pjLegUitCheck(id){ const x=PROEFJES.find(p=>p.id===id), ta=document.get
   if(t.trim().split(/\s+/).filter(Boolean).length<4){ uit.innerHTML='<p class="klein">Schrijf eerst een paar zinnen. Wat zag je, en hoe komt dat?</p>'; return }
   uit.innerHTML=`${k.length?`<p class="klein" style="margin:6px 0 2px">Gebruikte je deze woorden?</p><ul class="klein">${k.map(b=>`<li>${t.includes(b.toLowerCase())?'✅':'○'} ${esc(b)}</li>`).join('')}</ul>`:''}<p class="klein"><b>Zo leggen wij het uit:</b> ${esc(x.waarom)}</p>` }
 // ---------- Printbare proefjeskaart voor de klas: geen namen, geen invulvakken voor leerlinggegevens, geen links of prijzen ----------
-function pjPrintKaart(x){ const m=x.meet;
+function pjPrintInhoud(x){ const m=x.meet;
   const tabel=!m?'':m.kies?`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kies.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kies.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`
     :`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kol.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kol.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
-  return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes',{id:'${x.id}'})">← Terug</button></div>
+  return `<div class="pjprintblad">
     <h1 style="margin:0">${esc(x.titel)}</h1><p class="zacht">${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</p>
     <h2>Onderzoeksvraag</h2><p>${esc(x.ovraag)}</p>
     <h2>Wat denk je?</h2><ul class="pjprintkeus">${x.verwacht.map(v=>`<li>☐ ${esc(v)}</li>`).join('')}</ul>
@@ -5671,6 +5671,15 @@ function pjPrintKaart(x){ const m=x.meet;
     <h2>Zo doe je de proef</h2><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>
     ${tabel?`<h2>Meettabel</h2>${tabel}`:''}
     <h2>Hoe komt dat?</h2><div class="lijnen"></div>
+</div>` }
+function pjPrintKaart(x){ return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes',{id:'${x.id}'})">← Terug</button></div>
+    ${pjPrintInhoud(x)}
+    <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>` }
+// Klassenset: alle proefjes van één domein in één printopdracht (elk proefje op een eigen blad), dezelfde eisen als de printkaart.
+function pjKlassenset(dom){ const l=PROEFJES.filter(x=>x.dom===dom); if(!DOM[dom]||!l.length) return '';
+  return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes')">← Proefjes</button><h1>Klassenset ${esc(DOM[dom].naam)}</h1></div>
+    <p class="zacht geenprint">${l.length} proefjes, elk op een eigen blad.</p>
+    ${l.map(pjPrintInhoud).join('')}
     <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>` }
 function proefCyclus(x){
   const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
@@ -5688,6 +5697,7 @@ function proefCyclus(x){
 }
 SCHERMEN.proefjes=function(p){
   if(p&&p.print&&p.id){ const x=PROEFJES.find(q=>q.id===p.id); if(x) return pjPrintKaart(x) }
+  if(p&&p.set){ const h=pjKlassenset(p.set); if(h) return h }
   const b=band(S.niv||1), open=p&&p.id; if(open&&!PJ.start[open]) PJ.start[open]=Date.now();
   const pjN=S.pj||{}, gedaan=PROEFJES.filter(x=>pjN[x.id]).length;
   // "Past nu": seizoensproefjes van dit seizoen bovenaan met een label; de andere proefjes blijven gewoon in de lijst staan
@@ -5702,7 +5712,9 @@ SCHERMEN.proefjes=function(p){
     <p class="zacht">Proefjes die je thuis of in de klas kunt doen, met gewone spullen. Doe ze met een volwassene in de buurt. Bedenk eerst wat je verwacht, doe dan de proef en kijk of je verwachting klopte. Een proefje dat je hebt gedaan, telt mee als oefentijd.</p>
     ${gedaan?`<p class="klein"><b>Jij deed al ${gedaan} van de ${PROEFJES.length} proefjes.</b></p>`:''}
     ${nu.map(kaart).join('')}
-    ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}</div>${VOET()}`;
+    ${later.length?`<h2 class="sectie">Voor later</h2>${later.map(kaart).join('')}`:''}
+    <h2 class="sectie">Klassenset printen</h2><p class="zacht klein">Voor de leerkracht: alle proefjes van een domein in één keer printen, elk op een eigen blad.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${DOMEINEN.filter(d=>PROEFJES.some(x=>x.dom===d.id)).map(d=>`<button class="knop zacht klein" onclick="go('proefjes',{set:'${d.id}'})">🖨️ ${esc(d.naam)}</button>`).join('')}</div></div>${VOET()}`;
 };
 
 // ===== Natuur buiten: praktijkopdrachten per natuurgebied, voor ouders en scholen =====
@@ -7062,11 +7074,14 @@ function loOpdrKnop(t){ if(!t.opdr||!t.gebied||typeof GEBIEDEN==='undefined'||!G
 function loProefKnop(t){ const p=typeof PROEFJES!=='undefined'&&t.proef&&PROEFJES.find(x=>x.id===t.proef);
   if(!p||p.b>band(S&&S.niv||1)) return '';
   return `<button class="knop zacht" onclick="LO=null;go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>` }
+// Vertel het aan iemand (groep 3-4): een mondelinge opdracht na de tekst. Geen invulvak, niets bewaard, niet nodig om verder te gaan.
+function loVertelHtml(t){ if(!t||t.niv>2) return '';
+  return `<div class="kaart lovertel" style="margin:10px 0"><p style="margin:0"><span aria-hidden="true">🗣️</span> <b>Vertel het aan iemand.</b> Vertel thuis of in de klas wat je nu weet over: ${esc(t.titel.charAt(0).toLowerCase()+t.titel.slice(1))}. Wat vond je het leukst om te weten?</p></div>` }
 function loVraagHtml(){
   const t=LO.t, n=t.vragen.length;
   if(LO.i>=n){ const g=LO.goed; loMarkeer(t.id);
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
-      <p><b>In één zin:</b> ${esc(t.sam)}</p>${loWoordenHtml(t)}
+      <p><b>In één zin:</b> ${esc(t.sam)}</p>${loWoordenHtml(t)}${loVertelHtml(t)}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${loProefKnop(t)}${loOpdrKnop(t)}${t.gebied&&typeof buitenKies==='function'&&typeof GEBIEDEN!=='undefined'&&GEBIEDEN[t.gebied]?`<button class="knop zacht" onclick="LO=null;buitenKies('${t.gebied}')">🌳 Ga naar ${esc(GEBIEDEN[t.gebied].naam)}</button>`:''}${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
   const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 6px">${esc(q.v)}</h3>${LO.antw?'':`<button class="knop zacht klein" style="margin-bottom:10px" onclick="loLeesVraag()">🔊 Lees de vraag voor</button>`}`;
   if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;

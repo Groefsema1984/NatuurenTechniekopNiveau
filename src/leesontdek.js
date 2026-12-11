@@ -65,11 +65,14 @@ function loOpdrKnop(t){ if(!t.opdr||!t.gebied||typeof GEBIEDEN==='undefined'||!G
 function loProefKnop(t){ const p=typeof PROEFJES!=='undefined'&&t.proef&&PROEFJES.find(x=>x.id===t.proef);
   if(!p||p.b>band(S&&S.niv||1)) return '';
   return `<button class="knop zacht" onclick="LO=null;go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>` }
+// Vertel het aan iemand (groep 3-4): een mondelinge opdracht na de tekst. Geen invulvak, niets bewaard, niet nodig om verder te gaan.
+function loVertelHtml(t){ if(!t||t.niv>2) return '';
+  return `<div class="kaart lovertel" style="margin:10px 0"><p style="margin:0"><span aria-hidden="true">🗣️</span> <b>Vertel het aan iemand.</b> Vertel thuis of in de klas wat je nu weet over: ${esc(t.titel.charAt(0).toLowerCase()+t.titel.slice(1))}. Wat vond je het leukst om te weten?</p></div>` }
 function loVraagHtml(){
   const t=LO.t, n=t.vragen.length;
   if(LO.i>=n){ const g=LO.goed; loMarkeer(t.id);
     return `<h2 style="margin-top:0">Klaar!</h2><p>Je had <b>${g} van de ${n}</b> vragen goed. ${g===n?'Knap gelezen!':g>=n-1?'Bijna alles goed!':'Lees de tekst nog eens rustig en probeer het opnieuw.'}</p>
-      <p><b>In één zin:</b> ${esc(t.sam)}</p>${loWoordenHtml(t)}
+      <p><b>In één zin:</b> ${esc(t.sam)}</p>${loWoordenHtml(t)}${loVertelHtml(t)}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="loStart('${t.id}')">Nog een keer</button><button class="knop zacht" onclick="LO=null;go('leesontdek')">Andere tekst</button>${loProefKnop(t)}${loOpdrKnop(t)}${t.gebied&&typeof buitenKies==='function'&&typeof GEBIEDEN!=='undefined'&&GEBIEDEN[t.gebied]?`<button class="knop zacht" onclick="LO=null;buitenKies('${t.gebied}')">🌳 Ga naar ${esc(GEBIEDEN[t.gebied].naam)}</button>`:''}${typeof startOefen==='function'?`<button class="knop zacht" onclick="LO=null;startOefen({modus:'domein',dom:'${t.dom}'})">Oefen dit domein</button>`:''}</div>`; }
   const q=t.vragen[LO.i], kop=`<p class="eyebrow" style="margin:0">Vraag ${LO.i+1} van ${n} · ${esc(LO_VH[q.vh]||'')}</p><h3 style="margin:4px 0 6px">${esc(q.v)}</h3>${LO.antw?'':`<button class="knop zacht klein" style="margin-bottom:10px" onclick="loLeesVraag()">🔊 Lees de vraag voor</button>`}`;
   if(LO.antw) return kop+`<p class="pasmelding" role="status">${LO.antw.goed?'✅ Goed!':'Nog niet.'} ${esc(q.uitleg)}</p><button class="knop" onclick="loVolgende()">${LO.i+1<n?'Volgende vraag':'Klaar'}</button>`;
