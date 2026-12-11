@@ -15,16 +15,18 @@ const LO_KEY='ntniveau-gelezen';
 const loGelezen = () => { try{ const x=JSON.parse(localStorage.getItem(LO_KEY)||'[]'); return Array.isArray(x)?x:[] }catch(e){ return [] } };
 function loMarkeer(id){ const g=loGelezen(); if(!g.includes(id)){ g.push(id); try{ localStorage.setItem(LO_KEY,JSON.stringify(g)) }catch(e){} } }
 function loStart(id){ const t=LO_TEKSTEN.find(x=>x.id===id); if(!t) return; LO={t,i:0,goed:0,antw:null}; go('leesontdek',{id}) }
+const loNaam = () => band(S&&S.niv||1)===1?'Kijk en ontdek':'Lees en ontdek';
 SCHERMEN.leesontdek=function(p={}){
   if(!p.id||!LO||LO.t.id!==p.id){
     const lijst=loBeschikbaar();
-    return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>Lees en ontdek</h1></div>
-      <p class="zacht">Lees een korte tekst over natuur of techniek en beantwoord de vragen. Je leert er iets nieuws van én je wordt beter in lezen. Lees de tekst eerst rustig helemaal. Je mag bij elke vraag terugkijken.</p>
+    return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('home')">← Dashboard</button><h1>${loNaam()}</h1></div>
+      <p class="zacht">${band(S&&S.niv||1)===1?'Kijk naar het plaatje en lees de korte tekst. Je mag hem ook laten voorlezen. Daarna beantwoord je een paar vragen.':`Lees een korte tekst over natuur of techniek en beantwoord de vragen. Je leert er iets nieuws van én je wordt beter in lezen. Lees de tekst eerst rustig helemaal. Je mag bij elke vraag terugkijken.`}</p>
       <div class="begriplijst">${lijst.map(t=>{ const d=DOMEINEN.find(x=>x.id===t.dom)||{}; return `<button class="begriprij" onclick="loStart('${t.id}')"><b>${loGelezen().includes(t.id)?'✅ ':''}${esc(t.titel)}</b><span class="zacht klein">${d.ic||''} ${esc(d.naam||'')} · ${t.vragen.length} vragen</span></button>` }).join('')||'<p class="zacht">Lees en ontdek begint in groep 5.</p>'}</div>
       <p class="zacht klein" style="margin-top:16px">${(n=>n?`Je hebt ${n} van de ${lijst.length} teksten gelezen. `:'')(lijst.filter(t=>loGelezen().includes(t.id)).length)}Op dit apparaat onthouden we alleen welke teksten je hebt uitgelezen. Je antwoorden worden nergens bewaard.</p></div>${VOET()}`;
   }
-  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LO=null;go('leesontdek')">← Lees en ontdek</button><h1>${esc(LO.t.titel)}</h1></div>
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LO=null;go('leesontdek')">← ${loNaam()}</button><h1>${esc(LO.t.titel)}</h1></div>
     <div class="geenprint" style="margin-bottom:8px"><button class="knop zacht klein" onclick="loLeesTekst()">🔊 Lees de tekst voor</button></div>
+    ${LO.t.beeld?`<div class="lobeeld" aria-hidden="true">${esc(LO.t.beeld)}</div>`:''}
     <div class="kaart lotekst" id="loTekst">${loTekstHtml()}</div>
     <div class="kaart" id="loVraag" style="margin-top:12px">${loVraagHtml()}</div></div>${VOET()}`;
 };
