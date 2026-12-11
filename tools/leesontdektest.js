@@ -109,7 +109,7 @@ const {chromium}=require('playwright');
       loMc(t.vragen[qi].o.findIndex(o=>o.ok)); u.plaatjeGoed=/Goed!/.test($('#loVraag').textContent); u.plaatjeWjhn=t.vragen.filter(q=>q.plaatje).length===1; }
     // bij Natuur buiten: tekst over het gebied, knop vanuit het gebied en terug naar het gebied
     { const mg=LO_TEKSTEN.filter(t=>t.gebied); u.gebiedTeksten=mg.length>=6&&mg.every(t=>GEBIEDEN[t.gebied]);
-      LO=null; buitenKies('biesbosch'); u.gebiedKnop=/Lees eerst: De bever is terug/.test(document.body.textContent);
+      LO=null; buitenKies('biesbosch',2); u.gebiedKnop=/Lees eerst: De bever is terug/.test(document.body.textContent)&&!/Een bever in de Biesbosch/.test(document.body.textContent); buitenKies('biesbosch',1); u.gebiedKnop=u.gebiedKnop&&/Kijk eerst: Een bever in de Biesbosch/.test(document.body.textContent); u.gebiedJong=LO_TEKSTEN.filter(t=>t.gebied&&t.niv<=2).length>=3; BUITEN.b=0;
       const tb=LO_TEKSTEN.find(t=>t.id==='nt-bever'); LO={t:tb,i:tb.vragen.length,goed:0,antw:null}; go('leesontdek',{id:'nt-bever'}); u.terugGebied=/Ga naar Hollandse Biesbosch/.test($('#loVraag').textContent); }
     // volgorde-plaatjes (groep 4): beginvolgorde door elkaar, fout en goed, plaatjes niet voorgelezen
     { const t=LO_TEKSTEN.find(x=>x.id==='nt-appel'); const qi=t.vragen.findIndex(q=>q.vorm==='volg'); let door=true;
@@ -137,8 +137,8 @@ const {chromium}=require('playwright');
   t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
   t(r.plaatje&&r.plaatjeGoed,'plaatje aanwijzen: zin voorgelezen, plaatjes niet, goede plaatje op wisselende plek');
-  t(r.gebiedTeksten&&r.gebiedKnop&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied');
-  t(r.woorden&&r.woordenAlle>=15,'woordenlijst na de tekst uit begrippen.json ('+r.woordenAlle+' teksten met woorden)');
+  t(r.gebiedTeksten&&r.gebiedKnop&&r.gebiedJong&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied');
+  t(r.woorden&&r.woordenAlle>=22,'woordenlijst na de tekst uit begrippen.json ('+r.woordenAlle+' teksten met woorden)');
   t(r.volg,'volgorde-plaatjes: door elkaar, fout en goed nagekeken, plaatjes niet voorgelezen');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
