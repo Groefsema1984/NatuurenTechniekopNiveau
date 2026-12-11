@@ -37,7 +37,7 @@ function verzamel(p, uit) {
     const q = path.join(p, n);
     const s = fs.statSync(path.join(ROOT, q));
     if (s.isDirectory()) verzamel(q, uit);
-    else if (/\.(js|mjs|html)$/.test(n) && !/^app\.[0-9a-f]+\.js$/.test(n) && !/\.min\.js$|supabase|vendor/i.test(q) && !(cfg.negeer || []).some(x => q.startsWith(x))) uit.push(q);
+    else if (/\.(js|mjs|html|json)$/.test(n) && !/^app\.[0-9a-f]+\.js$/.test(n) && !/\.min\.js$|supabase|vendor/i.test(q) && !(cfg.negeer || []).some(x => q.startsWith(x))) uit.push(q);
   }
 }
 const bestanden = [];
@@ -120,7 +120,7 @@ for (const b of bestanden) {
     for (const m of src.matchAll(/<(?:title|meta[^>]+name="description")[^>]*?(?:content="([^"]+)"|>([^<]+)<)/gi)) voegToe(m[1] || m[2] || '', b);
     continue;
   }
-  haalUitJs(src, b);
+  haalUitJs(b.endsWith('.json') ? '(' + src + ')' : src, b);   // json: als uitdrukking lezen
 }
 function haalUitJs(src, b) {
   let ast;

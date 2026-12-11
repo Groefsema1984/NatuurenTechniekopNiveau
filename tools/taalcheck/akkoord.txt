@@ -63,6 +63,7 @@ MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | niv | niv op de N&T-schaal: 1-8 = groep 3 t/m 8 (twee niveaus in groep 6 en 7), 9-12 = klas 1 t/m 3. dom = domein in de app (M mens, D dieren en planten, S stoffen, K
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).

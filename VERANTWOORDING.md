@@ -109,3 +109,13 @@ levensgevaarlijk is.
 Zelfde opzet als de andere apps van Op Niveau. In testmodus blijft alles op het apparaat. Met een ouderaccount gaat de voortgang
 naar de ouderomgeving (Supabase, EU), gekoppeld met een koppelcode; het kind heeft geen e-mailadres of wachtwoord nodig. Die
 koppeling staat uit tot de lancering.
+
+## Begrippenlijst
+
+Vaktaal is voor veel leerlingen de grootste drempel bij natuuronderwijs; begrippen expliciet uitleggen en herhalen helpt
+(Wellington & Osborne, 2001, *Language and Literacy in Science Education*). De app heeft daarom een begrippenlijst met 167
+vakbegrippen, elk met een uitleg van hoogstens 20 woorden in kindertaal, het eerste niveau waarop het begrip voorkomt en het
+domein. In de uitleg na een antwoord zijn hoogstens drie begrippen aantikbaar; een tik toont de uitleg, die de app kan
+voorlezen. Woorden met een tweede betekenis (zoals *weer* en *vast*) worden niet vanzelf aantikbaar gemaakt.
+De lijst staat in `begrippen/begrippen.json` in de vakoverstijgende vorm van Op Niveau (veld `ook`: andere vakken die het
+begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* bij Topo). Controle: `node tools/begrippentest.js`.

@@ -38,6 +38,7 @@ eronder, zodat de stof steeds terugkomt (spiraal) maar nooit vooruitloopt.
 Extra in deze app:
 
 - **Jouw natuurkaart** op het dashboard: zes balken die vollopen, met een bolletje per onderdeel.
+- **Begrippen** (`src/begrippen.js`, lijst in `begrippen/begrippen.json`): 167 vakbegrippen met korte uitleg en voorlezen; in de uitleg na een antwoord aantikbaar. Test: `node tools/begrippentest.js`.
 - **Proefjes**: dertig veilige proefjes met gewone spullen (verwachting, proef, uitkomst, waarom), per band vrijgegeven. Een gedaan proefje telt mee als oefentijd (echte tijd, hoogstens 15 minuten, één keer per proefje per dag) en daarna volgt een check van 5 vragen.
 - **Natuur buiten**: praktijkopdrachten per natuurgebied voor ouders en scholen (`src/natuurbuiten.js`). Kies een gebied en een
   leeftijdsgroep (groep 3–4, 5–6, 7–8, klas 1–3); je krijgt een seizoenszoekkaart om te printen, een sporendetective, luisteren in de
