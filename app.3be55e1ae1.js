@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '91b542295f';
+const BOUW = '3be55e1ae1';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -5790,6 +5790,41 @@ SCHERMEN.begrippen=function(p){
     <div class="begriplijst">${nu.map(rij).join('')||'<p class="zacht">Geen begrippen gevonden.</p>'}</div>
     ${later.length?`<details style="margin-top:14px"><summary>Voor later (${later.length})</summary><div class="begriplijst">${later.map(rij).join('')}</div></details>`:''}</div>${VOET()}`;
 };
+
+// Natuur & Techniek op Niveau © 2026 Op Niveau. "Jouw denkfouten": welke bekende denkfouten (n8zz-denkfouten.js) jij nog
+// maakt, en welke je al hebt overwonnen, met een proefje dat erbij past. Dit staat ALLEEN op dit apparaat: in een eigen
+// sleutel in localStorage, los van je voortgang, dus het gaat nooit mee naar de server.
+// Per denkfout: n = hoe vaak je dat foute antwoord koos, g = hoe vaak je daarna een vraag met die valkuil goed had, t = laatste keer.
+const DF_SLEUTEL = 'ntniveau-denkfouten';
+const DF_OVERWONNEN = 2;   // twee keer goed na de laatste fout = overwonnen
+function dfLees(){ try{ const a=JSON.parse(localStorage.getItem(DF_SLEUTEL)||'{}'); return (S&&a[S.id])||{} }catch(e){ return {} } }
+function dfSchrijf(d){ try{ const a=JSON.parse(localStorage.getItem(DF_SLEUTEL)||'{}'); a[S.id]=d; localStorage.setItem(DF_SLEUTEL,JSON.stringify(a)) }catch(e){} }
+function dfNoteer(it,res){
+  if(!S||!S.id||!it) return; const d=dfLees(), nu=Date.now();
+  if(!res.goed){ const id=res.mis; if(id&&DENKFOUTEN[id]){ const x=d[id]||{n:0,g:0}; d[id]={n:x.n+1,g:0,t:nu}; dfSchrijf(d) } return }
+  const ids=[...new Set((it.opties||[]).map(o=>o.tag).filter(t=>t&&DENKFOUTEN[t]&&d[t]))];
+  if(ids.length){ ids.forEach(id=>{ d[id].g=(d[id].g||0)+1 }); dfSchrijf(d) }
+}
+const _toonFeedbackZonderDenkfouten = toonFeedback;
+toonFeedback = function(it,res){ _toonFeedbackZonderDenkfouten(it,res); try{ dfNoteer(it,res) }catch(e){} };
+function denkfoutenKaart(){
+  const d=dfLees(), rij=Object.entries(d).filter(([id])=>DENKFOUTEN[id]);
+  if(!rij.length) return '';
+  const lastig=rij.filter(([,x])=>(x.g||0)<DF_OVERWONNEN).sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t), weg=rij.filter(([,x])=>(x.g||0)>=DF_OVERWONNEN);
+  const pj=id=>(typeof PROEFJES!=='undefined'?PROEFJES:[]).find(p=>p.denk===id);
+  const item=([id,x],ok)=>{ const df=DENKFOUTEN[id], p=pj(id);
+    return `<div class="rij"><span class="fbicoon${ok?' ok':''}">${ok?'✓':'?'}</span><div style="flex:1"><b>${esc(df.naam)}</b>
+      <br><small class="zacht">${ok?`Overwonnen: daarna ${x.g} keer goed.`:`${x.n} keer gekozen${x.g?`, daarna ${x.g} keer goed`:''}. Nog ${DF_OVERWONNEN-(x.g||0)} keer goed om hem te overwinnen.`}</small>
+      ${ok?'':`<p class="klein" style="margin:6px 0 0">${esc(df.weerleg)}</p>`}
+      ${!ok&&p?`<button class="knop zacht klein" style="margin-top:6px" onclick="go('proefjes',{id:'${p.id}'})">🔬 Probeer het zelf: ${esc(p.titel)}</button>`:''}</div></div>` };
+  return `<div class="kaart" id="denkfoutenkaart"><h3 class="kaartkop">Jouw denkfouten</h3>
+    <p class="klein zacht" style="margin:0 0 10px">Een denkfout is een idee dat logisch lijkt, maar niet klopt. Veel mensen hebben ze. Dit overzicht staat alleen op dit apparaat.</p>
+    ${lastig.map(x=>item(x,false)).join('')}${weg.length?`<details style="margin-top:8px"><summary>Overwonnen (${weg.length})</summary>${weg.map(x=>item(x,true)).join('')}</details>`:''}</div>`;
+}
+// op de foutenbank-pagina, boven de voettekst
+const _foutenScherm = SCHERMEN.fouten;
+SCHERMEN.fouten = function(p){ const h=_foutenScherm.call(this,p), k=denkfoutenKaart(), v=VOET(); const i=h.lastIndexOf(v);
+  return k&&i>0?h.slice(0,i)+`<div class="wrap smal">${k}</div>`+h.slice(i):h };
 
 // ===== Voorpagina en inlogpagina =====
 // Natuur & Techniek op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
