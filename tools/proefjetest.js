@@ -35,6 +35,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const p2=await c.newPage(); await p2.goto(URL); await p2.waitForTimeout(500);
   const s=await p2.evaluate(()=>{ go('proefjes',{id:'drijf'}); pjKies('drijf',0); pjGedaan('drijf'); startOefen({modus:'domein',dom:'S',n:5}); return SES.n });
   ok(s===5,'check start een ronde van 5 vragen');
+  const m=await p2.evaluate(()=>{ go('proefjes',{id:'zout'}); pjKies('zout',2); pjMeetKies('zout',0,0); pjGedaan('zout'); const t=document.body.textContent;
+    const metKaart=PROEFJES.filter(x=>x.meet).length;
+    const kies=PROEFJES.filter(x=>x.meet&&x.meet.kies).every(x=>x.meet.rijen.length>=1&&x.meet.kies.length>=2);
+    const getal=PROEFJES.filter(x=>x.meet&&x.meet.kol).every(x=>x.meet.graf&&x.meet.yn);
+    return {metKaart,tot:PROEFJES.length,kies,getal,lees:/welke stof bleef waar achter/.test(t),kaart:/Mijn meetkaart/.test(t)} });
+  ok(m.metKaart===m.tot,`elk proefje heeft een meetkaart (${m.metKaart} van ${m.tot})`);
+  ok(m.kies&&m.getal,'meetkaarten kloppen: keuzes of getallen met grafiek');
+  ok(m.kaart&&m.lees,'na de proef: eigen leesvraag bij de meetkaart');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Proefje telt mee'); process.exit(fouten?1:0);
 })();
