@@ -24,14 +24,14 @@ function begripRegex(){
   return _begripRegex;
 }
 // maak in een stuk tekst op het scherm de begrippen aantikbaar (elk begrip één keer, hoogstens 3 per keer)
-function markeerBegrippen(el,max=3){
+function markeerBegrippen(el,max=3,niet=null){
   if(!el||!Object.keys(BEGRIPPEN).length) return 0;
   const re=begripRegex(), gehad=new Set(); let n=0;
   const loop=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest('button,a,input,select,textarea,.begrip,.uitwerking,b')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const teksten=[]; while(loop.nextNode()) teksten.push(loop.currentNode);
   for(const t of teksten){ if(n>=max) break;
     const s=t.nodeValue; re.lastIndex=0; let m, laatst=0; const frag=document.createDocumentFragment(); let iets=false;
-    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()]; if(!w||gehad.has(w)) continue;
+    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()]; if(!w||gehad.has(w)||(niet&&niet.has(w))) continue;
       gehad.add(w); n++; iets=true;
       frag.appendChild(document.createTextNode(s.slice(laatst,m.index)));
       const k=document.createElement('button'); k.type='button'; k.className='begrip'; k.textContent=m[1]; k.dataset.b=w; k.title='Wat betekent '+w+'?';
