@@ -5,7 +5,7 @@
 const VP = {
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Ontdekken hoe de wereld werkt',
   intro: 'Natuur & Techniek op Niveau is een online oefenprogramma voor groep 3 tot en met klas 3. Leerlingen leren over hun lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek, precies op hun eigen niveau en met uitleg bij elke fout. Met proefjes voor thuis en in de klas.',
   usp: ['Op jouw niveau', 'Van groep 3 tot klas 3', 'Proefjes voor thuis'],
