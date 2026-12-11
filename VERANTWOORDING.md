@@ -174,7 +174,7 @@ paspoort staat alleen op het apparaat en bewaart per opdracht alleen in welk sei
 
 Wie in eigen woorden uitlegt waarom iets gebeurt, begrijpt en onthoudt het beter dan wie alleen de uitleg leest: het
 zelfuitleg-effect (Chi e.a., 1994) en leren door uitleggen (Fiorella en Mayer, *Learning as a Generative Activity*, 2015).
-Daarom heeft de app vanaf groep 5 achtendertig verschijnselen om zelf uit te leggen, minstens vijf per domein, zoals "Waarom drijft een
+Daarom heeft de app vanaf groep 5 negenenveertig verschijnselen om zelf uit te leggen, minstens vijf per domein, zoals "Waarom drijft een
 ijsblokje op water?". Het kind schrijft of zegt de uitleg, vinkt daarna zelf aan welke kernpunten erin zaten en ziet dan een
 voorbeelduitleg. Zelf nakijken met een duidelijke lijst kernpunten werkt beter dan een cijfer van de computer, en de app kan
 een vrij geschreven uitleg niet betrouwbaar nakijken. De getypte tekst blijft alleen op het scherm en wordt nergens bewaard of
@@ -196,3 +196,8 @@ antwoord is niet opvallend het langst. De test `tools/leesontdektest.js` control
 Voorlezen mag altijd, net als bij Begrijpend Lezen op Niveau: er is een knop voor de tekst en een knop voor de vraag met
 de keuzes. We toetsen hier het begrijpen en het leren over natuur, niet het technisch lezen. Zo hoeven kinderen met
 leesproblemen niets aan te zetten.
+
+**Weet je het nog?** Kennis uit een tekst onthoud je beter als je die later nog eens ophaalt (gespreid ophalen). We maken
+daarvoor geen eigen planning: komt een leerdoel terug op een van de vaste herhaalmomenten (2 dagen, 1 week, 2 weken, 1 maand,
+2 maanden) en heeft het kind een tekst van hetzelfde onderdeel gelezen, dan volgt na de feedback één vraag over die tekst.
+Er is geen score en er wordt niets bewaard.

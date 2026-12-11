@@ -35,22 +35,29 @@ const BRON = {
   eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand'],
   ww:    ['Nationaal Park Weerribben-Wieden','https://www.np-weerribbenwieden.nl/'],
   npo:   ['Nationaal Park Oosterschelde','https://www.np-oosterschelde.nl/'],
+  dwv:   ['Nationaal Park Dwingelderveld','https://www.nationaalpark-dwingelderveld.nl/'],
+  wv:    ['Waddenvereniging (over de Waddenzee en wadlopen met een gids)','https://www.waddenvereniging.nl/'],
+  npuh:  ['Nationaal Park Utrechtse Heuvelrug','https://www.np-utrechtseheuvelrug.nl/'],
+  npb:   ['Nationaal Park De Biesbosch','https://www.np-debiesbosch.nl/'],
+  naf:   ['Nationaal Park De Alde Feanen','https://www.np-aldefeanen.nl/'],
+  ifg:   ['It Fryske Gea','https://www.itfryskegea.nl/'],
+  ldd:   ['Natuurmonumenten: Loonse en Drunense Duinen','https://www.natuurmonumenten.nl/natuurgebieden/nationaal-park-loonse-en-drunense-duinen'],
   nvdn:  ['Nacht van de Nacht (over het donker en nachtdieren)','https://nachtvandenacht.nl/']
 };
 
 // Natuurregio's. Gebieden zonder uitwerking staan er nog niet in; die komen er stap voor stap bij.
 const REGIOS = [
   {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','strand','schermer']},
-  {id:'zh', naam:'Zuid-Holland', gebieden:[]},
-  {id:'ut', naam:'Utrecht', gebieden:[]},
-  {id:'fl', naam:'Flevoland', gebieden:[]},
+  {id:'zh', naam:'Zuid-Holland', gebieden:['biesbosch']},
+  {id:'ut', naam:'Utrecht', gebieden:['heuvelrug']},
+  {id:'fl', naam:'Flevoland', gebieden:['oostvaardersplassen']},
   {id:'gl', naam:'Gelderland', gebieden:['veluwezoom','millingerwaard']},
   {id:'ov', naam:'Overijssel', gebieden:['weerribben']},
-  {id:'dr', naam:'Drenthe', gebieden:[]},
-  {id:'gr', naam:'Groningen', gebieden:[]},
-  {id:'fr', naam:'Friesland', gebieden:[]},
+  {id:'dr', naam:'Drenthe', gebieden:['dwingelderveld']},
+  {id:'gr', naam:'Groningen', gebieden:['waddenkust']},
+  {id:'fr', naam:'Friesland', gebieden:['aldefeanen']},
   {id:'ze', naam:'Zeeland', gebieden:['oosterschelde']},
-  {id:'nb', naam:'Noord-Brabant', gebieden:[]},
+  {id:'nb', naam:'Noord-Brabant', gebieden:['loonsedrunense']},
   {id:'li', naam:'Limburg', gebieden:['pietersberg']}
 ];
 
@@ -281,6 +288,184 @@ const GEBIEDEN = {
     ],
     bron:['npo','sbb','nm','wrn']
   },
+  heuvelrug: {
+    naam:'Utrechtse Heuvelrug bij de Amerongse Berg', landschap:['zand'], soort:'heuvels met bos, heide en zandpaden', plaats:'tussen Amerongen, Leersum en Maarn', beheer:'Staatsbosbeheer en Utrechts Landschap', water:false,
+    kort:'De Utrechtse Heuvelrug is een stuwwal. In de voorlaatste ijstijd schoof dik landijs vanuit het noorden over Nederland. Het ijs duwde zand en grind voor zich uit, zoals een bulldozer. Zo ontstonden heuvels. De Amerongse Berg is met bijna 70 meter het hoogste punt. Op de zandgrond groeien bossen met eiken, beuken en dennen, en hier en daar ligt heide.',
+    jong:'Hier zijn heuvels van zand. Heel lang geleden heeft ijs dat zand bij elkaar geschoven. Nu staan er grote bossen op.',
+    zoek:[['⛰️','een heuvel die je op moet klimmen','lzhw'],['🌳','een dikke beuk (gladde grijze stam)','lzhw'],['🌰','een eikel of beukennootje','h'],['🌲','een den met dennenappels','lzhw'],
+      ['🟤','geel of wit zand op het pad','lzhw'],['🪨','een kiezelsteentje of keitje in het zand','lzhw'],['🐿️','een eekhoorn of een aangevreten dennenappel','lzhw'],['🍄','een vliegenzwam (rood met witte stippen)','h'],
+      ['🟣','bloeiende heide','z'],['🐦','een specht of het geroffel van een specht','lw'],['🦌','een ree of het spoor van een ree','lzhw'],['🌿','varens langs het pad','lzh']],
+    eigen:[
+      {id:'stuwwal', ic:'⛰️', titel:'Een heuvel van de ijstijd', stappen:{
+        1:['Loop met een volwassene de heuvel op.','Is het zwaar? Merk je dat je omhoog gaat?','Kijk naar het pad: is het zand, modder of steen?'],
+        2:['Loop naar boven en weer naar beneden. Waar is het pad het steilst?','Zoek steentjes in het zand. Zijn ze rond of hoekig?','Dit zand is door ijs hier naartoe geschoven. Waar zou het ijs vandaan zijn gekomen?'],
+        3:['Kijk bij een uitkijkpunt naar beneden. Zie je het verschil tussen de hoge heuvelrug en het lage land ernaast?','Zoek steentjes in het zand van het pad en vergelijk ze: kleur, grootte, rond of hoekig.','Leg uit hoe een stuwwal ontstaat.'],
+        4:['Maak een doorsnede: landijs, stuwwal, lager land ernaast.','Zoek op wanneer de voorlaatste ijstijd was en hoe dik het landijs ongeveer was.','Bespreek waarom de bodem hier droog en zanderig is en wat dat betekent voor de planten.']},
+       waarom:'In de voorlaatste ijstijd schoof landijs over het noorden van Nederland. Het ijs duwde de grond voor zich uit, zoals een bulldozer zand opstuwt. Zo ontstond een lange rij heuvels: een stuwwal. Regenwater zakt hier snel weg in het zand.'},
+      {id:'heuvelbos', ic:'🌳', titel:'Bomen herkennen in het heuvelbos', stappen:{
+        1:['Zoek drie verschillende bomen.','Voel aan de stam: is hij glad of ruw?','Zoek onder de boom: ligt er een eikel, een nootje of een dennenappel?'],
+        2:['Zoek een eik, een beuk en een den.','Vergelijk de bladeren of naalden en de schors.','Welke boom laat in de herfst zijn bladeren vallen, en welke niet?'],
+        3:['Maak een tabel: boom, blad of naald, schors, vrucht.','Kijk onder een beuk: groeit er veel onder of weinig? Waarom zou dat zijn?','Zoek een omgevallen boom. Wie wonen er in het dode hout?'],
+        4:['Vergelijk een stuk loofbos met een stuk dennenbos: licht op de grond, planten, dieren.','Leg uit waarom dood hout belangrijk is in een bos.','Bespreek waarom natuurbeheerders sommige naaldbossen omvormen tot gemengd bos.']},
+       waarom:'Een beuk heeft een dicht bladerdak. Daardoor komt er weinig licht op de grond en groeit er weinig onder. Een eik laat meer licht door. Naaldbomen houden hun naalden meestal in de winter. In dood hout wonen kevers, schimmels en spechten zoeken er hun eten.'}
+    ],
+    bron:['npuh','sbb','wrn','teek']
+  },
+  biesbosch: {
+    naam:'Hollandse Biesbosch bij Dordrecht', landschap:['rivieren'], soort:'zoetwatergetijdengebied met kreken, griendbos en rietland', plaats:'tussen Dordrecht en de Nieuwe Merwede', beheer:'Staatsbosbeheer', water:true,
+    kort:'De Biesbosch is een van de grootste zoetwatergetijdengebieden van Europa. Het water is zoet, want het komt van de rivieren. Toch gaat het water nog een beetje op en neer met eb en vloed, al is dat minder sinds de Haringvlietdam er ligt. Tussen de kreken staan grienden: bossen van wilgen die vroeger werden geknot voor hout. De bever is hier teruggezet en leeft er nu weer.',
+    jong:'Hier is heel veel water met kleine riviertjes, riet en wilgenbomen. Het water gaat een beetje op en neer. Er wonen bevers.',
+    zoek:[['💧','een kreek (smal water tussen het land)','lzhw'],['🌳','een wilg met veel rechte takken','lzhw'],['🌿','riet langs het water','lzhw'],['🦫','een spoor van een bever (afgeknaagde tak of boom)','lzhw'],
+      ['🦆','een eend of meerkoet','lzhw'],['🪿','ganzen in een grote groep','hw'],['🐦','een blauwe reiger','lzhw'],['🐟','een visdief of aalscholver die vist','lz'],
+      ['⛵','een fluisterboot of kano','lzh'],['📏','een paal of steiger waar je ziet hoe hoog het water kwam','lzhw'],['🟤','modder van de rivier op de oever','lzhw'],['🌸','bloeiend moerasspirea of kattenstaart','z']],
+    eigen:[
+      {id:'getijzoet', ic:'🌊', titel:'Eb en vloed in zoet water', stappen:{
+        1:['Ga met een volwassene naar een steiger of oever.','Kijk naar het water: staat het hoog of laag?','Zie je een natte rand op de paal of de oever?'],
+        2:['Zoek een paal of steiger in het water.','Kijk waar de natte rand zit. Tot hoe hoog kwam het water?','Kom een uur later terug. Is het water gestegen of gezakt?'],
+        3:['Zet een takje bij de waterlijn en kijk na een uur of anderhalf uur opnieuw.','Meet met je hand of een liniaal hoeveel het water is gestegen of gezakt.','Waarom gaat zoet rivierwater hier toch op en neer?'],
+        4:['Zoek op Waterinfo de waterstanden bij Dordrecht voor vandaag op en vergelijk ze met wat je ziet.','Leg uit waarom het getij hier kleiner is geworden na de bouw van de Haringvlietdam.','Bespreek wat een kleiner getij betekent voor de planten en dieren die op slikplaten leven.']},
+       waarom:'De rivieren stromen hier naar zee. Bij vloed duwt de zee het water terug, zodat het rivierwater even hoger komt te staan. Bij eb zakt het weer. Het water blijft zoet, maar gaat wel op en neer. Sinds de Haringvlietdam is dat verschil veel kleiner.'},
+      {id:'griend', ic:'🌳', titel:'Het griendbos en de bever', stappen:{
+        1:['Zoek een wilg met heel veel rechte takken.','Kijk aan de oever: zie je een tak met een puntje, alsof hij is afgeknaagd?','Wie zou dat gedaan hebben?'],
+        2:['Zoek een griend: een stuk bos met wilgen.','Zoek sporen van een bever: afgeknaagde takken of boompjes met een punt, en paadjes naar het water.','Meet hoe dik een afgeknaagde tak is.'],
+        3:['Maak een tekening van een knotwilg of een wilg uit de griend en schrijf erbij waarvoor mensen de takken vroeger gebruikten.','Zoek drie beversporen en noteer wat je ziet.','Waarom knaagt een bever juist aan wilgen langs het water?'],
+        4:['Zoek op waarom de bever in Nederland was verdwenen en wanneer hij in de Biesbosch werd teruggezet.','Leg uit hoe de bever het landschap verandert.','Bespreek waarom grienden nu minder worden geknot en wat dat betekent voor het gebied.']},
+       waarom:'Vroeger knotten mensen de wilgen in de grienden. De lange rechte takken gebruikten ze voor manden, hekken en dijken. Een bever eet bast en takjes, vooral van wilgen. Hij knaagt een tak af met een punt. Door te knagen en dammen te maken verandert de bever het land langs het water.'}
+    ],
+    regels:[
+      ['🦫','Blijf uit de buurt van een beverburcht en wees stil.','Een bever is vooral in de schemering actief en overdag rust hij in zijn burcht. Hij heeft rust nodig.']
+    ],
+    bron:['npb','sbb','rws','wrn']
+  },
+  oostvaardersplassen: {
+    naam:'Oostvaardersplassen', landschap:['zeeklei'], soort:'moeras, plassen en grasland met grote grazers', plaats:'tussen Almere en Lelystad', beheer:'Staatsbosbeheer', water:true,
+    kort:'De Oostvaardersplassen liggen in een polder die pas in 1968 droogviel. Het laagste deel bleef nat en werd een groot moeras met plassen en riet. Op het grasland eromheen lopen grote grazers zoals konikpaarden, edelherten en heckrunderen. Er broeden veel moerasvogels, en sinds 2006 ook de zeearend, de grootste roofvogel van Nederland.',
+    jong:'Dit land was vroeger zee. Nu is het een groot moeras met wilde paarden, herten en heel veel vogels. Hier woont ook een grote arend.',
+    zoek:[['🐴','een konikpaard (wild paard)','lzhw'],['🦌','een edelhert','lzhw'],['🐂','een heckrund (rund met grote horens)','lzhw'],['🌿','een rietveld','lzhw'],
+      ['💧','een plas','lzhw'],['🦅','een zeearend (van ver, met een verrekijker)','lzhw'],['🦢','een zwaan','lzhw'],['🪿','grauwe ganzen','lzhw'],
+      ['🐦','een blauwe of grote zilverreiger','lzhw'],['🦆','een eend die dobbert','lzhw'],['🏠','een kijkhut','lzhw'],['🌳','een vlier of wilg aan de rand','lzh']],
+    eigen:[
+      {id:'kijkhut', ic:'🏠', titel:'Stil in de kijkhut', stappen:{
+        1:['Loop met een volwassene naar een kijkhut.','Ben heel stil en kijk naar buiten.','Hoeveel vogels zie je? Zijn het grote of kleine?'],
+        2:['Zit tien minuten stil in een kijkhut.','Tel hoeveel verschillende vogels je ziet.','Welke vogel staat in het water, welke zwemt en welke vliegt?'],
+        3:['Maak een lijst met elke vogel die je ziet en wat hij doet: eten, rusten, vliegen, zwemmen.','Vergelijk de snavels: lang en dun, plat of krom. Wat eten ze daarmee?','Waarom is een kijkhut handig voor jou én voor de vogels?'],
+        4:['Tel tien minuten vanuit de kijkhut per soort en zet het in een tabel.','Leg uit welke vogel waar eet: in diep water, ondiep water of in het riet.','Bespreek waarom er in een moeras zo veel verschillende vogels samen kunnen leven.']},
+       waarom:'In een kijkhut zien de vogels je niet. Zo kun je ze van dichtbij bekijken zonder ze op te schrikken. Elke vogel eet op zijn eigen manier: een reiger vist in ondiep water, een eend grondelt en een fuut duikt. Zo kunnen veel soorten in hetzelfde moeras leven.'},
+      {id:'grazersveld', ic:'🐴', titel:'Wie grazen er?', stappen:{
+        1:['Zoek de paarden of de herten, van ver.','Wat doen ze? Eten, lopen of rusten?','Zijn ze alleen of in een groep?'],
+        2:['Kijk met een verrekijker naar een groep konikpaarden of edelherten.','Tel ongeveer hoeveel dieren er in de groep zijn.','Kijk naar het gras waar ze lopen. Is het kort of lang?'],
+        3:['Vergelijk een stuk grasland met grazers met een stuk zonder grazers: hoogte van het gras, struiken, bloemen.','Waarom zijn er hier haast geen jonge boompjes op het grasland?','Wie eten er nog meer van het gras?'],
+        4:['Leg uit hoe grote grazers het landschap open houden.','Zoek op waarom het aantal grote grazers hier in 2018 is verminderd.','Bespreek: hoe kies je hoeveel grazers een natuurgebied kan hebben?']},
+       waarom:'Grote grazers eten gras, struikjes en jonge boompjes. Daardoor blijft het land open en groeit het niet dicht met bos. Daar profiteren ganzen en andere dieren van. Zijn er te veel grazers, dan is er in de winter te weinig eten.'}
+    ],
+    regels:[
+      ['🐴','Blijf op de paden en bij de kijkhutten. Het gebied met de grote grazers is alleen toegankelijk bij een excursie.','De dieren leven hier wild. Ze kunnen schrikken, en wilde dieren hebben rust nodig.']
+    ],
+    bron:['sbb','wrn','ivn']
+  },
+  aldefeanen: {
+    naam:'Nationaal Park De Alde Feanen', landschap:['laagveen'], soort:'laagveenmoeras met petgaten, riet en meertjes', plaats:'bij Earnewâld, tussen Leeuwarden en Drachten', beheer:'It Fryske Gea', water:true,
+    kort:'De Alde Feanen (de oude venen) is een laagveengebied. Vroeger staken mensen hier turf uit de grond als brandstof. Zo ontstonden lange smalle sloten en plassen: petgaten. Langs het water groeit riet, en een deel van het riet wordt nog gemaaid voor rieten daken. Er leven veel moerasvogels, en de otter leeft hier weer, al zie je hem bijna nooit.',
+    jong:'Hier was vroeger veen. Mensen hebben het weggegraven om te stoken. Nu is er heel veel water en riet, met vogels en otters.',
+    zoek:[['💧','een petgat (lange smalle plas)','lzhw'],['🌿','riet','lzhw'],['🌾','een bos gemaaid riet','hw'],['🌀','een molen (soms een Amerikaanse windmotor)','lzhw'],
+      ['⛵','een fluisterboot of kano','lzh'],['🦆','een eend of meerkoet','lzhw'],['🐦','een aalscholver die zijn vleugels droogt','lzhw'],['🪿','ganzen in een grote groep','hw'],
+      ['🦢','een zwaan','lzhw'],['🌳','een berk of els langs het water','lzhw'],['🐸','een kikker of kikkerdril','l'],['🐉','een libel','z'],['🧊','ijs op het water (niet op lopen!)','w']],
+    eigen:[
+      {id:'petgat', ic:'💧', titel:'Water van weggegraven veen', stappen:{
+        1:['Zoek een lange, smalle plas.','Is het water bruin of helder?','Hier haalden mensen vroeger turf uit de grond om te stoken.'],
+        2:['Zoek een petgat en kijk hoe recht het is.','Waarom zou het zo recht zijn?','Kijk naar de oever: welke planten groeien er in het water en welke op de kant?'],
+        3:['Teken van bovenaf een paar petgaten en de smalle stroken land ertussen.','Leg uit hoe een petgat ontstond.','Wat gebeurt er met een petgat als het niet wordt onderhouden? Kijk naar planten die het water in groeien.'],
+        4:['Maak een doorsnede: veenlaag, petgat, legakker.','Leg uit hoe een petgat langzaam weer dichtgroeit tot rietland en later bos (verlanding).','Bespreek waarom beheerders soms nieuwe petgaten graven.']},
+       waarom:'Turf is gedroogd veen. Mensen groeven het veen in lange rechte stroken uit om als brandstof te gebruiken. In de gaten liep water: zo ontstonden petgaten. Als je niets doet, groeien planten het water in en wordt het petgat langzaam weer land.'},
+      {id:'rietland', ic:'🌾', titel:'Het rietland', stappen:{
+        1:['Zoek een rietveld.','Hoe hoog is het riet? Hoger dan jij?','Luister: hoor je vogels in het riet?'],
+        2:['Voel aan een rietstengel (pluk niets): is hij hol of vol?','Zoek een stuk waar het riet is gemaaid.','Waarvoor gebruiken mensen riet?'],
+        3:['Vergelijk gemaaid en ongemaaid riet: hoogte, kleur, vogels.','Waarom wordt riet in de winter gemaaid en niet in de lente?','Welke vogels leven in het riet? Zoek er twee op.'],
+        4:['Leg uit waarom rietland alleen blijft bestaan als het wordt gemaaid.','Bespreek hoe het maaien van riet voor daken en natuurbeheer samen kunnen gaan.','Zoek op welke vogels het rietland nodig hebben om te broeden.']},
+       waarom:'Riet groeit in ondiep water. Wordt het niet gemaaid, dan komen er struiken en bomen op. Rietsnijders maaien het riet in de winter, als het droog en hard is. Dan stoor je ook geen broedende vogels. Van het riet worden rieten daken gemaakt.'}
+    ],
+    bron:['naf','ifg','wrn','teek']
+  },
+  loonsedrunense: {
+    naam:'Nationaal Park Loonse en Drunense Duinen', landschap:['zand'], soort:'stuifzand, bos en heide', plaats:'tussen Tilburg, Waalwijk en Den Bosch', beheer:'Natuurmonumenten', water:false,
+    kort:'Midden in Brabant ligt een van de grootste stuifzandgebieden van West-Europa. Vroeger lieten boeren hier te veel schapen grazen en haalden ze hei en plaggen weg. Toen er niets meer op de grond groeide, kon de wind het zand meenemen. Zo ontstonden zandvlaktes en duinen ver van zee. Aan de randen staat bos, en op het zand groeien eerst mossen en korstmossen.',
+    jong:'Hier ligt heel veel zand, net als in een woestijn, maar dan midden in Brabant. De wind blaast het zand over de grond.',
+    zoek:[['🟤','een zandvlakte','lzhw'],['🌬️','zand dat waait of rimpels in het zand','lzhw'],['🌲','een vliegden (laag, scheef dennetje)','lzhw'],['🟢','mos op het zand','lzhw'],
+      ['⚪','korstmos (grijs en krokant)','lzhw'],['🐾','een pootafdruk in het zand','lzhw'],['🐜','een mierenhoop','lz'],['🦎','een hagedis in de zon','lz'],
+      ['🟣','bloeiende heide','z'],['🌳','een berk','lzhw'],['🐦','een boompieper of andere vogel op een tak','lz'],['🍄','een paddenstoel aan de bosrand','h'],['🪵','een omgevallen boom','lzhw']],
+    eigen:[
+      {id:'stuifzand', ic:'🌬️', titel:'De wind maakt duinen', stappen:{
+        1:['Ga op de zandvlakte staan. Voel je de wind?','Laat een handje zand vallen. Waar waait het naartoe?','Zie je rimpels in het zand?'],
+        2:['Kijk welke kant de wind op waait.','Zoek een plek achter een struik of graspol. Ligt daar meer zand?','Teken de rimpels in het zand en zet er een pijl bij voor de wind.'],
+        3:['Zoek een duin. Welke kant is steil en welke kant is flauw?','Leg uit aan welke kant de wind het zand opblaast en waar het weer neervalt.','Waarom waait het zand hier wel en in het bos niet?'],
+        4:['Maak een doorsnede van een duin met de windrichting.','Leg uit hoe overbegrazing en plaggen vroeger tot stuifzand leidden.','Bespreek waarom beheerders nu soms bos weghalen om het zand weer te laten stuiven.']},
+       waarom:'Waar niets op de grond groeit, neemt de wind het zand mee. Achter een struik of graspol waait het minder hard en valt het zand neer. Zo groeit een duin. Waar planten groeien, houden de wortels het zand vast.'},
+      {id:'vliegden', ic:'🌲', titel:'Overleven op zand', stappen:{
+        1:['Zoek een klein, scheef dennetje op het zand.','Is het hoog of laag? Recht of krom?','Zoek ook mos op het zand. Voel je hoe droog het is?'],
+        2:['Vergelijk een dennetje op het zand met een den in het bos.','Zoek mos en korstmos. Wat is het verschil?','Waarom groeien hier zo weinig planten?'],
+        3:['Maak een lijst: wat groeit er midden op het zand, aan de rand en in het bos?','Leg uit waarom mos en korstmos als eerste op kaal zand groeien.','Waarom is een vliegden zo laag en krom?'],
+        4:['Beschrijf de stappen van kaal zand naar bos (successie).','Leg uit waarom zand zo weinig water en voedingsstoffen vasthoudt.','Bespreek wat stikstof uit de lucht doet met het stuifzand.']},
+       waarom:'Op stuifzand is het droog en er zijn weinig voedingsstoffen. Mos en korstmos kunnen dat aan en groeien als eerste. Daarna volgen grassen en dennen. Een vliegden is een den die alleen op het zand opgroeide: wind en zand maakten hem laag en krom.'}
+    ],
+    regels:[
+      ['☀️','Neem op warme dagen water en een pet mee.','Op het open zand is geen schaduw en het zand wordt heet. Je droogt er snel uit.']
+    ],
+    bron:['ldd','nm','wrn','teek']
+  },
+  dwingelderveld: {
+    naam:'Nationaal Park Dwingelderveld', landschap:['zand'], soort:'natte en droge heide, vennen en bos', plaats:'tussen Dwingeloo, Ruinen en Spier', beheer:'Natuurmonumenten en Staatsbosbeheer', water:true,
+    kort:'Het Dwingelderveld is een van de grootste natte heidegebieden van West-Europa. Tussen de heide liggen tientallen vennen: meertjes met regenwater op een laag die het water vasthoudt. Langs de vennen groeien veenmos en de zonnedauw, een plantje dat insecten vangt. In het voorjaar kleuren de mannetjes van de heikikker een paar dagen blauw. Een schaapskudde houdt de heide open.',
+    jong:'Hier is heel veel heide met kleine meertjes ertussen: vennen. Er groeit een plantje dat vliegjes vangt, en in de lente zijn sommige kikkers blauw.',
+    zoek:[['🟣','bloeiende heide','z'],['💧','een ven','lzhw'],['🟢','veenmos (zacht en sponzig, niet op stappen)','lzhw'],['🔴','zonnedauw (klein rood plantje met kleverige haartjes)','z'],
+      ['🐸','een kikker of kikkerdril','l'],['🐑','de schaapskudde met herder','lzh'],['🐝','een bij op de heide','z'],['🦎','een hagedis die in de zon ligt','lz'],
+      ['🌲','een grove den','lzhw'],['🌾','pijpenstrootje (gras op natte heide)','zh'],['🐦','een roodborsttapuit of een andere vogel op een takje heide','lz'],['🪵','een vlonderpad of bruggetje','lzhw'],
+      ['🦌','een ree of het spoor van een ree','lzhw'],['🪿','ganzen die overvliegen','hw'],['🧊','ijs op een ven (niet op lopen!)','w']],
+    eigen:[
+      {id:'ven', ic:'💧', titel:'Het geheim van het ven', stappen:{
+        1:['Zoek een ven en blijf op het pad of het vlonderpad.','Is het water helder of bruin?','Zie je mos aan de rand dat er zacht en sponzig uitziet?'],
+        2:['Kijk naar de rand van een ven: welke planten groeien in het water, welke aan de kant?','Zoek veenmos. Het kan veel water vasthouden, net als een spons.','Waarom zou het water in een ven bruin kunnen zijn?'],
+        3:['Vergelijk twee vennen: kleur van het water, planten langs de rand, dieren die je ziet.','Een ven krijgt bijna alleen regenwater. Wat betekent dat voor de voedingsstoffen in het water?','Zoek op waarom zonnedauw juist hier insecten vangt.'],
+        4:['Maak een doorsnede van een ven: regenwater, een laag die water vasthoudt, veenmos aan de rand.','Leg uit waarom er in een ven weinig voedingsstoffen zijn en welke planten daar goed tegen kunnen.','Bespreek wat er gebeurt als er mest of stikstof in een ven terechtkomt.']},
+       waarom:'Een ven is een meertje met vooral regenwater. Onder het ven ligt een laag die het water vasthoudt. Er zitten weinig voedingsstoffen in het water. Zonnedauw vangt daarom insecten: zo krijgt het plantje toch genoeg voedingsstoffen.'},
+      {id:'schaapskudde', ic:'🐑', titel:'De schaapskudde aan het werk', stappen:{
+        1:['Zoek de schaapskudde of de schaapskooi.','Hoeveel schapen zie je ongeveer?','Wat eten de schapen?'],
+        2:['Kijk hoe de herder en de honden de kudde sturen.','Zoek een stuk heide waar de schapen net hebben gegraasd. Wat is er anders?','Waarom laat de beheerder hier schapen lopen?'],
+        3:['Vergelijk een stuk heide waar de schapen grazen met een stuk waar jonge boompjes opkomen.','Tel het aantal boompjes in een stukje van tien bij tien passen (vanaf het pad).','Wat zou er over twintig jaar gebeuren zonder schapen?'],
+        4:['Vergelijk begraasde en onbegraasde heide: boompjes, grassen en heide.','Leg uit hoe begrazing de heide in stand houdt.','Bespreek waarom stikstof uit de lucht het voor de heide moeilijker maakt, ook met schapen.']},
+       waarom:'Op heide komen vanzelf grassen, berken en dennen op. Schapen eten het gras en de jonge boompjes. Zo blijft de heide open. Stikstof uit de lucht werkt als mest, waardoor grassen sneller groeien dan de heide.'}
+    ],
+    regels:[
+      ['🟢','Stap niet op het veenmos en blijf op de vlonderpaden.','Veenmos groeit heel langzaam en kan diep wegzakken. Een voetstap blijft er jaren zichtbaar.']
+    ],
+    bron:['dwv','nm','sbb','wrn','teek']
+  },
+  waddenkust: {
+    naam:'Waddenkust bij Noordpolderzijl', landschap:['zeeklei'], soort:'wad, kwelder en zeedijk', plaats:'aan de Groninger kust, bij het kleine haventje van Noordpolderzijl', beheer:'Rijkswaterstaat (wad) en natuurorganisaties (kwelders)', water:true,
+    kort:'De Waddenzee is werelderfgoed. Bij eb valt een groot deel van de zeebodem droog: het wad. Daarin leven wadpieren, schelpdieren en krabben, en daar eten honderdduizenden vogels van. Voor de dijk ligt de kwelder: land dat alleen bij heel hoog water onderloopt. Met rijen paaltjes en takken laten mensen hier slib bezinken, zodat er langzaam nieuw land groeit.',
+    jong:'Bij laag water ligt de zeebodem hier droog. Daar wonen wormen en krabben, en heel veel vogels komen ze opeten. Achter de dijk liggen de boerderijen.',
+    zoek:[['🌊','de Waddenzee bij hoog of laag water','lzhw'],['🪱','hoopjes van een wadpier (zandkrulletjes)','lzhw'],['🦀','een strandkrab','lzh'],['🐚','een kokkel of nonnetje','lzhw'],
+      ['🌿','zeekraal of lamsoor op de kwelder','zh'],['🐦','een scholekster of wulp','lzhw'],['🪿','een grote groep ganzen','hw'],['🦭','een zeehond (van ver, met een verrekijker)','lzhw'],
+      ['🧱','de zeedijk','lzhw'],['🪵','rijen paaltjes met takken in het slik','lzhw'],['⛵','een boot in het haventje','lzh'],['🐑','schapen op de dijk','lzh']],
+    eigen:[
+      {id:'landmaken', ic:'🪵', titel:'Land maken van zee', stappen:{
+        1:['Ga op de dijk staan en kijk naar de zee.','Zie je de rijen paaltjes met takken in het slik?','Waar is het water rustig, en waar zijn er golven?'],
+        2:['Zoek de vakken met paaltjes en takken voor de kwelder.','Achter de takken is het water rustig. Wat gebeurt er dan met het modder in het water?','Teken de dijk, de kwelder en de vakken met paaltjes.'],
+        3:['Leg uit waarom het slib bezinkt als het water rustig is.','Vergelijk het slik vlak bij de paaltjes met het slik verderop: is het hoger of lager?','Waarom zou je hier nieuw land willen laten groeien?'],
+        4:['Maak een doorsnede: wad, vakken met paaltjes, kwelder, dijk, polder.','Leg uit hoe de kwelder de dijk beschermt tegen golven.','Bespreek of de kwelder kan meegroeien als de zeespiegel stijgt.']},
+       waarom:'In stromend water zweeft fijn slib. Waar het water stil wordt, zakt dat slib naar de bodem. De paaltjes en takken maken het water rustig, waardoor er laagje voor laagje slib bijkomt. Zo groeit de kwelder. Een kwelder voor de dijk breekt de golven.'},
+      {id:'hoogwater', ic:'🐦', titel:'Vogels bij hoog water', stappen:{
+        1:['Ga met een volwassene naar de dijk als het bijna hoog water is.','Zie je grote groepen vogels bij elkaar?','Waar zitten ze: op het water, op de kwelder of op de dijk?'],
+        2:['Zoek op wanneer het hoog water is en ga dan naar de dijk.','Tel ongeveer hoeveel vogels er in één groep zitten.','Waarom zitten ze bij hoog water allemaal op één plek?'],
+        3:['Kom een uur voor hoog water en blijf tot een uur erna.','Schrijf elk kwartier op hoeveel vogels er ongeveer op de kwelder zitten.','Wat doen de vogels als het water weer zakt?'],
+        4:['Tel bij hoog water de vogels per soort, of schat het aantal in groepjes van tien.','Leg uit waarom vogels bij hoog water rust nodig hebben.','Bespreek wat er gebeurt als mensen of honden de vogels bij hoog water opschrikken.']},
+       waarom:'Bij hoog water staat het wad onder water en kunnen vogels er niet eten. Ze rusten dan samen op een hoge plek: een hoogwatervluchtplaats. Worden ze opgeschrikt, dan verliezen ze energie die ze nodig hebben voor de lange trektocht.'}
+    ],
+    regels:[
+      ['🌊','Ga nooit zelf het wad op. Wadlopen mag alleen met een erkende gids.','Het water komt bij vloed snel terug, geulen lopen vol en in mist raak je de weg kwijt.'],
+      ['🐦','Blijf in het voorjaar van de kwelder af en houd honden aan de lijn.','Op de kwelder broeden vogels, en bij hoog water rusten er duizenden vogels.']
+    ],
+    bron:['wv','rws','wrn','sbb']
+  },
   schermer: {
     naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
     kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
@@ -371,7 +556,10 @@ const MEE = {
   vloedlijn:['een tasje voor afval','handschoenen'], getij:['een paar stokjes of takjes','een horloge of telefoon voor de tijd'], schelpen:['een emmertje','papier en potlood'],
   heide:['een loep'], groot:['papier en potlood','een liniaal of meetlint'], uiterwaard:['papier en potlood'], bever:['een meetlint of liniaal','papier en potlood'],
   veen:['een loep'], libellen:['papier en potlood'], polder:['papier en potlood'], weidevogels:['een verrekijker als je die hebt','papier en potlood'],
-  mergel:['een loep','papier en potlood'], helling:['een thermometer (klas 1-3)','papier en potlood'], slik:['een verrekijker als je die hebt','laarzen of waterschoenen'], schor:['papier en potlood','waterschoenen'],
+  mergel:['een loep','papier en potlood'], ven:['een loep','laarzen of dichte schoenen'], schaapskudde:['papier en potlood'], landmaken:['papier en potlood'], hoogwater:['een verrekijker als je die hebt','de tijd van hoog water (Waterinfo)','warme kleren'], helling:['een thermometer (klas 1-3)','papier en potlood'], slik:['een verrekijker als je die hebt','laarzen of waterschoenen'], schor:['papier en potlood','waterschoenen'],
+  stuwwal:['papier en potlood','stevige schoenen'], heuvelbos:['papier en potlood','een loep'], getijzoet:['een takje','een liniaal','een horloge of telefoon voor de tijd'], griend:['een liniaal of meetlint','papier en potlood'],
+  kijkhut:['een verrekijker als je die hebt','papier en potlood'], grazersveld:['een verrekijker als je die hebt','papier en potlood'], petgat:['papier en potlood'], rietland:['papier en potlood','warme kleren in de winter'],
+  stuifzand:['papier en potlood','water en een pet op warme dagen'], vliegden:['een loep','papier en potlood'],
   kaart:['de geprinte zoekkaart','een potlood'], sporen:['een liniaal','papier en potlood'], geluid:['papier en potlood'], water:['een witte bak','een schepnetje of zeef','een loep'],
   nacht:['een zaklamp met rood plakband ervoor','warme kleren','iets reflecterends'], dagboek:['een schrift of het dagboekblad','potloden'], terug:['papier en potlood','een telefoon voor een foto als geheugensteun']
 };
