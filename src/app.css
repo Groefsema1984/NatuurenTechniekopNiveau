@@ -480,3 +480,5 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .lowoord{padding:0 2px}
 .lolicht{background:#fff4c2;border-radius:4px;box-shadow:0 0 0 2px #f2d45c}
 .loopties{display:flex;flex-direction:column;gap:8px}.loknop{text-align:left;justify-content:flex-start}
+
+.lobeeld{font-size:52px;line-height:1.2;text-align:center;letter-spacing:10px;margin:4px 0 10px}
