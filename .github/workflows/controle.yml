@@ -60,3 +60,4 @@ jobs:
           node tools/noodremtest.js
           node tools/proefjetest.js
           node tools/begrippentest.js
+          node tools/denkfoutenik-test.js

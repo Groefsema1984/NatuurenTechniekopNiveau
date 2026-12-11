@@ -120,6 +120,14 @@ voorlezen. Woorden met een tweede betekenis (zoals *weer* en *vast*) worden niet
 De lijst staat in `begrippen/begrippen.json` in de vakoverstijgende vorm van Op Niveau (veld `ook`: andere vakken die het
 begrip gebruiken, met hetzelfde woord, zoals *grafiek* bij Rekenen en *polder* bij Topo). Controle: `node tools/begrippentest.js`.
 
+## Jouw denkfouten
+
+Een misvatting verdwijnt pas als de leerling merkt dat het eigen idee niet klopt (Posner e.a., 1982, *conceptual change*).
+De app houdt daarom bij welke denkfouten een leerling vaker kiest. Op de pagina "Leer van je fouten" staat een kaart
+"Jouw denkfouten" met per denkfout de weerlegging en, waar dat kan, een proefje om het zelf te zien. Wie daarna twee keer
+goed antwoordt op een vraag met die denkfout, ziet hem bij "Overwonnen". Deze lijst staat alleen op het apparaat en gaat
+nooit naar de server of naar het leerlingdossier. Controle: `node tools/denkfoutenik-test.js`.
+
 ## Plaatjes voor groep 3 en 4
 
 Jonge kinderen lezen nog moeizaam. Woord en beeld samen helpen om te begrijpen waar een vraag over gaat (Mayer,
