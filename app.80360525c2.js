@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ec8521c2ca';
+const BOUW = '80360525c2';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7629,4 +7629,11 @@ const _apiZonderSchoolNaam = api;
 api = function (actie, data, url) {
   if (actie === 'sync2' && data && data.staat && data.staat.school) data = Object.assign({}, data, { staat: Object.assign({}, data.staat, { naam: '', eigenNaam: '' }) });
   return _apiZonderSchoolNaam.apply(this, [actie, data, url]);
+};
+// na het opslaan stuurt de server de staat terug zonder school en voornaam (schoonStaat): die zetten we op het apparaat terug
+const _syncZonderSchool = sync;
+sync = async function () {
+  const bew = S && S.school ? { school: S.school, eigenNaam: S.eigenNaam || '', naam: S.naam, srv: S.srv, klasinst: S.klasinst } : null;
+  try { return await _syncZonderSchool.apply(this, arguments); }
+  finally { if (bew && S && S.id) { Object.assign(S, bew); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } }
 };

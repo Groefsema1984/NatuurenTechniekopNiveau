@@ -19,6 +19,8 @@ async function ctx(b,opt={}){
     if(body.actie==='activeer') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'L7',code:'LC',naam:'Leerling 7',klas:'groep 6',school:'De Testschool',klasnaam:'groep 6A'})});
     if(body.actie==='koppel'&&body.code==='VERL-OPEN') return r.fulfill({status:400,contentType:'application/json',body:JSON.stringify({ok:false,fout:'Deze koppelcode klopt niet of is verlopen.'})});
     if(body.actie==='koppel') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'G1',code:'GC',naam:'Kim',klas:'groep 6',toegang:{ok:true,tot:Date.now()+864e5}})});
+    if(body.actie==='sync2'&&body.staat&&body.staat.school){ const s=Object.assign({},body.staat,{naam:''}); for(const k of ['code','srv','klasinst','gezin','toegang','pilot','school','eigenNaam']) delete s[k];
+      return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sv:1,staat:s})}); }
     return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sv:1})}) });
   return {c,aanvragen};
 }
@@ -77,6 +79,8 @@ async function ctx(b,opt={}){
     aanvragen.length=0; await p.evaluate(()=>sync(true)); await p.waitForTimeout(800);
     const sy=aanvragen.filter(x=>x.body.actie==='sync2').map(x=>JSON.stringify(x.body));
     ok(sy.length&&sy.every(x=>!x.includes('Sam')),'de voornaam gaat niet mee naar de server');
+    const na=await p.evaluate(()=>({naam:S.naam,school:!!S.school,opgeslagen:JSON.parse(localStorage.getItem(KEY)).eigenNaam}));
+    ok(na.naam==='Sam'&&na.school&&na.opgeslagen==='Sam','na het opslaan blijven school en voornaam op het apparaat staan');
     ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
     await c.close(); }
   // 5. winkel-app: geen prijzen of aanmelden

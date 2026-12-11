@@ -38,3 +38,10 @@ api = function (actie, data, url) {
   if (actie === 'sync2' && data && data.staat && data.staat.school) data = Object.assign({}, data, { staat: Object.assign({}, data.staat, { naam: '', eigenNaam: '' }) });
   return _apiZonderSchoolNaam.apply(this, [actie, data, url]);
 };
+// na het opslaan stuurt de server de staat terug zonder school en voornaam (schoonStaat): die zetten we op het apparaat terug
+const _syncZonderSchool = sync;
+sync = async function () {
+  const bew = S && S.school ? { school: S.school, eigenNaam: S.eigenNaam || '', naam: S.naam, srv: S.srv, klasinst: S.klasinst } : null;
+  try { return await _syncZonderSchool.apply(this, arguments); }
+  finally { if (bew && S && S.id) { Object.assign(S, bew); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } }
+};
