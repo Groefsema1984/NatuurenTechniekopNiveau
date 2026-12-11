@@ -47,7 +47,7 @@ const BRON = {
 
 // Natuurregio's. Gebieden zonder uitwerking staan er nog niet in; die komen er stap voor stap bij.
 const REGIOS = [
-  {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','strand','schermer']},
+  {id:'nh', naam:'Noord-Holland', gebieden:['schoorl','nhd','strand','schermer','ilperveld']},
   {id:'zh', naam:'Zuid-Holland', gebieden:['biesbosch']},
   {id:'ut', naam:'Utrecht', gebieden:['heuvelrug']},
   {id:'fl', naam:'Flevoland', gebieden:['oostvaardersplassen']},
@@ -412,6 +412,32 @@ const GEBIEDEN = {
     ],
     bron:['ldd','nm','wrn','teek']
   },
+  ilperveld: {
+    naam:'Ilperveld', landschap:['laagveen'], soort:'veenweide met sloten, legakkers en rietland', plaats:'tussen Amsterdam-Noord, Landsmeer en Purmerend', beheer:'Landschap Noord-Holland', water:true,
+    kort:'Het Ilperveld is een oud veenweidegebied vlak bij Amsterdam. Vroeger groeven mensen hier veen af. Tussen de sloten liggen smalle stroken land: legakkers. Veel van het gebied ontdek je met een kano of fluisterboot, maar er zijn ook wandelpaden. Er groeit riet en veenmos, en in het voorjaar broeden er weidevogels.',
+    jong:'Hier is heel veel water met smalle stukjes land ertussen. Je kunt er varen in een kano. In de lente zie je vogels in het gras.',
+    zoek:[['💧','een sloot','lzhw'],['🌿','riet langs het water','lzhw'],['🟫','een smal stuk land tussen twee sloten (legakker)','lzhw'],['🛶','een kano of fluisterboot','lzh'],
+      ['🐦','een kievit (vogel met een kuifje)','lz'],['🪶','een grutto (lange snavel, lange poten)','l'],['🦆','een eend of meerkoet','lzhw'],['🦢','een zwaan','lzhw'],
+      ['🐄','een koe in de wei','lzh'],['🐸','kikkerdril of een kikker','l'],['🐉','een libel boven het water','z'],['🪿','ganzen in een grote groep','hw'],['🧊','ijs op de sloot (niet op lopen!)','w'],['🌳','een wilg of els langs de sloot','lzhw']],
+    eigen:[
+      {id:'legakker', ic:'🟫', titel:'Smalle stroken land', stappen:{
+        1:['Zoek een smal stuk land met aan beide kanten water.','Hoe breed is het, denk je? Breder dan een auto?','Wat groeit erop?'],
+        2:['Tel hoeveel smalle stroken land je naast elkaar ziet.','Kijk of ze allemaal dezelfde kant op lopen.','Waarom zouden mensen die stroken hebben laten liggen?'],
+        3:['Teken van bovenaf de sloten en de legakkers.','Vergelijk een legakker met riet en een legakker met gras: wat is het verschil?','Leg uit hoe de legakkers zijn ontstaan.'],
+        4:['Maak een doorsnede: veenlaag, legakker, sloot.','Zoek op waarom legakkers langzaam afbrokkelen in het water.','Bespreek hoe natuurbeheerders legakkers beschermen.']},
+       waarom:'Vroeger groeven mensen veen af om turf te maken. Ze lieten smalle stroken liggen om het veen op te drogen: legakkers. Daartussen ontstonden sloten en plassen. Golven en wind laten de randen langzaam afbrokkelen.'},
+      {id:'veenbodem', ic:'🟢', titel:'Een bodem die veert', stappen:{
+        1:['Loop met een volwassene over een pad door het gras.','Voelt de grond hard of een beetje zacht?','Is de grond nat of droog?'],
+        2:['Spring voorzichtig op het pad (niet in het weiland). Voel je de grond een beetje meegeven?','Kijk naar het water in de sloot: staat het hoog of laag?','Waarom zou de grond hier zacht zijn?'],
+        3:['Vergelijk de grond hier met de grond bij jou thuis: hard, zacht, nat, droog?','Leg uit wat veen is.','Waarom moet het water in een veenweide hoog blijven?'],
+        4:['Leg uit waarom veen inklinkt als het droog wordt, en wat dat met de hoogte van het land doet.','Bespreek waarom er bij inklinkend veen ook gassen vrijkomen.','Zoek op wat boeren en waterschappen doen om veen nat te houden.']},
+       waarom:'Veen bestaat uit resten van planten. Het zit vol water en is daarom zacht. Wordt veen droog, dan vergaat het en zakt de bodem. Daarom houden waterschappen het water in een veenweide hoog.'}
+    ],
+    regels:[
+      ['🛶','Vaar alleen met een volwassene en blijf op de vaarroutes.','In het voorjaar broeden er vogels in het riet en langs de oevers. Ze hebben rust nodig.']
+    ],
+    bron:['lnh','wrn','ivn','teek']
+  },
   dwingelderveld: {
     naam:'Nationaal Park Dwingelderveld', landschap:['zand'], soort:'natte en droge heide, vennen en bos', plaats:'tussen Dwingeloo, Ruinen en Spier', beheer:'Natuurmonumenten en Staatsbosbeheer', water:true,
     kort:'Het Dwingelderveld is een van de grootste natte heidegebieden van West-Europa. Tussen de heide liggen tientallen vennen: meertjes met regenwater op een laag die het water vasthoudt. Langs de vennen groeien veenmos en de zonnedauw, een plantje dat insecten vangt. In het voorjaar kleuren de mannetjes van de heikikker een paar dagen blauw. Een schaapskudde houdt de heide open.',
@@ -560,6 +586,7 @@ const MEE = {
   stuwwal:['papier en potlood','stevige schoenen'], heuvelbos:['papier en potlood','een loep'], getijzoet:['een takje','een liniaal','een horloge of telefoon voor de tijd'], griend:['een liniaal of meetlint','papier en potlood'],
   kijkhut:['een verrekijker als je die hebt','papier en potlood'], grazersveld:['een verrekijker als je die hebt','papier en potlood'], petgat:['papier en potlood'], rietland:['papier en potlood','warme kleren in de winter'],
   stuifzand:['papier en potlood','water en een pet op warme dagen'], vliegden:['een loep','papier en potlood'],
+  legakker:['papier en potlood'], veenbodem:['laarzen of dichte schoenen'],
   kaart:['de geprinte zoekkaart','een potlood'], sporen:['een liniaal','papier en potlood'], geluid:['papier en potlood'], water:['een witte bak','een schepnetje of zeef','een loep'],
   nacht:['een zaklamp met rood plakband ervoor','warme kleren','iets reflecterends'], dagboek:['een schrift of het dagboekblad','potloden'], terug:['papier en potlood','een telefoon voor een foto als geheugensteun']
 };

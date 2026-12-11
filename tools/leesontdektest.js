@@ -29,6 +29,7 @@ for(const t of LO_TEKSTEN){ const w=t.id;
   t.vragen.forEach((q,i)=>{ const v=`${w} vraag ${i+1}`;
     ok(VH.includes(q.vh),v+': onbekende deelvaardigheid'); ok(q.vh!=='kritisch'||t.niv>=5,v+': kritisch pas vanaf groep 7');
     ok(q.v&&q.hint&&q.uitleg,v+': vraag, hint of uitleg ontbreekt');
+    if(q.vorm==='volg'){ ok(t.niv<=2,v+': volgorde-plaatjes alleen in Kijk en ontdek'); ok(q.o.length>=3&&q.o.every(o=>[...new Intl.Segmenter().segment(o.t)].length===1&&!/\p{L}/u.test(o.t)),v+': minstens 3 plaatjes, elk één emoji zonder woord'); ok(q.v&&q.hint&&q.uitleg,v+': vraag, hint of uitleg ontbreekt'); return }
     if(q.plaatje){ ok(t.niv<=2,v+': plaatjesvraag alleen in Kijk en ontdek'); ok(q.zin&&t.al.flat().includes(q.zin),v+': de zin staat letterlijk in de tekst');
       ok(q.o.every(o=>[...new Intl.Segmenter().segment(o.t)].length===1&&!/\p{L}/u.test(o.t)),v+': elk plaatje is één emoji zonder woord') }
     if(q.vorm==='mc'){ mcs++; const g=q.o.filter(o=>o.ok); ok(g.length===1,v+': precies één goed antwoord');
@@ -73,8 +74,12 @@ const {chromium}=require('playwright');
     const zin=[...document.querySelectorAll('#loTekst .loklik')].find(k=>/korter wordt/.test(k.textContent)); zin.click(); u.v4=/Goed!/.test($('#loVraag').textContent); loVolgende();
     loMc(LO.t.vragen[4].o.findIndex(o=>o.ok)); loVolgende();
     u.eind=/4 van de 5/.test($('#loVraag').textContent)&&/In één zin:/.test($('#loVraag').textContent);
+    u.woorden=loWoorden(LO.t).length>=1&&loWoorden(LO.t).every(w=>BEGRIPPEN[w])&&/Woorden uit deze tekst/.test($('#loVraag').textContent); u.woordenAlle=LO_TEKSTEN.filter(t=>t.niv>=3&&loWoorden(t).length).length;
     const na=JSON.parse(JSON.stringify(localStorage)); const gel=na['ntniveau-gelezen']; delete na['ntniveau-gelezen'];
-    u.niets=JSON.stringify(na)===voor&&gel==='["nt-skelet"]';
+    // de wachtrij voor de server mag alleen anonieme item-events van Lees en ontdek bevatten (itemanalyse, zelfde mechanisme als oefenvragen)
+    const ob=JSON.parse(na[OUTBOX]||'[]'), obVoor=JSON.parse(JSON.parse(voor)[OUTBOX]||'[]'); delete na[OUTBOX]; const v2=JSON.parse(voor); delete v2[OUTBOX];
+    const nieuw=ob.slice(obVoor.length); u.itemsAnoniem=nieuw.length===5&&nieuw.every(e=>e.t==='item'&&/^lo:nt-skelet:\d$/.test(e.vc)&&!('naam' in e));
+    u.niets=JSON.stringify(na)===JSON.stringify(v2)&&gel==='["nt-skelet"]'&&u.itemsAnoniem;
     go('leesontdek'); u.vinkje=[...document.querySelectorAll('.begriprij')].some(b=>/✅ Wat je skelet/.test(b.textContent))&&/1 van de/.test(document.body.textContent);
     // Weet je het nog? alleen op een herhaalmoment, alleen voor een gelezen tekst van hetzelfde onderdeel, één keer, niets bewaard
     const voorW=JSON.stringify(localStorage);
@@ -106,6 +111,13 @@ const {chromium}=require('playwright');
     { const mg=LO_TEKSTEN.filter(t=>t.gebied); u.gebiedTeksten=mg.length>=6&&mg.every(t=>GEBIEDEN[t.gebied]);
       LO=null; buitenKies('biesbosch'); u.gebiedKnop=/Lees eerst: De bever is terug/.test(document.body.textContent);
       const tb=LO_TEKSTEN.find(t=>t.id==='nt-bever'); LO={t:tb,i:tb.vragen.length,goed:0,antw:null}; go('leesontdek',{id:'nt-bever'}); u.terugGebied=/Ga naar Hollandse Biesbosch/.test($('#loVraag').textContent); }
+    // volgorde-plaatjes (groep 4): beginvolgorde door elkaar, fout en goed, plaatjes niet voorgelezen
+    { const t=LO_TEKSTEN.find(x=>x.id==='nt-appel'); const qi=t.vragen.findIndex(q=>q.vorm==='volg'); let door=true;
+      for(let k=0;k<20;k++){ LO={t,i:qi,goed:0,antw:null}; go('leesontdek',{id:t.id}); door=door&&!LO.volg.every((x,i)=>x===i) }
+      loVolg(2); loVolg(1); loVolg(0); u.volgFout=/Nog niet/.test($('#loVraag').textContent);
+      LO={t,i:qi,goed:0,antw:null}; go('leesontdek',{id:t.id}); loVolg(0); u.volgVak=/🌸/.test(document.querySelector('.lovolgrij').textContent); loVolg(1); loVolg(2); u.volgGoed=/Goed!/.test($('#loVraag').textContent);
+      LO={t,i:qi,goed:0,antw:null}; go('leesontdek',{id:t.id}); const z=[]; const e4=aoedeLees; aoedeLees=st=>z.push(st.map(x=>x.t).join(' ')); loLeesVraag(); aoedeLees=e4;
+      u.volg=door&&u.volgFout&&u.volgVak&&u.volgGoed&&!!z[0]&&!/\p{Extended_Pictographic}/u.test(z[0]); }
     LO=null;
     S.niv=1; go('home'); u.kijkKnop=/Kijk en ontdek/.test(document.body.textContent);
     go('leesontdek'); u.kijk=/Kijk en ontdek/.test(document.querySelector('h1').textContent)&&loBeschikbaar().every(t=>t.niv===1)&&loBeschikbaar().length>=3;
@@ -126,6 +138,8 @@ const {chromium}=require('playwright');
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
   t(r.plaatje&&r.plaatjeGoed,'plaatje aanwijzen: zin voorgelezen, plaatjes niet, goede plaatje op wisselende plek');
   t(r.gebiedTeksten&&r.gebiedKnop&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied');
+  t(r.woorden&&r.woordenAlle>=15,'woordenlijst na de tekst uit begrippen.json ('+r.woordenAlle+' teksten met woorden)');
+  t(r.volg,'volgorde-plaatjes: door elkaar, fout en goed nagekeken, plaatjes niet voorgelezen');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout(en) in Lees en ontdek`:`✓ Lees en ontdek: ${LO_TEKSTEN.length} teksten, ${LO_TEKSTEN.reduce((a,t)=>a+t.vragen.length,0)} vragen`); process.exit(fouten?1:0);
