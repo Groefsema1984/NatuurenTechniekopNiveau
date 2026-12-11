@@ -59,6 +59,8 @@ async function ctx(b,opt={}){
     await p.evaluate(()=>{ S.klas='groep 5'; bewaar(false); go('instapIntro') });
     await p.goto(URL); await p.waitForTimeout(900);
     ok(await p.evaluate(()=>scherm)==='welkom','daarna via Uitleg (zonder ?test=1): de voorpagina, niet de instaptoets');
+    await p.goto(URL+'?schil=0'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm==='welkom'&&!sessionStorage.getItem('opn-schil')),'Meer over (?schil=0): gewone voorpagina, startscherm-stand gewist');
     await p.goto(URL+'?schil=1&test=1'); await p.waitForTimeout(900);
     ok(await p.evaluate(()=>scherm)==='klasKiezen','opnieuw naar de instaptoets: begint weer met groep of klas kiezen');
     await c.close(); }
