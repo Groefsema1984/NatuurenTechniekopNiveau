@@ -34,6 +34,7 @@ const BRON = {
   rws:   ['Rijkswaterstaat Waterinfo (tijden van hoog en laag water)','https://waterinfo.rws.nl/'],
   eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand'],
   ww:    ['Nationaal Park Weerribben-Wieden','https://www.np-weerribbenwieden.nl/'],
+  npo:   ['Nationaal Park Oosterschelde','https://www.np-oosterschelde.nl/'],
   nvdn:  ['Nacht van de Nacht (over het donker en nachtdieren)','https://nachtvandenacht.nl/']
 };
 
@@ -48,9 +49,9 @@ const REGIOS = [
   {id:'dr', naam:'Drenthe', gebieden:[]},
   {id:'gr', naam:'Groningen', gebieden:[]},
   {id:'fr', naam:'Friesland', gebieden:[]},
-  {id:'ze', naam:'Zeeland', gebieden:[]},
+  {id:'ze', naam:'Zeeland', gebieden:['oosterschelde']},
   {id:'nb', naam:'Noord-Brabant', gebieden:[]},
-  {id:'li', naam:'Limburg', gebieden:[]}
+  {id:'li', naam:'Limburg', gebieden:['pietersberg']}
 ];
 
 // Zoekkaart: [icoon, wat zoek je, seizoenen (l z h w)]. Algemene dingen die je bijna overal vindt staan in ZOEK_ALGEMEEN.
@@ -226,6 +227,60 @@ const GEBIEDEN = {
     ],
     bron:['ww','sbb','nm','wrn','teek']
   },
+  pietersberg: {
+    naam:'Sint-Pietersberg bij Maastricht', landschap:['heuvelland'], soort:'kalkheuvel met hellingen, bos en een oude groeve', plaats:'aan de zuidkant van Maastricht, tussen de Maas en het Jekerdal', beheer:'Natuurmonumenten', water:false,
+    kort:'De Sint-Pietersberg is een heuvel van mergel: een zachte, gele kalksteen. Die is miljoenen jaren geleden ontstaan op de bodem van een warme zee, uit kalk van schelpen en kleine zeediertjes. Daarom vind je er fossielen. Mensen hakten eeuwenlang mergel uit de berg, waardoor er lange gangen in zitten. Op de warme kalkhellingen groeien orchideeën, en in de oude groeve broedt de oehoe.',
+    jong:'Deze berg is gemaakt van zachte, gele steen. Heel lang geleden lag hier een zee. Daarom vind je in de steen soms schelpen van toen.',
+    zoek:[['🟡','mergel: zachte gele steen','lzhw'],['🐚','een fossiel of afdruk van een schelp in de steen','lzhw'],['⛰️','een helling waar je ver vanaf kijkt','lzhw'],['🌸','een orchidee (alleen kijken)','lz'],
+      ['🦋','een vlinder op een bloemrijke helling','z'],['🌳','een eik of beuk op de helling','lzhw'],['🧱','een muur of huis van mergelsteen','lzhw'],['🌊','de Maas','lzhw'],
+      ['🦉','een uil of het geluid van een uil','hw'],['🐑','schapen of geiten op de helling','lzh'],['🍇','een wijngaard op de helling','zh'],['🕳️','de ingang van een oude mergelgang (niet zelf in gaan)','lzhw']],
+    eigen:[
+      {id:'mergel', ic:'🟡', titel:'Mergel en fossielen', stappen:{
+        1:['Zoek langs het pad een stukje gele mergelsteen.','Kras er zachtjes met je nagel over. Is de steen hard of zacht?','Zie je een schelpje of een afdruk in de steen?'],
+        2:['Zoek een stukje mergel op het pad en bekijk het met een loep.','Zoek naar resten van schelpen of andere zeediertjes.','Teken wat je ziet. Hoe kan een schelp in een berg terechtkomen?'],
+        3:['Bekijk mergel met een loep en zoek fossielen. Hak niet in de wand: kijken mag, slopen niet.','Teken een fossiel zo precies mogelijk.','Leg uit hoe uit een zeebodem een berg kan worden.'],
+        4:['Bekijk mergel met een loep en zoek fossielen. Hak niet in de wand.','Mergel is kalksteen. Test thuis hoe kalk reageert: druppel azijn op een schelp of een stukje eierschaal. Wat zie je?','Leg uit hoe oud deze laag ongeveer is en waarom je juist hier zoveel fossielen van zeedieren vindt.']},
+       waarom:'Mergel is een zachte kalksteen. Hij is ontstaan uit kalk van schelpen en heel kleine zeediertjes, die miljoenen jaren geleden op de bodem van een warme zee lagen. Later kwam het land omhoog en zakte de zee weg. Daarom vind je nu fossielen van zeedieren in een heuvel. Kalk bruist als er azijn op komt.'},
+      {id:'helling', ic:'🌸', titel:'Warme en koele helling', stappen:{
+        1:['Zoek een helling waar de zon op schijnt, en een stuk in de schaduw.','Voel met je hand aan de grond. Waar is het warmer?','Waar zie je meer bloemen?'],
+        2:['Vergelijk een zonnige helling met een schaduwkant: welke planten en dieren zie je?','Tel de bloemen in een stukje van één bij één meter, op beide plekken (vanaf het pad).','Waar zijn de meeste vlinders en sprinkhanen?'],
+        3:['Vergelijk een helling op het zuiden met een helling op het noorden. Gebruik een kompas of de zon.','Turf op beide plekken bloemen, vlinders en sprinkhanen.','Waarom houden veel planten en insecten van een warme kalkhelling?'],
+        4:['Vergelijk een zuid- en een noordhelling: temperatuur (thermometer), aantal plantensoorten en insecten.','Zet je metingen in een tabel.','Leg uit waarom de schapen en geiten van de beheerder nodig zijn om de kalkgraslanden bloemrijk te houden.']},
+       waarom:'Een helling op het zuiden krijgt veel zon en wordt warm. Kalkgrond laat regen snel wegzakken. Daardoor groeien er planten en leven er insecten die het elders in Nederland te koud of te nat vinden. Grazende schapen en geiten houden het gras kort, zodat kleine bloemen niet worden overwoekerd.'}
+    ],
+    regels:[
+      ['🕳️','Ga nooit zelf een mergelgang of grot in.','In de gangen kun je verdwalen. Ze zijn alleen open met een gids.'],
+      ['⛰️','Blijf weg van de rand van de groeve en van steile wanden.','Mergel brokkelt af, en een val van een steile wand is levensgevaarlijk.']
+    ],
+    bron:['nm','wrn','ivn','teek']
+  },
+  oosterschelde: {
+    naam:'Nationaal Park Oosterschelde', landschap:['zeeklei'], soort:'zeearm met slikken, schorren en dijken', plaats:'tussen Schouwen-Duiveland, Noord-Beveland en Tholen, bijvoorbeeld bij Zierikzee of Yerseke', beheer:'Rijkswaterstaat, Staatsbosbeheer, Natuurmonumenten en Het Zeeuwse Landschap', water:true,
+    kort:'De Oosterschelde is een zeearm in Zeeland en het grootste nationale park van Nederland. Bij de stormvloedkering kan de zee dicht, maar meestal staan de deuren open. Daardoor komt elke dag eb en vloed binnen. Bij eb vallen de slikken droog: modderige platen met wormen, krabben en schelpdieren. Daar zoeken wadvogels hun eten. De schorren liggen hoger en lopen alleen bij heel hoog water onder. Op de zandplaten rusten zeehonden.',
+    jong:'Hier komt de zee twee keer per dag hoog en gaat hij weer weg. Bij laag water zie je modder met wormen en krabbetjes. Daar eten veel vogels van.',
+    zoek:[['🌊','de stormvloedkering of een dijk','lzhw'],['🟫','het slik bij eb (modder met gaatjes)','lzhw'],['🪱','hoopjes van een zeepier (zandkrulletjes)','lzhw'],['🦀','een strandkrab','lzh'],
+      ['🦪','een oester of mossel','lzhw'],['🐦','een scholekster (zwart-wit met oranje snavel)','lzhw'],['🦩','een lepelaar (witte vogel met lepelsnavel)','lz'],['🌿','zeekraal of lamsoor op het schor','zh'],
+      ['🦭','een zeehond op een zandplaat (van ver)','lzhw'],['⛵','een boot of een mosselkotter','lzhw'],['🪨','stenen met wier en zeepokken aan de dijkvoet','lzhw'],['🪿','rotganzen (kleine donkere ganzen)','hw']],
+    eigen:[
+      {id:'slik', ic:'🟫', titel:'Leven in het slik', stappen:{
+        1:['Ga met een volwassene bij eb naar een plek waar je het slik vanaf de dijk of de rand ziet. Loop er niet zelf op.','Zie je kleine hoopjes zandkrulletjes? Daaronder woont een zeepier.','Welke vogels lopen op het slik te eten?'],
+        2:['Kijk bij eb vanaf de rand naar het slik. Tel de hoopjes van zeepieren in een stukje zo groot als een tafel.','Zoek vogels die in het slik prikken. Hoe lang zijn hun snavels?','Waarom hebben vogels met een lange snavel hier een voordeel?'],
+        3:['Kijk bij eb naar het slik en vergelijk de snavels van drie vogelsoorten: kort, middel en lang.','Bedenk per vogel welk dier hij in het slik kan pakken: een dier vlak onder de modder of dieper.','Waarom komen hier in de herfst en winter zoveel vogels?'],
+        4:['Maak een doorsnede van het slik: wormen, schelpdieren en krabben op verschillende diepte.','Koppel elke vogelsnavel aan een prooi op een diepte.','Bespreek wat er met de vogels gebeurt als er minder slik droogvalt (bijvoorbeeld doordat de zeespiegel stijgt).']},
+       waarom:'In het slik leven heel veel wormen, schelpdieren en krabbetjes. Bij eb kunnen vogels erbij. Elke vogel heeft een snavel die past bij zijn eten: een kort snaveltje pakt wat bovenop ligt, een lange snavel komt bij dieren die dieper zitten. Zo kunnen veel soorten naast elkaar eten.'},
+      {id:'schor', ic:'🌿', titel:'Planten die tegen zout kunnen', stappen:{
+        1:['Zoek op het schor (het hogere, begroeide stuk) een plantje met dikke, sappige blaadjes.','Voel er voorzichtig aan. Pluk het niet.','Waarom zou een plant hier dikke blaadjes hebben, denk je?'],
+        2:['Zoek op het schor drie verschillende planten. Teken ze.','Hoe hoog staan ze ten opzichte van het water?','Groeien ze ook op het slik? Waarom niet, denk je?'],
+        3:['Vergelijk het lage schor (vaak nat) met het hoge schor (bijna nooit nat): welke planten groeien waar?','Teken een lijn van het water naar de dijk met de planten erop.','Waarom groeien er op het lage schor maar een paar soorten?'],
+        4:['Maak een zonering: van slik via laag schor naar hoog schor, met de planten op elke hoogte.','Leg uit welke aanpassingen planten hebben om tegen zout water te kunnen.','Bespreek waarom schorren belangrijk zijn voor vogels en voor de bescherming van de kust.']},
+       waarom:'Op het schor komt soms zout zeewater. De meeste planten gaan daar dood, maar sommige planten kunnen ertegen, zoals zeekraal en lamsoor. Hoe vaker een plek onder water staat, hoe minder soorten er groeien. Zo ontstaan banen met verschillende planten van het water naar de dijk.'}
+    ],
+    regels:[
+      ['🌊','Loop nooit zelf het slik op en ga alleen wadlopen met een gids.','Het water komt bij vloed snel terug, en in de modder kun je wegzakken.'],
+      ['🦪','Draag waterschoenen bij de dijkvoet.','Oesters en zeepokken zijn vlijmscherp.']
+    ],
+    bron:['npo','sbb','nm','wrn']
+  },
   schermer: {
     naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
     kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
@@ -310,6 +365,17 @@ const BUITEN_REGELS = [
   ['🔥','Kijk vooraf bij de beheerder of het gebied open is.','In het broedseizoen of bij brandgevaar zijn soms paden of delen gesloten.']
 ];
 
+// Neem mee: per opdracht een korte lijst, zodat ouders thuis kunnen klaarzetten.
+const MEE = {
+  zand:['een loep','een potlood en papier'], wind:['een kompas (of de zon)','papier en potlood'], grazers:['een verrekijker als je die hebt','papier en potlood'], struweel:['een verrekijker als je die hebt','papier en potlood'],
+  vloedlijn:['een tasje voor afval','handschoenen'], getij:['een paar stokjes of takjes','een horloge of telefoon voor de tijd'], schelpen:['een emmertje','papier en potlood'],
+  heide:['een loep'], groot:['papier en potlood','een liniaal of meetlint'], uiterwaard:['papier en potlood'], bever:['een meetlint of liniaal','papier en potlood'],
+  veen:['een loep'], libellen:['papier en potlood'], polder:['papier en potlood'], weidevogels:['een verrekijker als je die hebt','papier en potlood'],
+  mergel:['een loep','papier en potlood'], helling:['een thermometer (klas 1-3)','papier en potlood'], slik:['een verrekijker als je die hebt','laarzen of waterschoenen'], schor:['papier en potlood','waterschoenen'],
+  kaart:['de geprinte zoekkaart','een potlood'], sporen:['een liniaal','papier en potlood'], geluid:['papier en potlood'], water:['een witte bak','een schepnetje of zeef','een loep'],
+  nacht:['een zaklamp met rood plakband ervoor','warme kleren','iets reflecterends'], dagboek:['een schrift of het dagboekblad','potloden'], terug:['papier en potlood','een telefoon voor een foto als geheugensteun']
+};
+const meeHtml = o => MEE[o.id]?`<p class="zacht klein" style="margin:6px 0 0"><b>Neem mee:</b> ${esc(MEE[o.id].join(', '))}</p>`:'';
 // ---------- hulpfuncties ----------
 const buitenBand = () => BUITEN.b || (S&&S.niv?band(S.niv):1);
 const stapVoor = (o,b) => { for(let x=b;x>=1;x--) if(o.stappen[x]) return o.stappen[x]; return [] };
@@ -397,7 +463,7 @@ SCHERMEN.buiten=function(p={}){
   const open=p.id;
   const kaart=o=>{ const st=stapVoor(o,b); const isOpen=open===o.id;
     return `<div class="kaart" id="bo-${o.id}" style="margin-top:12px"><h3 style="margin:0 0 6px">${o.ic} ${esc(o.titel)}${o.alleen&&!o.alleen.includes(sz.id)?` <small class="zacht">(vooral in de lente)</small>`:''}</h3>
-      ${isOpen?`<ol class="tlkenmerk">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b>Hoe zit dat?</b> ${esc(o.waarom)}</p>
+      ${isOpen?`${meeHtml(o)}<ol class="tlkenmerk">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b>Hoe zit dat?</b> ${esc(o.waarom)}</p>
         ${pasStempelHtml(g,o,p.gestempeld)}${o.id==='kaart'?`<button class="knop klein" onclick="go('buiten',{print:'kaart'})">Zoekkaart maken</button> `:''}${o.id==='dagboek'?`<button class="knop klein" onclick="go('buiten',{print:'dagboek'})">Dagboekblad printen</button> `:''}
         <button class="knop zacht klein geenprint" onclick="go('buiten')">Sluiten</button>`
        :`<button class="knop klein geenprint" onclick="go('buiten',{id:'${o.id}'})">Bekijk de opdracht</button>`}</div>` };
