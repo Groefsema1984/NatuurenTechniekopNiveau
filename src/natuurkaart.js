@@ -221,7 +221,7 @@ function proefCyclus(x){
     ${stap(1,'Onderzoeksvraag',`<p>${esc(x.ovraag)}</p>`)}
     ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
     ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk">${x.stappen.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
-    ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p>${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
+    ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p class="pjwaarom">${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
     ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
   </div>
   <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button>${klaar

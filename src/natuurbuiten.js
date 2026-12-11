@@ -79,7 +79,7 @@ const GEBIEDEN = {
     kort:'Het breedste duingebied van Nederland, met de hoogste duinen. Er is kaal stuifzand, heide en veel naaldbos. Het Klimduin bij Schoorl mag je beklimmen.',
     jong:'Hier liggen hele hoge zandheuvels: duinen. Er groeien veel dennenbomen en je mag op het Klimduin klimmen.',
     zoek:[['🌾','helm (stug duingras)','lzhw'],['🌰','een dennenappel','lzhw'],['🌲','een naaldboom','lzhw'],['🟣','bloeiende heide','zh'],
-      ['🕳️','een konijnenhol','lzhw'],['🐜','een mierenhoop','lz'],['⛰️','kaal stuifzand','lzhw'],['〰️','ribbels in het zand door de wind','lzhw'],['🦌','sporen van een ree','lzhw']],
+      ['🕳️','een konijnenhol','lzhw'],['🐜','een mierenhoop','lz'],['⛰️','kaal stuifzand','lzhw'],['〰️','ribbels in het zand door de wind','lzhw'],['🦌','sporen van een ree','lzhw'],['🐾','sporen in rijp of sneeuw op het zand','w']],
     eigen:[
       {id:'zand', ic:'⛰️', titel:'Zand onder je voeten', stappen:{
         1:['Voel met je hand het zand bovenop het Klimduin. Is het warm of koud? Los of vast?','Voel daarna de grond in het bos.','Wat is het verschil? Vertel het aan elkaar.'],
@@ -343,7 +343,7 @@ const GEBIEDEN = {
     jong:'Dit land was vroeger zee. Nu is het een groot moeras met wilde paarden, herten en heel veel vogels. Hier woont ook een grote arend.',
     zoek:[['🐴','een konikpaard (wild paard)','lzhw'],['🦌','een edelhert','lzhw'],['🐂','een heckrund (rund met grote horens)','lzhw'],['🌿','een rietveld','lzhw'],
       ['💧','een plas','lzhw'],['🦅','een zeearend (van ver, met een verrekijker)','lzhw'],['🦢','een zwaan','lzhw'],['🪿','grauwe ganzen','lzhw'],
-      ['🐦','een blauwe of grote zilverreiger','lzhw'],['🦆','een eend die dobbert','lzhw'],['🏠','een kijkhut','lzhw'],['🌳','een vlier of wilg aan de rand','lzh']],
+      ['🐦','een blauwe of grote zilverreiger','lzhw'],['🦆','een eend die dobbert','lzhw'],['🏠','een kijkhut','lzhw'],['🌳','een vlier of wilg aan de rand','lzh'],['🧊','ijs op een plas (niet op lopen!)','w']],
     eigen:[
       {id:'kijkhut', ic:'🏠', titel:'Stil in de kijkhut', stappen:{
         1:['Loop met een volwassene naar een kijkhut.','Ben heel stil en kijk naar buiten.','Hoeveel vogels zie je? Zijn het grote of kleine?'],
@@ -392,7 +392,7 @@ const GEBIEDEN = {
     jong:'Hier ligt heel veel zand, net als in een woestijn, maar dan midden in Brabant. De wind blaast het zand over de grond.',
     zoek:[['🟤','een zandvlakte','lzhw'],['🌬️','zand dat waait of rimpels in het zand','lzhw'],['🌲','een vliegden (laag, scheef dennetje)','lzhw'],['🟢','mos op het zand','lzhw'],
       ['⚪','korstmos (grijs en krokant)','lzhw'],['🐾','een pootafdruk in het zand','lzhw'],['🐜','een mierenhoop','lz'],['🦎','een hagedis in de zon','lz'],
-      ['🟣','bloeiende heide','z'],['🌳','een berk','lzhw'],['🐦','een boompieper of andere vogel op een tak','lz'],['🍄','een paddenstoel aan de bosrand','h'],['🪵','een omgevallen boom','lzhw']],
+      ['🟣','bloeiende heide','z'],['🌳','een berk','lzhw'],['🐦','een boompieper of andere vogel op een tak','lz'],['🍄','een paddenstoel aan de bosrand','h'],['🪵','een omgevallen boom','lzhw'],['🐾','sporen in rijp of sneeuw op het zand','w']],
     eigen:[
       {id:'stuifzand', ic:'🌬️', titel:'De wind maakt duinen', stappen:{
         1:['Ga op de zandvlakte staan. Voel je de wind?','Laat een handje zand vallen. Waar waait het naartoe?','Zie je rimpels in het zand?'],
@@ -567,6 +567,8 @@ const meeHtml = o => MEE[o.id]?`<p class="zacht klein" style="margin:6px 0 0"><b
 // ---------- hulpfuncties ----------
 const buitenBand = () => BUITEN.b || (S&&S.niv?band(S.niv):1);
 const stapVoor = (o,b) => { for(let x=b;x>=1;x--) if(o.stappen[x]) return o.stappen[x]; return [] };
+// Nu te zien: wat je in dit gebied vooral in dít seizoen vindt (niet wat er het hele jaar is), hoogstens 5.
+function nuTeZien(g,sz){ return (GEBIEDEN[g].zoek||[]).filter(x=>x[2].length<4&&x[2].includes(sz.id)).slice(0,5) }
 function zoekLijst(g,sz){ const G=GEBIEDEN[g], alg=G.algemeen?ZOEK_ALGEMEEN.filter(x=>G.algemeen.includes(x[0])):ZOEK_ALGEMEEN;   // algemeen: welke algemene dingen bij dit gebied passen (aan zee geen paddenstoelen)
   return G.zoek.concat(alg).filter(x=>x[2].includes(sz.id)) }
 function kaartMaat(b){ return b===1?3:4 }   // 3×3 voor de jongsten, anders 4×4 (bij te weinig items kleiner)
@@ -659,6 +661,7 @@ SCHERMEN.buiten=function(p={}){
     <p class="eyebrow" style="color:#2E7D32">${esc(G.soort)} · ${esc(G.plaats)}</p>${G.landschap?`<p class="zacht klein" style="margin:2px 0 0">Landschap: ${esc(landschapTekst(G))}</p>`:''}
     <p>${esc(b===1?G.jong:G.kort)}</p>
     <p class="zacht klein">Beheer: ${esc(G.beheer)}. Nu is het ${esc(sz.naam)}: de zoekkaart past zich daaraan aan.</p>
+    ${(l=>l.length?`<div class="kaart nutezien"><h3 style="margin:0 0 6px">Nu te zien in de ${esc(sz.naam)}</h3><ul class="buitenregels">${l.map(([ic,w])=>`<li><span aria-hidden="true">${ic}</span> ${esc(w)}</li>`).join('')}</ul></div>`:'')(nuTeZien(g,sz))}
     <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
     <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
     <h2 class="sectie">Opdrachten voor ${esc(lft.naam)}</h2>

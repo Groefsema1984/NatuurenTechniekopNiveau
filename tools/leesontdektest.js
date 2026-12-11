@@ -29,6 +29,8 @@ for(const t of LO_TEKSTEN){ const w=t.id;
   t.vragen.forEach((q,i)=>{ const v=`${w} vraag ${i+1}`;
     ok(VH.includes(q.vh),v+': onbekende deelvaardigheid'); ok(q.vh!=='kritisch'||t.niv>=5,v+': kritisch pas vanaf groep 7');
     ok(q.v&&q.hint&&q.uitleg,v+': vraag, hint of uitleg ontbreekt');
+    if(q.plaatje){ ok(t.niv<=2,v+': plaatjesvraag alleen in Kijk en ontdek'); ok(q.zin&&t.al.flat().includes(q.zin),v+': de zin staat letterlijk in de tekst');
+      ok(q.o.every(o=>[...new Intl.Segmenter().segment(o.t)].length===1&&!/\p{L}/u.test(o.t)),v+': elk plaatje is één emoji zonder woord') }
     if(q.vorm==='mc'){ mcs++; const g=q.o.filter(o=>o.ok); ok(g.length===1,v+': precies één goed antwoord');
       q.o.filter(o=>!o.ok).forEach(o=>ok(FOUT.includes(o.f),v+': foute optie zonder denkfout: '+o.t));
       ok(new Set(q.o.map(o=>o.t)).size===q.o.length,v+': dubbele opties'); if(q.bw) ok(plek(q.bw),v+': bewijszin bestaat niet');
@@ -93,6 +95,13 @@ const {chromium}=require('playwright');
     // van lezen naar doen: knop naar een proefje dat bij de tekst past, alleen als het bij de band past
     u.proefBestaat=LO_TEKSTEN.filter(t=>t.proef).every(t=>PROEFJES.some(p=>p.id===t.proef))&&LO_TEKSTEN.filter(t=>t.proef).length>=12;
     u.proefKnop=/Probeer het zelf: Een regenmeter maken/.test(loProefKnop(LO_TEKSTEN.find(t=>t.id==='nt-wind')))&&loProefKnop(LO_TEKSTEN.find(t=>t.id==='nt-oor'))==='';
+    // plaatje aanwijzen (groep 3): zin wordt voorgelezen, plaatjes niet; plek van het goede plaatje wisselt
+    { const t=LO_TEKSTEN.find(x=>x.id==='nt-rups'); const qi=t.vragen.findIndex(q=>q.plaatje); const plek=new Set(); let labels=true;
+      for(let k=0;k<30;k++){ LO={t,i:qi,goed:0,antw:null}; go('leesontdek',{id:t.id}); const kn=[...document.querySelectorAll('#loVraag .lobeeldknop')];
+        labels=labels&&kn.length===3&&kn.every((b,n)=>b.getAttribute('aria-label')==='Plaatje '+(n+1)); plek.add(kn.findIndex(b=>b.textContent==='🦋')) }
+      const z=[]; const e3=aoedeLees; aoedeLees=st=>z.push(st.map(x=>x.t).join(' ')); loLeesVraag(); aoedeLees=e3;
+      u.plaatje=labels&&plek.size>=2&&(z[0]||'').includes(t.vragen[qi].zin)&&!/\p{Extended_Pictographic}/u.test(z[0]||'');
+      loMc(t.vragen[qi].o.findIndex(o=>o.ok)); u.plaatjeGoed=/Goed!/.test($('#loVraag').textContent); u.plaatjeWjhn=t.vragen.filter(q=>q.plaatje).length===1; }
     LO=null;
     S.niv=1; go('home'); u.kijkKnop=/Kijk en ontdek/.test(document.body.textContent);
     go('leesontdek'); u.kijk=/Kijk en ontdek/.test(document.querySelector('h1').textContent)&&loBeschikbaar().every(t=>t.niv===1)&&loBeschikbaar().length>=3;
@@ -111,6 +120,7 @@ const {chromium}=require('playwright');
   t(r.begrip&&r.begripKaart,'begrippen in de tekst aantikbaar, met uitlegkaart');
   t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
+  t(r.plaatje&&r.plaatjeGoed,'plaatje aanwijzen: zin voorgelezen, plaatjes niet, goede plaatje op wisselende plek');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout(en) in Lees en ontdek`:`✓ Lees en ontdek: ${LO_TEKSTEN.length} teksten, ${LO_TEKSTEN.reduce((a,t)=>a+t.vragen.length,0)} vragen`); process.exit(fouten?1:0);

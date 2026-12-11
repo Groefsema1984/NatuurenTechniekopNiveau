@@ -97,6 +97,7 @@ function lgKlaar(id){
   const oordeel=n===tot?'Sterk! Alle kernpunten zaten in je uitleg.':n>=tot-1?`Goed bezig: ${n} van ${tot} kernpunten. Lees wat je nog miste en leg het straks nog een keer uit.`:`Je had ${n} van ${tot} kernpunten. Lees de uitleg hieronder goed en probeer het daarna nog een keer in je eigen woorden.`;
   const ander=lgBeschikbaar().filter(i=>i.id!==id); const volg=ander[Math.floor(Math.random()*ander.length)];
   if(LG_DF&&typeof dfLees==='function'){ const d=dfLees(); if(d[LG_DF]){ d[LG_DF].u=1; dfSchrijf(d) } }
-  v.insertAdjacentHTML('beforeend',`<p class="pasmelding" role="status">${esc(oordeel)}</p><p><b>Zo kun je het uitleggen:</b> ${esc(x.kern.map(lgZin).join(' '))}</p>
+  v.insertAdjacentHTML('beforeend',`<p class="pasmelding" role="status">${esc(oordeel)}</p><p class="lguitleg"><b>Zo kun je het uitleggen:</b> ${esc(x.kern.map(lgZin).join(' '))}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knop zacht" onclick="lgLees(LEGUIT.find(i=>i.id==='${id}').kern.map(lgZin).join(' '))">🔊 Lees de uitleg voor</button><button class="knop" onclick="go('leguit',{id:'${id}'})">Nog een keer</button>${volg?`<button class="knop zacht" onclick="go('leguit',{id:'${volg.id}'})">Iets anders uitleggen</button>`:''}</div>`);
+  if(typeof markeerBegrippen==='function') try{ markeerBegrippen(v.querySelector('.lguitleg'),4) }catch(e){}
 }

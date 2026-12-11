@@ -482,3 +482,7 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .loopties{display:flex;flex-direction:column;gap:8px}.loknop{text-align:left;justify-content:flex-start}
 
 .lobeeld{font-size:52px;line-height:1.2;text-align:center;letter-spacing:10px;margin:4px 0 10px}
+.lozin{font-size:1.15em;font-weight:600;margin:4px 0 10px}
+.loopties.lobeelden{display:flex;flex-direction:row;gap:12px;flex-wrap:wrap}
+.loopties .lobeeldknop{width:88px}
+.lobeeldknop{width:88px;height:88px;min-width:88px;padding:0;font-size:46px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
