@@ -23,6 +23,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const eigen=JSON.parse(localStorage.getItem('ntniveau-denkfouten')||'{}');
     const oefKnop=!!document.querySelector('#denkfoutenkaart button[onclick*="startDenkfout(\'drijven\')"]');
     // "Oefen deze denkfout": korte ronde met alleen vragen waarin deze denkfout als keuze staat, niet boven het eigen niveau
+    introNodig=()=>false;   // uitleg vooraf overslaan, anders staat Q nog op de vorige vraag
     startDenkfout('drijven'); const r1={n:SES.n,titel:SES.titel,soort:SES.soort,eerste:Q&&Q.it&&Q.it.opties.some(o=>o.tag==='drijven')};
     const its=[Q.it]; for(let i=1;i<SES.n;i++){ SES.res.push(true); SES.i++; volgendeItem(); its.push(Q.it) }
     r1.allemaal=its.every(x=>x&&x.opties.some(o=>o.tag==='drijven')); r1.uniek=new Set(its.map(x=>x.vraag)).size===its.length; r1.niveau=its.every(x=>x.niv<=S.niv);
