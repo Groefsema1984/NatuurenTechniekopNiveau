@@ -57,6 +57,17 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const eerste=PROEFJES.filter(x=>x.b<=b&&x.seizoen===sz).map(x=>'pj-'+x.id), boven=k.slice(0,eerste.length).map(e=>e.id);
     return {alle:k.length===PROEFJES.length, boven:eerste.length>0&&eerste.every(id=>boven.includes(id)), label:k.slice(0,eerste.length).every(e=>/Past nu/.test(e.textContent)), anderLabel:k.some(e=>/Het beste in de/.test(e.textContent))} });
   ok(pn.alle&&pn.boven&&pn.label&&pn.anderLabel,'Past nu: proefjes van dit seizoen bovenaan met label, alle andere proefjes blijven in de lijst');
+  const pr=await p2.evaluate(()=>{ const uit={};
+    go('proefjes',{id:'ijsbak',print:1}); const t=document.body.innerText, h=document.querySelector('.pjprint');
+    uit.print=!!h&&/Onderzoeksvraag/.test(t)&&/Let op:/.test(t)&&/sloot of vijver/.test(t)&&!!h.querySelector('.pjprinttabel')&&!!h.querySelector('button[onclick="window.print()"]');
+    uit.geenNaam=!/naam|klas:|groep:/i.test(h?h.innerText:'x')&&!(h&&h.querySelector('input'))&&!(h&&[...h.querySelectorAll('a')].length)&&!/€|prijs/i.test(h?h.innerText:'');
+    const voor=JSON.stringify(localStorage); go('proefjes',{id:'smelt'}); pjKies('smelt',0); pjGedaan('smelt');
+    const ta=document.getElementById('pjlg-smelt'); uit.leguit=!!ta; const tekst='Het blokje met zout smolt het snelst door de warmte en het zout';
+    if(ta){ ta.value=tekst; pjLegUitCheck('smelt') } const u=document.getElementById('pjlgu-smelt'); uit.check=!!u&&/Zo leggen wij het uit/.test(u.textContent);
+    uit.nietBewaard=!JSON.stringify(localStorage).includes('smolt het snelst')&&!JSON.stringify(S).includes('smolt het snelst')&&!(typeof outbox==='function'&&JSON.stringify(outbox()).includes('smolt het snelst'));
+    return uit });
+  ok(pr.print&&pr.geenNaam,'printbare proefjeskaart: vraag, Let op-regel, stappen en lege meettabel; geen naamvakken, links of prijzen');
+  ok(pr.leguit&&pr.check&&pr.nietBewaard,'Leg het uit na een proefje: vergelijken met de uitleg, tekst wordt nergens bewaard');
   ok(pl.n>=15&&pl.jong&&pl.goed,'stappenplaatjes bij alle proefjes van groep 3-6 (band 1-2), één per stap, zonder woorden ('+pl.n+')');
   ok(pl.sp===4&&pl.verborgen&&pl.gelezen!=='?'&&!/\p{Extended_Pictographic}/u.test(pl.gelezen),'stappenplaatjes verborgen voor voorlezen en schermlezer');
   const m=await p2.evaluate(()=>{ go('proefjes',{id:'zout'}); pjKies('zout',2); pjMeetKies('zout',0,0); pjGedaan('zout'); const t=document.body.textContent;
