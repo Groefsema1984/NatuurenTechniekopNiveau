@@ -54,6 +54,15 @@ const staat=(klas,niv)=>({id:'TEST-1',code:'123456',naam:'Sam Test',klas,niv,max
     const pjc=await p.locator('#pj-drijf').innerText();
     ok(/Jij verwachtte:/.test(pjc)&&/dichtheid/.test(pjc)&&/Veel mensen denken/.test(pjc),tag+': proefje: verwachting, uitleg en weerlegging na de proef');
     ok(await breed(),tag+': proefje zonder horizontale scroll');
+    // meetkaart: eigen metingen invullen en er een eigen grafiek van maken (niets bewaard)
+    await p.evaluate(()=>go('proefjes',{id:'smelt'})); await p.waitForTimeout(150);
+    await p.locator('#pj-smelt .pjkeus button').first().click(); await p.waitForTimeout(120);
+    const mi=p.locator('#pj-smelt input.meetin'); ok(await mi.count()===3,tag+': meetkaart met drie invulvakken');
+    for(const [i,v] of [[0,'4'],[1,'2,5'],[2,'12']]) await mi.nth(i).fill(v);
+    await p.locator('#pj-smelt button',{hasText:'Maak mijn grafiek'}).click(); await p.waitForTimeout(120);
+    ok(await p.locator('#pj-smelt .meetkaart svg.fig').count()===1&&await p.locator('#pj-smelt input.meetin').nth(1).inputValue()==='2,5',tag+': meetkaart tekent een eigen grafiek en houdt de metingen vast');
+    ok(await breed(),tag+': meetkaart zonder horizontale scroll');
+    ok(!/2,5/.test(await p.evaluate(()=>JSON.stringify(localStorage))),tag+': metingen van de meetkaart worden niet bewaard');
     if(process.env.FOTO&&w===390) await p.locator('#pj-drijf').screenshot({path:process.env.FOTO+'/proefje.png'});
     if(process.env.FOTO&&w===1280&&niv===6){ await p.evaluate(()=>go('domein',{dom:'D'})); await p.waitForTimeout(200); await p.screenshot({path:process.env.FOTO+'/domein.png'}) }
     await p.evaluate(()=>go('proefjes')); await p.waitForTimeout(150);

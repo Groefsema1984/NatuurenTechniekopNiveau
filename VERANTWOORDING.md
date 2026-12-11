@@ -56,6 +56,22 @@ doen, en pas daarna de uitleg, met de vraag of je verwachting klopte. Hoort er e
 erbij. Dit is de werkwijze voorspellen, waarnemen, verklaren (White & Gunstone, *Probing Understanding*, 1992) en sluit aan bij de
 werkwijze onderzoeken uit kerndoel 29C. De gekozen verwachting wordt niet bewaard.
 
+### Meetkaart: eigen metingen en een eigen grafiek
+
+Bij negen proefjes schrijft de leerling zijn metingen in een meetkaart (een tabel met vaste rijen). Waar het kan, rekent de app
+het gemiddelde uit en tekent hij met één tik een staaf- of lijngrafiek van de eigen metingen, in dezelfde stijl als de
+grafiekvragen. Daarna volgt de vraag "Kijk naar je grafiek: past dat bij wat je verwachtte?". Basisschoolleerlingen houden uit
+zichzelf weinig en rommelig gegevens bij, en een vaste tabel helpt hen om meer op te schrijven en daar conclusies uit te trekken
+(García-Mila, Andersen & Rojo, *International Journal of Science Education*, 2011). Conclusies trekken uit eigen meetgegevens is
+ook in de peiling natuur en techniek van Cito (PPON) een zwak punt. De meetkaart staat alleen in het geheugen van het scherm:
+er wordt niets bewaard of verstuurd.
+
+### Tekeningen van het lichaam en het heelal
+
+Het oog, het oor, de bloedsomloop en de standen van de maan staan als tekening met letters bij de vragen (groep 7 tot klas 3).
+Bij de bloedsomloop en de maanstanden horen de denkfouten "bloed in je aders is blauw" en "maanfasen komen door de schaduw van de
+aarde", met weerleggende uitleg.
+
 ### Opbouw over de jaren
 
 Elk domein komt op elk niveau terug, een stap dieper. Vragen zijn ingedeeld in vier banden: groep 3–4, groep 5–6, groep 7–8 en
