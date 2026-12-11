@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '68ddbf4c94';
+const BOUW = 'ff30a24341';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -5653,7 +5653,9 @@ const BRON = {
   ivn:   ['IVN Natuureducatie (natuuractiviteiten bij jou in de buurt)','https://www.ivn.nl/'],
   teek:  ['Tekenradar (wat te doen bij een tekenbeet)','https://www.tekenradar.nl/'],
   rws:   ['Rijkswaterstaat Waterinfo (tijden van hoog en laag water)','https://waterinfo.rws.nl/'],
-  eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand']
+  eco:   ['Ecomare (zeehond op het strand: wat moet je doen?)','https://ecomare.nl/verdiep/blog/zeehond-op-het-strand'],
+  ww:    ['Nationaal Park Weerribben-Wieden','https://www.np-weerribbenwieden.nl/'],
+  nvdn:  ['Nacht van de Nacht (over het donker en nachtdieren)','https://nachtvandenacht.nl/']
 };
 
 // Natuurregio's. Gebieden zonder uitwerking staan er nog niet in; die komen er stap voor stap bij.
@@ -5662,8 +5664,8 @@ const REGIOS = [
   {id:'zh', naam:'Zuid-Holland', gebieden:[]},
   {id:'ut', naam:'Utrecht', gebieden:[]},
   {id:'fl', naam:'Flevoland', gebieden:[]},
-  {id:'gl', naam:'Gelderland', gebieden:[]},
-  {id:'ov', naam:'Overijssel', gebieden:[]},
+  {id:'gl', naam:'Gelderland', gebieden:['veluwezoom','millingerwaard']},
+  {id:'ov', naam:'Overijssel', gebieden:['weerribben']},
   {id:'dr', naam:'Drenthe', gebieden:[]},
   {id:'gr', naam:'Groningen', gebieden:[]},
   {id:'fr', naam:'Friesland', gebieden:[]},
@@ -5766,6 +5768,85 @@ const GEBIEDEN = {
     ],
     bron:['rws','eco','pwn','wrn']
   },
+  veluwezoom: {
+    naam:'Nationaal Park Veluwezoom', landschap:['zand'], soort:'bos en heide op de heuvels', plaats:'tussen Arnhem, Rheden en Dieren, met de Posbank', beheer:'Natuurmonumenten', water:false,
+    kort:'De Veluwezoom ligt op de zuidrand van de Veluwe. De heuvels zijn heel lang geleden opgestuwd door het landijs. Op de arme zandgrond groeien bos en heide. De heide bloeit paars in de nazomer. Er leven grote dieren zoals edelherten en wilde zwijnen.',
+    jong:'Hier zijn hoge heuvels van zand, met bos en paarse heide. In het bos wonen herten en wilde zwijnen. Als je stil bent, zie je ze misschien.',
+    zoek:[['🟣','bloeiende heide','z'],['🌲','een dennenboom','lzhw'],['🌰','een eikel of beukennootje','h'],['🦌','een hert of het spoor van een hert','lzhw'],
+      ['🐗','omgewoelde grond van wilde zwijnen','lzhw'],['🐑','schapen met een herder','lzh'],['🐜','een mierenhoop van bosmieren','lz'],['🐿️','een dennenappel die een eekhoorn heeft afgeknaagd','lzhw'],
+      ['⛰️','een heuvel waar je ver vanaf kijkt','lzhw'],['🟤','zandgrond op het pad','lzhw'],['🐦','een specht of het getik van een specht','lw'],['🍄','een vliegenzwam (rood met witte stippen, niet aanraken)','h']],
+    eigen:[
+      {id:'heide', ic:'🟣', titel:'Heide en zand', stappen:{
+        1:['Voel aan de grond op het pad. Is het zand, klei of modder?','Zoek een heidestruikje. Hoe voelen de blaadjes?','Bloeit de heide? Welke kleur heeft hij dan?'],
+        2:['Neem een handje zand van het pad en kijk er met een loep naar.','Zoek een heidestruikje en tel de kleine blaadjes aan één takje.','Waarom groeien hier zo weinig verschillende planten, denk je?'],
+        3:['Vergelijk de grond op de heide met de grond in het bos ernaast: kleur, geur, wat ligt erop?','Waar zie je de meeste verschillende planten?','Op de heide lopen soms schapen. Wat zouden die doen voor de heide?'],
+        4:['Vergelijk de bodem van heide en bos: kleur, dikte van de strooisellaag, geur.','Leg uit waarom heide zonder grazers of maaien vanzelf bos wordt.','Bespreek: is heide natuur of door mensen gemaakt? Gebruik wat je hebt gezien.']},
+       waarom:'Op arme zandgrond groeit heide goed. Zonder schapen, grazers of maaien komen er na een tijd berken en dennen op, en wordt de heide langzaam bos. Daarom laten natuurbeheerders er schapen grazen.'},
+      {id:'groot', ic:'🦌', titel:'Grote dieren zoeken', stappen:{
+        1:['Blijf op het pad en wees heel stil.','Zoek pootafdrukken van een hert: twee halve maantjes naast elkaar.','Zie je een plek waar de grond is omgewoeld? Dat deden wilde zwijnen.'],
+        2:['Ga vroeg in de ochtend of tegen de avond, dan zijn de dieren actiever.','Zoek sporen van herten en zwijnen en teken ze.','Houd altijd afstand als je een dier ziet en ga er nooit naartoe.'],
+        3:['Zoek sporen van grote dieren: afdrukken, omgewoelde grond, afgevreten takken, schuurplekken aan bomen.','Schrijf op wat je vond en welk dier het volgens jou was.','In de herfst kun je edelherten horen burlen. Waarom doen ze dat?'],
+        4:['Maak een sporenlijst van grote dieren met tekening, maat en plek (bos, heide, rand).','Waar vond je de meeste sporen? Bedenk een verklaring.','Bespreek waarom natuurbeheerders het aantal herten en zwijnen in de gaten houden.']},
+       waarom:'Edelherten en wilde zwijnen zijn schuw en zie je vooral in de ochtend en avond. Hun sporen zie je de hele dag. In de herfst burlen de mannetjes edelherten: met hun harde roep laten ze andere mannetjes en de vrouwtjes horen dat ze er zijn.'}
+    ],
+    regels:[
+      ['🐗','Ga nooit naar wilde zwijnen toe, zeker niet als er jongen bij zijn.','Een moederzwijn beschermt haar jongen. Blijf rustig, houd afstand en loop rustig de andere kant op.']
+    ],
+    bron:['nm','wrn','ivn','teek']
+  },
+  millingerwaard: {
+    naam:'Millingerwaard in de Gelderse Poort', landschap:['rivieren'], soort:'uiterwaard met rivierduinen, ooibos en grazers', plaats:'langs de Waal bij Millingen aan de Rijn en Kekerdom', beheer:'Staatsbosbeheer', water:true,
+    kort:'Waar de Rijn Nederland binnenkomt, ligt de Gelderse Poort. De Millingerwaard is een uiterwaard: het land tussen de rivier en de dijk. Bij hoog water stroomt de rivier eroverheen. Het rivierwater legt zand neer, en de wind blaast dat op tot rivierduinen. Grote grazers zoals runderen en paarden houden het landschap open. Ook de bever leeft hier.',
+    jong:'Hier ligt een grote rivier. Soms komt het water heel hoog en stroomt het over het land. Er lopen koeien en paarden die het hele jaar buiten zijn, en de bever bouwt hier.',
+    zoek:[['🌊','de rivier met een groot schip','lzhw'],['🧱','de dijk','lzhw'],['🐄','een grazer: rund of paard','lzhw'],['🪵','een boom die een bever heeft afgeknaagd (punt als een potlood)','lzhw'],
+      ['🌳','een wilg of populier langs het water','lzhw'],['🏖️','een zandstrandje langs de rivier','lzh'],['🌾','een rivierduin met zand','lzhw'],['🐦','een aalscholver (zwarte vogel die zijn vleugels droogt)','lzhw'],
+      ['🪿','ganzen in een grote groep','hw'],['🌼','bloemen op de dijk','lz'],['🐚','een schelp van een zoetwatermossel','lzhw'],['🪨','een steen die door de rivier is rondgeslepen','lzhw']],
+    eigen:[
+      {id:'uiterwaard', ic:'🌊', titel:'Lees de uiterwaard', stappen:{
+        1:['Ga op de dijk staan. Waar is de rivier, en waar wonen de mensen?','Zoek takjes en afval die hoog in de struiken hangen. Hoe zijn die daar gekomen?','Waarom is de dijk zo hoog, denk je?'],
+        2:['Ga op de dijk staan en kijk naar beide kanten: de rivierkant en de kant van de huizen.','Zoek sporen van hoog water: aangespoelde takken, zand op het gras, een streep op een boom.','Teken de dijk, de uiterwaard en de rivier.'],
+        3:['Maak een doorsnede-tekening: dorp, dijk, uiterwaard, rivier.','Zoek sporen van het laatste hoge water. Tot hoe hoog kwam het ongeveer?','Waarom mag het water in de uiterwaard wel komen en achter de dijk niet?'],
+        4:['Maak een doorsnede met dijk, uiterwaard, nevengeul en rivier.','Zoek de rivierduinen en leg uit hoe ze zijn ontstaan: rivier en wind samen.','Bespreek waarom de rivier hier meer ruimte heeft gekregen en wat dat doet bij hoog water.']},
+       waarom:'Een uiterwaard is het land tussen de rivier en de dijk. Bij veel regen in de bergen stijgt het water en stroomt het over de uiterwaard. De dijk houdt het water weg bij de huizen. Hoe meer ruimte de rivier heeft, hoe minder hoog het water komt.'},
+      {id:'bever', ic:'🦫', titel:'Bever-sporen', stappen:{
+        1:['Zoek langs het water een boompje met een punt als een potlood.','Dat heeft een bever geknaagd! Hoe groot zijn de tandsporen?','Een bever zie je bijna nooit overdag. Waar zou hij nu zijn?'],
+        2:['Zoek vraatsporen van de bever: punten aan boompjes, afgeknaagde takken, schors die eraf is.','Meet hoe dik de dikste afgeknaagde stam is.','Zoek een glijbaantje van modder waar de bever het water in gaat.'],
+        3:['Zoek beversporen en teken ze: de punt aan een boompje, takken, pad naar het water.','Welke bomen knaagt de bever het meest? Kijk naar de soort.','Waarom eet een bever schors en takken?'],
+        4:['Maak een lijst van beversporen met plek, boomsoort en dikte.','Leg uit waarom de bever vooral wilgen en populieren langs het water kiest.','De bever was in Nederland uitgestorven en is teruggezet. Bespreek wat hij doet met het landschap.']},
+       waarom:'De bever eet schors, twijgen en waterplanten. Met zijn sterke tanden knaagt hij bomen om. Hij is vooral in de schemering en de nacht actief. De bever was in Nederland uitgestorven en is in 1988 in de Biesbosch teruggezet. Nu leeft hij ook in de Gelderse Poort.'}
+    ],
+    regels:[
+      ['🌊','Ga niet in de rivier zwemmen.','In de Waal stroomt het water hard, ook als het rustig lijkt, en grote schepen maken zuiging en golven.'],
+      ['🐄','Loop rustig langs de grazers en ga er niet tussendoor.','De runderen en paarden lopen hier vrij rond. Houd afstand, zeker als er jongen bij zijn.']
+    ],
+    bron:['sbb','wrn','ivn','teek']
+  },
+  weerribben: {
+    naam:'Nationaal Park Weerribben-Wieden', landschap:['laagveen'], soort:'laagveen met riet, petgaten en plassen', plaats:'in de kop van Overijssel, bij Giethoorn, Ossenzijl en Kalenberg', beheer:'Staatsbosbeheer en Natuurmonumenten', water:true,
+    kort:'Weerribben-Wieden is een groot laagveengebied. Vroeger staken mensen hier turf als brandstof. Ze lieten de turf drogen op smalle stroken land: de legakkers. Waar turf was weggehaald, ontstonden lange sloten en plassen: de petgaten. Nu groeien er riet en moerasplanten, en leven er de otter, de purperreiger en veel libellen.',
+    jong:'Hier is heel veel water, met riet en smalle stukjes land ertussen. Vroeger haalden mensen hier turf uit de grond om te stoken. Nu leven er otters, reigers en libellen.',
+    zoek:[['🌾','riet','lzhw'],['🛶','een punter of kano op het water','lzh'],['🪷','een waterlelie','z'],['🐉','een libel','z'],
+      ['🐸','een kikker of kikkerdril','l'],['🦢','een zwaan','lzhw'],['🐦','een reiger','lzhw'],['🟫','een stukje veen of turf langs de kant','lzhw'],
+      ['🌉','een houten bruggetje','lzhw'],['🦆','een fuut met kuifje','lzh'],['🧱','een smalle strook land tussen twee sloten','lzhw'],['🧊','ijs op de sloot (niet op lopen!)','w']],
+    eigen:[
+      {id:'veen', ic:'🟫', titel:'Veen en turf', stappen:{
+        1:['Druk met je voet op de grond naast het pad. Voelt het zacht en veerkrachtig?','Zoek een stukje donkere grond. Dat is veen: oude, natte plantenresten.','Ruik eraan. Hoe ruikt het?'],
+        2:['Kijk naar de lange, smalle sloten naast elkaar. Hoe zijn die ontstaan, denk je?','Zoek de smalle stroken land ertussen: de legakkers.','Teken de sloten en legakkers van bovenaf.'],
+        3:['Vroeger staken mensen hier turf om te stoken. Zoek uit hoe dat ging en waarom de sloten zo recht zijn.','Bekijk een stukje veen met een loep. Zie je nog plantendelen?','Waarom vergaan planten in nat veen bijna niet?'],
+        4:['Maak een tekening van petgaten en legakkers en leg uit hoe ze door turfwinning zijn ontstaan.','Leg uit waarom veen in water bewaard blijft en verdwijnt als het droog komt te liggen.','Bespreek wat het droogvallen van veen betekent voor het klimaat (koolstof).']},
+       waarom:'Veen bestaat uit plantenresten die in nat, zuurstofarm water bijna niet vergaan. Mensen staken het veen uit, lieten het drogen en verbrandden het als turf. De petgaten die overbleven, groeien langzaam weer dicht met riet en moerasplanten.'},
+      {id:'libellen', ic:'🐉', titel:'Libellen kijken', alleen:'z', stappen:{
+        1:['Ga op een zonnige dag bij het water staan.','Zoek een libel. Welke kleur heeft hij?','Tel zijn vleugels.'],
+        2:['Zoek op een zonnige dag libellen bij het water.','Let op: zitten de vleugels in rust open of dicht? Open = echte libel, dicht = waterjuffer.','Tel hoeveel van elk je ziet.'],
+        3:['Tel tien minuten libellen en waterjuffers op een vaste plek.','Zoek een leeg velletje aan een rietstengel: een larvenhuidje.','Waarom zie je libellen vooral bij schoon water met veel planten?'],
+        4:['Tel tien minuten op een vaste plek libellen en waterjuffers, gesorteerd op kleur en vorm.','Zoek larvenhuidjes en leg de levenscyclus van een libel uit.','Bespreek waarom libellen iets zeggen over de waterkwaliteit.']},
+       waarom:'Een libel leeft eerst als larve onder water, soms een paar jaar. Dan klimt hij langs een rietstengel omhoog en kruipt uit zijn huidje. Libellen hebben schoon water met veel planten nodig. Veel soorten libellen betekent meestal gezond water.'}
+    ],
+    regels:[
+      ['🛶','Vaar alleen met een volwassene en draag een zwemvest.','Het water lijkt ondiep, maar de bodem is zacht veen waar je in wegzakt.']
+    ],
+    bron:['ww','sbb','nm','wrn','teek']
+  },
   schermer: {
     naam:'Polders rond Alkmaar: de Schermer en de Eilandspolder', landschap:['zeeklei','laagveen'], soort:'polder, sloten en veenweide', plaats:'tussen Alkmaar, Schermerhorn, Grootschermer en Graft', beheer:'boeren en natuurbeheerders samen', water:true,
     kort:'De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk veenweidegebied met brede sloten, riet en weidevogels zoals de grutto en de kievit.',
@@ -5817,6 +5898,12 @@ const BUITEN_OPDRACHTEN = [
     3:['Maak thuis een helderheidsmeter: een wit deksel aan een touw met elke 10 centimeter een knoop.','Laat het deksel vanaf een brug of steiger langzaam zakken (met een volwassene) en tel bij welke knoop je het niet meer ziet.','Schep waterbeestjes en tel hoeveel soorten je vindt.','Doe alles daarna voorzichtig terug.'],
     4:['Meet de helderheid met een zelfgemaakte meter: een wit deksel aan een touw met knopen om de 10 centimeter.','Schep waterbeestjes en zoek ze op met een zoekkaart of Waarneming.nl.','Herhaal dit in een ander seizoen of bij een andere sloot en vergelijk.','Bespreek: wat zeggen de helderheid en het aantal soorten over de waterkwaliteit?']},
    waarom:'Hoe meer verschillende waterbeestjes je vindt, hoe gezonder het water meestal is. Troebel water kan komen door veel algen of door modder die opgewoeld is.'},
+  {id:'nacht', ic:'🌙', titel:'Nachtwandeling', donker:true, stappen:{
+    1:['Ga altijd met een volwassene, op een pad dat je kent. In de winter is het al vroeg donker.','Doe de zaklamp even uit en wacht. Na een tijdje zie je in het donker steeds meer.','Luister: wat hoor je in het donker dat je overdag niet hoort?'],
+    2:['Ga met een volwassene op een pad waar het in het donker mag. Neem een zaklamp mee, met rood plakband ervoor.','Doe de lamp uit en wacht tien minuten. Wat kun je na tien minuten zien dat je eerst niet zag?','Luister naar uilen. In de lente, zomer en vroege herfst zie je misschien vleermuizen bij een lantaarn of boven water.'],
+    3:['Loop met een volwassene een vaste route op een pad waar het in het donker mag.','Doe de lamp uit en tel na één minuut en na vijftien minuten hoeveel sterren je ziet.','Schrijf op welke geluiden je hoort en van welk dier je denkt dat ze zijn.'],
+    4:['Loop met een volwassene een vaste route waar het in het donker mag, en kies twee plekken: een donkere en een plek bij lantaarns.','Tel op beide plekken een minuut lang de sterren en de nachtvlinders of vleermuizen.','Bespreek wat kunstlicht doet met nachtdieren en wat mensen ertegen kunnen doen.']},
+   waarom:'In het donker worden je ogen steeds gevoeliger. Na ongeveer twintig minuten zie je veel meer dan in het begin. Fel wit licht maakt dat meteen weer ongedaan; rood licht stoort veel minder. Veel dieren zijn juist \'s nachts actief, zoals uilen, vleermuizen en nachtvlinders. Vleermuizen houden in de winter een winterslaap.'},
   {id:'dagboek', ic:'📓', titel:'Natuurdagboek', stappen:{
     1:['Neem een schrift en potloden mee.','Teken één ding dat je mooi vond.','Schrijf de datum erbij (je ouder mag helpen).'],
     2:['Schrijf de datum, het weer en waar je was.','Teken twee dingen die je zag, zo precies mogelijk.','Schrijf erbij wat je hoorde, rook of voelde.'],
@@ -5840,6 +5927,7 @@ const BUITEN_REGELS = [
   ['🐂','Houd afstand van grote grazers en raak wilde dieren niet aan.','Ook rustige dieren kunnen schrikken. Zeker bij jonge dieren in de buurt.'],
   ['🕷️','Controleer jezelf na afloop op teken.','Draag een lange broek en dichte schoenen. Kijk na de wandeling je hele lichaam na, ook achter je oren en in je knieholtes.'],
   ['💧','Ga nooit alleen naar het water.','Kinderen gaan altijd met een volwassene naar een sloot, plas of meer, en lopen nooit op ijs als dat niet is toegestaan.'],
+  ['🌙','Wandel in het donker alleen waar het mag, en altijd met een volwassene.','Veel natuurgebieden zijn na zonsondergang dicht, zodat de dieren rust hebben. Kies een pad bij huis, een park, of een nachtwandeling met een gids van IVN of de beheerder.'],
   ['🔥','Kijk vooraf bij de beheerder of het gebied open is.','In het broedseizoen of bij brandgevaar zijn soms paden of delen gesloten.']
 ];
 
@@ -5893,7 +5981,8 @@ SCHERMEN.paspoort=function(p={}){
     <div class="kaart"><p style="margin:0"><b style="font-size:28px">${n}</b> ${n===1?'stempel':'stempels'}${volgende?` · nog ${volgende[0]-n} tot ${volgende[1]} ${esc(volgende[2])}`:''}</p>
       ${behaald.length||pasVierSeizoenen()?`<p class="pasmijl">${behaald.map(m=>`<span>${m[1]} ${esc(m[2])}</span>`).join('')}${pasVierSeizoenen()?'<span>🌍 Vier seizoenen</span>':''}</p>`:''}
       <p class="zacht klein" style="margin-bottom:0">Doe een opdracht in Natuur buiten en tik op <b>Gedaan!</b> Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe stempel. Doe je één opdracht in alle vier de seizoenen, dan krijg je de stempel Vier seizoenen.</p></div>
-    ${ids.map(gebiedHtml).join('')}
+    ${(ids.filter(id=>id===BUITEN.g||Object.keys(PAS.s).some(k=>k.startsWith(id+'/'))).length?ids.filter(id=>id===BUITEN.g||Object.keys(PAS.s).some(k=>k.startsWith(id+'/'))):ids.slice(0,1)).map(gebiedHtml).join('')}
+    <p class="zacht klein">Je ziet hier de gebieden waar je al een stempel hebt, en het gebied dat je nu hebt gekozen.</p>
     <p class="zacht klein" style="margin-top:16px">Je paspoort staat alleen op dit apparaat. We bewaren geen datum, plaats of naam.</p>
     <div class="voet geenprint" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button>${n?`<button class="knop zacht klein" onclick="go('paspoort',{leeg:1})">Paspoort leegmaken</button>`:''}</div>${leeg}</div>${VOET()}`;
 };
