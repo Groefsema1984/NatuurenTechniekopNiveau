@@ -445,3 +445,9 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .meetkaart .figuur{margin:10px 0}
 @media (max-width:520px){.meetkaart{overflow-x:auto}.meetkaart .meettabel{min-width:0}.meetkaart input.meetin{width:3.6em;max-width:3.6em}}
 .meetkaart .meettabel td:first-child{white-space:nowrap}
+.pjeerlijk{background:#f1f8e9;border-radius:10px;padding:10px 12px;margin:6px 0 10px}.pjeerlijk .pjvr{margin:10px 0 4px;font-weight:600}
+.pjfb{margin:4px 0 0;font-size:.92rem}.pjfb.goed{color:var(--goed)}.pjfb.fout{color:var(--fout)}
+body.th-nacht .pjeerlijk{background:#1f2a1f}
+.pjeerlijk .pjkeus .knop,.meetkaart .pjkeus .knop{white-space:normal;text-align:left;max-width:100%}
+.pjstap>div{min-width:0}.meetkaart{max-width:100%;overflow-x:auto}
+@media (max-width:520px){.meetkaart .meettabel th,.meetkaart .meettabel td{padding:4px 5px;font-size:.82rem}.meetkaart input.meetin{width:3em;max-width:3em;padding:5px 4px}}
