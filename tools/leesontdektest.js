@@ -1,0 +1,80 @@
+// Natuur & Techniek op Niveau © 2026 Op Niveau. Controle "Lees en ontdek" (src/leesontdek-teksten.js + src/leesontdek.js).
+// Inhoud: dezelfde eisen als Begrijpend Lezen (doorsturen-op-niveau tools/bl-controle.js), zodat BL de teksten kan gebruiken:
+// leesbaarheid per niveau (tools/bl-leesbaar.js), bekende deelvaardigheden en denkfouten, één goed antwoord, bewijszinnen en
+// klikplekken die bestaan, kritisch pas vanaf niveau 5, elke tekst een klikvraag, nooit drie keuzevragen achter elkaar,
+// een samenvatting in één zin, en het goede antwoord niet opvallend het langst.
+// Browser: lezen, antwoorden, klikken in de tekst, uitkomst; niets bewaard.
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/leesontdektest.js
+const path=require('path');
+const {LO_TEKSTEN}=require(path.join(__dirname,'..','src','leesontdek-teksten.js'));
+const {NORM,maat}=require(path.join(__dirname,'bl-leesbaar.js'));
+const VH=['woord','verwijzen','signaal','structuur','infereren','bewaken','kritisch'];
+const FOUT=['eigen','deel','letterlijk','verwijs','signaal','omgekeerd','structuur','verkeerdeplek','kritisch'];
+const STRUCT=['opsomming','tijd','oorzaak','probleem','vergelijking','betoog'];
+const SUBS={M:['lichaam','zintuig','gezond'],D:['dier','plant','samen'],S:['eigen','fase','reactie'],K:['kracht','licht','energie'],A:['weer','aarde','heelal'],T:['onderzoek','ontwerp','techniek']};
+const normWoord=s=>String(s||'').toLowerCase().replace(/[’']/g,'’').replace(/[^a-zà-ÿ’0-9-]/g,'');
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } };
+const ids=new Set(); let lang=0, mcs=0;
+for(const t of LO_TEKSTEN){ const w=t.id;
+  ok(!ids.has(w),w+': dubbel id'); ids.add(w);
+  ok(SUBS[t.dom]&&SUBS[t.dom].includes(t.sub),w+': dom/sub bestaat niet');
+  ok(t.niv>=3&&t.niv<=9,w+': leesniveau 3 tot en met 9 (groep 5 tot en met klas 3)');
+  ok(STRUCT.includes(t.struct),w+': struct onbekend');
+  ok(t.sam&&t.sam.split(/\s+/).length<=32&&(t.sam.match(/[.?!](\s|$)/g)||[]).length===1,w+': samenvatting in één zin van hoogstens 32 woorden');
+  const m=maat(t), N=NORM[t.niv];
+  ok(m.zl<=N.zl*1.15,`${w}: zinslengte ${m.zl} te lang (max ${N.zl})`);
+  ok(m.lix<=N.lix[1]*1.15,`${w}: LIX ${m.lix} te moeilijk (max ${N.lix[1]})`);
+  ok(m.n>=N.w[0]*0.75&&m.n<=N.w[1]*1.25,`${w}: ${m.n} woorden past niet bij niveau ${t.niv}`);
+  const plek=p=>Array.isArray(p)&&t.al[p[0]]&&t.al[p[0]][p[1]]!=null;
+  t.vragen.forEach((q,i)=>{ const v=`${w} vraag ${i+1}`;
+    ok(VH.includes(q.vh),v+': onbekende deelvaardigheid'); ok(q.vh!=='kritisch'||t.niv>=5,v+': kritisch pas vanaf groep 7');
+    ok(q.v&&q.hint&&q.uitleg,v+': vraag, hint of uitleg ontbreekt');
+    if(q.vorm==='mc'){ mcs++; const g=q.o.filter(o=>o.ok); ok(g.length===1,v+': precies één goed antwoord');
+      q.o.filter(o=>!o.ok).forEach(o=>ok(FOUT.includes(o.f),v+': foute optie zonder denkfout: '+o.t));
+      ok(new Set(q.o.map(o=>o.t)).size===q.o.length,v+': dubbele opties'); if(q.bw) ok(plek(q.bw),v+': bewijszin bestaat niet');
+      const L=q.o.map(o=>o.t.length), gL=g[0]?g[0].t.length:0, fM=Math.max(...q.o.filter(o=>!o.ok).map(o=>o.t.length)); if(gL>=1.25*fM) lang++ }
+    else if(q.vorm==='wn'){ ok(['waar','niet','staat'].includes(q.ok),v+': wn-antwoord onbekend'); ok(q.ok==='staat'||plek(q.bw),v+': bewijszin ontbreekt of bestaat niet') }
+    else if(q.vorm==='klik'){ ok(['zin','woord'].includes(q.doel),v+': doel zin of woord'); ok((q.ok||[]).length>=1,v+': geen klikplek');
+      (q.ok||[]).forEach(o=>{ ok(plek(o),v+': klikplek bestaat niet'); if(plek(o)&&q.doel==='woord') ok(t.al[o[0]][o[1]].split(/\s+/).map(normWoord).includes(normWoord(o[2])),v+': woord "'+o[2]+'" staat niet in die zin');
+        if(q.al!=null) ok(o[0]===q.al,v+': klikplek ligt buiten alinea '+q.al) }) }
+    else ok(false,v+': onbekende vorm '+q.vorm);
+  });
+  const vs=t.vragen.map(q=>q.vorm), keuze=x=>x==='mc'||x==='wn';
+  for(let i=2;i<vs.length;i++) ok(!(keuze(vs[i])&&keuze(vs[i-1])&&keuze(vs[i-2])),w+': drie keuzevragen achter elkaar');
+  ok(vs.includes('klik'),w+': geen klikvraag'); ok(t.vragen.length>=5,w+': minstens 5 vragen');
+}
+ok(new Set(LO_TEKSTEN.map(t=>t.dom)).size===6,'elk domein heeft een tekst');
+ok(lang/mcs<=0.15,`goede antwoord te vaak duidelijk het langst (${lang} van ${mcs})`);
+const {chromium}=require('playwright');
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:900}});
+  await c.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('ntniveau-v1')) localStorage.setItem('ntniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
+  await c.route(/unsplash|script\.google|supabase/,r=>r.abort());
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(700);
+  const r=await p.evaluate(()=>{ const u={}; const voor=JSON.stringify(localStorage);
+    go('home'); u.knop=/Lees en ontdek/.test(document.body.textContent);
+    go('leesontdek'); u.lijst=document.querySelectorAll('.begriprij').length; u.passend=loBeschikbaar().every(t=>t.niv<=4);
+    loStart('nt-skelet'); u.tekst=/Wat je skelet allemaal doet/.test(document.body.textContent);
+    // vraag 1 mc: goed antwoord kiezen
+    const q1=LO.t.vragen[0]; const goedIdx=q1.o.findIndex(o=>o.ok); loMc(goedIdx); u.v1=/Goed!/.test($('#loVraag').textContent); loVolgende();
+    // vraag 2 klik woord: eerst fout woord
+    const knoppen=[...document.querySelectorAll('#loTekst .lowoord')]; u.woordknoppen=knoppen.length>5;
+    knoppen.find(k=>k.textContent==='ruggengraat').click(); u.v2fout=/Nog niet/.test($('#loVraag').textContent)&&!!document.querySelector('.lolicht'); loVolgende();
+    loWn('niet'); u.v3=/Goed!/.test($('#loVraag').textContent); loVolgende();
+    const zin=[...document.querySelectorAll('#loTekst .loklik')].find(k=>/korter wordt/.test(k.textContent)); zin.click(); u.v4=/Goed!/.test($('#loVraag').textContent); loVolgende();
+    loMc(LO.t.vragen[4].o.findIndex(o=>o.ok)); loVolgende();
+    u.eind=/4 van de 5/.test($('#loVraag').textContent)&&/In één zin:/.test($('#loVraag').textContent);
+    u.niets=JSON.stringify(localStorage)===voor;
+    S.niv=11; go('leesontdek'); u.vo=document.querySelectorAll('.begriprij').length===LO_TEKSTEN.length;
+    return u });
+  const t=(v,s)=>{ if(!v){ fouten++; console.log('✗ '+s) } else console.log('✓ '+s) };
+  t(r.knop,'knop Lees en ontdek op het dashboard'); t(r.passend&&r.lijst>=2,'groep 6 ziet teksten tot leesniveau 4 ('+r.lijst+')');
+  t(r.tekst,'tekst opent'); t(r.v1,'meerkeuze: goed antwoord geeft Goed');
+  t(r.woordknoppen&&r.v2fout,'klik op woord: fout woord geeft Nog niet en de juiste plek licht op');
+  t(r.v3,'waar / niet waar'); t(r.v4,'klik op zin'); t(r.eind,'uitkomst 4 van de 5 en de samenvatting');
+  t(r.niets,'niets bewaard'); t(r.vo,'klas 3 ziet alle teksten');
+  t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
+  await b.close();
+  console.log(fouten?`\n${fouten} fout(en) in Lees en ontdek`:`✓ Lees en ontdek: ${LO_TEKSTEN.length} teksten, ${LO_TEKSTEN.reduce((a,t)=>a+t.vragen.length,0)} vragen`); process.exit(fouten?1:0);
+})();
