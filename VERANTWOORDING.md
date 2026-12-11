@@ -56,7 +56,7 @@ vragen uitleg bij minstens twee foute keuzes; zo krijgt ongeveer 60% van alle fo
 ingaat op het gekozen antwoord werkt beter dan alleen "goed" of "fout" laten zien
 ([Van der Kleij, Feskens & Eggen, 2015](https://journals.sagepub.com/doi/10.3102/0034654314564881)).
 Bij invulvragen werkt het net zo: typt een leerling een veelgemaakt fout antwoord (bijvoorbeeld "magma" waar "lava" hoort),
-dan legt de app uit waarom dat woord hier niet past. Dat geldt voor alle 324 invulvragen.
+dan legt de app uit waarom dat woord hier niet past. Dat geldt voor alle 432 invulvragen. Vanaf groep 7 zijn er extra invulvragen bijgekomen (per onderdeel drie in groep 7-8 en drie in klas 1-3): zelf een woord ophalen helpt beter onthouden dan het herkennen tussen keuzes (Roediger & Karpicke, 2006).
 Controle: `node tools/feedbackmeting.js --min 90 --min2 90` (in de automatische controle).
 
 ### Proefjes met een vaste onderzoekscyclus

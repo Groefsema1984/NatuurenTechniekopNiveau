@@ -70,14 +70,14 @@ Extra in deze app:
 ## Bestanden
 
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, gebouwd uit `src/` met `python3 src/build.py` (commit ze samen)
-- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n6x-kerndoelen.js` aanvulling na de kerndoelencheck, `n7-vormen.js` koppelen, volgorde en invullen, `n8-rekenen.js` rekenen met formules, `n8y-*.js` verdieping per domein met uitleg vooraf en extra vragen (10-12-2026), `n9-leerdoelen.js` maakt de 411 leerdoelen)
+- **Vragenbank:** `src/inhoud/` (`n0-basis.js` hulpfuncties, `n1` t/m `n6` één bestand per domein, `n6x-kerndoelen.js` aanvulling na de kerndoelencheck, `n7-vormen.js` koppelen, volgorde en invullen, `n8-rekenen.js` rekenen met formules, `n8y-*.js` verdieping per domein met uitleg vooraf en extra vragen (10-12-2026), `n8zw-invul.js` extra invulvragen groep 7 t/m klas 3, `n9-leerdoelen.js` maakt de 411 leerdoelen)
 - **Natuurkaart en proefjes:** `src/natuurkaart.js`
 - **Huisstijl:** `huisstijl/` en `src/huisstijl-app.css`
 - **Verantwoording kerndoelen en privacy:** [VERANTWOORDING.md](VERANTWOORDING.md)
 
 ## Testen
 
-- `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 787 van 787, 59% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 324 van 324
+- `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 824 van 824, 60% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 432 van 432
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)
@@ -92,23 +92,23 @@ die komt bij de lancering, op dezelfde manier als bij de andere apps.
 
 | Domein | Onderdeel | groep 3–4 | groep 5–6 | groep 7–8 | klas 1–3 |
 |---|---|---|---|---|---|
-| Mens en gezondheid | Bouw van je lichaam | 12 | 18 | 18 | 18 |
-| Mens en gezondheid | Zintuigen, zenuwen en bewegen | 11 | 17 | 17 | 18 |
-| Mens en gezondheid | Gezond leven en groeien | 11 | 17 | 21 | 23 |
-| Dieren en planten | Dieren | 13 | 19 | 18 | 18 |
-| Dieren en planten | Planten | 12 | 18 | 18 | 18 |
-| Dieren en planten | Samenleven in de natuur | 12 | 18 | 18 | 18 |
-| Stoffen en materialen | Eigenschappen van stoffen | 12 | 17 | 17 | 16 |
-| Stoffen en materialen | Vast, vloeibaar en gas | 11 | 16 | 17 | 16 |
-| Stoffen en materialen | Mengen, scheiden en reacties | 11 | 16 | 17 | 16 |
-| Krachten en energie | Krachten en bewegen | 12 | 17 | 17 | 16 |
-| Krachten en energie | Licht en geluid | 12 | 17 | 17 | 15 |
-| Krachten en energie | Energie en elektriciteit | 12 | 17 | 17 | 16 |
-| Aarde en heelal | Weer en klimaat | 12 | 17 | 17 | 16 |
-| Aarde en heelal | Aarde, water en duurzaamheid | 12 | 18 | 17 | 16 |
-| Aarde en heelal | Zon, maan en heelal | 12 | 18 | 18 | 16 |
-| Techniek en onderzoek | Onderzoeken en proefjes | 12 | 18 | 18 | 18 |
-| Techniek en onderzoek | Ontwerpen en maken | 12 | 18 | 18 | 18 |
-| Techniek en onderzoek | Techniek om je heen | 12 | 18 | 18 | 18 |
+| Mens en gezondheid | Bouw van je lichaam | 13 | 20 | 25 | 23 |
+| Mens en gezondheid | Zintuigen, zenuwen en bewegen | 12 | 20 | 26 | 26 |
+| Mens en gezondheid | Gezond leven en groeien | 11 | 20 | 28 | 29 |
+| Dieren en planten | Dieren | 16 | 25 | 23 | 23 |
+| Dieren en planten | Planten | 14 | 23 | 24 | 22 |
+| Dieren en planten | Samenleven in de natuur | 13 | 27 | 27 | 24 |
+| Stoffen en materialen | Eigenschappen van stoffen | 15 | 26 | 26 | 25 |
+| Stoffen en materialen | Vast, vloeibaar en gas | 12 | 23 | 26 | 23 |
+| Stoffen en materialen | Mengen, scheiden en reacties | 12 | 17 | 21 | 20 |
+| Krachten en energie | Krachten en bewegen | 13 | 23 | 25 | 24 |
+| Krachten en energie | Licht en geluid | 13 | 18 | 21 | 19 |
+| Krachten en energie | Energie en elektriciteit | 14 | 21 | 22 | 20 |
+| Aarde en heelal | Weer en klimaat | 12 | 20 | 25 | 21 |
+| Aarde en heelal | Aarde, water en duurzaamheid | 13 | 23 | 22 | 20 |
+| Aarde en heelal | Zon, maan en heelal | 15 | 25 | 30 | 25 |
+| Techniek en onderzoek | Onderzoeken en proefjes | 12 | 21 | 25 | 23 |
+| Techniek en onderzoek | Ontwerpen en maken | 14 | 22 | 23 | 23 |
+| Techniek en onderzoek | Techniek om je heen | 13 | 23 | 26 | 24 |
 
-Totaal: 831 meerkeuzevragen, 324 invulvragen, 362 koppelparen en 68 volgordevragen. In de tabel: meerkeuze- en invulvragen samen.
+Totaal: 1061 meerkeuzevragen, 432 invulvragen, 362 koppelparen en 68 volgordevragen. In de tabel: meerkeuze- en invulvragen samen.
