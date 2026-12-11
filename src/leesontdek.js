@@ -49,8 +49,11 @@ function loTekstHtml(){
     return `<span class="${licht.trim()}">${esc(z)}</span>`; }).join(' ')}</p>`).join('');
 }
 // Woordenlijst na de tekst: de begrippen uit begrippen/begrippen.json die in de tekst staan (dezelfde als in Rekenen, Topo, Burgerschap).
+// Groep 3-4 (Kijk en ontdek, niv 1-2): alleen begrippen waarvan de uitleg voor groep 3-4 is geschreven (begrippen.json niv 1-2).
+const loBegripPast = (t,b) => !(t&&t.niv<=2) || ((BEGRIPPEN[b]||{}).niv||99)<=2;
+const loNietVoorNiveau = t => new Set(t&&t.niv<=2&&typeof BEGRIPPEN==='object'?Object.keys(BEGRIPPEN).filter(b=>!loBegripPast(t,b)):[]);
 function loWoorden(t){ if(typeof begripRegex!=='function') return []; const re=begripRegex(), w=[];
-  for(const z of t.al.flat()){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } }
+  for(const z of t.al.flat()){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)&&loBegripPast(t,b)) w.push(b) } }
   return w.slice(0,8) }
 function loWoordenHtml(t){ const w=loWoorden(t); if(!w.length) return '';
   return `<div class="lowoorden"><h3 style="margin:10px 0 4px">Woorden uit deze tekst</h3><ul>${w.map(b=>`<li><b>${esc(b)}</b>: ${esc(BEGRIPPEN[b].uitleg)}</li>`).join('')}</ul></div>` }
@@ -106,7 +109,7 @@ function loTeken(){ const a=$('#loTekst'), b=$('#loVraag'); if(a) a.innerHTML=lo
 // Begrippen uit begrippen/begrippen.json (dezelfde woorden als in Rekenen, Topo en Burgerschap) worden in de tekst aantikbaar.
 // Niet bij een woordvraag over dat begrip (dan zou de uitleg het antwoord verklappen) en niet bij klikvragen (dan zijn de woorden knoppen).
 function loBegrippen(){ const a=$('#loTekst'); if(!a||!LO||typeof markeerBegrippen!=='function') return;
-  const q=LO.t.vragen[LO.i], niet=new Set();
+  const q=LO.t.vragen[LO.i], niet=loNietVoorNiveau(LO.t);
   if(q&&!LO.antw&&q.vh==='woord'&&typeof BEGRIPPEN==='object'){ const v=(q.v+' '+(q.o||[]).map(o=>o.t).join(' ')).toLowerCase();
     for(const w of Object.keys(BEGRIPPEN)) if(v.includes(w.toLowerCase())) niet.add(w) }
   try{ markeerBegrippen(a,4,niet) }catch(e){} }
@@ -133,10 +136,10 @@ function loWjhnAntw(k){
   if(!LO_WQ) return; const {t,q}=LO_WQ, goed=q.vorm==='mc'?!!q.o[k].ok:k===q.ok;
   document.querySelectorAll('#loWjhn .loknop').forEach(b=>b.disabled=true);
   const v=$('#loWjhnUit'); if(v) v.innerHTML=`<p class="pasmelding" role="status">${goed?'✅ Goed onthouden!':'Bijna.'} ${esc(q.uitleg)}</p><button class="knop zacht klein" onclick="LO=null;loStart('${t.id}')">Lees de tekst nog eens</button>`;
-  LO_WQ=null; loWjhnBegrippen(v,q);
+  LO_WQ=null; loWjhnBegrippen(v,q,t);
 }
 // Begrippen aantikbaar in Weet je het nog? (zelfde begrippen.json als in de tekst). Bij een woordvraag pas na het antwoord,
 // anders verklapt de uitleg van het begrip het antwoord. Knoppen worden nooit gemarkeerd (zie markeerBegrippen).
-function loWjhnBegrippen(el,q){ if(!el||typeof markeerBegrippen!=='function') return; try{ markeerBegrippen(el,3) }catch(e){} }
+function loWjhnBegrippen(el,q,t){ if(!el||typeof markeerBegrippen!=='function') return; try{ markeerBegrippen(el,3,loNietVoorNiveau(t)) }catch(e){} }
 const _toonFeedbackZonderWeetJeHetNog = toonFeedback;
-toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb){ fb.insertAdjacentHTML('beforeend',h); const q=LO_WQ&&LO_WQ.q; if(q&&q.vh!=='woord') loWjhnBegrippen($('#loWjhn p+p'),q) } }catch(e){} };
+toonFeedback = function(it,res){ _toonFeedbackZonderWeetJeHetNog(it,res); try{ const h=loWeetJeHetNog(it), fb=$('#qfb'); if(h&&fb){ fb.insertAdjacentHTML('beforeend',h); const q=LO_WQ&&LO_WQ.q; if(q&&q.vh!=='woord') loWjhnBegrippen($('#loWjhn p+p'),q,LO_WQ.t) } }catch(e){} };

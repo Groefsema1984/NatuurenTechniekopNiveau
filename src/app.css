@@ -494,3 +494,7 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .pjplaatjes li{margin-bottom:6px}.pjpl{display:inline-block;min-width:3.2em;font-size:1.5em;margin-right:8px;vertical-align:middle}
 .pjveilig{background:#FFF4E5;border-left:4px solid #E65100;padding:8px 12px;border-radius:8px;margin:8px 0}
 .pjnu{display:inline-block;background:#2E7D32;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:6px}.pjlater{display:inline-block;color:#555;font-size:12px;margin-left:6px}
+.pjleguit textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;margin:4px 0}
+.pjprinttabel{border-collapse:collapse;width:100%;margin:6px 0}.pjprinttabel th,.pjprinttabel td{border:1px solid #888;padding:6px 8px;text-align:left;min-width:60px;height:22px}
+.pjprintkeus{list-style:none;padding-left:0}.pjprint h2{font-size:18px;margin:14px 0 4px}
+.pjprint .lijnen{height:96px;background:repeating-linear-gradient(transparent 0 31px,#bbb 31px 32px);margin-bottom:12px}

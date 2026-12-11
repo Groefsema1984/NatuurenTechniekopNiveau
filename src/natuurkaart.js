@@ -256,6 +256,33 @@ function pjGedaan(id){ PJ.gedaan[id]=true;
       if(sec){ S.tijd=(S.tijd||0)+sec; const w=weekId(); S.week[w]=(S.week[w]||0)+sec; S.dag[d]=(S.dag[d]||0)+sec }
       bewaar(); if(sec>=60) melding(`Goed gedaan! Je proefje telt mee: ${Math.round(sec/60)} minuten oefentijd.`,4000) } }
   pjHer(id) }
+// ---------- Leg het uit na een proefje ----------
+// Het kind legt in eigen woorden uit wat er gebeurde. De tekst blijft alleen in het invulvak: niet in S, niet in localStorage,
+// niet naar de server (zoals Leg het uit en de Burgerschap-thuisvraag). Controle: staan de kernwoorden uit de uitleg erin?
+function pjKern(x){ const w=[]; if(typeof begripRegex==='function'){ const re=begripRegex(); let m; re.lastIndex=0;
+    while((m=re.exec(x.waarom))&&w.length<3){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } } return w }
+function pjLegUitHtml(x){ return `<div class="pjleguit"><p style="margin:8px 0 4px"><b>Leg het uit:</b> wat gebeurde er en waarom? Schrijf het in je eigen woorden, of vertel het aan iemand.</p>
+  <textarea id="pjlg-${x.id}" rows="3" autocomplete="off" spellcheck="true" aria-label="Jouw uitleg"></textarea>
+  <button class="knop zacht klein" onclick="pjLegUitCheck('${x.id}')">Vergelijk met de uitleg</button><div id="pjlgu-${x.id}" role="status"></div>
+  <p class="zacht klein" style="margin:4px 0 0">Je uitleg wordt nergens bewaard.</p></div>` }
+function pjLegUitCheck(id){ const x=PROEFJES.find(p=>p.id===id), ta=document.getElementById('pjlg-'+id), uit=document.getElementById('pjlgu-'+id); if(!x||!ta||!uit) return;
+  const t=ta.value.toLowerCase(), k=pjKern(x);
+  if(t.trim().split(/\s+/).filter(Boolean).length<4){ uit.innerHTML='<p class="klein">Schrijf eerst een paar zinnen. Wat zag je, en hoe komt dat?</p>'; return }
+  uit.innerHTML=`${k.length?`<p class="klein" style="margin:6px 0 2px">Gebruikte je deze woorden?</p><ul class="klein">${k.map(b=>`<li>${t.includes(b.toLowerCase())?'✅':'○'} ${esc(b)}</li>`).join('')}</ul>`:''}<p class="klein"><b>Zo leggen wij het uit:</b> ${esc(x.waarom)}</p>` }
+// ---------- Printbare proefjeskaart voor de klas: geen namen, geen invulvakken voor leerlinggegevens, geen links of prijzen ----------
+function pjPrintKaart(x){ const m=x.meet;
+  const tabel=!m?'':m.kies?`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kies.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kies.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`
+    :`<table class="pjprinttabel"><tr><th>${esc(m.rij)}</th>${m.kol.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${m.rijen.map(r=>`<tr><td>${esc(r)}</td>${m.kol.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
+  return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('proefjes',{id:'${x.id}'})">← Terug</button></div>
+    <h1 style="margin:0">${esc(x.titel)}</h1><p class="zacht">${esc(DOM[x.dom].naam)} · vanaf ${esc(BANDNAAM[x.b])}</p>
+    <h2>Onderzoeksvraag</h2><p>${esc(x.ovraag)}</p>
+    <h2>Wat denk je?</h2><ul class="pjprintkeus">${x.verwacht.map(v=>`<li>☐ ${esc(v)}</li>`).join('')}</ul>
+    ${x.veilig?`<p class="pjveilig"><b>Let op:</b> ${esc(x.veilig)}</p>`:''}
+    <h2>Dit heb je nodig</h2><p>${esc(x.nodig)}</p>
+    <h2>Zo doe je de proef</h2><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>
+    ${tabel?`<h2>Meettabel</h2>${tabel}`:''}
+    <h2>Hoe komt dat?</h2><div class="lijnen"></div>
+    <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>` }
 function proefCyclus(x){
   const k=PJ.keuze[x.id], klaar=PJ.gedaan[x.id], df=x.denk&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[x.denk];
   const stap=(n,t,inh,uit)=>`<div class="pjstap${uit?' uit':''}"><span class="pjnr">${n}</span><div><h3>${t}</h3>${inh}</div></div>`;
@@ -264,13 +291,14 @@ function proefCyclus(x){
     ${stap(2,'Wat denk je?',`<div class="pjkeus">${x.verwacht.map((v,i)=>`<button class="knop klein${k===i?'':' zacht'}" onclick="pjKies('${x.id}',${i})">${esc(v)}</button>`).join('')}</div>${k==null?'<p class="zacht klein">Kies eerst wat jij verwacht. Er is nog geen goed of fout.</p>':''}`)}
     ${stap(3,'Doe de proef',k==null?'<p class="zacht klein">Eerst je verwachting kiezen.</p>':`${pjEerlijk(x)}${x.veilig?`<p class="pjveilig" role="note"><b>Let op:</b> ${esc(x.veilig)}</p>`:''}<p><b>Dit heb je nodig:</b> ${esc(x.nodig)}</p><ol class="tlkenmerk${x.pl?' pjplaatjes':''}">${x.stappen.map((t,i)=>`<li>${x.pl&&x.pl[i]?`<span class="pjpl" aria-hidden="true">${esc(x.pl[i])}</span>`:''}${esc(t)}</li>`).join('')}</ol>${x.meet?meetKaart(x):''}${klaar?'':`<button class="knop klein" onclick="pjGedaan('${x.id}')">Ik heb de proef gedaan</button>`}`,k==null)}
     ${stap(4,'Hoe komt dat?',klaar?`<p>Jij verwachtte: <b>${esc(x.verwacht[k])}</b>. Klopte dat met wat je zag?</p>${pjLees(x)}<p class="pjwaarom">${esc(x.waarom)}</p>${df?`<p class="pjdenk">${esc(df.weerleg)}</p>`:''}`:'<p class="zacht klein">Dit zie je als je de proef hebt gedaan.</p>',!klaar)}
-    ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>`:'',!klaar)}
+    ${stap(5,'Onderzoek verder',klaar?`<p>${esc(x.vraag)}</p>${pjLegUitHtml(x)}`:'',!klaar)}
   </div>
-  <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button>${klaar
+  <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('proefjes')">Sluiten</button><button class="knop zacht klein" onclick="go('proefjes',{id:'${x.id}',print:1})">🖨️ Print voor de klas</button>${klaar
     ?`<button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}',n:5})">Check wat je weet: 5 vragen over ${esc(DOM[x.dom].kort.toLowerCase())}</button>`
     :`<button class="knop klein" onclick="startOefen({modus:'domein',dom:'${x.dom}'})">Oefen ${esc(DOM[x.dom].kort.toLowerCase())}</button>`}</div>`;
 }
 SCHERMEN.proefjes=function(p){
+  if(p&&p.print&&p.id){ const x=PROEFJES.find(q=>q.id===p.id); if(x) return pjPrintKaart(x) }
   const b=band(S.niv||1), open=p&&p.id; if(open&&!PJ.start[open]) PJ.start[open]=Date.now();
   const pjN=S.pj||{}, gedaan=PROEFJES.filter(x=>pjN[x.id]).length;
   // "Past nu": seizoensproefjes van dit seizoen bovenaan met een label; de andere proefjes blijven gewoon in de lijst staan

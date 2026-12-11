@@ -115,6 +115,9 @@ const {chromium}=require('playwright');
       LO=null; buitenKies('biesbosch',2); u.gebiedKnop=/Lees eerst: De bever is terug/.test(document.body.textContent)&&!/Een bever in de Biesbosch/.test(document.body.textContent); buitenKies('biesbosch',1); u.gebiedKnop=u.gebiedKnop&&/Kijk eerst: Een bever in de Biesbosch/.test(document.body.textContent); u.gebiedJong=LO_TEKSTEN.filter(t=>t.gebied&&t.niv<=2).length>=3; BUITEN.b=0;
       const tb=LO_TEKSTEN.find(t=>t.id==='nt-bever'); LO={t:tb,i:tb.vragen.length,goed:0,antw:null}; go('leesontdek',{id:'nt-bever'}); u.terugGebied=/Ga naar Hollandse Biesbosch/.test($('#loVraag').textContent);
       // van lezen naar doen: elke Kijk en ontdek-tekst bij een gebied heeft een opdracht die in dat gebied bestaat; de knop opent die opdracht
+      // groep 3-4: alleen begrippen met uitleg op niveau 1-2 (polder = niv 3, gemaal = niv 2)
+      { const tm=LO_TEKSTEN.find(t=>t.id==='nt-molen'); const w=loWoorden(tm); u.nivWoorden=w.includes('gemaal')&&!w.includes('polder')&&LO_TEKSTEN.filter(t=>t.niv<=2).every(t=>loWoorden(t).every(b=>BEGRIPPEN[b].niv<=2));
+        LO=null; loStart('nt-molen'); const bs=[...document.querySelectorAll('#loTekst .begrip')].map(b=>b.dataset.b); u.nivMarkeer=bs.includes('gemaal')&&!bs.includes('polder'); LO=null }
       const jong=LO_TEKSTEN.filter(t=>t.gebied&&t.niv<=2); u.opdrBestaat=jong.every(t=>t.opdr&&(GEBIEDEN[t.gebied].eigen||[]).concat(BUITEN_OPDRACHTEN).some(o=>o.id===t.opdr));
       const tj=LO_TEKSTEN.find(t=>t.id==='nt-schelp'); LO={t:tj,i:tj.vragen.length,goed:0,antw:null}; go('leesontdek',{id:'nt-schelp'});
       const kn=[...document.querySelectorAll('#loVraag button')].find(b=>/Doe de opdracht: Schelpen sorteren/.test(b.textContent)); u.opdrKnop=!!kn;
@@ -145,7 +148,7 @@ const {chromium}=require('playwright');
   t(!r.begripVerklapt.length,'een woordvraag verklapt het antwoord niet via een begrip'+(r.begripVerklapt.length?': '+r.begripVerklapt.join(', '):''));
   t(r.proefBestaat&&r.proefKnop,'na de tekst een passend proefje (alleen als het bij de band past)');
   t(r.plaatje&&r.plaatjeGoed,'plaatje aanwijzen: zin voorgelezen, plaatjes niet, goede plaatje op wisselende plek');
-  t(r.gebiedTeksten&&r.gebiedKnop&&r.gebiedJong&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied'); t(r.opdrBestaat&&r.opdrKnop&&r.opdrOpen,'Kijk en ontdek bij een gebied: knop naar een opdracht van dat gebied');
+  t(r.gebiedTeksten&&r.gebiedKnop&&r.gebiedJong&&r.terugGebied,'teksten bij Natuur buiten: knop vanuit het gebied en terug naar het gebied'); t(r.nivWoorden&&r.nivMarkeer,'groep 3-4: alleen begrippen met een uitleg op niveau 1-2 (woordenlijst en aantikken)'); t(r.opdrBestaat&&r.opdrKnop&&r.opdrOpen,'Kijk en ontdek bij een gebied: knop naar een opdracht van dat gebied');
   t(r.woorden&&r.woordenAlle>=22,'woordenlijst na de tekst uit begrippen.json ('+r.woordenAlle+' teksten met woorden)');
   t(r.volg,'volgorde-plaatjes: door elkaar, fout en goed nagekeken, plaatjes niet voorgelezen');
   t(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
