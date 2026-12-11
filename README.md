@@ -74,7 +74,7 @@ Extra in deze app:
 
 ## Testen
 
-- `node tools/feedbackmeting.js --min 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; ook invulvragen (`fout;fout § uitleg;fout`), nu 324 van 324
+- `node tools/feedbackmeting.js --min 90 --min2 90`: aandeel meerkeuzevragen met uitleg bij een foute keuze (denkfout `!id!tekst` of eigen uitleg `tekst § waarom niet`), per onderdeel en band; nu 100%; vanaf groep 5 bij minstens twee foute keuzes (nu 787 van 787, 59% van alle foute keuzes); ook invulvragen (`fout;fout § uitleg;fout`), nu 324 van 324
 - `node tools/lengtecheck.js`: bij meerkeuze is het goede antwoord niet opvallend het langst (norm ≤ 15% totaal, ≤ 40% per onderdeel en band)
 - `node tools/denkfouttest.js`: de denkfoutenlijn
 - `node tools/kerndoelen.js`: maakt `kerndoelen/koppeling.json` en `src/kerndoelen-nt.js` (kerndoel per leerdoel; `--check` in de controle)

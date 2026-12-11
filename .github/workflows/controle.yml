@@ -32,7 +32,7 @@ jobs:
       - name: Lengtecheck meerkeuze (goede antwoord niet opvallend het langst)
         run: node tools/lengtecheck.js
       - name: Uitleg bij foute keuzes (minstens 90% van de meerkeuzevragen)
-        run: node tools/feedbackmeting.js --min 90
+        run: node tools/feedbackmeting.js --min 90 --min2 90
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: index.html is opnieuw gebouwd uit src/
