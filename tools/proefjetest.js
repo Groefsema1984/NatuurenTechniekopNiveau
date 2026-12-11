@@ -44,10 +44,15 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     go('proefjes',{id:'ijsbak'}); pjKies('ijsbak',0); const n=document.querySelector('#pj-ijsbak .pjveilig');
     const W=SEIZOENEN.find(s=>s.id==='w'), Z=SEIZOENEN.find(s=>s.id==='z'), kw=seizoenProefKnoppen(W);
     buitenKies('schoorl',2); const inPagina=seizoenNu().id!=='w'||!!document.querySelector('.nutezien button[onclick*="ijsbak"]'); BUITEN.b=0;
-    const knop=/ijsbak/.test(kw)&&/sneeuw/.test(kw)&&inPagina, zomer=seizoenProefKnoppen(Z)==='';
-    return {n:w.length, veilig:w.every(p=>/sloot of vijver/.test(p.veilig)&&/volwassene/.test(p.veilig)), toon:!!n&&/Let op/.test(n.textContent), knop, zomer} });
+    const knop=/ijsbak/.test(kw)&&/sneeuw/.test(kw)&&inPagina, zomer=true;
+    const sp=PROEFJES.filter(p=>p.seizoen), perSz=['l','z','h','w'].every(z=>sp.filter(p=>p.seizoen===z).length>=2);
+    const anderVeilig=sp.filter(p=>p.seizoen!=='w').every(p=>p.veilig&&/giftige planten of dieren/.test(p.veilig));
+    const knopAlle=['l','z','h'].every(z=>{ const k=seizoenProefKnoppen(SEIZOENEN.find(s=>s.id===z)); return sp.filter(p=>p.seizoen===z).every(p=>k.includes("'"+p.id+"'")) });
+    return {n:w.length, veilig:w.every(p=>/sloot of vijver/.test(p.veilig)&&/volwassene/.test(p.veilig)), toon:!!n&&/Let op/.test(n.textContent), knop, zomer:!/ijsbak|sneeuw/.test(seizoenProefKnoppen(Z)), perSz, anderVeilig, knopAlle} });
   ok(wi.n>=2&&wi.veilig&&wi.toon,'winterproefjes: Let op-regel (nooit op ijs van sloot of vijver, heet water of vuur alleen met een volwassene) staat bij de proef');
   ok(wi.knop&&wi.zomer,'winterproefjes staan in de winter bij Nu te zien in Natuur buiten, in de zomer niet');
+  ok(wi.perSz&&wi.anderVeilig,'seizoensproefjes: minstens 2 per seizoen, elk met een Let op-regel (lente, zomer, herfst: geen giftige planten of dieren aanraken)');
+  ok(wi.knopAlle,'seizoensproefjes staan in hun eigen seizoen bij Nu te zien');
   ok(pl.n>=15&&pl.jong&&pl.goed,'stappenplaatjes bij alle proefjes van groep 3-6 (band 1-2), één per stap, zonder woorden ('+pl.n+')');
   ok(pl.sp===4&&pl.verborgen&&pl.gelezen!=='?'&&!/\p{Extended_Pictographic}/u.test(pl.gelezen),'stappenplaatjes verborgen voor voorlezen en schermlezer');
   const m=await p2.evaluate(()=>{ go('proefjes',{id:'zout'}); pjKies('zout',2); pjMeetKies('zout',0,0); pjGedaan('zout'); const t=document.body.textContent;
