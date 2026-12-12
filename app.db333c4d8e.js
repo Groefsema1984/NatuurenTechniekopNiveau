@@ -197,7 +197,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '58b01be795';
+const BOUW = 'db333c4d8e';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3816,7 +3816,7 @@ const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b
 
 // ---------- account ----------
 function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
-  return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+  return `<select id="${id}" aria-label="Groep of klas"><option value="" disabled ${gekozen?'':'selected'}>Kies</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
@@ -3858,7 +3858,7 @@ instapIntro(){
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Mens</b>, <b>Dieren en planten</b>, <b>Stoffen</b>, <b>Krachten en energie</b>, <b>Aarde en heelal</b> en <b>Techniek</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag rustig. Met 🔊 Lees voor hoor je de vraag.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -3937,9 +3937,9 @@ fouten(){
    </div></div>${VOET()}`;
 },
 klasKiezen(){
-  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Natuur & Techniek op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
-   <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.opnTest||S.demo?'Instaptoets':'Natuur & Techniek op Niveau'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
+   <p>${S.opnTest||S.demo?'Kies je groep of klas. Dan begint de toets op jouw niveau.':'Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.'}</p>${klasSelect('kKlas',S.klas)}
+   <div class="voet"><button class="knop vol" onclick="kiesKlas()">${S.opnTest||S.demo?'Verder':'Opslaan'}</button></div></div></div>`;
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1><div class="kaart">
@@ -6712,7 +6712,7 @@ SCHERMEN.buiten=function(p={}){
       <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
       <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
       <h2 class="sectie">Kies een natuurgebied</h2>
-      ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
+      ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij nbrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
       <p class="zacht klein" style="margin-top:16px">We vragen alleen een leeftijdsgroep. De app vraagt niet waar je bent en slaat geen namen op. Het natuurdagboek is op papier.</p></div>${VOET()}`;
   }
   const G=GEBIEDEN[g];
@@ -7518,6 +7518,7 @@ const VP_VAKKEN = [
   ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 const VP = {
+  uitleg: 'uitleg/',   // uitlegpagina met schermafbeeldingen (natuurentechniekopniveau.nl/uitleg/)
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://op-niveau.nl/',
@@ -7585,7 +7586,7 @@ SCHERMEN.welkom = function () {
    <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
      <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a>${VP.uitleg ? `<a class="vplink" href="${VP.uitleg}">Zo werkt het, met plaatjes →</a>` : ''}<a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
      <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>

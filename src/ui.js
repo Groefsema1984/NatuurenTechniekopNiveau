@@ -49,7 +49,7 @@ const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b
 
 // ---------- account ----------
 function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
-  return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+  return `<select id="${id}" aria-label="Groep of klas"><option value="" disabled ${gekozen?'':'selected'}>Kies</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
@@ -91,7 +91,7 @@ instapIntro(){
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Mens</b>, <b>Dieren en planten</b>, <b>Stoffen</b>, <b>Krachten en energie</b>, <b>Aarde en heelal</b> en <b>Techniek</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag rustig. Met 🔊 Lees voor hoor je de vraag.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -170,9 +170,9 @@ fouten(){
    </div></div>${VOET()}`;
 },
 klasKiezen(){
-  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Natuur & Techniek op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
-   <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.opnTest||S.demo?'Instaptoets':'Natuur & Techniek op Niveau'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
+   <p>${S.opnTest||S.demo?'Kies je groep of klas. Dan begint de toets op jouw niveau.':'Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.'}</p>${klasSelect('kKlas',S.klas)}
+   <div class="voet"><button class="knop vol" onclick="kiesKlas()">${S.opnTest||S.demo?'Verder':'Opslaan'}</button></div></div></div>`;
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1><div class="kaart">

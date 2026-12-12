@@ -507,3 +507,6 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
 .vpzuskaart:hover{border-color:var(--knop)}
 .vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}
+
+/* Natuur buiten: gebiedenlijst op één kolom (de tijdlijnrij heeft vijf kolommen) */
+.tlrij.nbrij{grid-template-columns:1fr;width:100%}
