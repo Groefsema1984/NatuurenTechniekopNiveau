@@ -1,6 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+BASEN_BAZEN | basen | Dat zijn basen, en soda is de sterkste base van de twee.
 BETEKENT_HEEFT | worden zegt | Groter of kleiner worden zegt niets. Bij een reactie zie je bijvoorbeeld belletjes, een andere kleur of warmte.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
@@ -54,6 +55,8 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Reducenten | Planten zijn producenten. Reducenten breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Roofdieren eten andere dieren op. Reducenten breken dode resten af tot stoffen in de bodem.
+MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap smaakt erg vies
+MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap verraadt of iets zuur is
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
@@ -95,6 +98,7 @@ MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
+MORFOLOGIK_RULE_NL_NL | rodekoolsap | Mila maakt een indicator van rodekoolsap en ziet aan de kleur of een stof zuur, neutraal of basisch is, en dat een zuur en een base elkaar neutraliseren.
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een basische oplossing, zoals soda?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | seizoensproefje | Doe een opdracht in Natuur buiten en tik op Gedaan! Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe st
