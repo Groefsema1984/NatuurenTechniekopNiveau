@@ -813,6 +813,16 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .zcvoorbeeld{margin-top:10px}
 .zcvoorbeeld summary{cursor:pointer;font-weight:700;color:var(--knop)}
 
+/* Ontwerpen in stappen (ontwerp.js) */
+.owstippen{display:flex;gap:6px;margin-bottom:8px}
+.owstip{flex:1;height:6px;border-radius:3px;background:#e3e7ee}
+.owstip.af{background:var(--knop)}
+.owstip.nu{background:var(--acc,#f28c28)}
+.owdoe{background:#f3f8f3;border-left:4px solid var(--knop);padding:8px 10px;border-radius:6px}
+.owopties,.owvolg{display:grid;gap:8px}
+.owknop{text-align:left;white-space:normal;justify-content:flex-start}
+.owknop.kies{border-color:var(--knop);background:#e8f3e8}
+
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
    één gedempte vakkleur (natuur #2E7D32 op wit, #8FD67E op nachtblauw). Koppen Montserrat, tekst Lexend. */
@@ -890,7 +900,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.20a49ec049.js"></script>
+<script src="app.4dd8e8b9de.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
