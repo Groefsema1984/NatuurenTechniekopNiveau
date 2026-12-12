@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '84c74ba8b0';
+const BOUW = '832b4b9276';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -975,6 +975,34 @@ const BADGES = [
   {id:'alle',e:'🏆',naam:'Natuurkenner',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ===== Tweelingvragen (regel 12-12): dezelfde vraag in een andere vorm (open, meerkeuze) of met andere keuzes is hetzelfde item =====
+// Twee sleutels: (1) leerdoel + de gegenereerde opgave (it.v), los van vorm en extra tips; (2) leestekst + vraagtekst + goed antwoord,
+// voor dezelfde vraag in een ander leerdoel. Een spiegelvraag heeft een andere opgave en blijft een ander item.
+function tweelingSleutels(it){ if(!it) return [];
+  const schoon=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim(), uit=[];
+  if(it.ld&&it.v!==undefined){ let v; try{ v=JSON.stringify(it.v) }catch(e){} if(v&&v!=='{}'&&v!=='null') uit.push(it.ld+'#'+v) }
+  const vr=schoon(it.vorm==='sab'?it.sab&&it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik&&it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag);
+  const goed=(it.opties||[]).filter(o=>o.goed).map(o=>o.t)[0], antw=schoon(it.antw!=null&&it.antw!==''&&typeof it.antw!=='object'?it.antw:goed);
+  if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
+  // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
+  const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+  const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
+  if(it.ld&&q.length>=6&&gd) uit.push('q:'+it.ld+'|'+q+'|'+gd);
+  if(it.v&&it.v.kern) uit.push('kern|'+it.v.kern);   // vak kan zelf zeggen waar de vraag over gaat (bijv. begrip in twee richtingen)
+  return uit }
+// Is het item een tweeling van een vraag die net geweest is (gehad = lijst sleutels)? Dan opnieuw maken: zelfde leerdoel en vorm, andere opgave.
+function geenTweeling(it,gehad,n){ if(!it||it.bron==='spiegel'||!gehad||!gehad.length) return it;
+  const tw=x=>tweelingSleutels(x).some(k=>gehad.includes(k));
+  for(let i=0;i<(n||20)&&tw(it);i++){
+    try{ const x=maakItem(it.ld,{trede:it.trede,vorm:it.vorm,bron:it.bron}); if(it.leeropdracht) x.leeropdracht=it.leeropdracht; it=x }catch(e){ break } }
+  return it }
+// Een lijst (toets, oefentoets, meting) zonder tweelingen: een tweeling wordt een nieuw item van hetzelfde leerdoel en dezelfde vorm
+function zonderTweelingen(items,gehad){ const g=(gehad||[]).slice();
+  return items.map(it=>{ if(!it) return it; let x=it;
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ const n=maakItem(it.ld,{trede:it.trede||3,vorm:it.vorm,bron:it.bron}); if(n.vorm===it.vorm) x=n }catch(e){ break } }
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ x=maakItem(it.ld,{trede:it.trede||3,bron:it.bron}) }catch(e){ break } }
+    g.push(...tweelingSleutels(x)); return x }) }
 
 // ===== Voortgangsgrafieken (huisstijlkleuren): ringen, donuts en het onderdelenwiel =====
 function boog(cx,cy,r,a0,a1){ // a in graden, 0 = boven, met de klok mee
@@ -4000,9 +4028,13 @@ function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
   let it;
   if(SES.soort==='oefen'){ if(SES.noodrem){ const ld=SES.noodrem; SES.noodrem=null; it=succesItem(SES.ctx,ld) }
-    if(!it) it=volgende(Object.assign({},SES.ctx,{recent:SES.recent})); if(!it) return eindeSessie() }
+    if(!it){ const gehad=[].concat(...(SES.tw||[]).slice(-15)), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
+      for(let p=0;p<6;p++){ it=geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad); if(!tw(it)) break }
+      if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
+    if(!it) return eindeSessie() }
   else if(SES.soort==='instap') it=SES.blok[SES.bi];
   else it=SES.items[SES.i];
+  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
 function toonItem(it){ if(typeof introNodig==='function'&&introNodig(it)) return toonIntro(it); Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
@@ -4738,11 +4770,11 @@ function instapVraag(){
     if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   // nooit twee keer dezelfde vraag in één instaptoets
-  const sleutel=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||x.koppel||null,x.stappen||null,x.tik?x.tik.woorden:null])].map(y=>String(y||'').replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
+  const sleutel0=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||x.koppel||null,x.stappen||null,x.tik?x.tik.woorden:null])].map(y=>String(y||'').replace(/<[^>]+>/g,'').trim()).join('|'), sleutel=x=>tweelingSleutels(x).concat(sleutel0(x)), gehad=SES.vragen=SES.vragen||[];
   // eerst hetzelfde leerdoel, dan een ander leerdoel uit dit domein, dan uit een ander domein (op niveau 1-2 is er per onderdeel soms maar één volgordevraag)
   const overal=[...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))];
-  for(let poging=0;gehad.includes(sleutel(it))&&poging<45;poging++){ const x=poging<15?LD[it.ld]:poging<25?l[Math.floor(Math.random()*l.length)]:overal[Math.floor(Math.random()*overal.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
-  gehad.push(sleutel(it)); vormen.push(it.vorm);
+  for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<45;poging++){ const x=poging<15?LD[it.ld]:poging<25?l[Math.floor(Math.random()*l.length)]:overal[Math.floor(Math.random()*overal.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  gehad.push(...sleutel(it)); vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -4828,7 +4860,7 @@ function startToets(n){
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
-  SES={soort:'toets',titel:'Niveautoets '+nivKlein(n),niv:n,herk,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Niveautoets '+nivKlein(n),niv:n,herk,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -4846,7 +4878,7 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
-  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(extra)),'toets')); SES.n=SES.items.length;
+  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(zonderTweelingen(extra,SES.items.flatMap(tweelingSleutels)))),'toets')); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -5517,7 +5549,7 @@ function maakToetsVolgensWijzer(e,bron){
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{L:.4,W:.2,S:.2,Z:.2}},bron);
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)
@@ -5570,7 +5602,7 @@ function startMeting(soort){
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · '+nivKlein(niv),niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · '+nivKlein(niv),niv,herk:null,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
@@ -7384,70 +7416,6 @@ function owCheck() {
     if (q.vorm === 'volg') { OW.volg.gekozen = []; owTeken(); } }
 }
 function owVolgende() { OW.s++; OW.k = null; OW.af = false; OW.volg = null; OW.volgorde = null; go('ontwerp', { id: OW.id }); }
-
-// ===== Dezelfde vraag maar één keer per ronde · © 2026 Op Niveau =====
-// Vaste regel (Sander, 12-12): in één oefenronde, toets of instaptoets komt dezelfde vraag hooguit één keer voor,
-// ook niet in een andere vorm (typen, meerkeuze, koppelen, volgorde) en ook niet met andere keuzes.
-// Daarom ontdubbelen we op inhoud: vraagtekst + leestekst + goed antwoord, los van de vorm.
-// ui.js en toets.js blijven gelijk aan de motor; dit bestand haakt aan toonItem() en naarSpiegel() vast.
-const sleutelNorm = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase()
-  .replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
-function itemSleutel(it) {
-  if (!it) return '';
-  const ld = LD[it.ld] || {};
-  let goed = '';
-  try {
-    if (ld.antw) goed = [].concat(ld.antw(it.v))[0];
-    else if (ld.opties) goed = ld.opties(it.v).filter(o => o[1]).map(o => o[0]).join(' ');
-    else if (it.antw != null) goed = [].concat(it.antw)[0];
-    else goed = (it.opties || []).filter(o => o.goed).map(o => o.t).join(' ');
-  } catch (e) { }
-  let vraag = it.vraag;
-  if (!sleutelNorm(vraag)) vraag = (typeof vraagTekstVan === 'function' ? vraagTekstVan(it) : '') + ' ' + JSON.stringify(it.paren || (it.stappen || []).map(s => s[0]) || '');
-  return [sleutelNorm(vraag), sleutelNorm(it.tekst), sleutelNorm(goed)].join('|');
-}
-// Geeft een item terug dat nog niet in 'gezien' staat: eerst hetzelfde leerdoel in dezelfde vorm, daarna (bij oefenen) een volgend leerdoel.
-function uniekItem(it, gezien) {
-  if (!it || it.df || !gezien.includes(itemSleutel(it))) return it;
-  for (let i = 0; i < 30; i++) {
-    let n; try { n = maakItem(it.ld, { trede: it.trede, vorm: it.vorm, bron: it.bron }) } catch (e) { continue }
-    if (n && n.vorm === it.vorm && !gezien.includes(itemSleutel(n))) return n;
-  }
-  if (typeof SES !== 'undefined' && SES && SES.soort === 'oefen' && typeof volgende === 'function') {
-    for (let i = 0; i < 15; i++) {
-      let n; try { n = volgende(Object.assign({}, SES.ctx, { recent: SES.recent || [] })) } catch (e) { n = null }
-      if (n && !gezien.includes(itemSleutel(n))) return n;
-    }
-  }
-  // nog steeds dubbel (een leerdoel met weinig vragen): een buur-leerdoel uit hetzelfde onderdeel of domein, zelfde vorm, zelfde niveau eerst
-  const buren = LDS.filter(l => l.id !== it.ld && l.dom === it.dom && l.niv <= it.niv)
-    .sort((a, b) => ((b.sub === it.sub) - (a.sub === it.sub)) || (b.niv - a.niv) || (Math.random() - .5));
-  for (const l of buren.slice(0, 25)) {
-    let n; try { n = maakItem(l.id, { trede: it.trede, vorm: it.vorm, bron: it.bron }) } catch (e) { continue }
-    if (n && n.vorm === it.vorm && !gezien.includes(itemSleutel(n))) return n;
-  }
-  return it;
-}
-function ontdubbelInRonde(it) {
-  if (typeof SES === 'undefined' || !SES || !it || it._rondeSleutel) return it;
-  const gezien = SES.gezien = SES.gezien || [];
-  const nieuw = uniekItem(it, gezien);
-  if (nieuw !== it) {
-    if (Array.isArray(SES.items) && SES.items[SES.i] === it) SES.items[SES.i] = nieuw;
-    if (Array.isArray(SES.blok) && SES.blok[SES.bi] === it) SES.blok[SES.bi] = nieuw;
-  }
-  nieuw._rondeSleutel = itemSleutel(nieuw);
-  gezien.push(nieuw._rondeSleutel);
-  return nieuw;
-}
-const _toonItemZonderOntdubbel = toonItem;
-toonItem = function (it) { return _toonItemZonderOntdubbel.call(this, ontdubbelInRonde(it)) };
-const _naarSpiegelZonderOntdubbel = naarSpiegel;
-naarSpiegel = function () {
-  const r = _naarSpiegelZonderOntdubbel.apply(this, arguments);
-  try { if (Q && Q.it) { const n = ontdubbelInRonde(Q.it); if (n !== Q.it) { Q.it = n; go('quiz') } } } catch (e) { }
-  return r;
-};
 
 // ===== Lees en ontdek: korte vakteksten bij natuur en techniek, met leesvragen =====
 // Zelfde vorm als Begrijpend Lezen (doorsturen-op-niveau, begrijpend-lezen/bl-teksten.js), zodat BL deze teksten later als
