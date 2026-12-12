@@ -800,6 +800,17 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .vpzuskaart:hover{border-color:var(--knop)}
 .vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}
 
+/* menu voor bezoekers, zelfde als op op-niveau.nl (opnkop.js) */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.topnav .rij2:has(.menu:empty){display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 16px var(--kop);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 9px;font-size:14px}.topnav .rechts{gap:8px}.topnav .vpnavlink{font-size:15px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .rij1 .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}.voetlinks{margin-left:0;gap:6px 18px}}
+.topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
+
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
    één gedempte vakkleur (natuur #2E7D32 op wit, #8FD67E op nachtblauw). Koppen Montserrat, tekst Lexend. */
@@ -874,10 +885,11 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 <body class="on-body">
 <header class="topnav"><div class="rij1">
  <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Natuur & Techniek op Niveau, naar het dashboard"><img src="huisstijl/logo/woordmerk-natuur-licht.svg" alt="Natuur & Techniek op Niveau" width="156" height="40"><span class="vak">Lichaam · natuur · techniek</span></button>
+ <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.6acdf061c4.js"></script>
+<script src="app.9f27d624aa.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
