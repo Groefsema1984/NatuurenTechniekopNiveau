@@ -68,6 +68,7 @@ async function ctx(b,opt={}){
     await p.goto(URL+'?schil=1'); await p.waitForTimeout(1200);
     const h=await p.evaluate(()=>{ const a=document.getElementById('opnAlle'); return a&&!a.hidden?a.getAttribute('href'):'' });
     ok(/^https:\/\/op-niveau\.nl\/app\/\?vg=natuur~4~\d+~\d+(\.\d+){5}~\d+$/.test(h),'knop Alle vakken met voortgang (vg=natuur~niveau~procent~6 domeinen~herhalen): '+h);
+    ok(await p.evaluate(()=>nivNaam(5)==='Groep 6 (verder)'&&nivNaam(9)==='Klas 1'&&document.body.innerText.includes('Kim · Groep 6')),'het kind ziet groep of klas, net als startscherm en ouderportaal');
     await c.close(); }
   // 3b. demo: begint met groep kiezen, en bij opnieuw openen weer de voorpagina
   { const {c}=await ctx(b); const p=await c.newPage();

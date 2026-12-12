@@ -26,3 +26,10 @@ const OPN_VAK = {
     uitslag() { const pr = (S.plaatsing && S.plaatsing.profiel) || {}; return { n: opnSchaal(S.niv), delen: DOMEINEN.map(d => [d.naam, opnSchaal(pr[d.id] || S.niv)]) }; }
   }
 };
+// Naam van een N&T-niveau voor kind en ouder: groep of klas, zoals op het startscherm en in het ouderportaal (alleen tekst).
+// N&T heeft twee niveaus in groep 6 en in groep 7, en twee in klas 3.
+const NIV_NAMEN = ['', 'Groep 3', 'Groep 4', 'Groep 5', 'Groep 6', 'Groep 6 (verder)', 'Groep 7', 'Groep 7 (verder)', 'Groep 8', 'Klas 1', 'Klas 2', 'Klas 3', 'Klas 3 havo/vwo'];
+function nivNaam(n) { return NIV_NAMEN[n] || ('Niveau ' + n); }
+function nivKlein(n) { const t = nivNaam(n); return t.charAt(0).toLowerCase() + t.slice(1); }
+// kort label voor de niveauladder (12 vakjes): 3 4 5 6 6+ 7 7+ 8 K1 K2 K3 K3+
+function nivKort(n) { return ['', '3', '4', '5', '6', '6+', '7', '7+', '8', 'K1', 'K2', 'K3', 'K3+'][n] || String(n); }
