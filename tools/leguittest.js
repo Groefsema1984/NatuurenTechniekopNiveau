@@ -18,9 +18,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     u.kern=LEGUIT.every(x=>x.kern.length>=2&&x.kern.length<=4&&x.kern.every(z=>z.length>=15)&&/\?$/.test(x.vraag)&&x.b>=2&&x.b<=4);
     go('home'); u.knop=/Leg het uit/.test(document.body.textContent);
     go('leguit'); u.lijst=document.querySelectorAll('.begriprij').length; u.alleenBand=lgBeschikbaar().every(x=>x.b<=2);
-    go('leguit',{id:'kaars'}); const t=document.querySelector('#lgTekst');
-    t.value='Het gaat uit'; lgCheck('kaars'); u.kort=/Schrijf eerst een paar zinnen/.test(document.body.textContent)&&!!document.querySelector('#lgKnop');
-    t.value='GEHEIMETEKST het vuur heeft zuurstof nodig en onder het glas raakt die op'; lgCheck('kaars');
+    go('leguit',{id:'kaars'}); const t=document.querySelector('#zc-lg-kaars-t');
+    t.value='Het gaat uit'; zcNakijken('lg-kaars'); u.kort=/Schrijf nog wat meer/.test(document.body.textContent)&&!!document.querySelector('#lgKnop')&&!document.querySelector('.lgVink');
+    u.kernwoorden=lgKernwoorden(LEGUIT.find(x=>x.id==='kaars')); u.advies=/nog niet/.test(document.querySelector('#zc-lg-kaars-a').textContent)===(u.kernwoorden.length>0);
+    t.value='GEHEIMETEKST het vuur heeft zuurstof nodig en onder het glas raakt die op'; zcNakijken('lg-kaars');
     u.vinkjes=document.querySelectorAll('.lgVink').length; u.leesbaar=t.readOnly&&t.value.startsWith('GEHEIMETEKST');
     document.querySelectorAll('.lgVink')[0].click(); document.querySelectorAll('.lgVink')[1].click(); lgKlaar('kaars');
     u.oordeel=/Goed bezig: 2 van 3 kernpunten/.test(document.body.textContent)&&/Zo kun je het uitleggen:/.test(document.body.textContent);
@@ -33,7 +34,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     dfSchrijf({condens:{n:2,g:DF_OVERWONNEN,t:1}}); go('fouten');
     const knopDf=[...document.querySelectorAll('#denkfoutenkaart button')].find(x=>/Leg uit hoe het echt zit/.test(x.textContent));
     u.dfKnop=!!knopDf; if(knopDf) knopDf.click();
-    u.dfBanner=/overwonnen/.test(document.body.textContent)&&!!document.querySelector('#lgTekst')&&LG_DF==='condens';
+    u.dfBanner=/overwonnen/.test(document.body.textContent)&&!!document.querySelector('.zelfcheck textarea')&&LG_DF==='condens';
     lgCheck('glasdruppels',1); document.querySelectorAll('.lgVink').forEach(x=>x.click()); lgKlaar('glasdruppels');
     u.dfUitgelegd=dfLees().condens.u===1; go('fouten');
     u.dfNaUitleg=[...document.querySelectorAll('#denkfoutenkaart button')].some(x=>/Nog een keer uitleggen/.test(x.textContent));
@@ -48,7 +49,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.kern,'elk verschijnsel: een vraag, 2 tot 4 kernpunten, band 2 tot 4');
   ok(r.knop,'knop Leg het uit op het dashboard (vanaf groep 5)');
   ok(r.alleenBand&&r.lijst>=10,'groep 6 ziet alleen verschijnselen van zijn band ('+r.lijst+')');
-  ok(r.kort,'te korte uitleg: eerst een aanmoediging');
+  ok(r.kort,'te korte uitleg: de zelfcheck vraagt om meer, nog niet nakijken');
+  ok(r.advies,'zelfcheck geeft advies met kernwoorden uit de begrippenlijst ('+r.kernwoorden.join(', ')+')');
   ok(r.vinkjes===3&&r.leesbaar,'na nakijken: kernpunten om aan te vinken, eigen tekst blijft zichtbaar');
   ok(r.oordeel,'oordeel past bij het aantal kernpunten en de uitleg verschijnt');
   ok(!r.opslag,'getypte tekst wordt nergens bewaard');

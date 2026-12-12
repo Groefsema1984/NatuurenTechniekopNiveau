@@ -10,7 +10,21 @@ go = function (naam, p) {
 // opstart: een koppelcode uit de link of het cookie gaat via gezinOpstart (al gekoppeld: gewoon verder of terug naar op-niveau.nl)
 const _startZonderOpn = start;
 start = function () {
-  if (GEZIN_KOPPEL && GEZIN.url) {
+  // gratis instaptoets (opnapp.js): een Gast-toestand op dit apparaat mag de gewone site niet overnemen
+  try {
+    const metTest = /[?&]test=1/.test(location.search);
+    laad();
+    if (S && S.opnTest && !metTest) {
+      // Uitleg of de gewone site: geen instaptoets, gewoon de voorpagina (de uitslag blijft bewaard)
+      OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { }
+      S = null; return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom');
+    }
+    // demo ("Probeer de demo"): er wordt niets bewaard, dus bij opnieuw openen begint de site weer bij de voorpagina
+    if (S && S.demo && !S.opnTest) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } return go(location.hash === '#inloggen' ? 'inloggen' : 'welkom'); }
+    // opnieuw naar de instaptoets terwijl de vorige nog niet af was: altijd opnieuw beginnen met groep of klas kiezen
+    if (S && S.opnTest && metTest && !S.niv) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } }
+  } catch (e) { }
+  if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && GEZIN.url) {
     laad();
     if (gezinOpstart()) return;
     // al gekoppeld: de motor mag de code niet nog eens gebruiken, dus even zonder ouderomgeving door de gewone opstart
@@ -45,3 +59,6 @@ sync = async function () {
   try { return await _syncZonderSchool.apply(this, arguments); }
   finally { if (bew && S && S.id) { Object.assign(S, bew); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } }
 };
+// demo begint, net als de instaptoets, met groep of klas kiezen (niet vast op groep 7)
+const _demoStartVast = demoStart;
+demoStart = function () { _demoStartVast.apply(this, arguments); if (S && S.demo) { S.klas = ''; bewaar(false); go('klasKiezen'); } };

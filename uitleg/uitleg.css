@@ -1,0 +1,29 @@
+/* Uitlegpagina Natuur & Techniek op Niveau: altijd licht, zelfde opbouw als op-niveau.nl/begrijpend-lezen/uitleg/ */
+:root{color-scheme:light}
+body{margin:0;background:var(--on-bg,#F5F6FA);color:var(--on-ink,#14213D);font-family:var(--on-tekst,'Lexend',system-ui,sans-serif);line-height:1.6}
+.kop{background:var(--on-navy,#0C1D48);color:#fff}
+.kop .balk{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.kop .balk img{height:40px;width:auto}
+.kop nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.kop nav a{color:#fff;text-decoration:none;font-weight:600}
+.kop nav a:hover{text-decoration:underline}
+.held{max-width:1080px;margin:0 auto;padding:36px 20px 44px}
+.held .label{display:inline-block;background:var(--on-geel,#F7C948);color:#14213D;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.held h1{font-family:var(--on-kop,'Montserrat',sans-serif);font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 0}
+main{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+.intro{font-size:19px}
+h2{font-family:var(--on-kop,'Montserrat',sans-serif);font-size:26px;margin:44px 0 8px}
+h3{font-family:var(--on-kop,'Montserrat',sans-serif);font-size:19px;margin:26px 0 4px}
+figure{margin:16px 0 8px}
+figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--on-lijn,#DDE2EC);box-shadow:0 6px 18px rgba(12,29,72,.08);background:#fff}
+figcaption{font-size:14px;color:var(--on-zacht,#5B6478);margin-top:6px}
+.knoppen{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.knoppen a{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.knoppen .actie{background:var(--on-natuur,#2E7D32);color:#fff}
+.knoppen .rand{border:2px solid var(--on-natuur,#2E7D32);color:var(--on-natuur,#2E7D32);background:#fff}
+.tabel{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px;background:#fff;border-radius:12px;overflow:hidden}
+.tabel th,.tabel td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--on-lijn,#DDE2EC)}
+.tabel th{background:#EEF4EE}
+footer{background:var(--on-navy,#0C1D48);color:#fff;padding:24px 20px;font-size:14px}
+footer .in{max-width:1080px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}

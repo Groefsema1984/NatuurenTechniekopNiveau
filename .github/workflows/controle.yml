@@ -65,6 +65,10 @@ jobs:
           node tools/begrippentest.js
           node tools/denkfoutenik-test.js
           node tools/dubbelcheck.js
+          node tools/niveautest.js
+          node tools/zelfchecktest.js
+          node tools/ontwerptest.js
+          node tools/tweelingtest.js
           node tools/paspoorttest.js
           node tools/dossiertest.js
           node tools/koppeltest.js

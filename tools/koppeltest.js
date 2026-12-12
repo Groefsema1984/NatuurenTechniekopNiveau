@@ -56,11 +56,28 @@ async function ctx(b,opt={}){
     const s=await p.evaluate(()=>({scherm,naam:S&&S.naam,test:S&&S.opnTest}));
     ok(s.test&&s.naam==='Gast'&&s.scherm==='klasKiezen','gratis instaptoets begint als Gast met groep of klas kiezen');
     ok(!aanvragen.some(a=>a.body.actie),'de gratis instaptoets stuurt niets naar de server');
+    await p.evaluate(()=>{ S.klas='groep 5'; bewaar(false); go('instapIntro') });
+    await p.goto(URL); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='welkom','daarna via Uitleg (zonder ?test=1): de voorpagina, niet de instaptoets');
+    await p.goto(URL+'?schil=0'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm==='welkom'&&!sessionStorage.getItem('opn-schil')),'Meer over (?schil=0): gewone voorpagina, startscherm-stand gewist');
+    await p.goto(URL+'?schil=1&test=1'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='klasKiezen','opnieuw naar de instaptoets: begint weer met groep of klas kiezen');
     await c.close(); }
   { const {c}=await ctx(b,{staat:Object.assign({},STAAT)}); const p=await c.newPage();
     await p.goto(URL+'?schil=1'); await p.waitForTimeout(1200);
     const h=await p.evaluate(()=>{ const a=document.getElementById('opnAlle'); return a&&!a.hidden?a.getAttribute('href'):'' });
     ok(/^https:\/\/op-niveau\.nl\/app\/\?vg=natuur~4~\d+~\d+(\.\d+){5}~\d+$/.test(h),'knop Alle vakken met voortgang (vg=natuur~niveau~procent~6 domeinen~herhalen): '+h);
+    ok(await p.evaluate(()=>nivNaam(5)==='Groep 6 (verder)'&&nivNaam(9)==='Klas 1'&&document.body.innerText.includes('Kim · Groep 6')),'het kind ziet groep of klas, net als startscherm en ouderportaal');
+    await c.close(); }
+  // 3b. demo: begint met groep kiezen, en bij opnieuw openen weer de voorpagina
+  { const {c}=await ctx(b); const p=await c.newPage();
+    await p.goto(URL); await p.waitForTimeout(800); await p.evaluate(()=>demoStart()); await p.waitForTimeout(300);
+    ok(await p.evaluate(()=>scherm)==='klasKiezen','Probeer de demo: eerst groep of klas kiezen');
+    await p.evaluate(()=>{ S.klas='groep 5'; bewaar(false); go('instapIntro') });
+    await p.goto(URL); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='welkom','demo opnieuw openen: de voorpagina, niet het toetsscherm');
+    ok(await p.evaluate(()=>!localStorage.getItem(KEY)),'demo laat niets achter op het apparaat');
     await c.close(); }
   // 4. schoolkaartje
   { const {c,aanvragen}=await ctx(b); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));

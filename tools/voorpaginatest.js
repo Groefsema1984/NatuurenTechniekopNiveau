@@ -14,14 +14,15 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
   ok(imgs.length===4&&imgs.every(Boolean),'vier schermafbeeldingen aanwezig');
-  ok(await p.locator('.vp a[href*="taalenrekenenopniveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar taalenrekenenopniveau.nl');
+  ok(await p.locator('.vp a[href*="op-niveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar op-niveau.nl');
   ok(!/€/.test(t),'geen prijzen op de voorpagina');
   ok(await p.locator('.topnav .vpinlogknop').isVisible(),'knop Inloggen rechtsboven');
   await p.click('.topnav .vpinlogknop'); await p.waitForTimeout(300);
   ok(await p.evaluate(()=>location.hash==='#inloggen'&&scherm==='inloggen'),'Inloggen opent de inlogpagina (#inloggen)');
   ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'inlogpagina: herstellen en nieuw account');
   await p.click('text=Bekijk de demo'); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>S&&S.demo&&scherm==='instapIntro'),'demo zonder account werkt nog');
+  ok(await p.evaluate(()=>S&&S.demo&&scherm==='klasKiezen'),'demo zonder account werkt nog (begint met groep kiezen)');
+  await p.evaluate(()=>{ S=Object.assign(nieuweStaat(),{id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4}); bewaar(false) });   // een echte leerling (een demo begint bij opnieuw openen weer bij de voorpagina)
   // terugknop browser
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);
   ok(await p2.evaluate(()=>S&&S.naam&&scherm!=='inloggen'),'met een ingelogde leerling slaat #inloggen over');

@@ -54,7 +54,19 @@ const LEGUIT = [
   {id:'hefboom', denk:'gratiskracht', dom:'T', b:4, vraag:'Waarom kun je met een lange stok als hefboom een zware steen optillen?', kern:['Hoe verder van het draaipunt je duwt, hoe minder kracht je nodig hebt','Je moet jouw kant van de stok dan wel over een veel grotere afstand bewegen','Je krijgt dus geen gratis kracht: minder kracht kost meer afstand']},
   {id:'robot', denk:'computerdenkt', dom:'T', b:3, vraag:'Hoe weet een robot wat hij moet doen?', kern:['Mensen hebben de robot geprogrammeerd met instructies','Sensoren meten wat er om de robot heen gebeurt','De robot volgt de regels uit zijn programma: hij denkt niet zelf na']},
   {id:'afval', denk:'afvalweg', dom:'A', b:3, vraag:'Wat gebeurt er met afval nadat je het hebt weggegooid?', kern:['Afval verdwijnt niet: het wordt verbrand, gestort of gerecycled','Plastic in de natuur valt alleen uiteen in steeds kleinere stukjes','Daarom is minder afval maken en goed scheiden het beste']},
-  {id:'tandwiel', dom:'T', b:4, vraag:'Waarom ga je hard met een groot tandwiel voor en een klein tandwiel achter op je fiets?', kern:['De ketting verbindt de twee tandwielen','Bij één rondje trappen draait het kleine tandwiel achter een paar rondjes','Het achterwiel draait dus vaker rond dan de trappers: je gaat harder, maar trappen is zwaarder']}
+  {id:'tandwiel', dom:'T', b:4, vraag:'Waarom ga je hard met een groot tandwiel voor en een klein tandwiel achter op je fiets?', kern:['De ketting verbindt de twee tandwielen','Bij één rondje trappen draait het kleine tandwiel achter een paar rondjes','Het achterwiel draait dus vaker rond dan de trappers: je gaat harder, maar trappen is zwaarder']},
+  // ronde 24: klas 1 tot en met 3 aangevuld
+  {id:'darmvlokken', dom:'M', b:4, vraag:'Waarom heeft je dunne darm zoveel darmvlokken?', kern:['In de dunne darm gaan voedingsstoffen over naar je bloed','Darmvlokken maken het oppervlak van de darmwand heel groot','Hoe groter het oppervlak, hoe meer voedingsstoffen er tegelijk opgenomen worden']},
+  {id:'resistent', dom:'M', b:4, vraag:'Waarom kan te veel gebruik van antibiotica gevaarlijk zijn?', kern:['Bij elk gebruik kunnen een paar bacteriën overleven die beter tegen het medicijn kunnen','Die bacteriën vermenigvuldigen zich','Dan werkt het antibioticum later niet meer: de bacteriën zijn resistent']},
+  {id:'celwand', dom:'D', b:4, vraag:'Waarom heeft een plantencel een celwand en een dierencel niet?', kern:['Een celwand is stevig en geeft de cel vorm','Een plant heeft geen skelet','Door de stevige celwanden kan een plant rechtop blijven staan']},
+  {id:'ijsbeer', dom:'D', b:4, vraag:'Hoe komt het dat ijsberen een witte vacht hebben?', kern:['Dieren van één soort verschillen altijd een beetje van elkaar','Lichte beren vielen minder op in de sneeuw, konden beter jagen en kregen meer jongen','Zo werd de witte vacht over heel veel generaties steeds vaker doorgegeven']},
+  {id:'azijn', dom:'S', b:4, vraag:'Waarom krijg je kalkaanslag in een waterkoker weg met azijn?', kern:['Azijn is een zuur','Kalk reageert met een zuur','Bij die reactie ontstaan nieuwe stoffen die in water oplossen, zo verdwijnt de kalk']},
+  {id:'verbranden', dom:'S', b:4, vraag:'Hout wordt bij verbranden lichter. Waarom verdwijnt er toch geen massa?', kern:['Bij verbranden reageert hout met zuurstof uit de lucht','Er ontstaan gassen zoals koolstofdioxide en waterdamp, die de lucht in gaan','Tel je die gassen mee, dan is de massa na de reactie even groot als ervoor']},
+  {id:'zekering', dom:'K', b:4, vraag:'Waarom zitten er zekeringen in de meterkast?', kern:['Als er te veel stroom loopt, worden de draden heet','Een zekering onderbreekt de stroom als die te groot wordt','Zo voorkom je dat draden zo heet worden dat er brand ontstaat']},
+  {id:'remweg', dom:'K', b:4, vraag:'Waarom wordt je remweg veel langer als je twee keer zo hard fietst?', kern:['Bij twee keer zo hard heb je vier keer zoveel bewegingsenergie','Die energie moet bij het remmen helemaal worden omgezet in warmte','De remkracht blijft even groot, dus je remweg wordt ongeveer vier keer zo lang']},
+  {id:'getij', dom:'A', b:4, vraag:'Hoe ontstaan eb en vloed?', kern:['De maan trekt met zijn zwaartekracht aan het water op aarde','Daardoor staat het water hoog aan de kant van de maan en ook aan de andere kant van de aarde','Doordat de aarde draait, heeft een plek ongeveer twee keer per dag hoogwater']},
+  {id:'zeespiegel', dom:'A', b:4, vraag:'Waarom stijgt de zeespiegel als het warmer wordt op aarde?', kern:['Landijs, zoals gletsjers en het ijs op Groenland, smelt en stroomt naar zee','Warm water zet uit en neemt meer ruimte in','Allebei laten ze het zeeniveau stijgen']},
+  {id:'slinger', dom:'T', b:4, vraag:'Waarom meet je de tijd van tien slingeringen, en niet van één?', kern:['Bij het starten en stoppen van de stopwatch maak je altijd een kleine fout','Bij tien slingeringen is die fout even groot, maar verdeeld over tien keer','Deel je de tijd door tien, dan is de uitkomst veel nauwkeuriger']},
 ];
 // Voorlezen met Aoede (aoede.js), met de meeloopbalk; zelfde tempo-instellingen als de begrippenlijst.
 function lgLees(t){ aoedeLees([{taal:'nl',t}],{tempo:typeof leesTempo==='function'?leesTempo():1,aoedeTempo:typeof roosTempo==='function'?roosTempo():1}) }
@@ -76,16 +88,36 @@ SCHERMEN.leguit=function(p={}){
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('leguit')">← Leg het uit</button><h1>Leg het uit</h1></div>
     <div class="kaart">${LG_DF&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[LG_DF]?`<p class="pasmelding" style="margin-top:0">🏆 Je hebt de denkfout <b>${esc(DENKFOUTEN[LG_DF].naam.toLowerCase())}</b> overwonnen. Kun je nu zelf uitleggen hoe het echt zit?</p>`:''}<h2 style="margin-top:0">${esc(x.vraag)}</h2>
       <button class="knop zacht klein" style="margin-bottom:8px" onclick="lgLees(LEGUIT.find(i=>i.id==='${x.id}').vraag)">🔊 Lees voor</button>
-      <label for="lgTekst" class="zacht klein">Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.</label>
-      <textarea id="lgTekst" rows="5" autocomplete="off" style="width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c9d3c9;border-radius:10px"></textarea>
-      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="lgCheck('${x.id}')">Klaar, kijk mezelf na</button><button class="knop zacht" onclick="lgCheck('${x.id}',1)">Ik heb het hardop uitgelegd</button></div>
+      ${lgZelfcheck(x,!!p.hardop)}
+      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${p.hardop?`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}'})">Toch liever schrijven</button>`:`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}',hardop:1})">Ik leg het liever hardop uit</button>`}</div>
       <div id="lgCheck"></div></div></div>${VOET()}`;
 };
 // Nakijken gebeurt op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
+// Zelfcheck (gedeelde module zelfcheck.js, thread 20): de app kijkt kernwoorden en lengte na en geeft een kort advies.
+// Kernwoorden = begrippen uit begrippen.json die in de kernzinnen staan. Daarna vinkt het kind zelf de kernpunten aan.
+// De tekst van het kind wordt nergens bewaard of verstuurd en telt niet mee voor het niveau.
+const LG_MIN = 10;
+function lgKernwoorden(x){
+  if(typeof begripRegex!=='function') return [];
+  const re=begripRegex(), w=[];
+  for(const z of x.kern){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } }
+  return w.slice(0,3);
+}
+function lgZelfcheck(x,hardop){
+  if(typeof BEGRIPPEN!=='undefined'&&typeof ZC!=='undefined') Object.assign(ZC.begrip,BEGRIPPEN);
+  const kw=lgKernwoorden(x);
+  return `<p class="zacht klein" style="margin:0 0 8px">${hardop?'Leg het hardop uit, aan iemand thuis of aan jezelf.':'Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.'}</p>`+
+    zcHtml('lg-'+x.id,{kern:kw,begrippen:kw,min:hardop?0:LG_MIN,max:150,spreken:hardop,
+      checklist:['Ik leg uit waarom het zo gaat, niet alleen wat er gebeurt.','Ik gebruik een woord als omdat, daardoor of dus.'],
+      klaar:()=>lgCheck(x.id,hardop)});
+}
+// Na de zelfcheck: op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
 function lgCheck(id,hardop){
-  const x=LEGUIT.find(i=>i.id===id), t=$('#lgTekst'), v=$('#lgCheck'); if(!x||!v) return;
-  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<4){ v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
+  const x=LEGUIT.find(i=>i.id===id), t=document.getElementById('zc-lg-'+id+'-t'), v=$('#lgCheck'); if(!x||!v) return;
+  if(v.querySelector('.lgVink')) return;
+  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<LG_MIN){ if(!document.getElementById('zc-lg-'+id+'-a')) v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
   if(t) t.readOnly=true; const k=$('#lgKnop'); if(k) k.remove();
+  const zk=document.querySelector('#zc-lg-'+id+' [data-zc-na]'); if(zk) zk.remove();
   v.innerHTML=`<h3>Kijk jezelf na</h3><p class="zacht klein" style="margin-top:0">Lees je uitleg nog eens. Vink aan wat erin zat, ook als je het met andere woorden zei.</p>
     <div class="lgkern">${x.kern.map((z,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="lgVink" value="${i}"> ${esc(lgZin(z))}</label>`).join('')}</div>
     <button class="knop" onclick="lgKlaar('${x.id}')">Laat zien hoe je het kunt uitleggen</button>`;
