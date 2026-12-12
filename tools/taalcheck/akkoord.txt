@@ -1,12 +1,14 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+BETEKENT_HEEFT | worden zegt | Groter of kleiner worden zegt niets. Bij een reactie zie je bijvoorbeeld belletjes, een andere kleur of warmte.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
 DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
 DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.
 DUBBEL_WOORD | het het | Het materiaal zit aan de buitenkant, waar het het meest helpt tegen buigen
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
+DUBBEL_WOORD | zaag zaag | Papier knip je met een schaar. Met een zaag zaag je hout.
 DUTCH_WRONG_WORD_IN_CONTEXT_RIJZEN_REIZEN | rijzen | Welk klein levend wezen gebruik je om brood te laten rijzen?
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 EIGENNAMEN_PLAATSEN | de wilgen | Vroeger knotten mensen de wilgen in de grienden. De lange rechte takken gebruikten ze voor manden, hekken en dijken. Een bever eet bast en takjes, vooral van wi
@@ -17,6 +19,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
+KOMMA_MAAR | je maar | Met een katrol met twee wielen hoef je maar half zo hard te trekken. Wat is de prijs?
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
@@ -29,11 +32,14 @@ MORFOLOGIK_RULE_NL_NL | Contact© | Natuur & Techniek op NiveauLichaam, dieren e
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Eilandspolder | De Schermer was een groot meer. Tussen 1633 en 1635 werd het drooggemalen met tientallen windmolens. Midden in de Schermer ligt de Eilandspolder: een waterrijk 
 MORFOLOGIK_RULE_NL_NL | Eilandspolder | Polders rond Alkmaar: de Schermer en de Eilandspolder
+MORFOLOGIK_RULE_NL_NL | Fijnpersen | Fijnpersen doen de spieren in de darmwand. Darmvlokken maken het oppervlak groot.
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De Biesbosch is een van de grootste zoetwatergetijdengebieden van Europa. Het water is zoet, want het komt van de rivieren. Toch gaat het water nog een beetje o
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De rivieren stromen hier naar zee. Bij vloed duwt de zee het water terug, zodat het rivierwater even hoger komt te staan. Bij eb zakt het weer. Het water blijft
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | Leg uit waarom het getij hier kleiner is geworden na de bouw van de Haringvlietdam.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is meestal van staal, niet van plastic. Het materiaal boven en onder vangt het meeste op.
+MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet hol. Het materiaal zit boven en onder, waar het moet.
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
 MORFOLOGIK_RULE_NL_NL | Ilperveld | Het Ilperveld is een oud veenweidegebied vlak bij Amsterdam. Vroeger groeven mensen hier veen af. Tussen de sloten liggen smalle stroken land: legakkers. Veel v
 MORFOLOGIK_RULE_NL_NL | Ilperveld | In het voorjaar komt de grutto naar het Ilperveld.
@@ -46,6 +52,8 @@ MORFOLOGIK_RULE_NL_NL | Noordhollands | Noordhollands Duinreservaat
 MORFOLOGIK_RULE_NL_NL | Noordhollands | PWN (beheerder van het Noordhollands Duinreservaat)
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
+MORFOLOGIK_RULE_NL_NL | Reducenten | Planten zijn producenten. Reducenten breken dode resten af.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Roofdieren eten andere dieren op. Reducenten breken dode resten af tot stoffen in de bodem.
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
@@ -83,11 +91,15 @@ MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eé
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | poolzone | De poolzone ligt veel noordelijker, waar het bijna altijd koud is. Nederland ligt in de gematigde zone.
+MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een reducent. Een consument eet andere organismen.
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
+MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een basische oplossing, zoals soda?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | seizoensproefje | Doe een opdracht in Natuur buiten en tik op Gedaan! Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe st
+MORFOLOGIK_RULE_NL_NL | stiftinkt | Hoe heet het scheiden van kleurstoffen door water langs papier omhoog te laten trekken, zoals bij stiftinkt?
+MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor allebei. Een parasiet doet schade.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
@@ -100,13 +112,20 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
+NL_SIMPLE_REPLACE_IS_GEEN | is GEEN | Welk dier is GEEN zoogdier?
 NL_SIMPLE_REPLACE_IS_NIET | is NIET | Welke grondstof is NIET hernieuwbaar?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wat doe je NIET bij een proefje?
+NL_SIMPLE_REPLACE_NIET_OP | NIET op | Wat staat er op een technische tekening dat NIET op een schets hoeft?
 NL_SIMPLE_REPLACE_NIET_OP | NIET op | Welke energiebron raakt NIET op?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
+NL_SIMPLE_REPLACE_STIL_ZITTEN | Stil zitten | Stil zitten maakt niet uit. Zonder licht komt er niets van de muis in de ogen van de kat.
+NL_SIMPLE_REPLACE_VER_HOREN | ver horen | Waarom kunnen walvissen elkaar onder water van ver horen?
+NL_SIMPLE_REPLACE_VER_TELLEN | ver tellen | Computers kunnen heel ver tellen, maar ze schrijven alles met alleen 0 en 1.
+NL_SIMPLE_REPLACE_VER_TREKKEN | ver trekken | Je moet het touw twee keer zo ver trekken
+NL_SIMPLE_REPLACE_VER_VLIEGT | ver vliegt | Je wilt een vliegtuigje vouwen dat ver vliegt. Wat doe je als hij niet ver vliegt?
 T | t | Energie = vermogen x tijd (E = P x t). Met kilowatt en uur krijg je kilowattuur (kWh). Vermogen = spanning x stroomsterkte (P = U x I), in watt.
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
@@ -114,4 +133,5 @@ T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, he
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+VLAKBIJ | Dichtbij | Platter wordt de lens als je ver weg kijkt. Dichtbij moet hij het licht sterker breken: dan wordt hij boller.
 ZON_ZO_N | zon | Het sterrenstelsel waarin onze zon een van de miljarden sterren is
