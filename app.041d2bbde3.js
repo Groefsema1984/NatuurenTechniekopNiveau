@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0a28580c67';
+const BOUW = '041d2bbde3';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1813,7 +1813,7 @@ const INVUL = [
  '2|K|licht|Waardoor ontstaat geluid?|trillingen|trilling;door trillingen|licht;warmte;wind § Wind kan geluid meenemen, maar geluid ontstaat door trillingen.|Alle geluid ontstaat door trillingen.',
  '4|K|licht|In welke eenheid meet je de frequentie van geluid?|hertz|Hz;Hertz|decibel § In decibel meet je hoe hard geluid is. De frequentie meet je in hertz.;newton;watt|Frequentie is trillingen per seconde.',
  '4|K|licht|Fluisteren is ongeveer 30 en een drilboor 100. In welke eenheid zijn die getallen?|decibel|dB;Decibel|hertz § In hertz meet je de toonhoogte. Hoe hard: decibel.;watt;joule|Boven 80 dB loop je risico op gehoorschade.',
- '4|K|licht|Hoe heet het punt waar een bolle lens lichtstralen samenbrengt?|brandpunt|het brandpunt|focus § Focus is een Engels woord. In het Nederlands heet het het brandpunt.;middelpunt;knooppunt|Daarom kun je met een vergrootglas zonlicht bundelen.',
+ '4|K|licht|Hoe heet het punt waar een bolle lens lichtstralen samenbrengt?|brandpunt|het brandpunt|focus § Focus is een Engels woord. In het Nederlands zeg je brandpunt.;middelpunt;knooppunt|Daarom kun je met een vergrootglas zonlicht bundelen.',
  '4|K|licht|Hoe heet de lijn die je loodrecht op een spiegel of oppervlak tekent om hoeken van licht te meten?|normaal|de normaal|lichtstraal § De lichtstraal is het licht zelf. De hulplijn loodrecht op het oppervlak heet de normaal.;brandpunt § Het brandpunt is waar lichtstralen samenkomen achter een bolle lens.;as|De hoek van inval en de hoek van terugkaatsing meet je allebei vanaf de normaal.',
  '2|K|energie|Wat stop je in een zaklamp, zodat hij stroom heeft?|batterij|een batterij;batterijen|magneet § Een magneet geeft geen stroom. Een zaklamp heeft een batterij nodig.;water;zand|De batterij geeft de stroom.',
  '2|K|energie|Wat maakt een stroomkring open of dicht?|schakelaar|een schakelaar;knop|lampje § Een lampje gebruikt stroom. Open of dicht maken doet de schakelaar.;batterij;draad|Met een schakelaar zet je iets aan of uit.',
@@ -1876,9 +1876,44 @@ const INVUL = [
 // materiaal voor een leerdoel op niveau n: eigen band en de band eronder (zoals vragenVoor)
 const voorBand = (lijst,dom,sub,n) => { const b=band(n); return lijst.filter(x=>x.dom===dom&&x.sub===sub&&(x.b===b||x.b===b-1)) };
 
+// Niveaus binnen een band laten verschillen (ronde 23).
+// Elke band dekt meerdere niveaus (band 2 = groep 5, 6 en 6 verder). De vragen van een onderdeel
+// worden per band op leeslast gesorteerd (aantal woorden, lange woorden tellen dubbel) en in
+// gelijke stukken over de niveaus van de band verdeeld: het lichtste stuk hoort bij het laagste niveau.
+// Een leerdoel op niveau n kiest vooral uit zijn eigen stuk, minder uit de rest van de band
+// en de band eronder. Zo zijn groep 5, 6 en 6 verder geen kopie meer van elkaar.
+const BAND_NIV = {1:[1,2],2:[3,4,5],3:[6,7,8],4:[9,10,11,12]};
+const NIV_GEWICHT = {eigen:8, vorig:2, rest:1};
+function leeslast(x){
+  const t=String((x.vraag||'')+' '+(x.goed||x.antw||'')).replace(/<[^>]*>|\{[^}]*\}/g,' ').split(/\s+/).filter(Boolean);
+  return t.length + t.filter(w=>w.replace(/[^a-zà-ü]/gi,'').length>=10).length;
+}
+const _deelKlaar = new WeakSet();
+function nivDelen(lijst){
+  if(_deelKlaar.has(lijst)) return; _deelKlaar.add(lijst);
+  const groep = {};
+  lijst.forEach((x,i)=>{ const k=x.dom+'|'+x.sub+'|'+x.b; (groep[k]=groep[k]||[]).push([leeslast(x),i,x]) });
+  for(const k in groep){
+    const g=groep[k].sort((a,c)=>a[0]-c[0]||a[1]-c[1]), nv=BAND_NIV[g[0][2].b]||[0];
+    g.forEach(([, ,x],j)=>{ x.deel = nv[Math.min(nv.length-1, Math.floor(j*nv.length/g.length))] });
+  }
+}
+// gewogen keuzelijst voor niveau n (elke vraag komt 1 tot 8 keer voor; r.pick blijft werken)
+function nivPool(lijst, basis, n){
+  nivDelen(lijst);
+  const uit=[];
+  for(const x of basis){
+    const w = x.deel===n ? NIV_GEWICHT.eigen : x.deel===n-1 ? NIV_GEWICHT.vorig : NIV_GEWICHT.rest;
+    for(let i=0;i<w;i++) uit.push(x);
+  }
+  return uit;
+}
+
 // ===== Rekenen met formules (klas 1–3): dichtheid, snelheid, druk, vermogen en energie =====
 // Elke opgave heeft steeds andere getallen. De leerling ziet eerst een uitgewerkt voorbeeld, vult daarna één stap zelf in
 // en rekent ten slotte zelf (open antwoord, of meerkeuze met de bekende denkfouten als foute opties).
+// De getallen groeien mee (ronde 23): klas 1 hele getallen, klas 2 kommagetallen, klas 3 ook andersom rekenen,
+// klas 3 havo/vwo ook eerst omrekenen (kg naar g, minuten naar uur, W naar kW).
 const RK = x => nl(Math.round(x*100)/100,2);
 const varianten = (x,eenheden) => { const s=RK(x), p=s.replace(',','.'); const o=[s,p]; eenheden.forEach(e=>{ o.push(s+' '+e,s+e,p+' '+e) }); return [...new Set(o)].filter(y=>y!==s) };
 function rekenLD(def){
@@ -1890,7 +1925,7 @@ function rekenLD(def){
     opties:v=>{ const s=new Set([RK(v.uit)]); const o=[[RK(v.uit)+' '+v.eenheden[0],true]];
       v.fout.forEach(f=>{ const t=RK(f[0]); if(isFinite(f[0])&&f[0]>0&&!s.has(t)&&o.length<4){ s.add(t); o.push([t+' '+v.eenheden[0],false,f[1],'formule']) } });
       let k=2; while(o.length<4){ const t=RK(v.uit*k); if(!s.has(t)){ s.add(t); o.push([t+' '+v.eenheden[0],false,'Reken de formule nog eens na.','formule']) } k+=1 } return o },
-    stappen:v=>[[`Formule: ${v.formule}`,null],[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: ${RK(v.uit)} ${v.eenheden[0]}`,null]],
+    stappen:v=>[[`Formule: ${v.formule}`,null],...(v.om?[[`Omrekenen: ${v.om}`,null]]:[]),[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: ${RK(v.uit)} ${v.eenheden[0]}`,null]],
     waarom:v=>({vraag:v.waaromVraag,opties:v.waaromOpties}),
     goedUitleg:v=>`${v.formule}. ${v.invul} = ${RK(v.uit)} ${v.eenheden[0]}.`
   },def);
@@ -1900,7 +1935,7 @@ const STOF_D = [['water',1.0],['aluminium',2.7],['ijzer',7.9],['koper',8.9],['ij
 for(let n=9;n<=12;n++){
   rekenLD({id:`S${n}.rk-dichtheid`,niv:n,dom:'S',sub:'eigen',naam:'Rekenen met dichtheid',
     uitleg:'Dichtheid = massa : volume (ρ = m : V). Met massa in gram en volume in cm³ krijg je g/cm³. Is de dichtheid kleiner dan die van water (1,0 g/cm³), dan drijft de stof.',
-    gen:r=>{ const [stof,rho]=r.pick(STOF_D); const V=r.pick([10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
+    gen:r=>{ const [stof,rho]=r.pick(STOF_D); const V=r.pick(n===9?[10,20,50,100]:[10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
       const soort=n>=11?r.pick(['rho','m','V']):'rho';
       if(soort==='m') return {uit:m,eenheden:['g','gram'],vraag:`Een blokje ${stof} heeft een volume van <b>${V} cm³</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is de massa?`,
         formule:'m = ρ x V',invul:`${RK(rho)} x ${V}`,fout:[[rho/V,'Je deelde. Massa = dichtheid x volume.'],[V/rho,'Je deelde het volume door de dichtheid. Vermenigvuldig.'],[rho+V,'Je telde op. Vermenigvuldig.']],
@@ -1908,25 +1943,37 @@ for(let n=9;n<=12;n++){
       if(soort==='V') return {uit:V,eenheden:['cm³','cm3'],vraag:`Een voorwerp van ${stof} heeft een massa van <b>${RK(m)} g</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is het volume?`,
         formule:'V = m : ρ',invul:`${RK(m)} : ${RK(rho)}`,fout:[[m*rho,'Je vermenigvuldigde. Volume = massa : dichtheid.'],[rho/m,'Je deelde de dichtheid door de massa. Andersom.'],[m-rho,'Je trok af. Deel de massa door de dichtheid.']],
         waaromVraag:'Waarom deel je de massa door de dichtheid?',waaromOpties:['Uit ρ = m : V volgt V = m : ρ','Omdat volume altijd kleiner is','Omdat delen sneller is']};
+      if(n===12&&m>=100&&r.ja(.5)){ const kg=m/1000;
+        return {uit:rho,eenheden:['g/cm³','g/cm3'],vraag:`Een blokje heeft een massa van <b>${nl(kg,5)} kg</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid in g/cm³?`,
+          formule:'ρ = m : V',om:`${nl(kg,5)} kg = ${RK(m)} g`,invul:`${RK(m)} : ${V}`,fout:[[V/m,'Je deelde het volume door de massa. Het is massa : volume.'],[m*V,'Je vermenigvuldigde. Dichtheid = massa : volume.']],
+          waaromVraag:'Waarom reken je de kilogram eerst om naar gram?',waaromOpties:['De dichtheid moet in gram per cm³','Omdat gram altijd beter is','Omdat kilogram niet bestaat']} }
       return {uit:rho,eenheden:['g/cm³','g/cm3'],vraag:`Een blokje heeft een massa van <b>${RK(m)} g</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid?`,
         formule:'ρ = m : V',invul:`${RK(m)} : ${V}`,fout:[[V/m,'Je deelde het volume door de massa. Het is massa : volume.'],[m*V,'Je vermenigvuldigde. Dichtheid = massa : volume.'],[m-V,'Je trok af. Deel de massa door het volume.']],
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
-    gen:r=>{ const t=r.pick([0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
+    gen:r=>{ const t=r.pick(n===9?[1,2,3,4]:[0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
+      if(n===12&&t%1&&r.ja(.5)){ const min=t*60;
+        return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${min} minuten</b>. Wat is de gemiddelde snelheid in km/h?`,
+          formule:'v = s : t',om:`${min} minuten = ${RK(t)} uur`,invul:`${RK(s)} : ${RK(t)}`,fout:[[s/min,'Je rekende niet om. Maak eerst van minuten uren (: 60).'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[t/s,'Je deelde de tijd door de afstand.']],
+          waaromVraag:'Waarom reken je de minuten eerst om naar uren?',waaromOpties:['Km/h betekent kilometer per uur','Omdat minuten te klein zijn','Omdat je altijd door 60 deelt']} }
       return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${RK(t)} uur</b>. Wat is de gemiddelde snelheid?`,
         formule:'v = s : t',invul:`${RK(s)} : ${RK(t)}`,fout:[[t/s,'Je deelde de tijd door de afstand. Het is afstand : tijd.'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[s-t,'Je trok af. Deel de afstand door de tijd.']],
         waaromVraag:'Waarom deel je de afstand door de tijd?',waaromOpties:['Snelheid is de afstand per uur','Omdat de afstand groter is','Omdat dat korter is']} } });
   rekenLD({id:`K${n}.rk-energie`,niv:n,dom:'K',sub:'energie',naam:'Rekenen met vermogen en energie',
     uitleg:'Energie = vermogen x tijd (E = P x t). Met kilowatt en uur krijg je kilowattuur (kWh). Vermogen = spanning x stroomsterkte (P = U x I), in watt.',
-    gen:r=>{ if(r.ja()){ const U=r.pick([6,12,230]); const I=r.pick([0.5,2,4,5,10]); const P=U*I;
+    gen:r=>{ if(r.ja()){ const U=r.pick([6,12,230]); const I=r.pick(n===9?[2,4,5,10]:[0.5,1.5,2,4,5,10]); const P=U*I;
         return {uit:P,eenheden:['W','watt'],vraag:`Een apparaat werkt op <b>${U} V</b> en er loopt een stroom van <b>${RK(I)} A</b>. Wat is het vermogen?`,
           formule:'P = U x I',invul:`${U} x ${RK(I)}`,fout:[[U/I,'Je deelde. Vermogen = spanning x stroomsterkte.'],[U+I,'Je telde op. Vermenigvuldig.'],[I/U,'Je deelde de stroom door de spanning.']],
           waaromVraag:'Welke formule hoort bij vermogen?',waaromOpties:['P = U x I','P = U : I','P = I : U']} }
-      const P=r.pick([0.1,0.5,1,1.5,2,2.5]); const t=r.pick([2,3,4,5,8,10]); const app=r.pick(['Een waterkoker','Een kachel','Een laptop','Een wasmachine']);
+      const P=r.pick(n===9?[1,2,3]:[0.1,0.5,1,1.5,2,2.5]); const t=r.pick([2,3,4,5,8,10]); const app=P<=0.1?'Een laptop':r.pick(['Een kachel','Een warmtepomp','Een boiler']);   // apparaat past bij vermogen en uren
+      if(n===12&&r.ja(.5)){ const W=Math.round(P*1000);
+        return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${W} W</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij in kWh?`,
+          formule:'E = P x t',om:`${W} W = ${RK(P)} kW`,invul:`${RK(P)} x ${t}`,fout:[[W*t,'Je rekende niet om. Maak eerst van watt kilowatt (: 1000).'],[P/t,'Je deelde. Energie = vermogen x tijd.'],[P+t,'Je telde op. Vermenigvuldig.']],
+          waaromVraag:'Waarom reken je de watt eerst om naar kilowatt?',waaromOpties:['Kilowattuur is kilowatt x uur','Omdat watt te klein is','Omdat je altijd door 1000 deelt']} }
       return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${RK(P)} kW</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij?`,
         formule:'E = P x t',invul:`${RK(P)} x ${t}`,fout:[[P/t,'Je deelde. Energie = vermogen x tijd.'],[t/P,'Je deelde de tijd door het vermogen.'],[P+t,'Je telde op. Vermenigvuldig.']],
         waaromVraag:'Waarom vermenigvuldig je vermogen en tijd?',waaromOpties:['Elk uur gebruikt het apparaat P kilowattuur','Omdat energie altijd groot is','Omdat watt en uur hetzelfde zijn']} } });
@@ -1999,7 +2046,7 @@ vragen('M',[
  '1|zintuig|Welk zintuig gebruik je om te ruiken of de soep lekker is?|Je neus|Je oren|Je ogen § Met je ogen zie je de soep, maar ruiken doe je met je neus.|Je huid|Met je neus ruik je.',
  '2|zintuig|Je raakt een hete pan aan en trekt meteen je hand terug. Wat is dat?|Een reflex|Een droom § Een droom heb je als je slaapt. Je hand terugtrekken zonder nadenken is een reflex.|Een gewoonte|Een besluit § Bij een besluit denk je eerst na. Een reflex gaat vanzelf en heel snel.|Bij een reflex beweeg je heel snel, nog voordat je erover nadenkt.',
  '2|zintuig|Wat doet je pupil in fel licht?|Hij wordt kleiner|Hij wordt groter § In het donker wordt je pupil groter. In fel licht wordt hij kleiner.|Hij verandert van kleur § Je pupil heeft geen kleur; het is een gaatje. In fel licht wordt hij kleiner.|Hij gaat dicht|Zo komt er minder licht in je oog.',
- '2|zintuig|{p_skate}Waarom draag je een helm op de skateboard?|Om je hoofd en hersenen te beschermen|Om de wind en geluiden beter te horen § Een helm laat je juist minder horen. Hij beschermt je hoofd en hersenen.|Om sneller te kunnen gaan § Een helm maakt je niet sneller. Hij beschermt je hoofd als je valt.|Om beter te kunnen zien|Je hersenen zijn kwetsbaar. Een helm vangt de klap op.',
+ '2|zintuig|{p_skate}Waarom draag je een helm op een skateboard?|Om je hoofd en hersenen te beschermen|Om de wind en geluiden beter te horen § Een helm laat je juist minder horen. Hij beschermt je hoofd en hersenen.|Om sneller te kunnen gaan § Een helm maakt je niet sneller. Hij beschermt je hoofd als je valt.|Om beter te kunnen zien|Je hersenen zijn kwetsbaar. Een helm vangt de klap op.',
  '2|zintuig|Wat gebeurt er als je je arm buigt?|De spier aan de voorkant van je bovenarm trekt samen|De spier aan de achterkant van je bovenarm trekt samen § De spier aan de achterkant gebruik je om je arm te strekken. Bij buigen trekt de voorkant samen.|Het bot in je bovenarm wordt een stukje korter|De spier aan de voorkant duwt het bot naar boven § Spieren kunnen alleen trekken, niet duwen. De voorste spier trekt je onderarm omhoog.|Je biceps aan de voorkant trekt samen. Je triceps aan de achterkant ontspant.',
  '2|zintuig|Welke boodschappers brengen berichten van je zintuigen naar je hersenen?|Zenuwen|Botten § Botten geven geen berichten door. Dat doen je zenuwen.|Bloedplaatjes § Bloedplaatjes zorgen dat een wondje dicht gaat. Berichten gaan via zenuwen.|Pezen|Zenuwen zijn als draden die berichten doorgeven.',
  '3|zintuig|Wat is het centrale zenuwstelsel?|Je hersenen en je ruggenmerg|Al je spieren samen § Spieren horen niet bij het zenuwstelsel. Het centrale zenuwstelsel zijn je hersenen en ruggenmerg.|Je ogen, oren en neus § Ogen, oren en neus zijn zintuigen. Het centrale deel zijn hersenen en ruggenmerg.|Je hart en je bloedvaten|Hersenen en ruggenmerg vormen samen het centrale zenuwstelsel.',
@@ -2689,7 +2736,7 @@ vragen('T',[
  '4|onderzoek|Waarom laten wetenschappers hun onderzoek nakijken door andere wetenschappers?|Zo worden fouten eerder ontdekt|Zo wordt het onderzoek duurder § Nakijken is niet bedoeld om het duurder te maken. Anderen vinden zo fouten eerder.|Zo hoeft er niet gemeten te worden § Er wordt juist wel gemeten. Anderen kijken mee om fouten te vinden.|Zo blijft het geheim|Iedereen maakt weleens een fout. Andere deskundigen kijken kritisch mee (peer review), zodat fouten worden gevonden voordat het onderzoek verschijnt.',
  // ontwerpen en maken
  '1|ontwerp|Je wilt een huisje van karton maken dat niet omvalt. Wat helpt?|Een stevige, brede bodem|Een heel smalle bodem § Een smalle bodem valt juist makkelijk om. Maak hem breed.|Geen bodem|Een rond dak van papier|Hoe breder de onderkant, hoe steviger.',
- '1|ontwerp|Welk materiaal laat geen water door, voor een bootje?|Plastic|Papier § Papier wordt nat en zakt in elkaar. Plastic laat geen water door.|Wc-papier|Stof|Plastic wordt niet nat en zacht.',
+ '1|ontwerp|Welk materiaal laat geen water door, voor een bootje?|Plastic|Papier § Papier wordt nat en zakt in elkaar. Plastic laat geen water door.|Spons|Stof|Plastic wordt niet nat en zacht.',
  '1|ontwerp|Je wilt een vliegtuigje vouwen dat ver vliegt. Wat doe je als hij niet ver vliegt?|Een ander model proberen en het opnieuw testen|Hem weggooien en meteen stoppen § Weggooien leert je niets. Probeer iets anders en test opnieuw.|Hem nat maken zodat hij zwaarder wordt|Er een steentje in stoppen en hard gooien|Proberen en verbeteren hoort bij ontwerpen.',
  '1|ontwerp|Waarom heeft een stoel vier poten?|Zo staat hij stevig|Zo is hij mooier § Het gaat niet om mooi. Met vier poten staat hij stevig.|Zo is hij zachter|Zo kan hij rollen|Met vier poten wiebelt een stoel niet.',
  '1|ontwerp|Wat gebruik je om een tekening van je ontwerp te maken?|Papier en potlood|Een hamer en spijkers § Met een hamer bouw je, maar een tekening maak je met papier en potlood.|Een zaag|Een lijmpot|Een tekening helpt je om je idee te laten zien.',
@@ -3631,8 +3678,9 @@ const UITLEG = {
   techniek:'Techniek is door mensen bedacht om problemen op te lossen: van hefboom en tandwiel tot sensor en robot. Een systeem heeft een invoer, een verwerking en een uitvoer.'
 };
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
-  const pool=vragenVoor(d.id,s.id,n);
-  if(!pool.length) continue;
+  const basis=vragenVoor(d.id,s.id,n);
+  if(!basis.length) continue;
+  const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
     maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
@@ -3642,8 +3690,8 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(vp.length) def.volg=v=>({vraag:v.reeks.vraag,delen:v.reeks.delen});
   MC(def);
   // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
-  const ip=voorBand(INVUL,d.id,s.id,n);
-  if(n>=3&&ip.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
+  const ipb=voorBand(INVUL,d.id,s.id,n), ip=nivPool(INVUL,ipb,n);
+  if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
     maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt,ofb:q.ofb} } });
 }
 
@@ -3774,8 +3822,13 @@ function melding(t,ms=3500){ const d=document.createElement('div'); d.className=
 const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b))}%;${k?`background:${k}`:''}"></i></div>`;
 
 // ---------- account ----------
+<<<<<<< HEAD
 function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
   return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+=======
+function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+  return `<select id="${id}" aria-label="Groep of klas"><option value="" disabled ${gekozen?'':'selected'}>Kies</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+>>>>>>> origin/claude/project-thread-gvue1c
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
@@ -3817,7 +3870,7 @@ instapIntro(){
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Mens</b>, <b>Dieren en planten</b>, <b>Stoffen</b>, <b>Krachten en energie</b>, <b>Aarde en heelal</b> en <b>Techniek</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag rustig. Met 🔊 Lees voor hoor je de vraag.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -3896,9 +3949,9 @@ fouten(){
    </div></div>${VOET()}`;
 },
 klasKiezen(){
-  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Natuur & Techniek op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
-   <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.opnTest||S.demo?'Instaptoets':'Natuur & Techniek op Niveau'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
+   <p>${S.opnTest||S.demo?'Kies je groep of klas. Dan begint de toets op jouw niveau.':'Natuur & Techniek op Niveau loopt van groep 3 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.'}</p>${klasSelect('kKlas',S.klas)}
+   <div class="voet"><button class="knop vol" onclick="kiesKlas()">${S.opnTest||S.demo?'Verder':'Opslaan'}</button></div></div></div>`;
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1><div class="kaart">
@@ -6671,7 +6724,7 @@ SCHERMEN.buiten=function(p={}){
       <p class="geenprint"><button class="knop zacht klein" onclick="go('paspoort')">🛂 Mijn natuurpaspoort (${pasAantal()})</button></p>
       <h2 class="sectie">Leeftijd</h2>${leeftijdKnoppen}
       <h2 class="sectie">Kies een natuurgebied</h2>
-      ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
+      ${REGIOS.map(r=>`<div class="kaart" style="margin-top:12px"><h3 style="margin:0 0 8px">${esc(r.naam)}</h3>${r.gebieden.length?r.gebieden.map(id=>`<button class="tlrij nbrij" onclick="buitenKies('${id}')"><span class="tlnaam"><b>${esc(GEBIEDEN[id].naam)}</b><small>${esc(GEBIEDEN[id].soort)} · ${esc(GEBIEDEN[id].plaats)}</small></span></button>`).join(''):`<p class="zacht klein" style="margin:0">Hier komen binnenkort gebieden bij.</p>`}</div>`).join('')}
       <p class="zacht klein" style="margin-top:16px">We vragen alleen een leeftijdsgroep. De app vraagt niet waar je bent en slaat geen namen op. Het natuurdagboek is op papier.</p></div>${VOET()}`;
   }
   const G=GEBIEDEN[g];
@@ -6922,6 +6975,115 @@ volgende = function(ctx){ if(ctx&&ctx.modus==='denkfout') return (ctx.items||[])
 const _startOefenZonderDenkfout = startOefen;
 startOefen = function(ctx){ if(ctx&&ctx.modus==='denkfout') return startDenkfout(ctx.df); return _startOefenZonderDenkfout(ctx) };
 
+// ===== Zelfcheck: open opdracht zelf nakijken (gedeeld bestand, in elk vak gelijk) =====
+// Regel (Sander 12-12): open schrijf-, spreek- en uitlegopdrachten blijven. De app geeft een gratis check
+// (kernwoorden, lengte, checklist) en een kort advies. Het telt NOOIT mee voor het niveau.
+// De tekst van het kind wordt NOOIT opgeslagen of verstuurd: geen S-veld, geen localStorage, geen server, geen AI.
+//
+// Gebruik:
+//   html = zcHtml('uniek-id', {
+//     vraag: 'Leg uit hoe een plant voedsel maakt.',
+//     kern: ['fotosynthese', 'zonlicht|licht', 'bladgroen|chlorofyl'],   // | = één van deze woorden is goed
+//     begrippen: ['fotosynthese'],          // optioneel: uitleg uit begrippen.json bij een gemist woord
+//     min: 30, max: 120,                    // aantal woorden (optioneel)
+//     checklist: ['Ik begin met een duidelijke zin.', 'Ik noem een voorbeeld.'],
+//     voorbeeld: 'Een plant maakt voedsel met ...',  // optioneel, pas zichtbaar na de check
+//     spreken: false,                       // true: kind spreekt het uit en vinkt alleen de checklist af (geen tekstvak)
+//     klaar: r => {}                        // optioneel: krijgt alleen getallen {woorden, kern, kernGoed, vinkjes, vinkjesTotaal}
+//   });
+//   Zet html in de pagina; de knop roept zcNakijken('uniek-id') aan.
+//   Begrippen laden (eenmalig, optioneel): zcLaadBegrippen('begrippen/begrippen.json').
+
+const ZC = { opdr: {}, begrip: {} };
+
+function zcLaadBegrippen(url) {
+  return fetch(url).then(r => r.ok ? r.json() : null).then(j => { if (j && j.begrippen) Object.assign(ZC.begrip, j.begrippen); }).catch(() => {});
+}
+
+// kleine letters, zonder accenten en leestekens
+function zcNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, ' '); }
+function zcWoorden(t) { return zcNorm(t).split(/\s+/).filter(Boolean); }
+
+// Komt een kernwoord voor? Ook verbogen vormen tellen (planten, plantje, verdampt): de stam moet aan het begin van een woord staan.
+function zcBevat(woorden, kern) {
+  return String(kern).split('|').some(k => {
+    const delen = zcWoorden(k); if (!delen.length) return false;
+    const stam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
+    if (delen.length === 1) { const s = stam(delen[0]); return woorden.some(w => w === delen[0] || (s.length >= 4 && w.startsWith(s))); }
+    const zin = ' ' + woorden.join(' ') + ' ';
+    return zin.includes(' ' + delen.join(' ') + ' ');   // woordgroep: precies zo
+  });
+}
+
+// De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
+function zcBeoordeel(tekst, o) {
+  const w = zcWoorden(tekst), n = w.length;
+  const kern = o.kern || [], mist = kern.filter(k => !zcBevat(w, k));
+  const r = { woorden: n, kern: kern.length, kernGoed: kern.length - mist.length, mist: mist.map(k => String(k).split('|')[0]) };
+  r.teKort = !o.spreken && o.min ? n < o.min : false;
+  r.teLang = !o.spreken && o.max ? n > o.max : false;
+  return r;
+}
+
+// Kort advies, hoogstens drie zinnen, het belangrijkste eerst
+function zcAdvies(r, o, open) {
+  const zinnen = [];
+  if (!o.spreken && r.woorden === 0) return ['Schrijf eerst je antwoord in het vak.'];
+  if (r.teKort) zinnen.push(`Schrijf nog wat meer: minstens ${o.min} woorden. Nu zijn het er ${r.woorden}.`);
+  if (r.mist.length) {
+    const m = r.mist.slice(0, 2), b = m.map(k => ZC.begrip[k] && ZC.begrip[k].uitleg).find(Boolean);
+    zinnen.push(`Je noemde ${m.map(k => '"' + k + '"').join(' en ')} nog niet.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
+  }
+  if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
+  if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
+  if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Sterk! Je gebruikte de belangrijke woorden en je antwoord is goed van lengte.');
+  return zinnen.slice(0, 3);
+}
+
+const zcEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function zcHtml(id, o) {
+  ZC.opdr[id] = o;
+  const lijst = (o.checklist || []).map((c, i) => `<label class="zcvink"><input type="checkbox" id="zc-${zcEsc(id)}-v${i}"> ${zcEsc(c)}</label>`).join('');
+  const lengte = !o.spreken && (o.min || o.max) ? `<p class="klein zacht">${o.min && o.max ? `${o.min} tot ${o.max} woorden` : o.min ? `minstens ${o.min} woorden` : `hoogstens ${o.max} woorden`} · <span id="zc-${zcEsc(id)}-n">0 woorden</span></p>` : '';
+  return `<div class="zelfcheck kaart" id="zc-${zcEsc(id)}">
+    ${o.vraag ? `<p><b>${zcEsc(o.vraag)}</b></p>` : ''}
+    ${o.spreken ? '<p class="klein zacht">Zeg je antwoord hardop, tegen iemand thuis of tegen jezelf. Vink daarna af wat je gedaan hebt.</p>'
+      : `<textarea id="zc-${zcEsc(id)}-t" rows="6" autocomplete="off" aria-label="Jouw antwoord" data-zc-tel="${zcEsc(id)}"></textarea>${lengte}`}
+    ${lijst ? `<div class="zclijst"><p class="klein"><b>Controleer zelf:</b></p>${lijst}</div>` : ''}
+    <button class="knop" type="button" data-zc-na="${zcEsc(id)}">Kijk mijn antwoord na</button>
+    <div class="zcadvies" id="zc-${zcEsc(id)}-a" aria-live="polite"></div>
+    <p class="klein zacht">Je antwoord blijft op dit scherm. We bewaren het niet en sturen het nergens heen. Dit telt niet mee voor je niveau.</p>
+  </div>`;
+}
+
+function zcTel(id) {
+  const t = document.getElementById('zc-' + id + '-t'), n = document.getElementById('zc-' + id + '-n');
+  if (t && n) { const k = zcWoorden(t.value).length; n.textContent = k + (k === 1 ? ' woord' : ' woorden'); }
+}
+
+function zcNakijken(id) {
+  const o = ZC.opdr[id]; if (!o) return;
+  const t = document.getElementById('zc-' + id + '-t'), tekst = t ? t.value : '';
+  const r = zcBeoordeel(tekst, o);
+  const vinkjes = (o.checklist || []).map((c, i) => { const v = document.getElementById('zc-' + id + '-v' + i); return v && v.checked; });
+  const open = (o.checklist || []).filter((c, i) => !vinkjes[i]);
+  const zinnen = zcAdvies(r, o, open);
+  const a = document.getElementById('zc-' + id + '-a');
+  if (a) a.innerHTML = `<div class="zcuitkomst">${zinnen.map(z => `<p>${zcEsc(z)}</p>`).join('')}</div>`
+    + (o.voorbeeld && (o.spreken || r.woorden) ? `<details class="zcvoorbeeld"><summary>Bekijk een voorbeeldantwoord</summary><p>${zcEsc(o.voorbeeld)}</p></details>` : '');
+  if (typeof o.klaar === 'function') o.klaar({ woorden: r.woorden, kern: r.kern, kernGoed: r.kernGoed, vinkjes: vinkjes.filter(Boolean).length, vinkjesTotaal: vinkjes.length });
+}
+
+// Geen onclick/oninput in de HTML (strenge CSP met alleen gehashte scripts): één luisteraar voor alle zelfchecks
+if (typeof document !== 'undefined' && !ZC.luistert) {
+  ZC.luistert = true;
+  document.addEventListener('input', e => { const id = e.target && e.target.dataset && e.target.dataset.zcTel; if (id) zcTel(id); });
+  document.addEventListener('click', e => { const k = e.target && e.target.closest && e.target.closest('[data-zc-na]'); if (k) zcNakijken(k.dataset.zcNa); });
+}
+
+if (typeof module !== 'undefined') module.exports = { zcNorm, zcWoorden, zcBevat, zcBeoordeel, zcAdvies, zcHtml, ZC };
+
 // ===== Leg het uit: zelf een verschijnsel uitleggen en daarna jezelf nakijken (groep 5 tot en met klas 3) =====
 // Zelfuitleg werkt: wie in eigen woorden uitlegt waarom iets gebeurt, onthoudt het beter en ziet zelf wat hij nog niet
 // snapt (Chi e.a., self-explanation effect; Fiorella & Mayer, learning by explaining). De leerling typt of zegt de uitleg,
@@ -7000,16 +7162,36 @@ SCHERMEN.leguit=function(p={}){
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('leguit')">← Leg het uit</button><h1>Leg het uit</h1></div>
     <div class="kaart">${LG_DF&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[LG_DF]?`<p class="pasmelding" style="margin-top:0">🏆 Je hebt de denkfout <b>${esc(DENKFOUTEN[LG_DF].naam.toLowerCase())}</b> overwonnen. Kun je nu zelf uitleggen hoe het echt zit?</p>`:''}<h2 style="margin-top:0">${esc(x.vraag)}</h2>
       <button class="knop zacht klein" style="margin-bottom:8px" onclick="lgLees(LEGUIT.find(i=>i.id==='${x.id}').vraag)">🔊 Lees voor</button>
-      <label for="lgTekst" class="zacht klein">Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.</label>
-      <textarea id="lgTekst" rows="5" autocomplete="off" style="width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c9d3c9;border-radius:10px"></textarea>
-      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="lgCheck('${x.id}')">Klaar, kijk mezelf na</button><button class="knop zacht" onclick="lgCheck('${x.id}',1)">Ik heb het hardop uitgelegd</button></div>
+      ${lgZelfcheck(x,!!p.hardop)}
+      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${p.hardop?`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}'})">Toch liever schrijven</button>`:`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}',hardop:1})">Ik leg het liever hardop uit</button>`}</div>
       <div id="lgCheck"></div></div></div>${VOET()}`;
 };
 // Nakijken gebeurt op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
+// Zelfcheck (gedeelde module zelfcheck.js, thread 20): de app kijkt kernwoorden en lengte na en geeft een kort advies.
+// Kernwoorden = begrippen uit begrippen.json die in de kernzinnen staan. Daarna vinkt het kind zelf de kernpunten aan.
+// De tekst van het kind wordt nergens bewaard of verstuurd en telt niet mee voor het niveau.
+const LG_MIN = 10;
+function lgKernwoorden(x){
+  if(typeof begripRegex!=='function') return [];
+  const re=begripRegex(), w=[];
+  for(const z of x.kern){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } }
+  return w.slice(0,3);
+}
+function lgZelfcheck(x,hardop){
+  if(typeof BEGRIPPEN!=='undefined'&&typeof ZC!=='undefined') Object.assign(ZC.begrip,BEGRIPPEN);
+  const kw=lgKernwoorden(x);
+  return `<p class="zacht klein" style="margin:0 0 8px">${hardop?'Leg het hardop uit, aan iemand thuis of aan jezelf.':'Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.'}</p>`+
+    zcHtml('lg-'+x.id,{kern:kw,begrippen:kw,min:hardop?0:LG_MIN,max:150,spreken:hardop,
+      checklist:['Ik leg uit waarom het zo gaat, niet alleen wat er gebeurt.','Ik gebruik een woord als omdat, daardoor of dus.'],
+      klaar:()=>lgCheck(x.id,hardop)});
+}
+// Na de zelfcheck: op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
 function lgCheck(id,hardop){
-  const x=LEGUIT.find(i=>i.id===id), t=$('#lgTekst'), v=$('#lgCheck'); if(!x||!v) return;
-  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<4){ v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
+  const x=LEGUIT.find(i=>i.id===id), t=document.getElementById('zc-lg-'+id+'-t'), v=$('#lgCheck'); if(!x||!v) return;
+  if(v.querySelector('.lgVink')) return;
+  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<LG_MIN){ if(!document.getElementById('zc-lg-'+id+'-a')) v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
   if(t) t.readOnly=true; const k=$('#lgKnop'); if(k) k.remove();
+  const zk=document.querySelector('#zc-lg-'+id+' [data-zc-na]'); if(zk) zk.remove();
   v.innerHTML=`<h3>Kijk jezelf na</h3><p class="zacht klein" style="margin-top:0">Lees je uitleg nog eens. Vink aan wat erin zat, ook als je het met andere woorden zei.</p>
     <div class="lgkern">${x.kern.map((z,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="lgVink" value="${i}"> ${esc(lgZin(z))}</label>`).join('')}</div>
     <button class="knop" onclick="lgKlaar('${x.id}')">Laat zien hoe je het kunt uitleggen</button>`;
@@ -7477,6 +7659,7 @@ const VP_VAKKEN = [
   ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 const VP = {
+  uitleg: 'uitleg/',   // uitlegpagina met schermafbeeldingen (natuurentechniekopniveau.nl/uitleg/)
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://op-niveau.nl/',
@@ -7544,7 +7727,7 @@ SCHERMEN.welkom = function () {
    <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
      <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a>${VP.uitleg ? `<a class="vplink" href="${VP.uitleg}">Zo werkt het, met plaatjes →</a>` : ''}<a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
      <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
