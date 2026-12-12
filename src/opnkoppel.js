@@ -24,7 +24,7 @@ start = function () {
     // opnieuw naar de instaptoets terwijl de vorige nog niet af was: altijd opnieuw beginnen met groep of klas kiezen
     if (S && S.opnTest && metTest && !S.niv) { S = null; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-reserve'); } catch (e) { } }
   } catch (e) { }
-  if (GEZIN_KOPPEL && GEZIN.url) {
+  if ((GEZIN_KOPPEL || GEZIN_SLEUTEL) && GEZIN.url) {
     laad();
     if (gezinOpstart()) return;
     // al gekoppeld: de motor mag de code niet nog eens gebruiken, dus even zonder ouderomgeving door de gewone opstart
