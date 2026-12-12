@@ -76,16 +76,36 @@ SCHERMEN.leguit=function(p={}){
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('leguit')">← Leg het uit</button><h1>Leg het uit</h1></div>
     <div class="kaart">${LG_DF&&typeof DENKFOUTEN!=='undefined'&&DENKFOUTEN[LG_DF]?`<p class="pasmelding" style="margin-top:0">🏆 Je hebt de denkfout <b>${esc(DENKFOUTEN[LG_DF].naam.toLowerCase())}</b> overwonnen. Kun je nu zelf uitleggen hoe het echt zit?</p>`:''}<h2 style="margin-top:0">${esc(x.vraag)}</h2>
       <button class="knop zacht klein" style="margin-bottom:8px" onclick="lgLees(LEGUIT.find(i=>i.id==='${x.id}').vraag)">🔊 Lees voor</button>
-      <label for="lgTekst" class="zacht klein">Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.</label>
-      <textarea id="lgTekst" rows="5" autocomplete="off" style="width:100%;margin-top:8px;padding:10px;font:inherit;border:1px solid #c9d3c9;border-radius:10px"></textarea>
-      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="knop" onclick="lgCheck('${x.id}')">Klaar, kijk mezelf na</button><button class="knop zacht" onclick="lgCheck('${x.id}',1)">Ik heb het hardop uitgelegd</button></div>
+      ${lgZelfcheck(x,!!p.hardop)}
+      <div id="lgKnop" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${p.hardop?`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}'})">Toch liever schrijven</button>`:`<button class="knop zacht" onclick="go('leguit',{id:'${x.id}',df:'${LG_DF}',hardop:1})">Ik leg het liever hardop uit</button>`}</div>
       <div id="lgCheck"></div></div></div>${VOET()}`;
 };
 // Nakijken gebeurt op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
+// Zelfcheck (gedeelde module zelfcheck.js, thread 20): de app kijkt kernwoorden en lengte na en geeft een kort advies.
+// Kernwoorden = begrippen uit begrippen.json die in de kernzinnen staan. Daarna vinkt het kind zelf de kernpunten aan.
+// De tekst van het kind wordt nergens bewaard of verstuurd en telt niet mee voor het niveau.
+const LG_MIN = 10;
+function lgKernwoorden(x){
+  if(typeof begripRegex!=='function') return [];
+  const re=begripRegex(), w=[];
+  for(const z of x.kern){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } }
+  return w.slice(0,3);
+}
+function lgZelfcheck(x,hardop){
+  if(typeof BEGRIPPEN!=='undefined'&&typeof ZC!=='undefined') Object.assign(ZC.begrip,BEGRIPPEN);
+  const kw=lgKernwoorden(x);
+  return `<p class="zacht klein" style="margin:0 0 8px">${hardop?'Leg het hardop uit, aan iemand thuis of aan jezelf.':'Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.'}</p>`+
+    zcHtml('lg-'+x.id,{kern:kw,begrippen:kw,min:hardop?0:LG_MIN,max:150,spreken:hardop,
+      checklist:['Ik leg uit waarom het zo gaat, niet alleen wat er gebeurt.','Ik gebruik een woord als omdat, daardoor of dus.'],
+      klaar:()=>lgCheck(x.id,hardop)});
+}
+// Na de zelfcheck: op hetzelfde scherm (geen go()), zodat de eigen tekst blijft staan om te vergelijken.
 function lgCheck(id,hardop){
-  const x=LEGUIT.find(i=>i.id===id), t=$('#lgTekst'), v=$('#lgCheck'); if(!x||!v) return;
-  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<4){ v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
+  const x=LEGUIT.find(i=>i.id===id), t=document.getElementById('zc-lg-'+id+'-t'), v=$('#lgCheck'); if(!x||!v) return;
+  if(v.querySelector('.lgVink')) return;
+  if(!hardop&&t&&t.value.trim().split(/\s+/).filter(Boolean).length<LG_MIN){ if(!document.getElementById('zc-lg-'+id+'-a')) v.innerHTML='<p class="pasmelding" role="status">Schrijf eerst een paar zinnen. Probeer uit te leggen <b>waarom</b> het zo gaat.</p>'; return }
   if(t) t.readOnly=true; const k=$('#lgKnop'); if(k) k.remove();
+  const zk=document.querySelector('#zc-lg-'+id+' [data-zc-na]'); if(zk) zk.remove();
   v.innerHTML=`<h3>Kijk jezelf na</h3><p class="zacht klein" style="margin-top:0">Lees je uitleg nog eens. Vink aan wat erin zat, ook als je het met andere woorden zei.</p>
     <div class="lgkern">${x.kern.map((z,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="lgVink" value="${i}"> ${esc(lgZin(z))}</label>`).join('')}</div>
     <button class="knop" onclick="lgKlaar('${x.id}')">Laat zien hoe je het kunt uitleggen</button>`;
