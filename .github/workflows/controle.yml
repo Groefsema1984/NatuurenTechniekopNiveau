@@ -60,6 +60,7 @@ jobs:
           node tools/installtest.js
           node tools/instaptest.js
           node tools/noodremtest.js
+          node tools/tweelingtest.js 8765
           node tools/itemtest.js
           node tools/proefjetest.js
           node tools/begrippentest.js
@@ -68,7 +69,6 @@ jobs:
           node tools/niveautest.js
           node tools/zelfchecktest.js
           node tools/ontwerptest.js
-          node tools/tweelingtest.js
           node tools/paspoorttest.js
           node tools/dossiertest.js
           node tools/koppeltest.js
