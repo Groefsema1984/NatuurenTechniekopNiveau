@@ -35,6 +35,8 @@ jobs:
         run: node tools/lengtecheck.js
       - name: Nergens het woord hangen
         run: node tools/verbodencheck.js
+      - name: Uitlegfilmpje na 2 fouten (alleen op dit apparaat)
+        run: node tools/filmtest.js
       - name: Uitleg bij foute keuzes (minstens 90% van de meerkeuzevragen)
         run: node tools/feedbackmeting.js --min 90 --min2 90
       - name: Afwisseling in vraagvormen (standaardroutine)
