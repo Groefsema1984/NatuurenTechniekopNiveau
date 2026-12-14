@@ -41,7 +41,7 @@
    "ook": []
   },
   "algoritme": {
-   "uitleg": "Een precies stappenplan dat een computer volgt, bijvoorbeeld om te kiezen welke video je ziet.",
+   "uitleg": "Een stappenplan dat een computer volgt, zoals welke video je ziet.",
    "niv": 7,
    "dom": "T",
    "ook": []
@@ -205,7 +205,7 @@
    "ook": []
   },
   "compromis": {
-   "uitleg": "Een oplossing waarbij je van elke wens of eis een beetje opgeeft.",
+   "uitleg": "Een oplossing waarbij iedereen een beetje opgeeft.",
    "niv": 9,
    "dom": "T",
    "ook": []
@@ -329,7 +329,7 @@
    ]
   },
   "duurzaam": {
-   "uitleg": "Zo leven en maken dat de aarde ook later nog goed is voor mensen, planten en dieren.",
+   "uitleg": "Zo leven dat de aarde later nog goed is.",
    "niv": 6,
    "dom": "A",
    "ook": [
@@ -337,7 +337,7 @@
    ]
   },
   "duurzame energie": {
-   "uitleg": "Energie die niet opraakt, zoals uit zon en wind.",
+   "uitleg": "Stroom of warmte die niet opraakt, zoals uit zon en wind.",
    "niv": 8,
    "dom": "K",
    "ook": []
@@ -393,7 +393,7 @@
    "ook": []
   },
   "energie": {
-   "uitleg": "Wat nodig is om iets te laten bewegen, warm te maken of licht te geven.",
+   "uitleg": "Wat iets laat bewegen, verwarmen of verlichten.",
    "niv": 6,
    "dom": "K",
    "ook": []
