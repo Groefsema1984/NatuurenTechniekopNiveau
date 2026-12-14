@@ -16,7 +16,7 @@ const UITLEG = {
   energie:'Energie gaat nooit verloren. Ze wordt omgezet, bijvoorbeeld van stroom naar licht. Of van beweging naar stroom. Een lampje brandt alleen in een gesloten stroomkring.',
   weer:'Het weer verandert elke dag. Denk aan temperatuur, wind, wolken en neerslag. Klimaat is het gemiddelde weer over vele jaren. Broeikasgassen houden warmte vast.',
   aarde:'Water gaat steeds rond. Het verdampt, vormt wolken en valt als regen. Dan stroomt het terug naar zee. De aarde levert grondstoffen. Duurzaam leven houdt de aarde goed voor later.',
-  heelal:'De aarde draait elke dag om haar as. Zo krijg je dag en nacht. In een jaar gaat de aarde om de zon. De maan gaat elke maand om de aarde. De zon is een ster.',
+  heelal:'De aarde draait elke dag om haar as. Zo krijg je dag en nacht. Elk jaar gaat de aarde om de zon. De maan gaat elke maand om de aarde. De zon is een ster.',
   onderzoek:'Onderzoeken doe je stap voor stap. Je begint met een vraag en een verwachting. Bij een eerlijke proef verander je één ding. Je meet wat er gebeurt. Je conclusie geeft antwoord op je vraag.',
   ontwerp:'Ontwerpen gaat in een cyclus. Eerst het probleem en de eisen. Dan ideeën en een ontwerp maken. Daarna testen en verbeteren. Kies materialen en vormen die goed passen.',
   techniek:'Mensen bedenken techniek om problemen op te lossen. Denk aan een hefboom, tandwiel, sensor of robot. Een systeem heeft invoer, verwerking en uitvoer.'

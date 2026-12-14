@@ -79,3 +79,4 @@ jobs:
           node tools/leguittest.js
           node tools/leesontdektest.js
           node tools/voorleestest.js
+          node tools/leesnormtest.js --streng
