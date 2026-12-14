@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '505b4a7559';
+const BOUW = 'a6ff2642c5';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3678,7 +3678,6 @@ SCHEMA.p_zon = beeld('☀️','De zon');
 SCHEMA.p_regen = beeld('🌧️','Een regenwolk');
 SCHEMA.p_raket = beeld('🚀','Een raket');
 SCHEMA.p_slee = beeld('🛷','Een slee');
-SCHEMA.p_voetbal = beeld('⚽ 👟','Een voetbal en een schoen');
 SCHEMA.p_sleutel = beeld('🔑','Een sleutel');
 SCHEMA.p_sneeuwpop = beeld('⛄','Een sneeuwpop');
 SCHEMA.p_ei = beeld('🥚','Een ei');

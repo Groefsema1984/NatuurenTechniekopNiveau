@@ -34,7 +34,6 @@ SCHEMA.p_zon = beeld('☀️','De zon');
 SCHEMA.p_regen = beeld('🌧️','Een regenwolk');
 SCHEMA.p_raket = beeld('🚀','Een raket');
 SCHEMA.p_slee = beeld('🛷','Een slee');
-SCHEMA.p_voetbal = beeld('⚽ 👟','Een voetbal en een schoen');
 SCHEMA.p_sleutel = beeld('🔑','Een sleutel');
 SCHEMA.p_sneeuwpop = beeld('⛄','Een sneeuwpop');
 SCHEMA.p_ei = beeld('🥚','Een ei');
