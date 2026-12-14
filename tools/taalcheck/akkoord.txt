@@ -95,6 +95,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bi
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | poolzone | De poolzone ligt veel noordelijker, waar het bijna altijd koud is. Nederland ligt in de gematigde zone.
 MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een reducent. Een consument eet andere organismen.
+MORFOLOGIK_RULE_NL_NL | reducent | Een reducent ruimt dode resten op.
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
@@ -115,6 +116,7 @@ MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+NL_CHECKCASE_HOMO_SAPIENS | Homo sapiens | Hoe heet de wetenschappelijke naam van een soort met twee delen, zoals Homo sapiens?
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
 NL_SIMPLE_REPLACE_IS_GEEN | is GEEN | Welk dier is GEEN zoogdier?
 NL_SIMPLE_REPLACE_IS_NIET | is NIET | Welke grondstof is NIET hernieuwbaar?
