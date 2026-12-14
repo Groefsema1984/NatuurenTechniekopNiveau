@@ -2,24 +2,24 @@
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
 // De korte uitleg hieronder ziet de leerling bij "Uitleg" en na een fout.
 const UITLEG = {
-  lichaam:'Je lichaam bestaat uit organen die elk een eigen taak hebben: je hart pompt bloed, je longen halen zuurstof binnen, je maag en darmen verteren je eten. Je skelet geeft steun en beschermt.',
-  zintuig:'Met je zintuigen merk je wat er om je heen gebeurt. Zenuwen sturen die berichten naar je hersenen, en je hersenen sturen je spieren aan. Spieren kunnen alleen trekken: ze werken in paren.',
-  gezond:'Gezond leven is gevarieerd eten, genoeg water drinken, bewegen, goed slapen en hygiëne. In de puberteit zorgen hormonen dat je lichaam verandert.',
-  dier:'Dieren deel je in op kenmerken: heeft het een ruggengraat? Veren, een vacht of schubben? Zoogt het zijn jongen? Veel dieren hebben een levenscyclus: van ei tot volwassen dier.',
-  plant:'Een plant heeft wortels, een stengel, bladeren en bloemen. Met licht, water en koolstofdioxide maakt een plant zijn eigen voedsel (fotosynthese). Bloemen worden bestoven en vormen zaden.',
-  samen:'In de natuur heeft alles invloed op elkaar. Planten maken voedsel, dieren eten planten of andere dieren, en opruimers breken dode resten af. Dat zie je in voedselketens en ecosystemen.',
-  eigen:'Elk materiaal heeft eigenschappen: hard of zacht, doorzichtig of niet, geleidt het warmte of stroom, drijft of zinkt het. Daarom kies je voor elk voorwerp een passend materiaal.',
-  fase:'Een stof kan vast, vloeibaar of een gas zijn. Door te verwarmen of af te koelen verandert de fase: smelten, verdampen, condenseren en stollen. De stof zelf blijft dezelfde.',
-  reactie:'Een mengsel kun je weer scheiden, bijvoorbeeld met een filter, door verdampen of met een magneet. Bij een chemische reactie, zoals verbranden, ontstaan nieuwe stoffen.',
-  kracht:'Een kracht is een duw of een trek. Krachten laten dingen bewegen, stoppen of van vorm veranderen. Zwaartekracht trekt naar beneden, wrijving remt af, magneten trekken ijzer aan.',
-  licht:'Licht gaat in rechte lijnen en kan terugkaatsen of breken. Geluid ontstaat door trillingen en heeft lucht, water of een vaste stof nodig om zich te verplaatsen.',
-  energie:'Energie gaat nooit verloren, maar wordt omgezet: van stroom naar licht, van beweging naar stroom. Een lampje brandt alleen in een gesloten stroomkring.',
-  weer:'Het weer verandert elke dag: temperatuur, wind, wolken en neerslag. Klimaat is het gemiddelde weer over vele jaren. Broeikasgassen houden warmte vast.',
-  aarde:'Water gaat steeds rond: verdampen, wolken, regen en terug naar zee. De aarde levert grondstoffen. Duurzaam leven betekent dat de aarde ook voor later goed blijft.',
-  heelal:'De aarde draait in een dag om haar as (dag en nacht) en in een jaar om de zon. De maan draait in ongeveer een maand om de aarde. De zon is een ster.',
-  onderzoek:'Onderzoeken doe je stap voor stap: een vraag, een verwachting, een eerlijke proef (verander maar één ding), meten, en een conclusie die antwoord geeft op je vraag.',
-  ontwerp:'Ontwerpen gaat in een cyclus: probleem, eisen, ideeën, een ontwerp maken, testen en verbeteren. Je kiest materialen en vormen die passen bij wat het moet kunnen.',
-  techniek:'Techniek is door mensen bedacht om problemen op te lossen: van hefboom en tandwiel tot sensor en robot. Een systeem heeft een invoer, een verwerking en een uitvoer.'
+  lichaam:'Je lichaam heeft organen. Elk orgaan heeft een eigen taak. Je hart pompt bloed. Je longen halen zuurstof binnen. Je maag en darmen verteren je eten. Je skelet geeft steun en beschermt.',
+  zintuig:'Met je zintuigen merk je wat er gebeurt. Zenuwen sturen berichten naar je hersenen. Je hersenen sturen je spieren aan. Spieren kunnen alleen trekken: ze werken in paren.',
+  gezond:'Gezond leven is gevarieerd eten en water drinken. Ook bewegen, goed slapen en hygiëne horen erbij. In de puberteit verandert je lichaam door hormonen.',
+  dier:'Dieren deel je in op kenmerken. Heeft het een ruggengraat? Veren, een vacht of schubben? Zoogt het zijn jongen? Veel dieren hebben een levenscyclus. Ze gaan van ei tot volwassen dier.',
+  plant:'Een plant heeft wortels, een stengel en bladeren. Vaak heeft hij ook bloemen. Een plant maakt zijn eigen voedsel. Hij gebruikt daarvoor licht, water en koolstofdioxide. Dat heet fotosynthese. Bloemen worden bestoven en vormen zaden.',
+  samen:'In de natuur heeft alles invloed op elkaar. Planten maken voedsel. Dieren eten planten of andere dieren. Opruimers breken dode resten af. Dat zie je in voedselketens en ecosystemen.',
+  eigen:'Elk materiaal heeft eigenschappen. Is het hard of zacht? Is het doorzichtig? Geleidt het warmte of stroom? Drijft of zinkt het? Zo kies je het goede materiaal.',
+  fase:'Een stof is vast, vloeibaar of een gas. Verwarmen laat een stof smelten of verdampen. Afkoelen laat hem condenseren of stollen. De stof zelf blijft dezelfde.',
+  reactie:'Een mengsel kun je weer scheiden. Gebruik een filter, verdampen of een magneet. Bij een chemische reactie ontstaan nieuwe stoffen. Verbranden is zo\'n reactie.',
+  kracht:'Een kracht is een duw of een trek. Krachten laten dingen bewegen of stoppen. Ze kunnen ook de vorm veranderen. Zwaartekracht trekt naar beneden. Wrijving remt af. Magneten trekken ijzer aan.',
+  licht:'Licht gaat in rechte lijnen. Het kan terugkaatsen of breken. Geluid ontstaat door trillingen. Geluid gaat door lucht, water of vaste stof.',
+  energie:'Energie gaat nooit verloren. Ze wordt omgezet, bijvoorbeeld van stroom naar licht. Of van beweging naar stroom. Een lampje brandt alleen in een gesloten stroomkring.',
+  weer:'Het weer verandert elke dag. Denk aan temperatuur, wind, wolken en neerslag. Klimaat is het gemiddelde weer over vele jaren. Broeikasgassen houden warmte vast.',
+  aarde:'Water gaat steeds rond. Het verdampt, vormt wolken en valt als regen. Dan stroomt het terug naar zee. De aarde levert grondstoffen. Duurzaam leven houdt de aarde goed voor later.',
+  heelal:'De aarde draait elke dag om haar as. Zo krijg je dag en nacht. Elk jaar gaat de aarde om de zon. De maan gaat elke maand om de aarde. De zon is een ster.',
+  onderzoek:'Onderzoeken doe je stap voor stap. Je begint met een vraag en een verwachting. Bij een eerlijke proef verander je één ding. Je meet wat er gebeurt. Je conclusie geeft antwoord op je vraag.',
+  ontwerp:'Ontwerpen gaat in een cyclus. Eerst het probleem en de eisen. Dan ideeën en een ontwerp maken. Daarna testen en verbeteren. Kies materialen en vormen die goed passen.',
+  techniek:'Mensen bedenken techniek om problemen op te lossen. Denk aan een hefboom, tandwiel, sensor of robot. Een systeem heeft invoer, verwerking en uitvoer.'
 };
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const basis=vragenVoor(d.id,s.id,n);
