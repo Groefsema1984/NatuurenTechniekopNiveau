@@ -79,6 +79,7 @@ jobs:
           node tools/leguittest.js
           node tools/leesontdektest.js
           node tools/voorleestest.js
+          node tools/leesnormtest.js --streng
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &

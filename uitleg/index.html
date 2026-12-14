@@ -17,24 +17,34 @@
 <link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../huisstijl/logo/png/icoon-vierkant-180.png">
 <link rel="stylesheet" href="../huisstijl/op-niveau.css">
-<link rel="stylesheet" href="uitleg.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="voorpagina.css?v=1">
+<link rel="stylesheet" href="uitleg.css?v=2">
 </head>
-<body>
-<header class="kop">
-  <div class="balk">
-    <a href="../?schil=0"><img src="../huisstijl/logo/woordmerk-natuur-licht.svg" alt="Natuur & Techniek op Niveau" width="170" height="44"></a>
-    <nav aria-label="Hoofdmenu"><a href="https://op-niveau.nl/">Alle vakken</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a><a href="https://op-niveau.nl/account.html">Inloggen</a></nav>
-  </div>
-  <div class="held">
-    <span class="label">Uitleg</span>
-    <h1>Zo werkt Natuur & Techniek</h1>
+<body class="on-body vp vp-sub">
+
+<header class="on-banner on-raster">
+  <div class="on-balk">
+    <a href="../?schil=0"><img class="on-woordmerk" src="../huisstijl/logo/woordmerk-natuur-licht.svg" alt="Natuur &amp; Techniek op Niveau" width="170" height="44"></a>
+    <nav aria-label="Hoofdmenu">
+      <a class="on-tab" href="https://op-niveau.nl/#vakken">De vakken</a><a class="on-tab" href="#stap1">Zo werkt het</a><a class="on-tab" href="https://op-niveau.nl/prijzen.html">Prijzen</a><a class="on-tab" href="https://op-niveau.nl/scholen.html">Voor scholen</a>
+    </nav>
+    <div class="on-rechts menu-rechts"><a href="https://op-niveau.nl/account.html">Inloggen</a><a class="on-knop on-knop-actie" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a></div>
   </div>
 </header>
+<section class="licht-held" aria-label="Inleiding">
+  <div class="held">
+    <div class="on-label geel">Uitleg</div>
+    <h1>Zo werkt Natuur &amp; Techniek</h1>
+  </div>
+  <div class="vp-golf"></div>
+</section>
 
-<main>
+<main class="wrap">
+<article class="verhaal">
   <p class="intro">Natuur & Techniek op Niveau laat uw kind oefenen met alles over het eigen lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek. Elke vraag past bij het niveau van uw kind. Bij een fout krijgt het meteen uitleg waarom. Op deze pagina ziet u hoe dat eruitziet.</p>
 
-  <h2>1. Zes domeinen, één overzicht</h2>
+  <h2 id="stap1">1. Zes domeinen, één overzicht</h2>
   <p>Op het startscherm ziet uw kind de zes domeinen van natuur en techniek, met per domein drie onderdelen. Bij elk onderdeel staat hoe ver het is. Met de knop Verder oefenen kiest de app zelf wat nu het meest oplevert: nieuwe stof, of iets dat bijna vergeten is.</p>
   <figure><img src="start.jpg" alt="Startscherm met de natuurkaart: zes domeinen, elk met een voortgangsbalk" width="1440" height="960" loading="lazy"><figcaption>Het startscherm: de natuurkaart met de zes domeinen.</figcaption></figure>
   <p>Per domein ziet uw kind per onderdeel wat het al beheerst en wat de volgende stap is.</p>
@@ -88,18 +98,28 @@
     <tr><td>Groep 7 en 8</td><td>Bloedsomloop en ademhaling, ecosystemen, de waterkringloop, het zonnestelsel, elektriciteit en duurzaamheid</td></tr>
     <tr><td>Klas 1 tot en met 3</td><td>Cellen en fotosynthese, het deeltjesmodel, reacties, erfelijkheid, schakelingen, klimaat, rekenen met formules</td></tr>
   </table>
-
-  <div class="knoppen">
-    <a class="actie" href="../?schil=1&amp;test=1">Doe de gratis instaptoets</a>
-    <a class="rand" href="https://op-niveau.nl/account.html?aanmelden=1">Probeer 7 dagen gratis</a>
+  <div class="knoppen vp-knoppen">
+    <a class="on-knop on-knop-actie vp-groot" href="../?schil=1&amp;test=1">Doe de gratis instaptoets</a>
+    <a class="on-knop on-knop-rand vp-groot" href="https://op-niveau.nl/account.html?aanmelden=1">Probeer 7 dagen gratis</a>
   </div>
+</article>
 </main>
 
-<footer>
-  <div class="in">
+<footer class="on-onder vp-voet">
+  <nav class="vp-onderwerpen" aria-label="Oefenen per onderwerp">
+    <div><h2>Rekenen</h2><ul><li><a href="https://rekenenopniveau.nl/tafels-oefenen/">Tafels oefenen</a></li><li><a href="https://rekenenopniveau.nl/breuken-oefenen/">Breuken oefenen</a></li><li><a href="https://rekenenopniveau.nl/doorstroomtoets-rekenen-oefenen/">Doorstroomtoets rekenen oefenen</a></li><li><a href="https://rekenenopniveau.nl/rekenen-oefenen-thuis/">Rekenen oefenen thuis</a></li><li><a href="https://rekenenopniveau.nl/rekenen-oefenen-middelbare-school/">Rekenen op de middelbare school</a></li></ul></div>
+    <div><h2>Taal en lezen</h2><ul><li><a href="https://taal-op-niveau.nl/spelling-oefenen/">Spelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/werkwoordspelling-oefenen/">Werkwoordspelling oefenen</a></li><li><a href="https://taal-op-niveau.nl/begrijpend-lezen-oefenen/">Begrijpend lezen oefenen</a></li><li><a href="https://taal-op-niveau.nl/woordenschat-oefenen/">Woordenschat oefenen</a></li><li><a href="https://taal-op-niveau.nl/doorstroomtoets-taal-oefenen/">Doorstroomtoets taal oefenen</a></li></ul></div>
+    <div><h2>Topo</h2><ul><li><a href="https://topoopniveau.nl/provincies-en-hoofdsteden-oefenen/">Provincies en hoofdsteden</a></li><li><a href="https://topoopniveau.nl/topografie-nederland-oefenen/">Topografie Nederland</a></li><li><a href="https://topoopniveau.nl/topografie-europa-oefenen/">Topografie Europa</a></li><li><a href="https://topoopniveau.nl/topografie-wereld-oefenen/">Topografie wereld</a></li><li><a href="https://topoopniveau.nl/topo-toets-oefenen/">Topo-overhoring oefenen</a></li></ul></div>
+    <div><h2>Typen</h2><ul><li><a href="https://typenopniveau.nl/blind-typen-leren/">Blind typen leren</a></li><li><a href="https://typenopniveau.nl/typcursus-voor-kinderen/">Typcursus voor kinderen</a></li><li><a href="https://typenopniveau.nl/typdiploma-halen/">Typdiploma halen</a></li><li><a href="https://typenopniveau.nl/typen-voor-de-middelbare-school/">Typen voor de middelbare school</a></li><li><a href="https://typenopniveau.nl/sneller-leren-typen/">Sneller leren typen</a></li></ul></div>
+    <div><h2>Meer vakken</h2><ul><li><a href="https://engelsopniveau.nl/">Engels</a></li><li><a href="https://op-niveau.nl/begrijpend-lezen/uitleg/">Begrijpend Lezen</a></li><li><a href="https://natuurentechniekopniveau.nl/uitleg/">Natuur &amp; Techniek</a></li><li><a href="https://geschiedenisopniveau.nl/uitleg/">Geschiedenis</a></li><li><a href="https://verkeeropniveau.nl/uitleg/">Verkeer</a></li><li><a href="https://burgerschapopniveau.nl/uitleg/">Burgerschap</a></li></ul></div>
+  </nav>
+  <div class="on-in">
+    <img class="on-woordmerk wm-klein" src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="102" height="30">
     <span>© 2026 Op Niveau</span>
-    <a href="https://op-niveau.nl/">Alle vakken</a><a href="https://op-niveau.nl/wetenschap.html">Waarom het werkt</a><a href="https://op-niveau.nl/contact.html">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a>
+    <nav aria-label="Onderaan"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a><a href="https://op-niveau.nl/over.html">Over</a><a href="https://op-niveau.nl/wetenschap.html">Waarom het werkt</a><a href="https://op-niveau.nl/contact.html">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav>
+    
   </div>
 </footer>
+<aside class="vp-plak" aria-label="Snel beginnen"><a class="on-knop on-knop-actie" href="../?schil=1&amp;test=1">▶ Doe de gratis instaptoets</a></aside>
 </body>
 </html>
