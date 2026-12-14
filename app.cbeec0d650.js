@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '3bc3f38334';
+const BOUW = 'cbeec0d650';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1189,7 +1189,7 @@ vragen('M',[
  '1|zintuig|Waarmee ruik je?|Met je neus|Met je oren § Met je oren hoor je. Ruiken doe je met je neus.|Met je ogen|Met je handen|Je neus is je reukzintuig.',
  '1|zintuig|Waarmee hoor je?|Met je oren|Met je neus|Met je tong § Met je tong proef je. Horen doe je met je oren.|Met je voeten|Je oren vangen geluid op.',
  '1|zintuig|Waarmee proef je zoet en zout?|Met je tong|Met je oren § Met je oren hoor je. Proeven doe je met je tong.|Met je ogen|Met je haren|Op je tong zitten smaakpapillen.',
- '1|zintuig|Hoeveel zintuigen heb je?|Vijf|Twee|Tien § Je hebt vijf zintuigen. Je kunt zien, horen, ruiken, proeven en voelen.|Honderd|Zien, horen, ruiken, proeven en voelen. Dat zijn je vijf zintuigen. Later leer je er nog meer, zoals evenwicht.',
+ '1|zintuig|Zien, horen, ruiken, proeven en voelen. Hoeveel zintuigen zijn dat?|Vijf|Twee|Tien § Je hebt vijf zintuigen. Je kunt zien, horen, ruiken, proeven en voelen.|Honderd|Zien, horen, ruiken, proeven en voelen. Dat zijn je vijf zintuigen. Later leer je er nog meer, zoals evenwicht.',
  '1|zintuig|Waarmee voel je warm en koud?|Met je huid|Met je oren|Met je neus|Met je tanden § Je tanden zijn om te bijten. Warm en koud voel je met je huid.|In je huid zitten kleine voelers. Die voelen warm, koud, pijn en aanraking.',
  '1|zintuig|Waarom knipper je met je ogen?|Om je ogen schoon en nat te houden|Om je ogen rust te geven van licht|Om beter te kunnen horen|Om je ogen warm te houden § Knipperen maakt je ogen niet warm. Het verspreidt traanvocht. Zo blijven je ogen schoon en nat.|Knipperen verspreidt traanvocht over je oog.',
  '2|zintuig|Wat doet je pupil in het donker?|Hij wordt groter|Hij wordt kleiner § Kleiner wordt je pupil juist in fel licht. In het donker wordt hij groter, zodat er meer licht in valt.|Hij verdwijnt § Je pupil verdwijnt nooit: het is een opening in je oog. In het donker wordt hij juist groter.|Hij wordt rood|In het donker wordt je pupil groter. Dan valt er meer licht in.',
@@ -2002,7 +2002,7 @@ function rekenLD(def){
     opties:v=>{ const s=new Set([RK(v.uit)]); const o=[[RK(v.uit)+' '+v.eenheden[0],true]];
       v.fout.forEach(f=>{ const t=RK(f[0]); if(isFinite(f[0])&&f[0]>0&&!s.has(t)&&o.length<4){ s.add(t); o.push([t+' '+v.eenheden[0],false,f[1],'formule']) } });
       let k=2; while(o.length<4){ const t=RK(v.uit*k); if(!s.has(t)){ s.add(t); o.push([t+' '+v.eenheden[0],false,'Reken de formule nog eens na.','formule']) } k+=1 } return o },
-    stappen:v=>[[`Formule: ${v.formule}`,null],...(v.om?[[`Omrekenen: ${v.om}`,null]]:[]),[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: ${RK(v.uit)} ${v.eenheden[0]}`,null]],
+    stappen:v=>[[`Formule: ${v.formule}`,null],...(v.om?[[`Omrekenen: ${v.om}`,null]]:[]),[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: schrijf de uitkomst met de eenheid ${v.eenheden[0]}`,null]],
     waarom:v=>({vraag:v.waaromVraag,opties:v.waaromOpties}),
     goedUitleg:v=>`${v.formule}. ${v.invul} = ${RK(v.uit)} ${v.eenheden[0]}.`
   },def);
@@ -2012,7 +2012,7 @@ const STOF_D = [['water',1.0],['aluminium',2.7],['ijzer',7.9],['koper',8.9],['ij
 for(let n=9;n<=12;n++){
   rekenLD({id:`S${n}.rk-dichtheid`,niv:n,dom:'S',sub:'eigen',naam:'Rekenen met dichtheid',
     uitleg:'Dichtheid = massa : volume (ρ = m : V). Met massa in gram en volume in cm³ krijg je g/cm³. Is de dichtheid kleiner dan die van water (1,0 g/cm³), dan drijft de stof.',
-    gen:r=>{ const [stof,rho]=r.pick(STOF_D); const V=r.pick(n===9?[10,20,50,100]:[10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
+    gen:r=>{ const [stof,rho]=r.pick(n>=11?STOF_D.filter(x=>x[1]!==1):STOF_D);   // klas 3: geen water, anders deel of vermenigvuldig je met 1 const V=r.pick(n===9?[10,20,50,100]:[10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
       const soort=n>=11?r.pick(['rho','m','V']):'rho';
       if(soort==='m') return {uit:m,eenheden:['g','gram'],vraag:`Een blokje ${stof} heeft een volume van <b>${V} cm³</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is de massa?`,
         formule:'m = ρ x V',invul:`${RK(rho)} x ${V}`,fout:[[rho/V,'Je deelde. Massa = dichtheid x volume.'],[V/rho,'Je deelde het volume door de dichtheid. Vermenigvuldig.'],[rho+V,'Je telde op. Vermenigvuldig.']],
@@ -2029,7 +2029,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
-    gen:r=>{ const t=r.pick(n===9?[1,2,3,4]:[0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
+    gen:r=>{ const t=r.pick(n===9?[2,3,4]:[0.5,1.5,2,2.5,3,4]);   // nooit 1 uur: dan staat de uitkomst al in de som const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
@@ -2056,7 +2056,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom vermenigvuldig je vermogen en tijd?',waaromOpties:['Elk uur gebruikt het apparaat P kilowattuur','Omdat energie altijd groot is','Omdat watt en uur hetzelfde zijn']} } });
   if(n>=10) rekenLD({id:`K${n}.rk-druk`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met druk',
     uitleg:'Druk = kracht : oppervlakte (p = F : A). Met newton en m² krijg je pascal (Pa); met N en cm² krijg je N/cm².',
-    gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20]); const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
+    gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20].filter(x=>x!==A));   // uitkomst nooit gelijk aan een getal uit de som const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
       return {uit:p,eenheden:['N/cm²','N/cm2'],vraag:`${wat} drukt met een kracht van <b>${F} N</b> op een oppervlakte van <b>${A} cm²</b>. Wat is de druk?`,
         formule:'p = F : A',invul:`${F} : ${A}`,fout:[[F*A,'Je vermenigvuldigde. Druk = kracht : oppervlakte.'],[A/F,'Je deelde de oppervlakte door de kracht.'],[F-A,'Je trok af. Deel de kracht door de oppervlakte.']],
         waaromVraag:'Waarom wordt de druk groter als de oppervlakte kleiner wordt?',waaromOpties:['Dezelfde kracht komt op minder cm² terecht','Omdat de kracht groter wordt','Omdat oppervlakte en druk hetzelfde zijn']} } });
@@ -2289,7 +2289,7 @@ vragen('D',[
  '2|samen|Wat is het leefgebied van een dier?|De plek waar het woont en eten vindt|Het eten dat het dier het lekkerst vindt § Eten hoort erbij, maar het leefgebied is de plek waar het woont.|De jongen die het dier elk jaar krijgt § Jongen hebben niets met een leefgebied te maken. Het is de plek waar een dier woont en eten vindt.|De tijd van de dag waarop het dier slaapt|Een bos, een sloot of het duin kan een leefgebied zijn.',
  '2|samen|{p_mug}Waarom zijn er zo veel muggen bij een sloot?|De larven van muggen leven in het water|Muggen houden van modder en zand § Muggen zijn er niet voor de modder. Hun larven leven in het water van de sloot.|Muggen eten de waterplanten op|Muggen leggen hun eieren in bomen bij het water § Muggen leggen hun eitjes op het water, niet in bomen.|Muggenlarven groeien op in stilstaand water.',
  '2|samen|Wat gebeurt er als er geen opruimers in het bos zouden zijn?|Dode bladeren en dieren zouden blijven liggen|Er zouden juist veel meer bloemen groeien § Zonder opruimers krijgen bloemen juist minder voeding uit de bodem.|Het zou in het bos altijd zomer blijven § Opruimers hebben niets met de seizoenen te maken. Zonder hen blijven dode resten liggen.|Er zou meer licht op de bosgrond vallen|Opruimers maken van dode resten weer voeding voor planten.',
- '2|samen|{p_mees}Wat eet een merel vooral?|Wormen, insecten en bessen|Muizen en jonge vogels § Muizen eet een uil of een vos. Een merel eet wormen, insecten en bessen.|Vissen en kikkers § Een merel is geen reiger. Hij eet vooral wormen, insecten en bessen.|Alleen gras en klaver|Een merel eet dieren (wormen en insecten) én plantendelen (bessen). Wie allebei eet, noem je een alleseter.',
+ '2|samen|Wat eet een merel vooral?|Wormen, insecten en bessen|Muizen en jonge vogels § Muizen eet een uil of een vos. Een merel eet wormen, insecten en bessen.|Vissen en kikkers § Een merel is geen reiger. Hij eet vooral wormen, insecten en bessen.|Alleen gras en klaver|Een merel eet dieren (wormen en insecten) én plantendelen (bessen). Wie allebei eet, noem je een alleseter.',
  '3|samen|Wat is een consument in een voedselketen?|Een organisme dat andere organismen eet|Een plant die zelf voedsel maakt § Een plant die zelf voedsel maakt, is een producent.|Een bacterie die dode resten afbreekt § Een bacterie die dode resten afbreekt, is een reducent. Een consument eet andere organismen.|Het zonlicht|Consumeren betekent opeten. Dieren kunnen niet zelf voedsel maken zoals planten, dus ze eten planten of andere dieren.',
  '3|samen|Waarom staat er bij een voedselketen altijd een plant vooraan?|Alleen planten maken voedsel met de energie van de zon|Planten zijn het grootst, dus die komen altijd eerst § Het gaat niet om grootte. Alleen planten maken voedsel met zonlicht.|Planten eten dieren, dus ze staan aan het begin § Planten eten geen dieren. Ze maken zelf voedsel met zonlicht, daarom staan ze vooraan.|Planten zijn het oudst, dus die komen altijd eerst|De energie in een voedselketen komt van de zon.',
  '3|samen|Wat is een exoot?|Een soort die door de mens in een nieuw gebied terecht is gekomen|Een dier of plant die hier al heel lang leeft, al eeuwenlang § Een soort die hier al eeuwen leeft, is juist inheems.|Een plant die alleen in de duinen groeit en nergens anders § Een exoot gaat niet over duinen. Het is een soort die door de mens in een nieuw gebied kwam.|Een dier dat is uitgestorven en alleen nog in boeken staat|Een exoot kan soms inheemse soorten verdringen.',
@@ -2519,7 +2519,7 @@ vragen('K',[
  '1|kracht|Hoe stop je met fietsen?|Je knijpt in je remmen|Je trapt harder § Harder trappen maakt je juist sneller. Met de rem stop je.|Je laat het stuur los|Je gaat staan op de trappers|Remmen zorgen voor wrijving.',
  '2|kracht|Waarom is het moeilijk een zware kast over de vloer te duwen?|Er is veel wrijving tussen de kast en de vloer|Er werkt geen zwaartekracht op de kast § Op de kast werkt wel zwaartekracht. Het moeilijke is de wrijving.|De kast is magnetisch en plakt aan de vloer § Een houten kast is niet magnetisch. Kast en vloer schuren langs elkaar: dat is wrijving.|De lucht in de kamer duwt hard terug|Hoe zwaarder iets is, hoe meer wrijving.',
  '2|kracht|{p_glijbaan}Waarom glijd je harder van een natte glijbaan?|Water maakt de wrijving kleiner|Water maakt je zwaarder § Water maakt je niet zwaarder. Het maakt de glijbaan gladder.|Water trekt je naar beneden § Water trekt niet aan je. Het maakt de glijbaan gladder, dus de wrijving wordt kleiner.|Water maakt de glijbaan hoger|Water vormt een glad laagje tussen jou en de glijbaan. Daardoor is er minder wrijving die je afremt.',
- '2|kracht|Welke twee magneetpolen duwen elkaar weg?|Twee noordpolen|Een noordpool en een zuidpool § Noord en zuid trekken elkaar juist aan.|Een zuidpool en een noordpool § Een zuidpool en een noordpool trekken elkaar juist aan. Gelijke polen duwen elkaar weg.|Geen enkele|Twee noordpolen zijn gelijke polen. Gelijke polen stoten elkaar af. Noord en zuid trekken elkaar aan.',
+ '2|kracht|Welke twee magneetpolen duwen elkaar weg?|Twee noordpolen|Een noordpool en een zuidpool § Noord en zuid trekken elkaar juist aan.|Een noordpool en een ijzeren spijker § Een magneet trekt ijzer aan. Gelijke polen duwen elkaar weg.|Geen enkele|Twee noordpolen zijn gelijke polen. Gelijke polen stoten elkaar af. Noord en zuid trekken elkaar aan.',
  '2|kracht|Waarom gebruik je een flesopener?|Het is een hefboom die je kracht vergroot|Hij maakt de fles kouder § Een opener koelt niets af. Hij werkt als hefboom: met weinig kracht wip je de dop eraf.|Hij maakt de dop zachter|Hij trekt de dop aan met magnetisme § Een flesopener is meestal niet magnetisch. Hij werkt als hefboom.|Met een lange arm heb je minder kracht nodig.',
  '2|kracht|{p_boot}Waarom blijft een boot drijven?|Het water duwt hem omhoog|De boot is van lucht § Een boot is van hout of staal. Het water duwt hem omhoog.|Er zit een magneet in § Er zit geen magneet in een boot. Het water duwt hem omhoog: de opwaartse kracht.|De wind houdt hem omhoog|Een boot duwt water opzij. Het water duwt terug omhoog: de opwaartse kracht. Is die even groot als het gewicht, dan drijft de boot.',
  '3|kracht|Waarmee meet je een kracht?|Met een veerunster|Met een thermometer § Een thermometer meet temperatuur. Kracht meet je met een veerunster.|Met een liniaal|Met een weegschaal in liters § Met een liniaal meet je lengte. Kracht meet je met een veerunster.|Hoe verder de veer uitrekt, hoe groter de kracht.',
@@ -5470,7 +5470,7 @@ const UITSPRAAK=[[/km\/h/g,'kilometer per uur'],[/m\/s\b/g,'meter per seconde'],
  [/(\d) ?kW\b/g,'$1 kilowatt'],[/(\d) ?W\b/g,'$1 watt'],[/(\d) ?V\b/g,'$1 volt'],[/(\d) ?A\b/g,'$1 ampère'],[/(\d) ?N\b/g,'$1 newton'],[/(\d) ?Pa\b/g,'$1 pascal'],[/(\d) ?Ω/g,'$1 ohm'],[/(\d) ?J\b/g,'$1 joule'],
  [/(\d) ?kg\b/g,'$1 kilogram'],[/(\d) ?g\b/g,'$1 gram'],[/(\d) ?mg\b/g,'$1 milligram'],[/(\d) ?km\b/g,'$1 kilometer'],[/(\d) ?cm\b/g,'$1 centimeter'],[/(\d) ?mm\b/g,'$1 millimeter'],[/(\d) ?ml\b/g,'$1 milliliter'],[/(\d) ?m\b/g,'$1 meter'],[/(\d) ?l\b/g,'$1 liter'],
  [/(\d) ?s\b/g,'$1 seconden'],[/(\d) ?min\b/g,'$1 minuten'],[/(\d) ?u\b/g,'$1 uur'],[/(\d) ?Hz\b/g,'$1 hertz'],[/(\d) ?dB\b/g,'$1 decibel'],
- [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*→\s*/g,' pijl '],[/\s=\s/g,' is '],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
+ [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*→\s*/g,' pijl '],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
  [/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)],[/\b(NIET|GEEN|NOOIT|WEL|EN|OF)\b/g,w=>w.toLowerCase()]];
 function spreekbaar(t){ let x=String(t??''); for(const [r,v] of UITSPRAAK) x=x.replace(r,v); return x.replace(/\s+/g,' ').trim() }
 // alles wat de stem voorleest gaat langs spreekbaar(), ook Lees en ontdek, Leg het uit, begrippen en ontwerpen
