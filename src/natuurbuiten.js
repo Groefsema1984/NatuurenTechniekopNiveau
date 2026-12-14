@@ -190,7 +190,7 @@ const GEBIEDEN = {
       ['🪿','ganzen in een grote groep','hw'],['🌼','bloemen op de dijk','lz'],['🐚','een schelp van een zoetwatermossel','lzhw'],['🪨','een steen die door de rivier is rondgeslepen','lzhw']],
     eigen:[
       {id:'uiterwaard', ic:'🌊', titel:'Lees de uiterwaard', stappen:{
-        1:['Ga op de dijk staan. Waar is de rivier, en waar wonen de mensen?','Zoek takjes en afval die hoog in de struiken hangen. Hoe zijn die daar gekomen?','Waarom is de dijk zo hoog, denk je?'],
+        1:['Ga op de dijk staan. Waar is de rivier, en waar wonen de mensen?','Zoek takjes en afval die hoog in de struiken zitten. Hoe zijn die daar gekomen?','Waarom is de dijk zo hoog, denk je?'],
         2:['Ga op de dijk staan en kijk naar beide kanten: de rivierkant en de kant van de huizen.','Zoek sporen van hoog water: aangespoelde takken, zand op het gras, een streep op een boom.','Teken de dijk, de uiterwaard en de rivier.'],
         3:['Maak een doorsnede-tekening: dorp, dijk, uiterwaard, rivier.','Zoek sporen van het laatste hoge water. Tot hoe hoog kwam het ongeveer?','Waarom mag het water in de uiterwaard wel komen en achter de dijk niet?'],
         4:['Maak een doorsnede met dijk, uiterwaard, nevengeul en rivier.','Zoek de rivierduinen en leg uit hoe ze zijn ontstaan: rivier en wind samen.','Bespreek waarom de rivier hier meer ruimte heeft gekregen en wat dat doet bij hoog water.']},

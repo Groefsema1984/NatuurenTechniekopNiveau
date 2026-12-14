@@ -75,6 +75,7 @@ SCHERMEN.ontwerp = function (p = {}) {
       <div class="begriplijst">${owBeschikbaar().map(o => `<button class="begriprij" onclick="go('ontwerp',{id:'${o.id}'})"><b>${o.ic} ${esc(o.titel)}</b><span class="zacht klein">${bnaam(o.b)}</span></button>`).join('')}</div>
       <p class="zacht klein" style="margin-top:16px">Er wordt niets bewaard of verstuurd. Je schetsen en uitkomsten maak je op papier.</p></div>${VOET()}`;
   }
+  if (p.print) return owPrintKaart(x);
   if (!OW || OW.id !== x.id || p.opnieuw) OW = { id: x.id, s: 0, k: null, af: false };
   return owHtml(x);
 };
@@ -86,7 +87,7 @@ function owHtml(x) {
   const st = OW_STAPPEN[s], q = x.vragen[s];
   const stip = OW_STAPPEN.map((t, i) => `<span class="owstip${i < s ? ' af' : i === s ? ' nu' : ''}" title="${esc(t.naam)}"></span>`).join('');
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('ontwerp')">← Ontwerpen</button><h1>${x.ic} ${esc(x.titel)}</h1></div>
-    <div class="kaart"><p style="margin-top:0"><b>De opdracht:</b> ${esc(x.opdracht)}</p><p class="zacht klein"><b>Je hebt nodig:</b> ${esc(x.spullen)}</p></div>
+    <div class="kaart"><p style="margin-top:0"><b>De opdracht:</b> ${esc(x.opdracht)}</p><p class="zacht klein"><b>Je hebt nodig:</b> ${esc(x.spullen)}</p><button class="knop zacht klein" onclick="go('ontwerp',{id:'${x.id}',print:1})">🖨️ Werkblad printen</button></div>
     <div class="kaart" style="margin-top:12px"><div class="owstippen" aria-label="Stap ${s + 1} van ${OW_STAPPEN.length}">${stip}</div>
       <span class="eyebrow" style="color:var(--knop)">Stap ${s + 1} van ${OW_STAPPEN.length}</span><h2 style="margin-top:4px">${esc(st.naam)}</h2>
       <p>${esc(st.uitleg)}</p><p class="owdoe"><b>Doe:</b> ${esc(st.doe)}</p>
@@ -135,3 +136,20 @@ function owCheck() {
     if (q.vorm === 'volg') { OW.volg.gekozen = []; owTeken(); } }
 }
 function owVolgende() { OW.s++; OW.k = null; OW.af = false; OW.volg = null; OW.volgorde = null; go('ontwerp', { id: OW.id }); }
+
+// Printbaar werkblad (ronde 26): de hele ontwerpcyclus op papier, met schrijfruimte per stap.
+// Geen naamvak, geen prijs, geen link: het blad is anoniem en werkt ook zonder app.
+function owPrintInhoud(x) {
+  const ruimte = id => id === 'ideeen' ? '<div class="owschetsen"><div>Idee 1</div><div>Idee 2</div><div>Idee 3</div></div>'
+    : id === 'testen' ? '<table class="pjprinttabel"><tr><th>Test</th><th>Wat gebeurde er?</th><th>Voldoet het aan de eisen?</th></tr><tr><td>1</td><td></td><td>☐ ja ☐ nee</td></tr><tr><td>2</td><td></td><td>☐ ja ☐ nee</td></tr><tr><td>3</td><td></td><td>☐ ja ☐ nee</td></tr></table>'
+    : '<div class="lijnen"></div>';
+  return `<div class="pjprintblad owprintblad">
+    <h1 style="margin:0">${esc(x.titel)}</h1><p class="zacht">Ontwerpen · vanaf ${esc(BANDNAAM[x.b])}</p>
+    <h2>De opdracht</h2><p>${esc(x.opdracht)}</p>
+    <h2>Dit heb je nodig</h2><p>${esc(x.spullen)}</p>
+    ${OW_STAPPEN.map((st, i) => `<div class="owprintstap"><h2>Stap ${i + 1}: ${esc(st.naam)}</h2><p class="zacht">${esc(st.uitleg)}</p><p><b>Doe:</b> ${esc(st.doe)}</p>${ruimte(st.id)}</div>`).join('')}
+</div>`;
+}
+function owPrintKaart(x) { return `<div class="wrap smal printvel pjprint"><div class="top geenprint"><button class="terug" onclick="go('ontwerp',{id:'${x.id}'})">← Terug</button></div>
+    ${owPrintInhoud(x)}
+    <div class="voet geenprint" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button></div></div>`; }

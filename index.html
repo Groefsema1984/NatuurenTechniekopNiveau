@@ -832,6 +832,8 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .owopties,.owvolg{display:grid;gap:8px}
 .owknop{text-align:left;white-space:normal;justify-content:flex-start}
 .owknop.kies{border-color:var(--knop);background:#e8f3e8}
+.owschetsen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.owschetsen div{border:1px dashed #888;border-radius:8px;height:120px;padding:4px 6px;font-size:13px;color:#555}
+@media print{.owprintstap{break-inside:avoid}}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -911,7 +913,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.6c9dcbfdbb.js"></script>
+<script src="app.0bc22b63cf.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

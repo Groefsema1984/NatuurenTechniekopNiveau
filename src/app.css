@@ -539,3 +539,5 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 .owopties,.owvolg{display:grid;gap:8px}
 .owknop{text-align:left;white-space:normal;justify-content:flex-start}
 .owknop.kies{border-color:var(--knop);background:#e8f3e8}
+.owschetsen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.owschetsen div{border:1px dashed #888;border-radius:8px;height:120px;padding:4px 6px;font-size:13px;color:#555}
+@media print{.owprintstap{break-inside:avoid}}
