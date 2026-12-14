@@ -226,7 +226,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ac5e445979';
+const BOUW = 'c0d5f983ad';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3069,7 +3069,7 @@ INVUL.push(...[
  '3|K|kracht|Hoeveel newton is de zwaartekracht op een fles van 1 kilogram ongeveer?|10|tien|1 § Op 1 kilogram werkt ongeveer 10 newton.;100 § Honderd newton werkt op ongeveer 10 kilogram.;1000|Op aarde werkt op elke kilogram ongeveer 10 newton zwaartekracht.',
  '3|K|licht|Hoe heet een stof waar licht dwars doorheen gaat, zoals helder glas?|doorzichtig|transparant|ondoorzichtig § Door een ondoorzichtige stof gaat juist geen licht.;doorschijnend § Bij doorschijnend gaat er wat licht door, maar zie je niet scherp.;spiegelend|Door doorzichtig glas zie je alles scherp. Het licht gaat er recht doorheen.',
  '3|K|licht|Welke kleur krijg je als je alle kleuren licht samenvoegt?|wit|wit licht|zwart § Zwart is juist de afwezigheid van licht.;bruin § Bruin krijg je bij het mengen van verf, niet van licht.;grijs|Wit licht bestaat uit alle kleuren. Met een prisma haal je ze weer uit elkaar.',
- '3|K|licht|Hoe heet de snelheid waarmee iets trilt, die bepaalt hoe hoog een toon klinkt?|frequentie|trillingsfrequentie|volume § Het volume bepaalt hoe hard een geluid is.;golflengte § De golflengte hangt samen met de frequentie. Maar hoe vaak iets trilt, is de frequentie.;snelheid|Hoe vaker iets per seconde trilt, hoe hoger de toon.',
+ '3|K|licht|Hoe heet de snelheid waarmee iets trilt, die bepaalt hoe hoog een toon klinkt?|frequentie|trillingsfrequentie|volume § Het volume bepaalt hoe hard een geluid is.;golflengte § De golflengte heeft met de frequentie te maken. Maar hoe vaak iets trilt, is de frequentie.;snelheid|Hoe vaker iets per seconde trilt, hoe hoger de toon.',
  '3|K|licht|Wat gebeurt er met een geluid als je verder weg gaat?|zachter|het wordt zachter;minder hard|harder § Dichterbij wordt het harder, verder weg zachter.;hoger § De toon blijft even hoog, alleen zachter.;sneller|Het geluid verspreidt zich. Hoe verder weg, hoe zachter je het hoort.',
  '3|K|licht|Waarmee kijk je om een hoek, zoals in een duikboot?|periscoop|spiegels|verrekijker § Met een verrekijker kijk je recht vooruit naar iets ver weg.;loep § Een loep vergroot iets dichtbij.;microscoop|In een periscoop zitten twee spiegels die het licht een hoek laten maken.',
  '3|K|licht|Hoe heet het donkere deel achter een voorwerp waar geen licht komt?|schaduw|slagschaduw|spiegelbeeld § Een spiegelbeeld zie je in een spiegel.;reflectie § Bij reflectie kaatst licht terug.;echo|Licht gaat rechtdoor. Achter een voorwerp ontstaat daardoor een schaduw.',
