@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0e028145af';
+const BOUW = 'c20f470bc6';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -2989,7 +2989,7 @@ INVUL.push(...[
  '2|D|samen|Hoe heet een plek met veel bomen dicht bij elkaar?|bos|woud|weiland § Een weiland is een veld met gras.;duin § Een duin is een zandheuvel aan de kust.;heide|In een bos leven veel dieren tussen de bomen.',
  '2|S|eigen|Welk materiaal kun je doorheen kijken, zoals bij een raam?|glas|ruit|hout § Door hout kun je niet heen kijken.;metaal § Metaal laat geen licht door.;steen|Glas is doorzichtig. Daarom maak je ramen van glas.',
  '2|S|eigen|Welk materiaal is zacht en buigzaam, zoals een trui van een schaap?|wol|schapenwol|glas § Glas is hard en breekbaar.;steen § Steen is hard en niet buigzaam.;ijzer|Wol komt van schapen. Het is zacht en houdt je warm.',
- '2|S|eigen|Wat zuigt water op: een spons of een plastic zak?|spons|een spons|plastic zak § Plastic zuigt geen water op. Het water blijft erop liggen.;steen § Een steen zuigt bijna geen water op.;glas|Een spons heeft veel gaatjes. Daarin trekt het water.',
+ '2|S|eigen|Wat gebruik je om gemorst water op te zuigen?|spons|een spons;doek;handdoek;keukenpapier;dweil|plastic zak § Plastic zuigt geen water op. Het water blijft erop liggen.;steen § Een steen zuigt bijna geen water op.;glas|Een spons heeft veel gaatjes. Daarin trekt het water.',
  '2|S|eigen|Van welk materiaal is een spijker gemaakt?|ijzer|metaal;staal|hout § Hout is te zacht voor een spijker.;plastic § Plastic is te zwak om ergens in te slaan.;glas|Een spijker is van ijzer of staal. Dat is hard en sterk.',
  '2|S|fase|Het was een warme, droge dag. Wordt een plas groter of kleiner?|kleiner|klein|groter § Als het niet regent, wordt de plas niet groter.;even groot § Door de warmte verdwijnt er water.;bevroren|Het water verdampt door de warmte. Daardoor wordt de plas kleiner.',
  '2|S|fase|Wat wordt een klontje boter in een warme pan?|vloeibaar|gesmolten;smelt;het smelt|hard § Door warmte wordt boter juist zacht.;gas § Boter wordt in de pan eerst vloeibaar, geen gas.;koud|Door de warmte smelt de boter. Hij wordt vloeibaar.',
@@ -3029,7 +3029,7 @@ INVUL.push(...[
  '2|T|onderzoek|Wat doe je met wat je ziet tijdens een proefje?|opschrijven|noteren;tekenen;schrijven|vergeten § Wat je vergeet, kun je niet meer gebruiken. Schrijf het op.;weggooien § Dan weet je later niet meer wat je zag.;raden|Als je opschrijft wat je ziet, kun je later een conclusie trekken.',
  '2|T|ontwerp|Waarmee plak je papier aan elkaar?|lijm|plakband;tape|schaar § Met een schaar knip je papier.;potlood § Met een potlood teken of schrijf je.;liniaal|Lijm of plakband houdt het papier aan elkaar vast.',
  '2|T|ontwerp|Welk gereedschap gebruik je om een plank door te zagen?|zaag|een zaag|hamer § Met een hamer sla je spijkers.;schaar § Een schaar is te zwak voor hout.;tang|Met een zaag maak je een plank korter.',
- '2|T|ontwerp|Welke vorm rolt het makkelijkst: een rondje of een vierkant?|rondje|cirkel;rond|vierkant § Een vierkant heeft hoeken en rolt niet.;driehoek § Een driehoek heeft ook hoeken.;rechthoek|Daarom zijn wielen rond: een rondje heeft geen hoeken en rolt makkelijk.',
+ '2|T|ontwerp|Welke vorm rolt het makkelijkst?|rondje|cirkel;rond;bol;bal;een rondje|vierkant § Een vierkant heeft hoeken en rolt niet.;driehoek § Een driehoek heeft ook hoeken.;rechthoek|Daarom zijn wielen rond: een rondje heeft geen hoeken en rolt makkelijk.',
  '2|T|ontwerp|Waarmee knip je karton op maat?|schaar|een schaar|lijm § Met lijm plak je dingen aan elkaar.;potlood § Met een potlood teken je waar je knipt.;liniaal|Met een schaar knip je karton. Teken eerst met een potlood waar je knipt.',
  '2|T|techniek|Waarmee kiest een chauffeur welke kant de auto op gaat?|stuur|stuurwiel|rem § Met een rem stop je.;pedaal § Met de pedalen geef je gas of rem je.;spiegel|Met het stuur draai je de wielen, zo bepaal je de richting.',
  '2|T|techniek|Waarmee trek je een spijker uit een plank?|nijptang|tang;klauwhamer|schroevendraaier § Een schroevendraaier is voor schroeven.;zaag § Met een zaag maak je hout korter.;lijm|Een nijptang of de klauw van een hamer trekt een spijker eruit.',
@@ -3134,7 +3134,7 @@ INVUL.push(...[
  '3|T|ontwerp|Hoe heet een verbinding met een schroef die je weer los kunt maken?|losneembare verbinding|losse verbinding;losneembaar|vaste verbinding § Een vaste verbinding, zoals lassen, krijg je niet meer los.;lijmverbinding § Lijm krijg je meestal niet meer los.;lasverbinding|Een schroef kun je terugdraaien. Zo kun je onderdelen vervangen.',
  '3|T|ontwerp|Waarom is een driehoek in een brug sterker dan een vierkant?|vervormt niet|de vorm verandert niet;kan niet scheef|is lichter § Een driehoek is niet per se lichter. Hij vervormt niet.;is groter § Het gaat niet om de grootte, maar om de vorm.;is mooier|Een vierkant kun je scheef duwen. Een driehoek houdt zijn vorm.',
  '3|T|ontwerp|Hoe heet een tekening van een ontwerp die diepte laat zien, zoals in het echt?|perspectieftekening|3D-tekening;3d-tekening;ruimtelijke tekening;perspectief|bouwtekening § Een bouwtekening is plat, met maten.;plattegrond § Een plattegrond is van bovenaf, zonder diepte.;schets|In een perspectieftekening lijkt het ontwerp echt ruimtelijk.',
- '3|T|ontwerp|Welk materiaal kies je voor een licht en sterk vliegtuig: aluminium of ijzer?|aluminium|het aluminium|ijzer § IJzer is sterk, maar te zwaar voor een vliegtuig.;hout § Hout is te zwak voor een groot vliegtuig.;glas|Aluminium is licht en sterk. Daarom zit het veel in vliegtuigen.',
+ '3|T|ontwerp|Welk metaal kies je voor een licht en sterk vliegtuig?|aluminium|het aluminium;titanium|ijzer § IJzer is sterk, maar te zwaar voor een vliegtuig.;hout § Hout is te zwak voor een groot vliegtuig.;glas|Aluminium is licht en sterk. Daarom zit het veel in vliegtuigen.',
  '3|T|ontwerp|Hoe heet het opnieuw testen van een verbeterd ontwerp, tot het goed werkt?|herhalen|itereren;opnieuw testen|opgeven § Een ontwerper geeft niet op na de eerste test.;verkopen § Verkopen doe je pas als het ontwerp af is.;tekenen|In de ontwerpcyclus test en verbeter je steeds opnieuw.',
  '3|T|techniek|Welk apparaat in de keuken houdt eten koud?|koelkast|ijskast|magnetron § Een magnetron maakt eten juist warm.;oven § Een oven maakt eten warm.;vaatwasser|Een koelkast pompt warmte naar buiten. Daardoor blijft het binnen koud.',
  '3|T|techniek|Welk apparaat verstuurt signalen via kabel of lucht, zodat je kunt bellen?|telefoon|mobiele telefoon;smartphone|radio § Met een radio luister je, maar je belt er niet mee.;televisie § Met een televisie kijk je, maar je belt er niet mee.;computer|Een telefoon zet je stem om in signalen. Die gaan naar de telefoon van de ander.',
@@ -3355,7 +3355,7 @@ INVUL.push(...[
  '3|S|eigen|Hoe heet de hoeveelheid ruimte die een voorwerp inneemt?|volume|inhoud;het volume|massa § Massa is hoeveel stof iets heeft, in gram of kilogram.;dichtheid § Dichtheid is massa per volume.;lengte|Volume meet je bijvoorbeeld in cm³ of in liter.',
  '3|S|fase|Wat ontstaat er als waterdamp hoog in de lucht afkoelt tot heel kleine druppeltjes?|wolken|een wolk;wolk|regen § Regen valt pas als de druppeltjes groot genoeg zijn. Eerst ontstaan wolken.;sneeuw;rijp|Wolken bestaan uit heel veel kleine waterdruppeltjes of ijskristallen.',
  '3|S|fase|In welke fase zitten de deeltjes dicht bij elkaar, maar niet vast?|vloeibaar|vloeistof;vloeibare fase|vast § In een vaste stof zitten de deeltjes op een vaste plek.;gas § In een gas vliegen de deeltjes ver uit elkaar.;damp|In een vloeistof schuiven de deeltjes langs elkaar. Daarom kun je een vloeistof gieten.',
- '3|S|fase|Kookt water hoog op een berg boven of onder 100 °C?|lager|lagere;lager dan 100|hoger § Hoog op een berg is de luchtdruk lager. Daardoor kookt water al onder de 100 °C.;100 § Alleen op zeeniveau is het precies 100 °C.;0|Hoe lager de luchtdruk, hoe lager het kookpunt. Op de top van de Mount Everest kookt water al bij ongeveer 70 °C.',
+ '3|S|fase|Kookt water hoog op een berg bij een hogere of lagere temperatuur dan 100 °C?|lager|lagere;lager dan 100;onder 100;onder de 100|hoger § Hoog op een berg is de luchtdruk lager. Daardoor kookt water al onder de 100 °C.;100 § Alleen op zeeniveau is het precies 100 °C.;0|Hoe lager de luchtdruk, hoe lager het kookpunt. Op de top van de Mount Everest kookt water al bij ongeveer 70 °C.',
  '3|S|reactie|Je scheidt stiftinkt door water langs papier omhoog te laten trekken. Hoe heet dat?|chromatografie|papierchromatografie|filtreren § Bij filtreren houd je vaste deeltjes tegen. Kleurstoffen scheiden met papier heet chromatografie.;indampen § Bij indampen laat je een vloeistof verdampen.;bezinken|Elke kleurstof trekt een andere afstand mee met het water. Zo zie je uit welke kleuren een inkt bestaat.',
  '3|S|reactie|Hoe heet het als zand vanzelf naar de bodem zakt in een glas troebel water?|bezinken|bezinking|oplossen § Zand lost niet op. Het zakt naar de bodem.;indampen;filtreren § Bij filtreren gebruik je een filter. Vanzelf naar de bodem zakken heet bezinken.|Na het bezinken kun je het heldere water er voorzichtig af gieten.',
  '3|S|reactie|Waarmee blus je een kleine pannenbrand, zodat er geen zuurstof meer bij kan?|blusdeken|een blusdeken;deksel;een deksel|water § Water op brandend vet is gevaarlijk: het vet spat en de brand wordt groter.;suiker;zout § Zout blust een pannenbrand niet. Je sluit de pan af met een deksel of blusdeken.|Een blusdeken of deksel sluit de zuurstof af. Zonder zuurstof dooft het vuur.',
@@ -4093,12 +4093,33 @@ const UITLEG = {
   ontwerp:'Ontwerpen gaat in een cyclus. Eerst het probleem en de eisen. Dan ideeën en een ontwerp maken. Daarna testen en verbeteren. Kies materialen en vormen die goed passen.',
   techniek:'Mensen bedenken techniek om problemen op te lossen. Denk aan een hefboom, tandwiel, sensor of robot. Een systeem heeft invoer, verwerking en uitvoer.'
 };
+// groep 3 en 4: dezelfde uitleg in korte zinnen, zonder moeilijke woorden
+const UITLEG1 = {
+  lichaam:'Je lichaam heeft veel delen. Je hart pompt bloed rond. Met je longen adem je. Je maag maakt eten klein. Je botten houden je overeind.',
+  zintuig:'Je hebt vijf zintuigen. Je ziet, hoort, ruikt, proeft en voelt. Zo merk je wat er gebeurt.',
+  gezond:'Eet gezond en drink water. Beweeg elke dag. Slaap goed. Was je handen na de wc.',
+  dier:'Er zijn heel veel dieren. Sommige hebben veren, andere een vacht. Dieren krijgen jongen. Een kip legt eieren.',
+  plant:'Een plant heeft wortels, een stengel en bladeren. De wortels halen water uit de grond. Een plant heeft licht en water nodig. Dan groeit hij.',
+  samen:'Planten en dieren hebben elkaar nodig. Een konijn eet gras. Een vos eet een konijn. Zo is alles met elkaar verbonden.',
+  eigen:'Dingen zijn van verschillend materiaal. Hout, glas, metaal en plastic. Is het hard of zacht? Drijft het of zinkt het?',
+  fase:'Water kan ijs worden. Dan is het hard. IJs smelt in de warmte. Heet water gaat koken.',
+  reactie:'Soms verandert iets voor altijd. Hout verbrandt tot as. Een ei wordt hard als je het kookt. Zand haal je met een zeef uit water.',
+  kracht:'Je kunt duwen en trekken. Zo gaat iets bewegen. Een bal valt naar beneden. Een magneet trekt ijzer aan.',
+  licht:'Licht komt van de zon of een lamp. Houdt iets het licht tegen? Dan zie je een schaduw. Geluid maak je door iets te laten trillen.',
+  energie:'Een lamp heeft stroom nodig. Een batterij geeft stroom. Jij krijgt energie uit je eten. Doe het licht uit als je weggaat.',
+  weer:'Het weer verandert elke dag. Het kan regenen, waaien of zonnig zijn. Er zijn vier seizoenen. Lente, zomer, herfst en winter.',
+  aarde:'Op aarde is land en water. Een dijk houdt het water tegen. Gooi afval in de prullenbak. Zo blijft de natuur schoon.',
+  heelal:'De aarde draait rond. Aan de zonkant is het dag. Aan de andere kant is het nacht. De maan draait om de aarde.',
+  onderzoek:'Bij een onderzoek stel je eerst een vraag. Dan bedenk je wat er gebeurt. Je doet een proefje. Je kijkt goed wat je ziet.',
+  ontwerp:'Bedenk eerst wat het moet kunnen. Dan maak je een tekening. Daarna bouw je het. Je test of het werkt.',
+  techniek:'Mensen maken dingen die ons helpen. Een schaar knipt. Een fiets brengt je verder. Een koelkast houdt eten koud.',
+};
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const basis=vragenVoor(d.id,s.id,n);
   if(!basis.length) continue;
   const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
-  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],
     maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:r.shuffle(kp).slice(0,4).map(x=>[x.l,x.r])});

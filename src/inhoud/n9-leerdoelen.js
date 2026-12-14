@@ -21,12 +21,33 @@ const UITLEG = {
   ontwerp:'Ontwerpen gaat in een cyclus. Eerst het probleem en de eisen. Dan ideeën en een ontwerp maken. Daarna testen en verbeteren. Kies materialen en vormen die goed passen.',
   techniek:'Mensen bedenken techniek om problemen op te lossen. Denk aan een hefboom, tandwiel, sensor of robot. Een systeem heeft invoer, verwerking en uitvoer.'
 };
+// groep 3 en 4: dezelfde uitleg in korte zinnen, zonder moeilijke woorden
+const UITLEG1 = {
+  lichaam:'Je lichaam heeft veel delen. Je hart pompt bloed rond. Met je longen adem je. Je maag maakt eten klein. Je botten houden je overeind.',
+  zintuig:'Je hebt vijf zintuigen. Je ziet, hoort, ruikt, proeft en voelt. Zo merk je wat er gebeurt.',
+  gezond:'Eet gezond en drink water. Beweeg elke dag. Slaap goed. Was je handen na de wc.',
+  dier:'Er zijn heel veel dieren. Sommige hebben veren, andere een vacht. Dieren krijgen jongen. Een kip legt eieren.',
+  plant:'Een plant heeft wortels, een stengel en bladeren. De wortels halen water uit de grond. Een plant heeft licht en water nodig. Dan groeit hij.',
+  samen:'Planten en dieren hebben elkaar nodig. Een konijn eet gras. Een vos eet een konijn. Zo is alles met elkaar verbonden.',
+  eigen:'Dingen zijn van verschillend materiaal. Hout, glas, metaal en plastic. Is het hard of zacht? Drijft het of zinkt het?',
+  fase:'Water kan ijs worden. Dan is het hard. IJs smelt in de warmte. Heet water gaat koken.',
+  reactie:'Soms verandert iets voor altijd. Hout verbrandt tot as. Een ei wordt hard als je het kookt. Zand haal je met een zeef uit water.',
+  kracht:'Je kunt duwen en trekken. Zo gaat iets bewegen. Een bal valt naar beneden. Een magneet trekt ijzer aan.',
+  licht:'Licht komt van de zon of een lamp. Houdt iets het licht tegen? Dan zie je een schaduw. Geluid maak je door iets te laten trillen.',
+  energie:'Een lamp heeft stroom nodig. Een batterij geeft stroom. Jij krijgt energie uit je eten. Doe het licht uit als je weggaat.',
+  weer:'Het weer verandert elke dag. Het kan regenen, waaien of zonnig zijn. Er zijn vier seizoenen. Lente, zomer, herfst en winter.',
+  aarde:'Op aarde is land en water. Een dijk houdt het water tegen. Gooi afval in de prullenbak. Zo blijft de natuur schoon.',
+  heelal:'De aarde draait rond. Aan de zonkant is het dag. Aan de andere kant is het nacht. De maan draait om de aarde.',
+  onderzoek:'Bij een onderzoek stel je eerst een vraag. Dan bedenk je wat er gebeurt. Je doet een proefje. Je kijkt goed wat je ziet.',
+  ontwerp:'Bedenk eerst wat het moet kunnen. Dan maak je een tekening. Daarna bouw je het. Je test of het werkt.',
+  techniek:'Mensen maken dingen die ons helpen. Een schaar knipt. Een fiets brengt je verder. Een koelkast houdt eten koud.',
+};
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const basis=vragenVoor(d.id,s.id,n);
   if(!basis.length) continue;
   const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
-  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],
     maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:r.shuffle(kp).slice(0,4).map(x=>[x.l,x.r])});
