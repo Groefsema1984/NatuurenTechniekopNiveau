@@ -12,12 +12,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(700);
   const r=await p.evaluate(()=>{
-    const uit={}; go('home'); const k=document.querySelector('.groeikaart'); uit.kaart=k?k.textContent:'';
+    const uit={}; go('home'); const k=document.querySelector('.groeikaart'); uit.kaart=k?k.textContent:''; uit.naam5=nivTekst(5);
     uit.select=!!document.querySelector('.groeikaart select'); uit.weekdoel=typeof zetWeekdoel;
     S.groei={w:weekId(),n:S.niv,p:90}; uit.g=groeiWeek(); uit.od=oefendagen();
     return uit;
   });
-  ok(/Jouw groei/.test(r.kaart)&&/Op weg naar Niveau 5/.test(r.kaart)&&/\d+%/.test(r.kaart),'startscherm: kaart Jouw groei met balk op weg naar Niveau 5');
+  ok(/Jouw groei/.test(r.kaart)&&r.kaart.includes('Op weg naar '+r.naam5)&&/\d+%/.test(r.kaart),'startscherm: kaart Jouw groei met balk op weg naar '+r.naam5);
   ok(/2 oefendagen/.test(r.kaart)&&r.od===2,'dagenteller telt dagen met minstens 5 minuten, ook van lang geleden');
   ok(!r.select&&r.weekdoel==='undefined'&&!/weekdoel|minuten per week/i.test(r.kaart),'geen weekdoel meer');
   ok(r.g===0,'groei deze week is nooit negatief');
