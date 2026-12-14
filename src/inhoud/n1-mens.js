@@ -2,7 +2,7 @@
 // Kerndoelen mens en natuur: de mens als organisme (bouw en werking van het lichaam), gezondheid en leefstijl.
 vragen('M',[
  // ---------- bouw van je lichaam ----------
- '1|lichaam|Waar zit je hart?|In je borst|In je hoofd § In je hoofd zitten je hersenen. Je hart zit in je borst, iets links.|In je been|In je voet|Je hart zit in je borst, iets naar links. Leg je hand erop. Dan voel je het kloppen.',
+ '1|lichaam|Waar zit je hart?|In je borst|In je hoofd § In je hoofd zitten je hersenen. Je hart zit in je borst, iets links.|In je been|In je voet|Je hart zit in je borst, iets links. Leg je hand erop. Dan voel je het kloppen.',
  '1|lichaam|Wat doet je hart?|Het pompt bloed door je lichaam|Het laat je denken en dromen|Het maakt je eten klein|Het blaast lucht in je longen § Je hart blaast geen lucht. Je ademt met je longen.|Je hart is een spier. Het pompt de hele dag bloed rond.',
  '1|lichaam|Waar denk je mee?|Met je hersenen|Met je maag|Met je hart § Je hart pompt bloed. Je denkt met je hersenen in je hoofd.|Met je longen|Je hersenen zitten in je hoofd. Daarmee denk, leer en onthoud je.',
  '1|lichaam|Wat onder je huid houdt je stevig overeind?|Botten|Water|Lucht|Zand § Zand zit niet in je lichaam. Je botten maken je stevig.|Je botten vormen samen je skelet. Daardoor sta je stevig.',
