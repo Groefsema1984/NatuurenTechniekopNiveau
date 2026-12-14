@@ -226,7 +226,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a7cec23765';
+const BOUW = 'ae7680828c';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7793,7 +7793,7 @@ function owPrintKaart(x) { return `<div class="wrap smal printvel pjprint"><div 
 // Natuur & Techniek: zelfde bestand als Rekenen (src/films.js), maar haakt in via wrappers (ui.js is motorbestand en blijft gelijk).
 // testlink (raw.githack.com): films van een testtak van doorsturen-op-niveau, kies met ?filmref=<tak of commit>
 const FILM_TEST=location.hostname==='raw.githack.com'?(new URLSearchParams(location.search).get('filmref')||'claude/project-thread-n6mjf8').replace(/[^\w./-]/g,''):'';
-const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://op-niveau.nl/uitleg/films/', FILM_VAK='natuur', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://op-niveau.nl/uitleg/films/', FILM_VAK='nt', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
 let FILMS=null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
 function filmsLaden(){
   if(FILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;

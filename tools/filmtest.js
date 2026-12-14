@@ -12,8 +12,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   let leerdoel=null; const serververzoeken=[];
   await c.route(/op-niveau\.nl\/uitleg\/films\//,async r=>{ const u=r.request().url();
     if(/films\.json$/.test(u)) return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify([
-      {id:'g6-test',vak:'natuur',groep:6,titel:'Testfilm groep 6'},{id:'g3-test',vak:'natuur',groep:3,titel:'Testfilm groep 3'},{id:'t-taal',vak:'taal',groep:6,titel:'Taalfilm'}])});
-    if(/koppeling\.json$/.test(u)) return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({natuur:{'g6-test':[leerdoel,'BESTAAT.NIET'],'g3-test':[leerdoel]},taal:{'t-taal':[leerdoel]}})});
+      {id:'g6-test',vak:'nt',groep:6,titel:'Testfilm groep 6'},{id:'g3-test',vak:'nt',groep:3,titel:'Testfilm groep 3'},{id:'t-taal',vak:'taal',groep:6,titel:'Taalfilm'}])});
+    if(/koppeling\.json$/.test(u)) return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({nt:{'g6-test':[leerdoel,'BESTAAT.NIET'],'g3-test':[leerdoel]},taal:{'t-taal':[leerdoel]}})});
     return r.fulfill({status:404,body:''}) });
   await c.route(/supabase|functions\/v1/,r=>{ serververzoeken.push(r.request().postData()||''); r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}) });
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
@@ -38,16 +38,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.kaart&&/Bekijk de uitleg/.test(r.tekst),'na 2 fouten op hetzelfde leerdoel: kaartje met "Bekijk de uitleg"');
   ok(!r.na3,'hoogstens 1x per dag per leerdoel');
   ok(r.gekozen==='g6-test','bij meer films: de groep die het dichtst bij het niveau ligt');
-  await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'oefen'}); Q={it,keuze:null,klaar:false}; go('quiz'); localStorage.removeItem('opn-films-natuur');
+  await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'oefen'}); Q={it,keuze:null,klaar:false}; go('quiz'); localStorage.removeItem('opn-films-nt');
     const f=filmNaFout; SES.ldFout={}; const fout={goed:false,zeker:true,gegeven:'1',juist:'2'}; toonFeedback(it,fout); toonFeedback(it,fout) },leerdoel);
   await p.click('#qfb .filmkaart button'); await p.waitForTimeout(300);
   const v=await p.evaluate(()=>{ const l=document.getElementById('filmLaag'); const vid=l&&l.querySelector('video'); return {open:!!l,src:vid&&vid.querySelector('source').src,track:vid&&vid.querySelector('track').src,modal:l&&l.getAttribute('aria-modal'),probeer:!!(l&&[...l.querySelectorAll('button')].some(b=>/Probeer/.test(b.textContent)))} });
   ok(v.open&&v.modal==='true','filmpje opent in een venster');
-  ok(/op-niveau\.nl\/uitleg\/films\/natuur\/g6-test\.mp4$/.test(v.src||'')&&/g6-test\.vtt$/.test(v.track||''),'film en ondertitels van op-niveau.nl');
+  ok(/op-niveau\.nl\/uitleg\/films\/nt\/g6-test\.mp4$/.test(v.src||'')&&/g6-test\.vtt$/.test(v.track||''),'film en ondertitels van op-niveau.nl');
   ok(v.probeer,'knop om daarna zelf een vraag te proberen');
   await p.evaluate(()=>document.querySelector('#filmLaag video').dispatchEvent(new Event('play')));
   await p.evaluate(()=>[...document.querySelectorAll('#filmLaag button')].find(b=>/Probeer/.test(b.textContent)).click()); await p.waitForTimeout(300);
-  const na=await p.evaluate(()=>({dicht:!document.getElementById('filmLaag'),bron:Q.it.bron,trede:Q.it.trede,ld:Q.it.ld,label:document.getElementById('app').textContent,lokaal:JSON.parse(localStorage.getItem('opn-films-natuur')||'{}'),staat:JSON.stringify(S)}));
+  const na=await p.evaluate(()=>({dicht:!document.getElementById('filmLaag'),bron:Q.it.bron,trede:Q.it.trede,ld:Q.it.ld,label:document.getElementById('app').textContent,lokaal:JSON.parse(localStorage.getItem('opn-films-nt')||'{}'),staat:JSON.stringify(S)}));
   ok(na.dicht&&na.bron==='film'&&na.trede===2&&na.ld===leerdoel,'na het filmpje: makkelijkere vraag van hetzelfde leerdoel');
   ok(na.lokaal.b&&na.lokaal.b['g6-test']===1,'bekeken staat alleen op dit apparaat');
   ok(!/g6-test|opn-films/.test(na.staat),'niets over filmpjes in de staat die naar de server gaat');
