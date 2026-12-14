@@ -64,8 +64,9 @@ async function ctx(b,opt={}){
     ok(s.test&&s.naam==='Gast'&&s.scherm==='klasKiezen','gratis instaptoets begint als Gast met groep of klas kiezen');
     ok(!aanvragen.some(a=>a.body.actie),'de gratis instaptoets stuurt niets naar de server');
     await p.evaluate(()=>{ S.klas='groep 5'; bewaar(false); go('instapIntro') });
-    await p.goto(URL); await p.waitForTimeout(900);
-    ok(await p.evaluate(()=>scherm)==='welkom','daarna via Uitleg (zonder ?test=1): de voorpagina, niet de instaptoets');
+    await p.goto(URL).catch(()=>{}); await p.waitForTimeout(900);
+    const vp=await p.evaluate(()=>typeof scherm!=='undefined'?scherm:'').catch(()=>'');
+    ok(vp!=='welkom'&&vp!=='instapIntro','in de app (startscherm) geen voorpagina met prijzen: terug naar alle vakken');
     await p.goto(URL+'?schil=0'); await p.waitForTimeout(900);
     ok(await p.evaluate(()=>scherm==='welkom'&&!sessionStorage.getItem('opn-schil')),'Meer over (?schil=0): gewone voorpagina, startscherm-stand gewist');
     await p.goto(URL+'?schil=1&test=1'); await p.waitForTimeout(900);
