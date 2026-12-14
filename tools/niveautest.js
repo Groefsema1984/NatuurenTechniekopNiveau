@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
         if(naam==='in'&&(n<3||basis.length<4)) continue;
         if(!basis.length) continue;
         const pool=nivPool(lijst,basis,n), uniek=new Set(pool).size;
-        if(uniek<8&&naam==='mc') fout.push(`${d.id}${n}.${s.id} ${naam}: maar ${uniek} verschillende vragen`);
+        if(uniek<(naam==='mc'?8:n>=3?6:0)) fout.push(`${d.id}${n}.${s.id} ${naam}: maar ${uniek} verschillende vragen`);
         const eigen=pool.filter(x=>x.deel===n).length/pool.length;
         (perNiv[n]=perNiv[n]||[]).push(eigen);
       }
