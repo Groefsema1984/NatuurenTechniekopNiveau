@@ -41,7 +41,7 @@
    "ook": []
   },
   "algoritme": {
-   "uitleg": "Een precies stappenplan dat een computer of robot uitvoert.",
+   "uitleg": "Een precies stappenplan dat een computer volgt, bijvoorbeeld om te kiezen welke video je ziet.",
    "niv": 7,
    "dom": "T",
    "ook": []
@@ -205,7 +205,7 @@
    "ook": []
   },
   "compromis": {
-   "uitleg": "Een keuze waarbij je een beetje van de ene eis opgeeft om een andere eis te halen.",
+   "uitleg": "Een oplossing waarbij je van elke wens of eis een beetje opgeeft.",
    "niv": 9,
    "dom": "T",
    "ook": []
@@ -337,7 +337,7 @@
    ]
   },
   "duurzame energie": {
-   "uitleg": "Energie die niet opraakt, zoals zonne-energie en windenergie.",
+   "uitleg": "Energie die niet opraakt, zoals uit zon en wind.",
    "niv": 8,
    "dom": "K",
    "ook": []
@@ -435,7 +435,7 @@
    "ook": []
   },
   "fossiele brandstof": {
-   "uitleg": "Aardgas, aardolie of steenkool. Ze zijn heel lang geleden ontstaan en raken op.",
+   "uitleg": "Aardgas, aardolie of steenkool uit de grond. Ze zijn heel lang geleden ontstaan en raken op.",
    "niv": 8,
    "dom": "K",
    "ook": []
@@ -971,7 +971,7 @@
    "ook": []
   },
   "recyclen": {
-   "uitleg": "Van oud materiaal nieuwe spullen maken.",
+   "uitleg": "Van oud materiaal of afval nieuwe spullen maken.",
    "niv": 4,
    "dom": "S",
    "ook": []
