@@ -18,6 +18,7 @@ async function ctx(b,opt={}){
     aanvragen.push({u,body});
     if(body.actie==='activeer') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'L7',code:'LC',naam:'Leerling 7',klas:'groep 6',school:'De Testschool',klasnaam:'groep 6A'})});
     if(body.actie==='koppel'&&body.code==='VERL-OPEN') return r.fulfill({status:400,contentType:'application/json',body:JSON.stringify({ok:false,fout:'Deze koppelcode klopt niet of is verlopen.'})});
+    if(body.actie==='koppel'&&body.code==='DEMO-CODE') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,demo:true,id:'D1',code:'DC',naam:'Demo',klas:'groep 6',toegang:{ok:true,tot:Date.now()+864e5}})});
     if(body.actie==='koppel') return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,id:'G1',code:'GC',naam:'Kim',klas:'groep 6',toegang:{ok:true,tot:Date.now()+864e5}})});
     if(body.actie==='sync2'&&body.staat&&body.staat.school){ const s=Object.assign({},body.staat,{naam:''}); for(const k of ['code','srv','klasinst','gezin','toegang','pilot','school','eigenNaam']) delete s[k];
       return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,sv:1,staat:s})}); }
@@ -37,6 +38,12 @@ async function ctx(b,opt={}){
     ok(s.gezin&&s.naam==='Kim','na koppelen is dit apparaat van het gezin (Kim)');
     ok(s.zoek==='','de code verdwijnt uit het adres');
     ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
+    await c.close(); }
+  // 1a. schooldemo: de proefleerling krijgt de groep van het startscherm (?groep=3..8)
+  for(const [g,verwacht] of [[4,'groep 4'],[11,'groep 6']]){ const {c}=await ctx(b); const p=await c.newPage();
+    await p.goto(URL+'?koppel=demo-code&groep='+g); await p.waitForTimeout(1500);
+    const k=await p.evaluate(()=>S&&S.klas);
+    ok(k===verwacht,'democode met ?groep='+g+': proefleerling in '+verwacht+' ('+k+')');
     await c.close(); }
   // 1b. verlopen koppellink: de fout blijft op het scherm staan
   { const {c}=await ctx(b); const p=await c.newPage();
@@ -93,7 +100,7 @@ async function ctx(b,opt={}){
     await p.fill('#sNaam','Sam'); await p.evaluate(()=>schoolEigenNaam()); await p.waitForTimeout(300);
     const st=await p.evaluate(()=>({naam:S.naam,uit:JSON.stringify(Object.assign({},S,{naam:'',eigenNaam:''}))}));
     ok(st.naam==='Sam','eigen voornaam staat op dit apparaat');
-    aanvragen.length=0; await p.evaluate(()=>sync(true)); await p.waitForTimeout(800);
+    aanvragen.length=0; await p.evaluate(()=>sync(true)); for(let i=0;i<50&&!aanvragen.some(x=>x.body.actie==='sync2');i++) await p.waitForTimeout(100);
     const sy=aanvragen.filter(x=>x.body.actie==='sync2').map(x=>JSON.stringify(x.body));
     ok(sy.length&&sy.every(x=>!x.includes('Sam')),'de voornaam gaat niet mee naar de server');
     const na=await p.evaluate(()=>({naam:S.naam,school:!!S.school,opgeslagen:JSON.parse(localStorage.getItem(KEY)).eigenNaam}));
