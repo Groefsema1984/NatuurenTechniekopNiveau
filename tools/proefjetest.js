@@ -81,6 +81,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(m.metKaart===m.tot,`elk proefje heeft een meetkaart (${m.metKaart} van ${m.tot})`);
   ok(m.kies&&m.getal,'meetkaarten kloppen: keuzes of getallen met grafiek');
   ok(m.kaart&&m.lees,'na de proef: eigen leesvraag bij de meetkaart');
+  const vo=await p2.evaluate(()=>{ const ids=['reactietijd','aardappel','oplostijd','veer','zeespiegel','parachute']; const l=PROEFJES.filter(x=>ids.includes(x.id));
+    return {n:l.length,veilig:l.every(x=>x.veilig&&x.veilig.length>=30),vo:l.every(x=>x.b===4&&x.meet&&x.vars&&x.vars.length===3),doms:new Set(l.map(x=>x.dom)).size,
+      totVO:PROEFJES.filter(x=>x.b===4).length} });
+  ok(vo.n===6&&vo.veilig&&vo.vo&&vo.doms===6,'ronde 26: zes proefjes voor klas 1-3, één per domein, elk met Let op-regel, meetkaart en eerlijke proef ('+vo.totVO+' proefjes klas 1-3)');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Proefje telt mee'); process.exit(fouten?1:0);
 })();

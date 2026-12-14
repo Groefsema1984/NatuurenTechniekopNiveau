@@ -7,7 +7,7 @@ const UITLEG = {
   gezond:'Gezond leven is gevarieerd eten, genoeg water drinken, bewegen, goed slapen en hygiëne. In de puberteit zorgen hormonen dat je lichaam verandert.',
   dier:'Dieren deel je in op kenmerken: heeft het een ruggengraat? Veren, een vacht of schubben? Zoogt het zijn jongen? Veel dieren hebben een levenscyclus: van ei tot volwassen dier.',
   plant:'Een plant heeft wortels, een stengel, bladeren en bloemen. Met licht, water en koolstofdioxide maakt een plant zijn eigen voedsel (fotosynthese). Bloemen worden bestoven en vormen zaden.',
-  samen:'In de natuur hangt alles samen. Planten maken voedsel, dieren eten planten of andere dieren, en opruimers breken dode resten af. Dat zie je in voedselketens en ecosystemen.',
+  samen:'In de natuur heeft alles invloed op elkaar. Planten maken voedsel, dieren eten planten of andere dieren, en opruimers breken dode resten af. Dat zie je in voedselketens en ecosystemen.',
   eigen:'Elk materiaal heeft eigenschappen: hard of zacht, doorzichtig of niet, geleidt het warmte of stroom, drijft of zinkt het. Daarom kies je voor elk voorwerp een passend materiaal.',
   fase:'Een stof kan vast, vloeibaar of een gas zijn. Door te verwarmen of af te koelen verandert de fase: smelten, verdampen, condenseren en stollen. De stof zelf blijft dezelfde.',
   reactie:'Een mengsel kun je weer scheiden, bijvoorbeeld met een filter, door verdampen of met een magneet. Bij een chemische reactie, zoals verbranden, ontstaan nieuwe stoffen.',

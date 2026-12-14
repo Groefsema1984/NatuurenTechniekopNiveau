@@ -33,6 +33,8 @@ jobs:
         run: node tools/denkfouttest.js
       - name: Lengtecheck meerkeuze (goede antwoord niet opvallend het langst)
         run: node tools/lengtecheck.js
+      - name: Nergens het woord hangen
+        run: node tools/verbodencheck.js
       - name: Uitleg bij foute keuzes (minstens 90% van de meerkeuzevragen)
         run: node tools/feedbackmeting.js --min 90 --min2 90
       - name: Afwisseling in vraagvormen (standaardroutine)

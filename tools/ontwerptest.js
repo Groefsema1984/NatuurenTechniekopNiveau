@@ -35,6 +35,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const q5=ONTWERPEN[0].vragen[5]; q5.o.forEach((o,i)=>{ if(o[1]===1) owKies(i) }); owCheck(); owVolgende();
     u.klaar=/hele ontwerpcyclus doorlopen/.test(document.body.textContent);
     u.voorlees=typeof owVoorleestekst==='function';
+    go('ontwerp',{id:'ei',print:1}); const pb=document.querySelector('.owprintblad'); u.print=!!pb&&pb.querySelectorAll('.owprintstap').length===6&&pb.querySelectorAll('.owschetsen div').length===3&&!!pb.querySelector('.pjprinttabel')&&!/naam:|€|https?:|www\./i.test(pb.textContent)&&!pb.querySelector('a,input,textarea');
     S.niv=10; go('ontwerp'); u.vo=document.querySelectorAll('.begriprij').length;
     u.opslag=JSON.stringify(localStorage)===voor||!/"OW"|ontwerp/.test(JSON.stringify(localStorage));
     return u;
@@ -49,6 +50,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.volgFout&&r.volgGoed,'volgorde: fout begint opnieuw, goed gaat door');
   ok(r.klaar,'na zes stappen: hele cyclus doorlopen');
   ok(r.vo===4,'klas 1 tot en met 3 ziet alle opdrachten');
+  ok(r.print,'printbaar werkblad: zes stappen, drie schetsvakken, testtabel, geen naam, prijs of link');
   ok(r.opslag,'niets bewaard');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); if(fouten){ console.log(fouten+' fout(en)'); process.exit(1) } console.log('Ontwerpen werkt');
