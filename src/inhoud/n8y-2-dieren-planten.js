@@ -49,7 +49,7 @@ vragen('D',[
  // planten
  '1|plant|Een plant krijgt geen water. Wat gebeurt er?|Hij verwelkt en gaat dood|Hij groeit harder § Zonder water groeit een plant niet harder. Hij verwelkt.|Hij krijgt meer bloemen|Er gebeurt niets|Zonder water worden de bladeren slap.',
  '1|plant|{p_appel}Waar groeit een appel aan?|Aan een boom|In de grond|In het water|Aan een struik met doorns § Bramen groeien aan een struik met doorns. Appels groeien aan een boom.|Appels groeien aan een appelboom.',
- '1|plant|Welk deel is gekleurd en ruikt lekker?|De bloem|De wortel § De wortel is niet gekleurd. De bloem wel.|De stengel|Het zaadje|Met hun kleur en geur lokken bloemen bijen.',
+ '1|plant|Welk deel is gekleurd en ruikt lekker?|De bloem|De wortel § De wortel zit onder de grond. De bloem is gekleurd en ruikt lekker.|De stengel|Het zaadje|Met hun kleur en geur lokken bloemen bijen.',
  '1|plant|Van welke groente eet je de wortel?|Van een peen|Van een sla|Van een tomaat § Van een tomaat eet je de vrucht. Van een peen eet je de wortel.|Van een erwt|Een peen is de wortel van de plant. Daarom heet hij ook wortel.',
  '1|plant|Wanneer bloeien veel bloemen?|In de lente en de zomer|Alleen in de winter § In de winter bloeien juist weinig bloemen. Het is dan koud en donker.|Nooit|Alleen \'s nachts|Lente en zomer geven licht en warmte.',
  '2|plant|{p_kamerplant}Waarom breng je een kamerplant niet in een donkere kast?|Een plant heeft licht nodig om te groeien|Een plant heeft kou nodig § Een plant heeft geen kou nodig. In een kast krijgt hij geen licht. Dat heeft hij wel nodig.|Een plant groeit beter zonder lucht|In een kast krijgt hij te veel water § In een kast krijgt hij juist geen water vanzelf. Het probleem is het donker.|Zonder licht kan een plant geen voedsel maken.',

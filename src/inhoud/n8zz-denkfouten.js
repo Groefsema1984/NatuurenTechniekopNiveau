@@ -8,73 +8,96 @@
 // ---------- de denkfouten ----------
 denkfout('zwaarvalt','K','Zware dingen vallen sneller',
  'Veel mensen denken dat zware dingen sneller vallen, maar zonder lucht vallen alle dingen even snel. Een veer of een blad valt alleen langzamer doordat de lucht het afremt.',
- 'Laat een boek en een vel papier tegelijk vallen, daarna het papier plat op het boek. Bespreek: wat remt het papier af als het los valt?');
+ 'Laat een boek en een vel papier tegelijk vallen, daarna het papier plat op het boek. Bespreek: wat remt het papier af als het los valt?',
+ 'Zwaar valt niet vanzelf sneller. De lucht remt lichte dingen af. Zonder lucht vallen ze even snel.');
 denkfout('maanlicht','A','De maan geeft zelf licht',
  'Veel mensen denken dat de maan zelf licht geeft, maar de maan kaatst het licht van de zon terug. Alleen de zon en andere sterren maken zelf licht.',
- 'Schijn in een donker lokaal met een zaklamp op een bal. De bal lijkt te stralen, maar geeft zelf geen licht. Vergelijk met de maan.');
+ 'Schijn in een donker lokaal met een zaklamp op een bal. De bal lijkt te stralen, maar geeft zelf geen licht. Vergelijk met de maan.',
+ 'De maan maakt zelf geen licht. De zon schijnt op de maan. Dat licht zie jij.');
 denkfout('seizoenen','A','Seizoenen komen door de afstand tot de zon',
  'Veel mensen denken dat het zomer is omdat de aarde dan dichter bij de zon staat, maar seizoenen komen door de scheve aardas. In onze zomer staat de zon hoger en schijnt ze langer. In januari staat de aarde zelfs het dichtst bij de zon.',
- 'Houd een schuine wereldbol om een lamp heen. Laat zien dat Nederland in de zomer naar de lamp toe helt en de stralen steiler vallen.');
+ 'Houd een schuine wereldbol om een lamp heen. Laat zien dat Nederland in de zomer naar de lamp toe helt en de stralen steiler vallen.',
+ 'De afstand tot de zon is het niet. In de zomer staat de zon hoger. Ze schijnt dan ook langer.');
 denkfout('dagnacht','A','De zon draait om de aarde',
  'Veel mensen denken dat de zon om de aarde draait en daardoor opkomt en ondergaat, maar de aarde draait in een dag om haar eigen as. Daardoor lijkt de zon te bewegen.',
- 'Laat een leerling als aarde rondjes om de eigen as draaien naast een lamp. Wanneer ziet de neus de lamp (dag) en wanneer niet (nacht)?');
+ 'Laat een leerling als aarde rondjes om de eigen as draaien naast een lamp. Wanneer ziet de neus de lamp (dag) en wanneer niet (nacht)?',
+ 'De zon draait niet om de aarde. De aarde draait zelf rond. Daarom lijkt de zon te bewegen.');
 denkfout('maanfasen','A','Maanfasen komen door de schaduw van de aarde',
  'Veel mensen denken dat de maan van vorm verandert door de schaduw van de aarde, maar we zien elke dag een ander deel van de kant van de maan waar de zon op schijnt. De schaduw van de aarde zie je alleen bij een maansverduistering.',
- 'Laat leerlingen in een donker lokaal een bal aan een gestrekte arm om hun hoofd heen draaien, met één lamp in de hoek. Wat zie je van de verlichte kant?');
+ 'Laat leerlingen in een donker lokaal een bal aan een gestrekte arm om hun hoofd heen draaien, met één lamp in de hoek. Wat zie je van de verlichte kant?',
+ 'Het is niet de schaduw van de aarde. De zon schijnt op de maan. Wij zien elke dag een ander stuk.');
 denkfout('plantvoedsel','D','Een plant haalt zijn voedsel uit de grond',
  'Veel mensen denken dat een plant zijn voedsel uit de grond haalt, maar een plant maakt zelf voedsel (suiker) uit water, koolstofdioxide en zonlicht. Uit de grond haalt hij water en een klein beetje mineralen.',
- 'Vertel over het proefje van Van Helmont: een wilg werd 74 kilo zwaarder, terwijl de grond in de pot bijna niets lichter werd. Waar kwam die massa vandaan?');
+ 'Vertel over het proefje van Van Helmont: een wilg werd 74 kilo zwaarder, terwijl de grond in de pot bijna niets lichter werd. Waar kwam die massa vandaan?',
+ 'Een plant eet geen grond. Hij maakt zelf voedsel in zijn bladeren. Daarvoor heeft hij licht en water nodig.');
 denkfout('waterdier','D','Een dier dat in het water leeft is een vis',
  'Veel mensen denken dat een dier dat in het water leeft een vis is, maar je deelt dieren in op hun bouw. Een walvis en een dolfijn ademen met longen en geven hun jongen melk, dus het zijn zoogdieren.',
- 'Maak samen een tabel met kenmerken (ademen, huid, jongen, melk) en zet de walvis, haai, dolfijn en zeehond erin. Laat de kenmerken beslissen, niet de plek waar het dier leeft.');
+ 'Maak samen een tabel met kenmerken (ademen, huid, jongen, melk) en zet de walvis, haai, dolfijn en zeehond erin. Laat de kenmerken beslissen, niet de plek waar het dier leeft.',
+ 'Niet alles in het water is een vis. Een walvis ademt met longen. Hij geeft zijn jong melk.');
 denkfout('spininsect','D','Een spin is een insect',
  'Veel mensen denken dat een spin een insect is, maar een spin heeft acht poten en twee lichaamsdelen. Een insect heeft zes poten en drie lichaamsdelen.',
- 'Laat leerlingen poten en lichaamsdelen tellen op foto\'s van een spin, mier, pissebed en vlieg. Tel samen, en sorteer daarna.');
+ 'Laat leerlingen poten en lichaamsdelen tellen op foto\'s van een spin, mier, pissebed en vlieg. Tel samen, en sorteer daarna.',
+ 'Een spin is geen insect. Een spin heeft acht poten. Een insect heeft er zes.');
 denkfout('jaswarm','S','Een jas of deken maakt warmte',
  'Veel mensen denken dat een jas of deken zelf warmte maakt, maar een jas maakt geen warmte. Hij houdt de warmte van je lichaam vast, zodat die niet zo snel weglekt.',
- 'Wikkel een thermometer in een wollen trui en laat hem een uur liggen. Stijgt de temperatuur? Doe daarna hetzelfde met een flesje warm water.');
+ 'Wikkel een thermometer in een wollen trui en laat hem een uur liggen. Stijgt de temperatuur? Doe daarna hetzelfde met een flesje warm water.',
+ 'Een jas maakt zelf geen warmte. Hij houdt jouw warmte vast. Zo blijf je warm.');
 denkfout('metaalkoud','S','Metaal is kouder dan hout',
  'Veel mensen denken dat metaal in een kamer kouder is dan hout, maar ze zijn even warm. Metaal voert de warmte van je hand veel sneller weg, daarom voelt het kouder.',
- 'Meet met een thermometer een metalen en een houten voorwerp die al lang in het lokaal liggen. Laat daarna voelen. Waarom voelt het anders, als het even warm is?');
+ 'Meet met een thermometer een metalen en een houten voorwerp die al lang in het lokaal liggen. Laat daarna voelen. Waarom voelt het anders, als het even warm is?',
+ 'Metaal en hout zijn even warm. Metaal haalt warmte snel uit je hand. Daarom voelt het kouder.');
 denkfout('oplossen','S','Opgeloste suiker of zout verdwijnt',
  'Veel mensen denken dat suiker of zout verdwijnt als het oplost, maar het is er nog: in hele kleine deeltjes tussen het water. Je proeft het nog, het water weegt meer en als het water verdampt, blijft het over.',
- 'Weeg een glas water en een schepje zout apart, los het zout op en weeg opnieuw. Laat daarna een schoteltje zout water een paar dagen staan.');
+ 'Weeg een glas water en een schepje zout apart, los het zout op en weeg opnieuw. Laat daarna een schoteltje zout water een paar dagen staan.',
+ 'Het is niet weg. Het zit in kleine stukjes in het water. Je proeft het nog.');
 denkfout('condens','S','Druppels op een koud glas komen door het glas heen',
  'Veel mensen denken dat de druppels op een koud glas door het glas heen komen, maar ze komen uit de lucht. Onzichtbare waterdamp koelt af tegen het koude glas en wordt weer vloeibaar water.',
- 'Vul een glas met gekleurd ijswater. Zijn de druppels aan de buitenkant ook gekleurd? Wat zegt dat over waar ze vandaan komen?');
+ 'Vul een glas met gekleurd ijswater. Zijn de druppels aan de buitenkant ook gekleurd? Wat zegt dat over waar ze vandaan komen?',
+ 'Het water komt niet van binnenuit. Het komt uit de lucht. Daar zit onzichtbare waterdamp in.');
 denkfout('stoomzien','S','De witte wolk boven een pan is waterdamp',
  'Veel mensen denken dat de witte wolk boven kokend water waterdamp is, maar waterdamp kun je niet zien. De witte wolk bestaat uit hele kleine waterdruppeltjes die ontstaan als de damp afkoelt, net als in een wolk aan de lucht.',
- 'Kijk goed naar een fluitketel: vlak bij de tuit is het helder (waterdamp), een stukje verder wit (druppeltjes). Laat leerlingen die twee plekken aanwijzen.');
+ 'Kijk goed naar een fluitketel: vlak bij de tuit is het helder (waterdamp), een stukje verder wit (druppeltjes). Laat leerlingen die twee plekken aanwijzen.',
+ 'Waterdamp kun je niet zien. De witte wolk is van kleine druppeltjes. Die ontstaan als damp afkoelt.');
 denkfout('luchtniets','S','Lucht is niets en weegt niets',
  'Veel mensen denken dat lucht niets is en niets weegt, maar lucht is een stof. Lucht neemt ruimte in en heeft massa: een liter lucht weegt ruim 1 gram.',
- 'Duw een omgekeerd glas met een propje papier onderin recht onder water. Blijft het papier droog? Wat zat er in de weg?');
+ 'Duw een omgekeerd glas met een propje papier onderin recht onder water. Blijft het papier droog? Wat zat er in de weg?',
+ 'Lucht is niet niets. Lucht neemt ruimte in. Lucht weegt ook een beetje.');
 denkfout('drijven','S','Zware dingen zinken en lichte dingen drijven',
  'Veel mensen denken dat zware dingen zinken en lichte dingen drijven, maar het gaat om hoe zwaar iets is voor zijn grootte. Een groot houten vlot drijft, een klein steentje zinkt. Een ijzeren schip drijft door zijn holle vorm met veel lucht.',
- 'Laat leerlingen eerst voorspellen en dan testen: een grote kaars, een kleine knikker, een appel, een paperclip. Maak van klei eerst een bolletje en daarna een bootje.');
+ 'Laat leerlingen eerst voorspellen en dan testen: een grote kaars, een kleine knikker, een appel, een paperclip. Maak van klei eerst een bolletje en daarna een bootje.',
+ 'Zwaar of licht is niet genoeg. Het gaat om zwaar voor zijn grootte. Een groot vlot drijft wel.');
 denkfout('duwbeweging','K','Iets beweegt alleen zolang je duwt',
  'Veel mensen denken dat iets alleen blijft bewegen zolang je duwt of trekt, maar een bewegend ding gaat vanzelf door. Het stopt alleen door een kracht die tegenwerkt, zoals wrijving of luchtweerstand.',
- 'Laat een knikker rollen op tapijt, op een houten vloer en op een gladde tafel. Waar rolt hij het verst? Wat remt hem af?');
+ 'Laat een knikker rollen op tapijt, op een houten vloer en op een gladde tafel. Waar rolt hij het verst? Wat remt hem af?',
+ 'Iets rolt door als je loslaat. Het stopt pas door wrijving. Of door iets anders dat remt.');
 denkfout('stroomop','K','De stroom raakt op in een lampje',
  'Veel mensen denken dat de stroom in een lampje wordt opgebruikt, maar de stroom gaat de hele kring rond en komt terug bij de batterij. Wat opraakt, is de energie uit de batterij.',
- 'Zet in een stroomkring een stroommeter vóór en een na het lampje. Laat leerlingen voorspellen en meten: is de stroom erna kleiner?');
+ 'Zet in een stroomkring een stroommeter vóór en een na het lampje. Laat leerlingen voorspellen en meten: is de stroom erna kleiner?',
+ 'De stroom raakt niet op. Hij gaat de hele kring rond. Wat opraakt, is de energie van de batterij.');
 denkfout('zienogen','K','Je ziet doordat er iets uit je ogen komt',
  'Veel mensen denken dat je ziet doordat er iets uit je ogen gaat, maar licht valt van een voorwerp in je ogen. Een voorwerp geeft zelf licht of kaatst licht terug. Zonder licht zie je daarom niets.',
- 'Maak het lokaal helemaal donker (of gebruik een schoenendoos met een kijkgaatje). Zie je de voorwerpen? Wat verandert er als je een lampje aandoet?');
+ 'Maak het lokaal helemaal donker (of gebruik een schoenendoos met een kijkgaatje). Zie je de voorwerpen? Wat verandert er als je een lampje aandoet?',
+ 'Er komt niets uit je ogen. Licht valt in je ogen. Zonder licht zie je niets.');
 denkfout('antibiotica','M','Antibiotica helpen tegen griep en verkoudheid',
  'Veel mensen denken dat antibiotica helpen tegen griep of verkoudheid, maar antibiotica werken alleen tegen bacteriën. Griep en verkoudheid komen door virussen, en daar doen antibiotica niets tegen.',
- 'Maak een tabel: bacterie of virus? Zet keelontsteking, griep, verkoudheid, blaasontsteking en waterpokken erin. Bespreek waarom de dokter niet altijd antibiotica geeft.');
+ 'Maak een tabel: bacterie of virus? Zet keelontsteking, griep, verkoudheid, blaasontsteking en waterpokken erin. Bespreek waarom de dokter niet altijd antibiotica geeft.',
+ 'Een antibioticum helpt niet tegen een virus. Griep komt door een virus. Rust en drinken helpen wel.');
 denkfout('blauwbloed','M','Bloed in je aders is blauw',
  'Veel mensen denken dat bloed in je aders blauw is, maar bloed is altijd rood. Bloed met weinig zuurstof is donkerrood. Aders lijken blauw door je huid heen.',
- 'Vraag: wie heeft weleens bloed geprikt gekregen uit een ader? Welke kleur had het bloed in het buisje?');
+ 'Vraag: wie heeft weleens bloed geprikt gekregen uit een ader? Welke kleur had het bloed in het buisje?',
+ 'Bloed is altijd rood. Aders lijken blauw door je huid. Het bloed erin is donkerrood.');
 denkfout('ruimtezweven','K','In de ruimte is geen zwaartekracht',
  'Veel mensen denken dat er in de ruimte geen zwaartekracht is, maar ook in het ruimtestation werkt de zwaartekracht van de aarde. Astronauten zweven omdat ze samen met het station steeds om de aarde heen vallen.',
- 'Vraag: waarom draait de maan om de aarde, als er in de ruimte geen zwaartekracht zou zijn? Laat een emmer water aan een touw rondzwaaien als voorbeeld van een baan.');
+ 'Vraag: waarom draait de maan om de aarde, als er in de ruimte geen zwaartekracht zou zijn? Laat een emmer water aan een touw rondzwaaien als voorbeeld van een baan.',
+ 'Ook in de ruimte werkt zwaartekracht. Astronauten vallen steeds om de aarde heen. Daarom zweven ze.');
 denkfout('eerlijkeproef','T','Je mag meer dingen tegelijk veranderen in een proef',
  'Veel mensen denken dat je in een proef meer dingen tegelijk mag veranderen, maar bij een eerlijke proef verander je maar één ding. Anders weet je niet wat het verschil veroorzaakt.',
- 'Geef een proef waarin twee dingen tegelijk veranderen (zon én water bij plantjes). Laat leerlingen uitleggen waarom je de uitkomst niet kunt verklaren.');
+ 'Geef een proef waarin twee dingen tegelijk veranderen (zon én water bij plantjes). Laat leerlingen uitleggen waarom je de uitkomst niet kunt verklaren.',
+ 'Verander maar één ding tegelijk. Houd de rest gelijk. Dan weet je wat het verschil maakt.');
 denkfout('ozongat','A','Het gat in de ozonlaag veroorzaakt de opwarming van de aarde',
  'Veel mensen denken dat de aarde opwarmt door het gat in de ozonlaag, maar dat zijn twee verschillende dingen. De opwarming komt door broeikasgassen zoals koolstofdioxide, die warmte vasthouden. De ozonlaag houdt uv-straling tegen.',
- 'Maak twee kolommen: broeikaseffect en ozonlaag. Laat leerlingen oorzaak, gevolg en oplossing per kolom invullen.');
+ 'Maak twee kolommen: broeikaseffect en ozonlaag. Laat leerlingen oorzaak, gevolg en oplossing per kolom invullen.',
+ 'Het ozongat is iets anders. De aarde warmt op door broeikasgassen. Die houden warmte vast.');
 
 // ---------- vragen die een denkfout uitlokken ----------
 vragen('K',[
@@ -154,7 +177,7 @@ vragen('S',[
  '3|fase|Je doet gekleurd ijswater in een glas. Welke kleur hebben de druppels aan de buitenkant?|Ze zijn kleurloos|!condens!Dezelfde kleur als het water|Wit § De druppels komen uit de lucht en zijn helder, zoals gewoon water. Wit zijn ze niet.|Zwart|De druppels komen uit de lucht. Daarom zijn ze niet gekleurd.',
  '1|fase|Je doucht. Waarom wordt de spiegel nat?|Warme damp wordt water op de koude spiegel|!condens!Er komt water uit de warme spiegel|Het licht van de lamp maakt hem nat|Het lekt van het plafond op de spiegel|Damp koelt af en wordt weer water.',
  '4|fase|Waarom beslaan je brillenglazen als je in de winter naar binnen gaat?|Waterdamp uit de warme lucht condenseert op de koude glazen|!condens!Er komt vocht uit het glas zelf als het warmer wordt|Je ogen worden nat en dat komt op de glazen § Je ogen maken je bril niet nat. Waterdamp uit de warme lucht condenseert op de koude glazen.|De bril wordt warm en gaat daardoor zweten|Condenseren is van gas naar vloeistof. Dat gebeurt op een koud oppervlak.',
- '2|fase|Wat is de witte wolk boven een pan met kokend water?|Kleine waterdruppeltjes|!stoomzien!Waterdamp (gas)|Rook van het fornuis § Water maakt geen rook. De witte wolk zijn kleine druppeltjes water.|Hete lucht|Waterdamp is onzichtbaar. De witte wolk is damp die al weer druppeltjes is geworden.',
+ '2|fase|Wat is de witte wolk boven een pan met kokend water?|Kleine waterdruppeltjes|!stoomzien!Waterdamp|Rook van het fornuis § Water maakt geen rook. De witte wolk zijn kleine druppeltjes water.|Hete lucht|Waterdamp is onzichtbaar. De witte wolk is damp die al weer druppeltjes is geworden.',
  '3|fase|Vlak bij de tuit van een fluitketel zie je niets. Een stukje verder zie je een witte wolk. Waarom?|Bij de tuit is het onzichtbare waterdamp, verderop is het afgekoeld tot druppeltjes|!stoomzien!Bij de tuit is het nog gewone lucht, verderop is het zichtbare waterdamp|Bij de tuit is het rook van het vuur, verderop is het waterdamp geworden § Water geeft geen rook. Bij de tuit is het onzichtbare waterdamp, verderop afgekoeld tot druppeltjes.|De wolk komt van buiten de keuken en heeft niets met de ketel te maken|Waterdamp is een gas en kun je niet zien.',
  '4|fase|Kun je waterdamp zien?|Nee, waterdamp is een onzichtbaar gas|!stoomzien!Ja, het is de witte wolk boven kokend water|Ja, als het donker is § In het donker zie je nog minder. Waterdamp is een gas dat je nooit kunt zien.|Alleen met een vergrootglas|De witte wolk bestaat uit kleine waterdruppeltjes, net als een wolk in de lucht.',
  '3|fase|Achter een hoog vliegend vliegtuig zie je soms een witte streep. Waaruit bestaat die?|Kleine ijskristallen|!stoomzien!Onzichtbare waterdamp die je toch ziet|Rook van de motor § De streep is geen rook. Waterdamp uit de motor bevriest hoog in de koude lucht tot ijskristallen.|Wolkenzaad|Waterdamp uit de motor bevriest in de koude lucht tot kleine ijskristallen. Waterdamp zelf zie je niet.',
@@ -192,31 +215,40 @@ koppelDenkfout('A','Waarom zweven astronauten in het ruimtestation?','Er is hele
 // ---------- ronde 4: denkfouten bij samenleven, ontwerpen, techniek, aarde en zintuigen ----------
 denkfout('pijlketen','D','Een pijl in een voedselketen betekent "eet"',
  'Veel mensen denken dat een pijl in een voedselketen "eet" betekent, maar de pijl wijst van het voedsel naar wie het opeet. Hij laat zien welke kant de energie op gaat: van gras naar konijn naar vos.',
- 'Laat leerlingen bij elke pijl hardop zeggen "wordt gegeten door". Draai daarna een keten met verkeerde pijlen om en bespreek waarom.');
+ 'Laat leerlingen bij elke pijl hardop zeggen "wordt gegeten door". Draai daarna een keten met verkeerde pijlen om en bespreek waarom.',
+ 'De pijl betekent niet eet. De pijl wijst naar wie het opeet. Gras pijl konijn: het konijn eet gras.');
 denkfout('weghalen','D','Als één soort verdwijnt, merkt alleen die soort dat',
  'Veel mensen denken dat het verdwijnen van één soort alleen gevolgen heeft voor die soort, maar in een voedselweb heeft alles invloed op elkaar. Verdwijnt de vos, dan komen er meer konijnen, en die eten meer planten op.',
- 'Maak met touwtjes een voedselweb tussen leerlingen. Laat één leerling loslaten: wie voelt het touw slap worden?');
+ 'Maak met touwtjes een voedselweb tussen leerlingen. Laat één leerling loslaten: wie voelt het touw slap worden?',
+ 'In de natuur heeft alles invloed op elkaar. Zonder vossen komen er meer konijnen. Die eten meer planten op.');
 denkfout('vanzelfweg','D','Dode planten en dieren verdwijnen vanzelf',
  'Veel mensen denken dat dode bladeren en dieren vanzelf verdwijnen, maar ze worden afgebroken door schimmels, bacteriën en kleine bodemdieren. Zonder die opruimers zou alles blijven liggen.',
- 'Leg een appel in een afgesloten pot en een in de vriezer. Vergelijk na twee weken: wat breekt de appel af?');
+ 'Leg een appel in een afgesloten pot en een in de vriezer. Vergelijk na twee weken: wat breekt de appel af?',
+ 'Het gaat niet vanzelf weg. Schimmels en kleine diertjes eten het op. Zij ruimen de natuur op.');
 denkfout('meteenbouwen','T','Een goede ontwerper begint meteen met bouwen',
  'Veel mensen denken dat je bij ontwerpen meteen gaat bouwen, maar een goede ontwerper begint met het probleem en de eisen. Pas daarna bedenk je ideeën, kies je er één en maak je een proefversie.',
- 'Geef een ontwerpopdracht en laat groepjes eerst drie eisen opschrijven voordat ze materiaal krijgen. Vergelijk achteraf met een groepje dat meteen mocht bouwen.');
+ 'Geef een ontwerpopdracht en laat groepjes eerst drie eisen opschrijven voordat ze materiaal krijgen. Vergelijk achteraf met een groepje dat meteen mocht bouwen.',
+ 'Begin niet meteen met bouwen. Bedenk eerst wat het moet kunnen. Teken daarna je idee.');
 denkfout('mislukt','T','Als een proefversie niet werkt, is het ontwerp mislukt',
  'Veel mensen denken dat een ontwerp mislukt is als de eerste versie niet werkt, maar testen en verbeteren hoort bij ontwerpen. Elke test laat zien wat er beter kan.',
- 'Laat leerlingen na een test steeds één ding verbeteren en opnieuw testen. Houd bij hoeveel rondes nodig waren.');
+ 'Laat leerlingen na een test steeds één ding verbeteren en opnieuw testen. Houd bij hoeveel rondes nodig waren.',
+ 'Het is niet mislukt. Bij een test leer je wat beter kan. Daarna maak je het beter.');
 denkfout('gratiskracht','T','Een hefboom of katrol geeft je gratis extra kracht',
  'Veel mensen denken dat een hefboom of katrol je gratis extra kracht geeft, maar je hebt wel minder kracht nodig, alleen moet je over een langere afstand duwen of trekken. De energie die je erin stopt, blijft gelijk.',
- 'Laat leerlingen met een lange en een korte hefboom hetzelfde gewicht optillen en meten hoe ver hun hand moet bewegen.');
+ 'Laat leerlingen met een lange en een korte hefboom hetzelfde gewicht optillen en meten hoe ver hun hand moet bewegen.',
+ 'Je krijgt geen gratis kracht. Je duwt lichter, maar over een langere weg. De energie blijft gelijk.');
 denkfout('computerdenkt','T','Een computer of robot denkt zelf na',
  'Veel mensen denken dat een computer of robot zelf nadenkt, maar hij voert een stappenplan uit dat iemand heeft gemaakt. Ook kunstmatige intelligentie denkt niet zoals een mens: die zoekt patronen in heel veel voorbeelden.',
- 'Laat een leerling als robot precies de opdrachten van een klasgenoot uitvoeren, ook als die fout zijn. Bespreek: wie bedenkt hier wat er gebeurt?');
+ 'Laat een leerling als robot precies de opdrachten van een klasgenoot uitvoeren, ook als die fout zijn. Bespreek: wie bedenkt hier wat er gebeurt?',
+ 'Een robot denkt niet zelf na. Hij volgt een stappenplan. Dat plan heeft iemand gemaakt.');
 denkfout('afvalweg','A','Afval dat je weggooit, is weg',
  'Veel mensen denken dat afval weg is als je het weggooit, maar het verdwijnt niet. Het wordt verbrand, gestort, gerecycled of komt in de natuur terecht. Plastic blijft honderden jaren bestaan.',
- 'Volg met de klas de route van een plastic flesje: waar kan het terechtkomen? Maak er een stroomschema van.');
+ 'Volg met de klas de route van een plastic flesje: waar kan het terechtkomen? Maak er een stroomschema van.',
+ 'Afval is niet weg. Het wordt verbrand of hergebruikt. Of het komt in de natuur.');
 denkfout('tongkaart','M','Elke smaak proef je op een eigen plek op je tong',
  'Veel mensen denken dat je zoet alleen voorop je tong proeft en bitter alleen achterop, maar je kunt alle smaken overal op je tong proeven. Dat "tongkaartje" uit oude boeken klopt niet.',
- 'Laat leerlingen met een wattenstaafje een beetje suikerwater op verschillende plekken van hun tong zetten. Proeven ze het overal?');
+ 'Laat leerlingen met een wattenstaafje een beetje suikerwater op verschillende plekken van hun tong zetten. Proeven ze het overal?',
+ 'Je proeft elke smaak overal op je tong. Het oude tongkaartje klopt niet.');
 
 vragen('D',[
  '2|samen|Wat betekent de pijl in: gras → konijn?|Het gras wordt gegeten door het konijn|!pijlketen!Het gras eet het konijn|Het gras is kleiner dan het konijn § De pijl gaat niet over grootte. Hij betekent: wordt gegeten door.|Het gras groeit naast het konijn|De pijl wijst van het voedsel naar wie het eet. Het konijn eet het gras.',
@@ -256,7 +288,7 @@ vragen('A',[
  '4|aarde|Waarom is "weggooien" bij plastic eigenlijk een vreemd woord?|Plastic blijft honderden jaren bestaan en valt uiteen in microplastics|!afvalweg!Weggegooid plastic is weg, dus het woord klopt precies|Plastic lost in water op en wordt weer olie § Plastic lost niet op in water. Het blijft honderden jaren en valt uiteen in microplastics.|Plastic wordt in de natuur binnen een paar weken afgebroken|Er is geen "weg". Plastic blijft lang bestaan en komt in bodem, water en dieren terecht.',
 ]);
 vragen('M',[
- '1|zintuig|Waar op je tong proef je zoet?|Overal op je tong|!tongkaart!Alleen voorop het puntje|Alleen achterop|Alleen aan de zijkant|Je kunt zoet overal op je tong proeven.',
+ '1|zintuig|Waar op je tong proef je zoet?|Overal op je tong|!tongkaart!Alleen op het puntje|Alleen achterop|Alleen aan de zijkant|Je kunt zoet overal op je tong proeven.',
  '2|zintuig|Je legt een suikerkorrel achter op je tong. Wat proef je?|Zoet, want je proeft alle smaken overal|!tongkaart!Bitter, want achterop proef je alleen bitter|Niets, want daar zitten geen smaakpapillen § Achter op je tong zitten wel smaakpapillen. Je proeft daar ook zoet.|Zout, want achterop proef je alleen zout|Op je hele tong zitten smaakpapillen voor alle smaken.',
  '3|zintuig|In een oud boek staat een "tongkaart" met voor elke smaak een eigen plek. Klopt dat?|Nee, je proeft alle smaken op de hele tong|!tongkaart!Ja, elke smaak heeft zijn eigen plek op de tong|Ja, maar alleen bij kinderen § Ook bij kinderen klopt de tongkaart niet. Iedereen proeft alle smaken op de hele tong.|Nee, je proeft alleen met je neus|Onderzoek liet zien dat de tongkaart niet klopt. Alle smaken proef je overal op je tong.',
  '4|zintuig|Hoe kun je onderzoeken of de tongkaart klopt?|Met een wattenstaafje smaken op verschillende plekken van de tong zetten|!tongkaart!Dat hoef je niet te onderzoeken, het staat al in boeken|Een plaatje van een tong goed bekijken onder een loep § Een plaatje bekijken is geen onderzoek. Zet echte smaken op verschillende plekken van je tong.|Aan zoveel mogelijk mensen vragen wat ze ervan vinden|Met een eerlijke proef test je het: zelfde smaak, steeds een andere plek op de tong.',
@@ -272,7 +304,7 @@ vragen('M',[
 ]);
 vragen('D',[
  '2|samen|In de voedselketen staat: zaadje → muis → uil. Wie eet de muis op?|De uil|!pijlketen!Het zaadje|De muis zelf § Een muis eet zichzelf niet op. De pijl van de muis wijst naar de uil. De uil eet de muis.|Niemand § Wel: de pijl gaat van de muis naar de uil. De uil eet de muis.|De pijl betekent "wordt gegeten door". De muis wordt gegeten door de uil.',
- '2|samen|Hoe teken je met een pijl dat een merel een worm eet?|worm → merel|!pijlketen!merel → worm|merel ↔ worm § Een pijl met twee punten zegt niet wie wie eet. In een voedselketen wijst de pijl één kant op.|worm – merel § Zonder pijlpunt zie je niet wie wie eet. De pijl wijst naar het dier dat eet.|De pijl wijst van het eten naar de eter: worm → merel. Zo laat de pijl zien waar het voedsel heen gaat.',
+ '2|samen|Hoe teken je met een pijl dat een merel een worm eet?|worm → merel|!pijlketen!merel → worm|merel ↔ worm § Een pijl met twee punten zegt niet wie wie eet. In een voedselketen wijst de pijl één kant op.|worm, merel § Zonder pijl zie je niet wie wie eet. De pijl wijst naar het dier dat eet.|De pijl wijst van het eten naar de eter: worm → merel. Zo laat de pijl zien waar het voedsel heen gaat.',
  '2|dier|Een zeehond zwemt in de Waddenzee. Is het een vis?|Nee, het is een zoogdier met longen|!waterdier!Ja, alles wat in zee zwemt is een vis|Ja, want hij heeft vinnen § Zeehonden hebben wel vinnen. Maar ze ademen met longen en jongen drinken melk. Dat maakt ze zoogdieren.|Nee, het is een vogel die kan zwemmen § Een zeehond heeft geen veren en legt geen eieren. Het is een zoogdier.|Een zeehond ademt met longen. Een jonge zeehond drinkt melk van zijn moeder. Daarom is het een zoogdier.',
  '2|dier|Welk van deze dieren is een insect?|Een lieveheersbeestje|!spininsect!Een kruisspin|Een pissebed § Een pissebed heeft veertien poten. Het is een kreeftachtige, geen insect.|Een regenworm § Een regenworm heeft geen poten. Het is een worm, geen insect.|Een lieveheersbeestje heeft zes poten en drie lichaamsdelen: een insect. Een kruisspin heeft acht poten en is een spinachtige.',
  '2|samen|In een vijver eten de kikkers veel muggenlarven. Wat gebeurt er als alle kikkers weg zijn?|Er komen veel meer muggen|!weghalen!Er verandert niets, alleen de kikkers zijn weg|Er komen minder muggen, want ze missen de kikkers § Muggen hebben kikkers niet nodig. Zonder kikkers worden minder larven opgegeten. Er komen dus juist meer muggen.|Het water wordt vanzelf schoner § Het water wordt niet schoner doordat de kikkers weg zijn. Wel komen er meer muggen.|Kikkers eten muggenlarven. Zonder kikkers worden de larven niet opgegeten. Er komen veel meer muggen.',
@@ -280,7 +312,7 @@ vragen('D',[
  '2|samen|Een dode egel ligt in het bos. Hoe komt het dat hij na een tijd weg is?|Kleine diertjes en schimmels breken hem af|!vanzelfweg!Hij lost na een tijdje vanzelf op in de lucht|Hij zakt in zijn geheel de grond in § De egel zakt niet in zijn geheel de grond in. Kleine diertjes, schimmels en bacteriën eten hem op.|De regen spoelt hem in één keer helemaal weg § Regen helpt een beetje. Het meeste werk doen kevers, schimmels en bacteriën.|Opruimers zoals aaskevers, wormen, schimmels en bacteriën breken een dood dier af. De stoffen komen weer in de bodem.'
 ]);
 vragen('S',[
- '2|fase|Mama doet zout in de soep en roert. Je ziet het zout niet meer. Waar is het zout?|Nog in de soep, je proeft het nog|!oplossen!Het is verdwenen, er is niets meer van over|Op de bodem, maar onzichtbaar geworden § Zout op de bodem zou je zien liggen. Het zout zit in heel kleine deeltjes in de hele soep.|In de lucht, het is verdampt § Zout verdampt niet bij het roeren. Het zit nog in de soep, dat proef je.|Het zout is in heel kleine deeltjes tussen de soep gaan zitten. Je ziet het niet, maar je proeft het nog wel.',
+ '2|reactie|Mama doet zout in de soep en roert. Je ziet het zout niet meer. Waar is het zout?|Nog in de soep, je proeft het nog|!oplossen!Het is verdwenen, er is niets meer van over|Op de bodem, maar onzichtbaar geworden § Zout op de bodem zou je zien liggen. Het zout zit in heel kleine deeltjes in de hele soep.|In de lucht, het is verdampt § Zout verdampt niet bij het roeren. Het zit nog in de soep, dat proef je.|Het zout is in heel kleine deeltjes tussen de soep gaan zitten. Je ziet het niet, maar je proeft het nog wel.',
  '2|eigen|Een koelbox houdt je drinken op het strand koud. Hoe werkt een koelbox?|De dikke wand laat warmte slecht door|!jaswarm!De wand maakt kou, zoals een jas warmte maakt|Er zit een klein vriesvak in de deksel § Een gewone koelbox heeft geen vriesvak. De dikke wand houdt de warmte buiten.|Plastic is altijd kouder dan de lucht § Plastic is even warm als de lucht eromheen. De dikke wand laat alleen weinig warmte door.|Een koelbox maakt geen kou, net zoals een jas geen warmte maakt. De dikke wand laat warmte slecht door. Zo blijft het drinken langer koud.',
  '2|eigen|Het is koud. Je pakt een metalen hek en een houten paal vast. Ze staan allebei de hele nacht buiten. Waarom voelt het hek kouder?|Metaal haalt de warmte sneller uit je hand|!metaalkoud!Metaal is altijd kouder dan hout|Het hek is nat en de paal is droog § Ze staan allebei buiten in hetzelfde weer. Het verschil komt doordat metaal warmte beter geleidt.|Het hek is dunner dan de paal § Dikte is hier niet de oorzaak. Metaal voert de warmte van je hand sneller weg.|Hek en paal zijn even koud. Metaal geleidt warmte goed en haalt de warmte snel uit je hand. Daarom voelt metaal kouder.',
  '2|eigen|Een fiets staat al dagen in de schuur. Je meet met een thermometer het stalen stuur en het zadel. Wat meet je?|Bij allebei dezelfde temperatuur|!metaalkoud!Het stalen stuur is veel kouder|Het zadel is kouder, want het is zacht § Zacht of hard maakt niet uit. Na dagen zijn ze allebei zo warm als de schuur.|Het stuur is warmer, want staal houdt warmte vast § Na dagen in de schuur zijn ze even warm. Staal voelt wel kouder, omdat het warmte uit je hand haalt.|Wat lang in een ruimte staat, wordt even warm als die ruimte. Het stuur voelt alleen kouder aan.',
@@ -307,7 +339,7 @@ vragen('T',[
  '2|onderzoek|Lisa wil weten of nat of droog zand een steviger zandkasteel geeft. Wat moet ze gelijk houden?|De hoeveelheid zand en de vorm van het kasteel|!eerlijkeproef!Niets, hoe meer ze verandert, hoe meer ze leert|Of het zand nat of droog is § Dat is juist wat ze verandert. De rest moet gelijk blijven.|De kleur van haar emmertje § De kleur doet er niet toe. Belangrijk is dat de hoeveelheid zand en de vorm gelijk zijn.|In een eerlijke proef verander je één ding. Hier is dat nat of droog zand. De rest houd je gelijk. Anders weet je niet waar het verschil door komt.',
  '2|onderzoek|Tom test of een plant groeit met cola. De ene plant krijgt cola en staat in de zon. De andere krijgt water en staat in de kast. Wat is er mis?|Hij verandert de drank én de plek|!eerlijkeproef!Niets, zo test hij lekker veel tegelijk|Planten mogen nooit cola krijgen § In een proef mag je dat uitproberen. Het probleem is dat hij twee dingen tegelijk verandert.|Cola is te duur voor een proef § De prijs maakt voor de proef niet uit. Het probleem is dat hij twee dingen tegelijk verandert.|Je verandert de drank én de plek. Dan weet je niet waardoor een plant beter groeit. Verander maar één ding tegelijk.',
  '2|ontwerp|Jullie moeten een toren van papier maken die een boek kan dragen. Wat doe je eerst?|Ideeën schetsen en bedenken wat de toren moet kunnen|!meteenbouwen!Meteen gaan vouwen en plakken, dan ben je snel klaar|Het mooiste papier uit de kast uitzoeken § Mooi papier maakt de toren niet sterker. Eerst bedenk je wat de toren moet kunnen.|Kijken welk groepje het snelst klaar is § Snelheid is niet de eis. Eerst bedenk en schets je een plan.|Een ontwerper begint met de eisen en een paar ideeën op papier. Dan kies je het beste idee en ga je bouwen.',
- '2|ontwerp|Jouw parachute van een plastic zakje valt bij de test toch snel. Wat zegt een ontwerper?|Mooi, nu weet ik wat ik kan verbeteren|!mislukt!Jammer, het ontwerp is mislukt, ik stop ermee|Ik test niet meer, want testen kost tijd § Juist door te testen ontdek je wat beter kan. Testen hoort bij ontwerpen.|Het ligt aan de zwaartekracht, niets aan te doen § Aan de zwaartekracht verander je niets. Aan je ontwerp wel: een groter scherm valt langzamer.|Een test die niet lukt, geeft informatie. Daarmee maak je een betere versie. Zo gaat de ontwerpcyclus rond.',
+ '2|ontwerp|Jouw parachute van een plastic zakje valt bij de test toch snel. Wat zegt een ontwerper?|Mooi, nu weet ik wat ik kan verbeteren|!mislukt!Jammer, het ontwerp is mislukt, ik stop ermee|Ik test niet meer, want testen kost tijd § Juist door te testen ontdek je wat beter kan. Testen hoort bij ontwerpen.|Het ligt aan de zwaartekracht, niets aan te doen § Aan de zwaartekracht verander je niets. Aan je ontwerp wel: een grotere parachute valt langzamer.|Een test die niet lukt, geeft informatie. Daarmee maak je een betere versie. Zo gaat de ontwerpcyclus rond.',
  '2|techniek|Op een wip zit jij ver van het draaipunt. Een volwassene zit dichtbij. Zo kun jij de volwassene optillen. Wat klopt?|Jij drukt lichter, maar jouw kant gaat verder omlaag|!gratiskracht!De wip maakt zelf extra kracht voor je|Jij moet net zo hard drukken als hij weegt § Met een lange arm hoef je minder hard te drukken. Wel beweeg je verder.|Het lukt alleen als jij zwaarder bent § Een licht kind kan een zwaarder iemand optillen. Het zit dan verder van het draaipunt.|Een wip is een hefboom. Ver van het draaipunt heb je minder kracht nodig. Maar jouw kant legt een langere weg af. Gratis kracht bestaat niet.',
  '2|techniek|Een vaste schroef draai je makkelijker los met een dikke schroevendraaier. Waarom?|Je draait minder hard, maar je hand gaat verder rond|!gratiskracht!Een dikke schroevendraaier maakt zelf kracht|Een dikke schroevendraaier is zwaarder § Het gewicht helpt niet bij het draaien. Het dikke handvat laat je met minder kracht draaien.|De schroef wordt warm en dus zachter § De schroef wordt niet zachter. Het dikke handvat werkt als een hefboom.|Een dik handvat werkt als een hefboom. Je hand maakt een grotere cirkel, dus je hebt minder kracht nodig. Je hand moet wel verder rond.',
  '2|techniek|Een slimme deurbel zegt "Welkom thuis!" als jij aankomt. Hoe weet de deurbel dat?|Een programma herkent je gezicht met een camera|!computerdenkt!De deurbel denkt na en is blij dat je er bent|Een mens kijkt mee en drukt op een knop § Er kijkt niemand mee. Een programma doet het, met de camera.|De deurbel ruikt dat jij het bent § Een deurbel kan niet ruiken. Hij gebruikt een camera en een programma.|Een computer denkt niet zelf na. Een programma vergelijkt het camerabeeld met opgeslagen foto\'s. Dan volgt het zijn regels.'

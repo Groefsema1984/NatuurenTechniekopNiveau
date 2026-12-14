@@ -43,7 +43,7 @@ const KRING = (dicht,label) => svg(360,220,label,
    ${dicht?'<line x1="150" y1="35" x2="210" y2="35" stroke="#333" stroke-width="4"/>':'<line x1="150" y1="35" x2="200" y2="8" stroke="#333" stroke-width="4"/>'}
    <rect x="300" y="85" width="40" height="50" fill="#fff"/>
    <circle cx="320" cy="110" r="22" fill="${dicht?'#fff59d':'#f5f5f5'}" stroke="#333" stroke-width="3"/>
-   <path d="M306 110 L312 100 L318 118 L324 100 L330 118 L334 110" stroke="#333" stroke-width="2" fill="none"/>
+   <line x1="304" y1="94" x2="336" y2="126" stroke="#333" stroke-width="3"/><line x1="336" y1="94" x2="304" y2="126" stroke="#333" stroke-width="3"/>
    ${dicht?'<g stroke="#f9a825" stroke-width="3"><line x1="350" y1="85" x2="358" y2="77"/><line x1="352" y1="110" x2="360" y2="110"/><line x1="350" y1="135" x2="358" y2="143"/></g>':''}
    <text x="180" y="72" text-anchor="middle" class="zacht" style="font-size:13px">schakelaar</text>
    <text x="70" y="205" class="zacht" style="font-size:13px">batterij</text><text x="240" y="115" class="zacht" style="font-size:13px">lampje</text>
@@ -71,6 +71,12 @@ SCHEMA.insect = svg(360,200,'Tekening van een insect met drie lichaamsdelen A, B
    ${SVG_L(100,170,'A')}<line x1="100" y1="157" x2="100" y2="121" stroke="#1d3a6e" stroke-width="2"/>
    ${SVG_L(205,170,'B')}<line x1="200" y1="158" x2="180" y2="122" stroke="#1d3a6e" stroke-width="2"/>
    ${SVG_L(300,170,'C')}<line x1="295" y1="157" x2="275" y2="128" stroke="#1d3a6e" stroke-width="2"/>`);
+// zonder letters, voor groep 3 en 4: letters in de tekening botsen anders met de keuzeletters A tot en met D
+const ZONDER_LETTERS = (h,label) => h.replace(/<circle cx="\d+" cy="\d+" r="13" fill="#1d3a6e"\/><text[^>]*>[A-D]<\/text>/g,'').replace(/<line x1="250" y1="185" x2="200" y2="185"[^>]*\/>/g,'').replace(/aria-label="[^"]*"/,`aria-label="${label}"`);
+SCHEMA.insectkaal = ZONDER_LETTERS(SCHEMA.insect,'Tekening van een insect met drie lichaamsdelen en zes poten');
+SCHEMA.kringdichtkaal = ZONDER_LETTERS(SCHEMA.kringdicht,'Stroomkring met een batterij, een gesloten schakelaar en een brandend lampje');
+SCHEMA.dagnachtstip = ZONDER_LETTERS(SCHEMA.dagnacht,'De zon links en de aarde rechts. De linkerhelft van de aarde is licht, de rechterhelft donker. Er staat een rode stip op de lichte kant').replace('<circle cx="250" cy="90" r="5" fill="#fff"/>','<circle cx="250" cy="100" r="9" fill="#e53935" stroke="#fff" stroke-width="2"/>').replace('<circle cx="330" cy="90" r="5" fill="#fff"/>','');
+SCHEMA.plantkaal = ZONDER_LETTERS(SCHEMA.plant,'Tekening van een plant met bloem, blad, stengel en wortels');
 
 const DEELTJES = (pos) => pos.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#1b8fb0"/>`).join('');
 const DT_VAST=[]; for(let r=0;r<4;r++) for(let k=0;k<5;k++) DT_VAST.push([30+k*16,75+r*16]);
@@ -92,12 +98,12 @@ SCHEMA.keten = svg(420,120,'Voedselketen: gras, pijl naar konijn, pijl naar vos'
    ${SVG_P(112,60,155,60)}${SVG_P(262,60,305,60)}`);
 
 vragen('D',[
- '1|plant|{plant}Welk deel haalt water uit de grond?|D, de wortels|A, de bloem|B, het blad|C, de stengel § De stengel brengt water omhoog. Opnemen doen de wortels.|De wortels zuigen water op uit de grond.',
+ '1|plant|{plantkaal}Welk deel haalt water uit de grond?|De wortels|De bloem|Het blad|De stengel § De stengel brengt water omhoog. Opnemen doen de wortels.|De wortels zuigen water op uit de grond.',
  '2|plant|{plant}In welk deel maakt de plant met zonlicht zijn voedsel?|B, het blad|A, de bloem § In de bloem (A) groeien zaadjes. Voedsel maken met zonlicht gebeurt in het blad (B).|C, de stengel|!plantvoedsel!D, de wortels|Het groene blad maakt suiker met zonlicht, water en koolstofdioxide.',
  '2|plant|{plant}Uit welk deel groeien later de zaadjes?|A, de bloem|B, het blad § Het blad (B) maakt voedsel, maar geen zaadjes. Zaadjes groeien uit de bloem (A).|C, de stengel § De stengel draagt de bloem. De zaadjes groeien in de bloem.|D, de wortels|Na de bestuiving groeien uit de bloem vruchten met zaadjes.',
- '1|plant|{plant}Welk deel brengt water naar boven?|C, de stengel|A, de bloem|B, het blad § In het blad wordt voedsel gemaakt. Het water gaat via de stengel omhoog.|D, de grond|Via de stengel gaat water naar het blad.',
+ '1|plant|{plantkaal}Welk deel brengt water naar boven?|De stengel|De bloem|Het blad § In het blad wordt voedsel gemaakt. Het water gaat via de stengel omhoog.|De grond|Via de stengel gaat water naar het blad.',
  '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop § Aan de kop zitten de ogen en voelsprieten. De poten zitten aan het borststuk.|C, het achterlijf § Aan het achterlijf (C) zitten geen poten. Alle zes poten zitten aan het borststuk (B).|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
- '1|dier|{insect}Hoeveel poten heeft dit insect?|Zes|Acht § Acht poten heeft een spin. Een insect heeft er zes.|Vier|Tien|Een insect heeft zes poten.',
+ '1|dier|{insectkaal}Hoeveel poten heeft dit insect?|Zes|Acht § Acht poten heeft een spin. Een insect heeft er zes.|Vier|Tien|Een insect heeft zes poten.',
  '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee § Kop, borststuk en achterlijf: dat zijn drie delen.|Vier § Tel de delen in de tekening: kop, borststuk en achterlijf. Dat zijn er drie, niet vier.|Eén|Kop, borststuk en achterlijf: drie delen.',
  '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|!pijlketen!Eet|Is groter dan § Een pijl gaat niet over grootte. Hij wijst naar wie het eten opeet: gras wordt gegeten door het konijn.|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
  '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn § Het konijn eet het gras. Het gras maakt zelf voedsel: dat is de producent.|De vos § De vos eet andere dieren en maakt geen voedsel. De producent is het gras.|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
@@ -108,13 +114,13 @@ vragen('A',[
  '3|aarde|{water}Bij B wordt waterdamp een wolk. Hoe heet dat?|Condenseren|Verdampen § Verdampen gebeurt bij pijl A. Van waterdamp naar wolkendruppeltjes heet condenseren.|Smelten|!stoomzien!Zo heet het niet, een wolk is gewoon waterdamp|Waterdamp koelt af en wordt kleine waterdruppeltjes: een wolk.',
  '2|aarde|{water}Wat laat pijl C zien?|Neerslag: regen valt op het land|Verdamping: water wordt waterdamp § Verdampen gaat omhoog, van zee naar de lucht. Pijl C gaat naar beneden.|Een wolk ontstaat boven zee § Pijl C gaat van de wolk naar het land. Dat is regen die valt.|De zon verwarmt het water|Uit de wolk valt regen of sneeuw.',
  '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier naar de wolk § Water verdampt omhoog. Pijl D loopt over de grond van de berg naar zee.|Regen valt in zee en stroomt de berg op § Water stroomt nooit een berg op. Via de rivier stroomt het terug naar zee.|De zee stroomt via de rivier de berg op|Zo is de kringloop rond: zee, wolk, land en terug.',
- '1|heelal|{dagnacht}Is het bij punt A dag of nacht?|Dag|Nacht § Punt A ligt aan de zonkant. Daar is het licht, dus dag.|Je kunt het niet weten|Het is altijd schemer|De kant naar de zon toe heeft dag.',
+ '1|heelal|{dagnachtstip}Kijk naar de rode stip. Is het daar dag of nacht?|Dag|Nacht § De stip ligt aan de zonkant. Daar is het licht, dus dag.|Je kunt het niet weten|Het is altijd schemer|De kant naar de zon toe heeft dag.',
  '2|heelal|{dagnacht}Waarom is het bij punt B nacht?|Die kant van de aarde is van de zon af gedraaid|!dagnacht!De zon is naar de andere kant van de aarde gegaan|De zon is uit § De zon gaat nooit uit. Die kant van de aarde is van de zon af gedraaid.|Er zit een wolk voor de zon|De aarde draait om haar as. Wat van de zon af gedraaid is, heeft nacht.',
  '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand § De aarde draait in een dag om haar as. Na ongeveer een halve dag is B weer bij de zon.|Ongeveer een jaar § Een jaar is één rondje om de zon. De aarde draait in één dag om haar as. Na een halve dag heeft B dus weer dag.|Ongeveer een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
 ]);
 vragen('K',[
  '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd § De batterij zit goed. De schakelaar is open, dus geen licht.|Stroom loopt alleen in een gesloten kring.',
- '1|energie|{kringdicht}Je zet de schakelaar open. Wat doet het lampje?|Het gaat uit|Het gaat feller branden|Het blijft branden § Een open schakelaar onderbreekt de kring. Het lampje kan dan niet blijven branden.|Het gaat knipperen|Een open schakelaar maakt de kring open.',
+ '1|energie|{kringdichtkaal}Het lampje brandt. Je zet de schakelaar open. Wat doet het lampje?|Het gaat uit|Het gaat feller branden|Het blijft branden § Een open schakelaar onderbreekt de kring. Het lampje kan dan niet blijven branden.|Het gaat knipperen|Een open schakelaar maakt de kring open.',
  '2|energie|{kringdicht}Wat gebeurt er met de stroom bij pijl A, na het lampje?|Die gaat verder terug naar de batterij|!stroomop!Daar is de stroom op|Die gaat de lucht in § Stroom gaat niet de lucht in. Hij loopt door de draad terug naar de batterij.|Die stroomt terug naar het lampje|De stroom gaat de hele kring rond. Het lampje zet energie om in licht.',
  '2|energie|{kringopen}Wat moet je doen zodat het lampje gaat branden?|De schakelaar dichtdoen|Een tweede lampje erbij zetten § Een tweede lampje helpt niet zolang de kring open is. Doe de schakelaar dicht.|De batterij omdraaien § Omdraaien helpt niet. De kring is open, dus de schakelaar moet dicht.|Een draad weghalen|Pas als de kring gesloten is, loopt er stroom.',
 ]);
@@ -172,7 +178,7 @@ vragen('M',[
 vragen('D',[
  '2|plant|{gPlant}Hoe lang was de plant na week 3?|9 cm|5 cm § 5 cm was hij na week 2. Na week 3 was het 9 cm.|14 cm § 14 cm was na week 4. Na week 3 was het 9 cm.|3 cm|Zoek week 3 op de onderste as. Lees bij de lijn links de lengte af.',
  '3|plant|{gPlant}Groeide de plant elke week evenveel?|Nee, hij groeide elke week sneller|Ja, elke week 2 cm § De stappen zijn 2, 3, 4 en 5 cm. Hij groeide elke week een beetje meer.|Nee, hij groeide steeds langzamer § De stappen worden groter, niet kleiner: 2, 3, 4 en 5 cm. Hij groeide steeds sneller.|Ja, elke week 5 cm|De lijn wordt steeds steiler: 2, 3, 4 en 5 cm per week.',
- '3|plant|{gPlant}Hoeveel cm groeide de plant in week 4?|5 cm|14 cm § 14 cm is de hele lengte. In week 4 kwam er 14 - 9 = 5 cm bij.|9 cm § 9 cm was de lengte na week 3. In week 4 kwam er 14 - 9 = 5 cm bij.|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
+ '3|plant|{gPlant}Hoeveel centimeter groeide de plant in week 4?|5 cm|14 cm § 14 cm is de hele lengte. In week 4 kwam er 14 - 9 = 5 cm bij.|9 cm § 9 cm was de lengte na week 3. In week 4 kwam er 14 - 9 = 5 cm bij.|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
 ]);
 vragen('S',[
  '2|fase|{gSmelt}Welk ijsblokje was het eerst gesmolten?|Het ijsblokje met zout|Het ijsblokje in de zon § In de zon duurde het 9 minuten, met zout maar 6 minuten.|Het gewone ijsblokje § Het gewone ijsblokje heeft de langste staaf: 15 minuten. Het smolt het laatst.|Ze smolten tegelijk|De kortste staaf hoort bij de kortste smelttijd: met zout, 6 minuten.',

@@ -24,7 +24,7 @@ const UITSPRAAK=[[/km\/h/g,'kilometer per uur'],[/m\/s\b/g,'meter per seconde'],
  [/(\d) ?kW\b/g,'$1 kilowatt'],[/(\d) ?W\b/g,'$1 watt'],[/(\d) ?V\b/g,'$1 volt'],[/(\d) ?A\b/g,'$1 ampère'],[/(\d) ?N\b/g,'$1 newton'],[/(\d) ?Pa\b/g,'$1 pascal'],[/(\d) ?Ω/g,'$1 ohm'],[/(\d) ?J\b/g,'$1 joule'],
  [/(\d) ?kg\b/g,'$1 kilogram'],[/(\d) ?g\b/g,'$1 gram'],[/(\d) ?mg\b/g,'$1 milligram'],[/(\d) ?km\b/g,'$1 kilometer'],[/(\d) ?cm\b/g,'$1 centimeter'],[/(\d) ?mm\b/g,'$1 millimeter'],[/(\d) ?ml\b/g,'$1 milliliter'],[/(\d) ?m\b/g,'$1 meter'],[/(\d) ?l\b/g,'$1 liter'],
  [/(\d) ?s\b/g,'$1 seconden'],[/(\d) ?min\b/g,'$1 minuten'],[/(\d) ?u\b/g,'$1 uur'],[/(\d) ?Hz\b/g,'$1 hertz'],[/(\d) ?dB\b/g,'$1 decibel'],
- [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*→\s*/g,' pijl '],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
+ [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*↔\s*/g,' pijl naar twee kanten '],[/\s*→\s*/g,' pijl '],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
  [/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)],[/\b(NIET|GEEN|NOOIT|WEL|EN|OF)\b/g,w=>w.toLowerCase()]];
 function spreekbaar(t){ let x=String(t??''); for(const [r,v] of UITSPRAAK) x=x.replace(r,v); return x.replace(/\s+/g,' ').trim() }
 // alles wat de stem voorleest gaat langs spreekbaar(), ook Lees en ontdek, Leg het uit, begrippen en ontwerpen

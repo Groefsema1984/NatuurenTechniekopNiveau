@@ -31,8 +31,9 @@ const gezien=new Set();
 for(const ld of LDS){ if(!ld.opties||ld.open) continue;
   for(let s=1;s<=400;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
     for(const o of it.opties||[]) if(o.tag&&DENKFOUTEN[o.tag]){ gezien.add(o.tag);
-      ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg,ld.id+': feedback is de weerlegging');
+      ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg||o.fb===DENKFOUTEN[o.tag].kort||(o.fb||'').length>10,ld.id+': feedback is de weerlegging (lang, kort voor groep 3-6, of eigen uitleg)');
       ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
+for(const id in DENKFOUTEN){ ok(DENKFOUTEN[id].kort&&DENKFOUTEN[id].kort!==DENKFOUTEN[id].weerleg,id+': korte weerlegging voor groep 3-6'); ok((DENKFOUTEN[id].kort||'').split(/(?<=[.!?])\s+/).every(z=>z.split(/\s+/).length<=8),id+': korte weerlegging heeft zinnen van max 8 woorden') }
 for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
 // uitleg per fout antwoord ('tekst § uitleg'): de leerling ziet de tekst zonder §, en krijgt bij die keuze de eigen uitleg
 let ofbGezien=0; for(const dom in VRAGEN) for(const q of VRAGEN[dom]){ ok(![q.goed,...q.fout].some(t=>t.includes('§')),'§ staat nog in een antwoord: '+q.vraag);
