@@ -100,7 +100,7 @@ async function ctx(b,opt={}){
     await p.fill('#sNaam','Sam'); await p.evaluate(()=>schoolEigenNaam()); await p.waitForTimeout(300);
     const st=await p.evaluate(()=>({naam:S.naam,uit:JSON.stringify(Object.assign({},S,{naam:'',eigenNaam:''}))}));
     ok(st.naam==='Sam','eigen voornaam staat op dit apparaat');
-    aanvragen.length=0; await p.evaluate(()=>sync(true)); await p.waitForTimeout(800);
+    aanvragen.length=0; await p.evaluate(()=>sync(true)); for(let i=0;i<50&&!aanvragen.some(x=>x.body.actie==='sync2');i++) await p.waitForTimeout(100);
     const sy=aanvragen.filter(x=>x.body.actie==='sync2').map(x=>JSON.stringify(x.body));
     ok(sy.length&&sy.every(x=>!x.includes('Sam')),'de voornaam gaat niet mee naar de server');
     const na=await p.evaluate(()=>({naam:S.naam,school:!!S.school,opgeslagen:JSON.parse(localStorage.getItem(KEY)).eigenNaam}));
