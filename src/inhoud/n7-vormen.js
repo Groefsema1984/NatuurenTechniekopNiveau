@@ -79,7 +79,7 @@ const VOLGORDE = [
  '2|A|heelal|Zet de planeten in volgorde vanaf de zon.|Mercurius > Venus > Aarde > Mars',
  '3|A|heelal|Zet de planeten in volgorde vanaf de zon.|Mars > Jupiter > Saturnus > Uranus > Neptunus',
  '2|T|onderzoek|Zet de stappen van een onderzoek in de goede volgorde.|onderzoeksvraag > verwachting > proef doen > meten en opschrijven > conclusie',
- '4|T|onderzoek|Zet de stappen van een natuurwetenschappelijk onderzoek in de goede volgorde.|onderzoeksvraag > hypothese > werkplan > uitvoeren en meten > resultaten verwerken > conclusie en discussie',
+ '4|T|onderzoek|Een onderzoeker toetst een hypothese. Zet zijn stappen in volgorde.|onderzoeksvraag > hypothese > werkplan > uitvoeren en meten > resultaten verwerken > conclusie en discussie',
  '2|T|ontwerp|Zet de ontwerpcyclus in de goede volgorde.|probleem > eisen > ideeën > ontwerp maken > testen > verbeteren',
  '1|T|techniek|Zet in volgorde: een tosti maken.|brood pakken > kaas ertussen > in het tostiapparaat > wachten tot hij klaar is'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} });
