@@ -10,10 +10,10 @@ function natuurKaart(){
       <span class="tlnr">${d.ic}</span><span class="tlnaam"><b>${esc(d.naam)}</b><small>${SUBDOMEINEN[d.id].map(s=>esc(s.naam)).join(' · ')}</small></span>
       <span class="tlbalk"><i style="width:${b}%;background:${d.k}"></i></span><span class="tlpct">${b>=DREMPEL?'✓':b+'%'}</span>
       <span class="tlvensters">${SUBDOMEINEN[d.id].map(s=>`<i class="${ondStand(d.id,s.id,n)}" title="${esc(s.naam)}"></i>`).join('')}</span></button>` };
-  return `<div class="kaart tijdlijn"><div class="tlkop"><h3 class="kaartkop">Jouw natuurkaart</h3><span class="zacht klein">Niveau ${n}: ${af} van 6 domeinen beheerst · ${ond} van 18 onderdelen</span></div>
+  return `<div class="kaart tijdlijn"><div class="tlkop"><h3 class="kaartkop">Jouw natuurkaart</h3><span class="zacht klein">${esc(nivNaam(n))}: ${af} van 6 domeinen beheerst · ${ond} van 18 onderdelen</span></div>
     <div class="tlrijen">${DOMEINEN.map(rij).join('')}</div>
     <p class="tllegenda zacht klein"><span><i class="af"></i>onderdeel beheerst</span><span><i class="bezig"></i>mee bezig</span><span><i class="nog"></i>nog niet geoefend</span>
-    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button><button class="knop zacht klein" onclick="go('begrippen')">📖 Begrippen</button>${band(n)>=2?`<button class="knop zacht klein" onclick="go('leguit')">💬 Leg het uit</button><button class="knop zacht klein" onclick="go('leesontdek')">📰 Lees en ontdek</button>`:`<button class="knop zacht klein" onclick="go('leesontdek')">👀 Kijk en ontdek</button>`}</p></div>`;
+    <button class="knop zacht klein" style="margin-left:auto" onclick="go('proefjes')">🔬 Proefjes</button><button class="knop zacht klein" onclick="go('buiten')">🌳 Natuur buiten</button><button class="knop zacht klein" onclick="go('begrippen')">📖 Begrippen</button>${band(n)>=2?`<button class="knop zacht klein" onclick="go('leguit')">💬 Leg het uit</button><button class="knop zacht klein" onclick="go('ontwerp')">🛠️ Ontwerpen</button><button class="knop zacht klein" onclick="go('leesontdek')">📰 Lees en ontdek</button>`:`<button class="knop zacht klein" onclick="go('leesontdek')">👀 Kijk en ontdek</button>`}</p></div>`;
 }
 // ---------- proefjes: veilig, met spullen die je thuis of in de klas hebt ----------
 // pl = stappenplaatjes (alleen ter ondersteuning, aria-hidden, worden niet voorgelezen), één per stap

@@ -16,6 +16,7 @@ const VP_VAKKEN = [
   ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 const VP = {
+  uitleg: 'uitleg/',   // uitlegpagina met schermafbeeldingen (natuurentechniekopniveau.nl/uitleg/)
   app: 'Natuur & Techniek op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://op-niveau.nl/',
@@ -83,7 +84,7 @@ SCHERMEN.welkom = function () {
    <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
      <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a>${VP.uitleg ? `<a class="vplink" href="${VP.uitleg}">Zo werkt het, met plaatjes →</a>` : ''}<a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
      <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>

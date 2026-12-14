@@ -22,8 +22,9 @@ const UITLEG = {
   techniek:'Techniek is door mensen bedacht om problemen op te lossen: van hefboom en tandwiel tot sensor en robot. Een systeem heeft een invoer, een verwerking en een uitvoer.'
 };
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
-  const pool=vragenVoor(d.id,s.id,n);
-  if(!pool.length) continue;
+  const basis=vragenVoor(d.id,s.id,n);
+  if(!basis.length) continue;
+  const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:UITLEG[s.id],
     maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,reeks:vp.length?r.pick(vp):null} } };
@@ -33,7 +34,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(vp.length) def.volg=v=>({vraag:v.reeks.vraag,delen:v.reeks.delen});
   MC(def);
   // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
-  const ip=voorBand(INVUL,d.id,s.id,n);
-  if(n>=3&&ip.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
+  const ipb=voorBand(INVUL,d.id,s.id,n), ip=nivPool(INVUL,ipb,n);
+  if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
     maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt,ofb:q.ofb} } });
 }
