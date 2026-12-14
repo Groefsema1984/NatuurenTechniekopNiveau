@@ -172,7 +172,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#F08A09;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#F08A09;width:100%;transition:width .25s linear}
@@ -518,3 +517,25 @@ body.th-nacht .pjeerlijk{background:#1f2a1f}
 @media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
 @media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 9px;font-size:14px}.topnav .rechts{gap:8px}.topnav .vpnavlink{font-size:15px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .rij1 .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}.voetlinks{margin-left:0;gap:6px 18px}}
 .topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
+/* Natuur buiten: gebiedenlijst op één kolom (de tijdlijnrij heeft vijf kolommen) */
+.tlrij.nbrij{grid-template-columns:1fr;width:100%}
+/* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
+.zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
+.zelfcheck textarea:focus{outline:none;border-color:var(--knop)}
+.zclijst{margin:12px 0}
+.zcvink{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.zcvink input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--knop)}
+.zcuitkomst{margin-top:14px;padding:12px 14px;border-left:4px solid var(--knop);background:var(--bg);border-radius:6px}
+.zcuitkomst p{margin:4px 0}
+.zcvoorbeeld{margin-top:10px}
+.zcvoorbeeld summary{cursor:pointer;font-weight:700;color:var(--knop)}
+
+/* Ontwerpen in stappen (ontwerp.js) */
+.owstippen{display:flex;gap:6px;margin-bottom:8px}
+.owstip{flex:1;height:6px;border-radius:3px;background:#e3e7ee}
+.owstip.af{background:var(--knop)}
+.owstip.nu{background:var(--acc,#f28c28)}
+.owdoe{background:#f3f8f3;border-left:4px solid var(--knop);padding:8px 10px;border-radius:6px}
+.owopties,.owvolg{display:grid;gap:8px}
+.owknop{text-align:left;white-space:normal;justify-content:flex-start}
+.owknop.kies{border-color:var(--knop);background:#e8f3e8}

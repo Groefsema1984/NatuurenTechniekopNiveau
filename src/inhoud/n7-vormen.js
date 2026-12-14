@@ -177,7 +177,7 @@ const INVUL = [
  '2|K|licht|Waardoor ontstaat geluid?|trillingen|trilling;door trillingen|licht;warmte;wind § Wind kan geluid meenemen, maar geluid ontstaat door trillingen.|Alle geluid ontstaat door trillingen.',
  '4|K|licht|In welke eenheid meet je de frequentie van geluid?|hertz|Hz;Hertz|decibel § In decibel meet je hoe hard geluid is. De frequentie meet je in hertz.;newton;watt|Frequentie is trillingen per seconde.',
  '4|K|licht|Fluisteren is ongeveer 30 en een drilboor 100. In welke eenheid zijn die getallen?|decibel|dB;Decibel|hertz § In hertz meet je de toonhoogte. Hoe hard: decibel.;watt;joule|Boven 80 dB loop je risico op gehoorschade.',
- '4|K|licht|Hoe heet het punt waar een bolle lens lichtstralen samenbrengt?|brandpunt|het brandpunt|focus § Focus is een Engels woord. In het Nederlands heet het het brandpunt.;middelpunt;knooppunt|Daarom kun je met een vergrootglas zonlicht bundelen.',
+ '4|K|licht|Hoe heet het punt waar een bolle lens lichtstralen samenbrengt?|brandpunt|het brandpunt|focus § Focus is een Engels woord. In het Nederlands zeg je brandpunt.;middelpunt;knooppunt|Daarom kun je met een vergrootglas zonlicht bundelen.',
  '4|K|licht|Hoe heet de lijn die je loodrecht op een spiegel of oppervlak tekent om hoeken van licht te meten?|normaal|de normaal|lichtstraal § De lichtstraal is het licht zelf. De hulplijn loodrecht op het oppervlak heet de normaal.;brandpunt § Het brandpunt is waar lichtstralen samenkomen achter een bolle lens.;as|De hoek van inval en de hoek van terugkaatsing meet je allebei vanaf de normaal.',
  '2|K|energie|Wat stop je in een zaklamp, zodat hij stroom heeft?|batterij|een batterij;batterijen|magneet § Een magneet geeft geen stroom. Een zaklamp heeft een batterij nodig.;water;zand|De batterij geeft de stroom.',
  '2|K|energie|Wat maakt een stroomkring open of dicht?|schakelaar|een schakelaar;knop|lampje § Een lampje gebruikt stroom. Open of dicht maken doet de schakelaar.;batterij;draad|Met een schakelaar zet je iets aan of uit.',
@@ -239,3 +239,36 @@ const INVUL = [
 
 // materiaal voor een leerdoel op niveau n: eigen band en de band eronder (zoals vragenVoor)
 const voorBand = (lijst,dom,sub,n) => { const b=band(n); return lijst.filter(x=>x.dom===dom&&x.sub===sub&&(x.b===b||x.b===b-1)) };
+
+// Niveaus binnen een band laten verschillen (ronde 23).
+// Elke band dekt meerdere niveaus (band 2 = groep 5, 6 en 6 verder). De vragen van een onderdeel
+// worden per band op leeslast gesorteerd (aantal woorden, lange woorden tellen dubbel) en in
+// gelijke stukken over de niveaus van de band verdeeld: het lichtste stuk hoort bij het laagste niveau.
+// Een leerdoel op niveau n kiest vooral uit zijn eigen stuk, minder uit de rest van de band
+// en de band eronder. Zo zijn groep 5, 6 en 6 verder geen kopie meer van elkaar.
+const BAND_NIV = {1:[1,2],2:[3,4,5],3:[6,7,8],4:[9,10,11,12]};
+const NIV_GEWICHT = {eigen:8, vorig:2, rest:1};
+function leeslast(x){
+  const t=String((x.vraag||'')+' '+(x.goed||x.antw||'')).replace(/<[^>]*>|\{[^}]*\}/g,' ').split(/\s+/).filter(Boolean);
+  return t.length + t.filter(w=>w.replace(/[^a-zà-ü]/gi,'').length>=10).length;
+}
+const _deelKlaar = new WeakSet();
+function nivDelen(lijst){
+  if(_deelKlaar.has(lijst)) return; _deelKlaar.add(lijst);
+  const groep = {};
+  lijst.forEach((x,i)=>{ const k=x.dom+'|'+x.sub+'|'+x.b; (groep[k]=groep[k]||[]).push([leeslast(x),i,x]) });
+  for(const k in groep){
+    const g=groep[k].sort((a,c)=>a[0]-c[0]||a[1]-c[1]), nv=BAND_NIV[g[0][2].b]||[0];
+    g.forEach(([, ,x],j)=>{ x.deel = nv[Math.min(nv.length-1, Math.floor(j*nv.length/g.length))] });
+  }
+}
+// gewogen keuzelijst voor niveau n (elke vraag komt 1 tot 8 keer voor; r.pick blijft werken)
+function nivPool(lijst, basis, n){
+  nivDelen(lijst);
+  const uit=[];
+  for(const x of basis){
+    const w = x.deel===n ? NIV_GEWICHT.eigen : x.deel===n-1 ? NIV_GEWICHT.vorig : NIV_GEWICHT.rest;
+    for(let i=0;i<w;i++) uit.push(x);
+  }
+  return uit;
+}

@@ -1503,6 +1503,252 @@
    "niv": 3,
    "dom": "K",
    "ook": []
+  },
+  "zenuwstelsel": {
+   "uitleg": "Je hersenen, ruggenmerg en zenuwen samen. Het geeft berichten door je hele lichaam.",
+   "niv": 10,
+   "dom": "M",
+   "ook": []
+  },
+  "spijsvertering": {
+   "uitleg": "Het fijnmaken en afbreken van voedsel, zodat je lichaam de voedingsstoffen kan opnemen.",
+   "niv": 10,
+   "dom": "M",
+   "ook": []
+  },
+  "darmvlok": {
+   "uitleg": "Een klein uitsteeksel in de dunne darm. Samen maken darmvlokken het oppervlak groot.",
+   "niv": 10,
+   "dom": "M",
+   "ook": []
+  },
+  "speeksel": {
+   "uitleg": "Vocht in je mond dat eten nat maakt en zetmeel al begint af te breken.",
+   "niv": 10,
+   "dom": "M",
+   "ook": []
+  },
+  "immuniteit": {
+   "uitleg": "Je bent beschermd tegen een ziekte, omdat je afweer de ziekteverwekker al kent.",
+   "niv": 11,
+   "dom": "M",
+   "ook": []
+  },
+  "antibioticum": {
+   "uitleg": "Een medicijn dat bacteriën doodt of remt. Tegen virussen werkt het niet.",
+   "niv": 11,
+   "dom": "M",
+   "ook": []
+  },
+  "resistentie": {
+   "uitleg": "Bacteriën worden ongevoelig voor een antibioticum, zodat het medicijn niet meer werkt.",
+   "niv": 11,
+   "dom": "M",
+   "ook": []
+  },
+  "hormoonklier": {
+   "uitleg": "Een orgaan dat hormonen in je bloed afgeeft, zoals de schildklier.",
+   "niv": 11,
+   "dom": "M",
+   "ook": []
+  },
+  "chromosoom": {
+   "uitleg": "Een opgerold stuk DNA in de celkern. Een lichaamscel van een mens heeft er 46.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "allel": {
+   "uitleg": "Een van de vormen van een gen, bijvoorbeeld voor blauwe of bruine ogen.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "dominant": {
+   "uitleg": "Een allel dat je altijd terugziet in de eigenschap, ook als je het maar één keer hebt.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "recessief": {
+   "uitleg": "Een allel dat je alleen terugziet in de eigenschap als je het twee keer hebt.",
+   "niv": 11,
+   "dom": "D",
+   "ook": []
+  },
+  "genotype": {
+   "uitleg": "De allelen die iemand voor een eigenschap heeft, bijvoorbeeld Aa.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
+  "fenotype": {
+   "uitleg": "De eigenschap die je echt ziet, zoals oogkleur. Ook de omgeving telt mee.",
+   "niv": 12,
+   "dom": "D",
+   "ook": []
+  },
+  "kruisbestuiving": {
+   "uitleg": "Stuifmeel van de ene plant komt op de stamper van een andere plant van dezelfde soort.",
+   "niv": 10,
+   "dom": "D",
+   "ook": []
+  },
+  "oplosbaarheid": {
+   "uitleg": "Hoeveel gram van een stof hoogstens oplost in een hoeveelheid water bij een bepaalde temperatuur.",
+   "niv": 10,
+   "dom": "S",
+   "ook": []
+  },
+  "verzadigd": {
+   "uitleg": "Een oplossing is verzadigd als er niets meer van de stof in oplost.",
+   "niv": 10,
+   "dom": "S",
+   "ook": []
+  },
+  "zuurgraad": {
+   "uitleg": "Hoe zuur of basisch een oplossing is. Je meet het met de pH: onder 7 is zuur.",
+   "niv": 11,
+   "dom": "S",
+   "ook": []
+  },
+  "neutraliseren": {
+   "uitleg": "Een zure en een basische oplossing samenvoegen, zodat de oplossing minder zuur of basisch wordt.",
+   "niv": 11,
+   "dom": "S",
+   "ook": []
+  },
+  "ontleding": {
+   "uitleg": "Een reactie waarbij één stof uiteenvalt in twee of meer andere stoffen, bijvoorbeeld door verwarmen.",
+   "niv": 11,
+   "dom": "S",
+   "ook": []
+  },
+  "reactievergelijking": {
+   "uitleg": "Een korte schrijfwijze van een reactie: beginstoffen links en reactieproducten rechts van de pijl.",
+   "niv": 12,
+   "dom": "S",
+   "ook": []
+  },
+  "massabehoud": {
+   "uitleg": "Bij een reactie blijft de totale massa gelijk. Atomen verdwijnen niet, ze worden anders gerangschikt.",
+   "niv": 12,
+   "dom": "S",
+   "ook": []
+  },
+  "weerstand": {
+   "uitleg": "Hoe moeilijk stroom ergens doorheen kan. Je meet weerstand in ohm.",
+   "niv": 11,
+   "dom": "K",
+   "ook": []
+  },
+  "ohm": {
+   "uitleg": "De eenheid van elektrische weerstand.",
+   "niv": 11,
+   "dom": "K",
+   "ook": []
+  },
+  "kortsluiting": {
+   "uitleg": "De stroom vindt een weg met bijna geen weerstand. Er loopt dan heel veel stroom en draden worden heet.",
+   "niv": 10,
+   "dom": "K",
+   "ook": []
+  },
+  "zekering": {
+   "uitleg": "Een beveiliging die de stroomkring onderbreekt als de stroom te groot wordt.",
+   "niv": 10,
+   "dom": "K",
+   "ook": []
+  },
+  "aardlekschakelaar": {
+   "uitleg": "Schakelt de stroom in huis uit als er stroom weglekt, bijvoorbeeld via iemands lichaam.",
+   "niv": 11,
+   "dom": "K",
+   "ook": []
+  },
+  "dynamo": {
+   "uitleg": "Een apparaat dat beweging omzet in elektrische energie, met een magneet en een spoel.",
+   "niv": 10,
+   "dom": "K",
+   "ook": []
+  },
+  "zonnecel": {
+   "uitleg": "Zet licht direct om in elektrische energie. Veel zonnecellen samen vormen een zonnepaneel.",
+   "niv": 10,
+   "dom": "K",
+   "ook": []
+  },
+  "versnelling": {
+   "uitleg": "Hoeveel de snelheid elke seconde toeneemt.",
+   "niv": 11,
+   "dom": "K",
+   "ook": []
+  },
+  "golflengte": {
+   "uitleg": "De afstand tussen twee toppen van een golf. Rood licht heeft een grotere golflengte dan blauw licht.",
+   "niv": 12,
+   "dom": "K",
+   "ook": []
+  },
+  "infrarood": {
+   "uitleg": "Straling die je niet ziet, maar wel als warmte voelt. Het ligt net naast rood licht.",
+   "niv": 12,
+   "dom": "K",
+   "ook": []
+  },
+  "ultraviolet": {
+   "uitleg": "Onzichtbare straling van de zon met meer energie dan violet licht. Het kan je huid verbranden.",
+   "niv": 12,
+   "dom": "K",
+   "ook": []
+  },
+  "koolstofkringloop": {
+   "uitleg": "Koolstof gaat rond tussen lucht, planten, dieren, bodem en oceaan, onder meer via fotosynthese en verbranding.",
+   "niv": 11,
+   "dom": "A",
+   "ook": []
+  },
+  "atmosfeer": {
+   "uitleg": "De laag lucht rond de aarde. Hij beschermt tegen straling en houdt warmte vast.",
+   "niv": 10,
+   "dom": "A",
+   "ook": []
+  },
+  "getijden": {
+   "uitleg": "Eb en vloed: het zeewater stijgt en daalt door de aantrekkingskracht van vooral de maan.",
+   "niv": 11,
+   "dom": "A",
+   "ook": []
+  },
+  "komeet": {
+   "uitleg": "Een brok ijs en stof dat om de zon draait. Dicht bij de zon krijgt hij een staart.",
+   "niv": 10,
+   "dom": "A",
+   "ook": []
+  },
+  "dwergplaneet": {
+   "uitleg": "Een hemellichaam zoals Pluto: rond en draait om de zon, maar zijn baan is niet vrijgemaakt.",
+   "niv": 11,
+   "dom": "A",
+   "ook": []
+  },
+  "meetfout": {
+   "uitleg": "Het verschil tussen wat je meet en de echte waarde, bijvoorbeeld door scheef aflezen.",
+   "niv": 10,
+   "dom": "T",
+   "ook": []
+  },
+  "nauwkeurigheid": {
+   "uitleg": "Hoe precies je meet. Een liniaal met millimeters meet nauwkeuriger dan een met alleen centimeters.",
+   "niv": 11,
+   "dom": "T",
+   "ook": []
+  },
+  "ontwerpeis": {
+   "uitleg": "Iets waaraan een ontwerp moet voldoen, bijvoorbeeld: de brug draagt minstens een kilo.",
+   "niv": 10,
+   "dom": "T",
+   "ook": []
   }
  }
 }
