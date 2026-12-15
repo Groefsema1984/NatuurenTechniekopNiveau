@@ -14,7 +14,7 @@ function rekenLD(def){
     opties:v=>{ const s=new Set([RK(v.uit)]); const o=[[RK(v.uit)+' '+v.eenheden[0],true]];
       v.fout.forEach(f=>{ const t=RK(f[0]); if(isFinite(f[0])&&f[0]>0&&!s.has(t)&&o.length<4){ s.add(t); o.push([t+' '+v.eenheden[0],false,f[1],'formule']) } });
       let k=2; while(o.length<4){ const t=RK(v.uit*k); if(!s.has(t)){ s.add(t); o.push([t+' '+v.eenheden[0],false,'Reken de formule nog eens na.','formule']) } k+=1 } return o },
-    stappen:v=>[[`Formule: ${v.formule}`,null],...(v.om?[[`Omrekenen: ${v.om}`,null]]:[]),[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: ${RK(v.uit)} ${v.eenheden[0]}`,null]],
+    stappen:v=>[[`Formule: ${v.formule}`,null],...(v.om?[[`Omrekenen: ${v.om}`,null]]:[]),[`Invullen: ${v.invul}`,null],[`Uitrekenen: ${v.invul} = `,RK(v.uit)],[`Antwoord: schrijf de uitkomst met de eenheid ${v.eenheden[0]}`,null]],
     waarom:v=>({vraag:v.waaromVraag,opties:v.waaromOpties}),
     goedUitleg:v=>`${v.formule}. ${v.invul} = ${RK(v.uit)} ${v.eenheden[0]}.`
   },def);
@@ -24,7 +24,7 @@ const STOF_D = [['water',1.0],['aluminium',2.7],['ijzer',7.9],['koper',8.9],['ij
 for(let n=9;n<=12;n++){
   rekenLD({id:`S${n}.rk-dichtheid`,niv:n,dom:'S',sub:'eigen',naam:'Rekenen met dichtheid',
     uitleg:'Dichtheid = massa : volume (ρ = m : V). Met massa in gram en volume in cm³ krijg je g/cm³. Is de dichtheid kleiner dan die van water (1,0 g/cm³), dan drijft de stof.',
-    gen:r=>{ const [stof,rho]=r.pick(STOF_D); const V=r.pick(n===9?[10,20,50,100]:[10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
+    gen:r=>{ const [stof,rho]=r.pick(n>=11?STOF_D.filter(x=>x[1]!==1):STOF_D); /* klas 3: geen water, anders deel of vermenigvuldig je met 1 */  const V=r.pick(n===9?[10,20,50,100]:[10,20,25,40,50,80,100,125,200]); const m=Math.round(rho*V*100)/100;
       const soort=n>=11?r.pick(['rho','m','V']):'rho';
       if(soort==='m') return {uit:m,eenheden:['g','gram'],vraag:`Een blokje ${stof} heeft een volume van <b>${V} cm³</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is de massa?`,
         formule:'m = ρ x V',invul:`${RK(rho)} x ${V}`,fout:[[rho/V,'Je deelde. Massa = dichtheid x volume.'],[V/rho,'Je deelde het volume door de dichtheid. Vermenigvuldig.'],[rho+V,'Je telde op. Vermenigvuldig.']],
@@ -41,7 +41,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
-    gen:r=>{ const t=r.pick(n===9?[1,2,3,4]:[0.5,1.5,2,2.5,3,4]); const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
+    gen:r=>{ const t=r.pick(n===9?[2,3,4]:[0.5,1.5,2,2.5,3,4]); /* nooit 1 uur: dan staat de uitkomst al in de som */  const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
@@ -68,7 +68,7 @@ for(let n=9;n<=12;n++){
         waaromVraag:'Waarom vermenigvuldig je vermogen en tijd?',waaromOpties:['Elk uur gebruikt het apparaat P kilowattuur','Omdat energie altijd groot is','Omdat watt en uur hetzelfde zijn']} } });
   if(n>=10) rekenLD({id:`K${n}.rk-druk`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met druk',
     uitleg:'Druk = kracht : oppervlakte (p = F : A). Met newton en m² krijg je pascal (Pa); met N en cm² krijg je N/cm².',
-    gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20]); const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
+    gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20].filter(x=>x!==A)); /* uitkomst nooit gelijk aan een getal uit de som */  const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
       return {uit:p,eenheden:['N/cm²','N/cm2'],vraag:`${wat} drukt met een kracht van <b>${F} N</b> op een oppervlakte van <b>${A} cm²</b>. Wat is de druk?`,
         formule:'p = F : A',invul:`${F} : ${A}`,fout:[[F*A,'Je vermenigvuldigde. Druk = kracht : oppervlakte.'],[A/F,'Je deelde de oppervlakte door de kracht.'],[F-A,'Je trok af. Deel de kracht door de oppervlakte.']],
         waaromVraag:'Waarom wordt de druk groter als de oppervlakte kleiner wordt?',waaromOpties:['Dezelfde kracht komt op minder cm² terecht','Omdat de kracht groter wordt','Omdat oppervlakte en druk hetzelfde zijn']} } });
