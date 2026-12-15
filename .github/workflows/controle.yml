@@ -64,6 +64,7 @@ jobs:
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
           node tools/itemtest.js
+          node tools/keuzelabeltest.js
           node tools/proefjetest.js
           node tools/begrippentest.js
           node tools/denkfoutenik-test.js
