@@ -36,7 +36,7 @@ function voorleesTekst(){
   // standaard voorlezen (alle vakken, ronde/VOORLEZEN-STANDAARD.md): geen verborgen tekst, geen plaatjes, losse stukjes met een pauze
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
-  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,'. '):' ' }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
+  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(^|\s)(\d+)\.?(?=\p{Lu})/gu,'$1$2. ').replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').trim().replace(/^.*$/s,spreekbaar);
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
