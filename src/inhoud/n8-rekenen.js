@@ -45,7 +45,7 @@ for(let n=9;n<=12;n++){
       if(n>=11&&r.ja(.4)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
-      if(n===12&&t%1&&r.ja(.5)){ const min=t*60;
+      if(n===12&&t%1&&t*60!==v&&r.ja(.5)){ const min=t*60; /* uitkomst nooit gelijk aan het aantal minuten */
         return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${min} minuten</b>. Wat is de gemiddelde snelheid in km/h?`,
           formule:'v = s : t',om:`${min} minuten = ${RK(t)} uur`,invul:`${RK(s)} : ${RK(t)}`,fout:[[s/min,'Je rekende niet om. Maak eerst van minuten uren (: 60).'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[t/s,'Je deelde de tijd door de afstand.']],
           waaromVraag:'Waarom reken je de minuten eerst om naar uren?',waaromOpties:['Km/h betekent kilometer per uur','Omdat minuten te klein zijn','Omdat je altijd door 60 deelt']} }
