@@ -31,7 +31,7 @@ vragen('A',[
  // weer en klimaat
  '1|weer|In welk seizoen is het het warmst?|In de zomer|In de winter § In de winter is het juist het koudst. De zomer is het warmst.|In de herfst|In de lente|In de zomer schijnt de zon lang.',
  '1|weer|{p_regen}Wat trek je aan als het regent?|Een regenjas|Een zwembroek|Een zonnehoed § Een zonnehoed houdt de regen niet goed tegen. Een regenjas wel.|Slippers|Een regenjas houdt je droog.',
- '1|weer|Wat zie je soms als het onweert?|Bliksem|Sneeuw|Een regenboog in de nacht|Sterren § Sterren zie je bij een heldere lucht. Bij onweer zie je bliksem.|Bij onweer flitst de bliksem. Dan hoor je donder.',
+ '1|weer|Wat zie je als het onweert?|Bliksem|Sneeuw|Een regenboog in de nacht|Sterren § Sterren zie je bij een heldere lucht. Bij onweer zie je bliksem.|Bij onweer flitst de bliksem. Dan hoor je donder.',
  '1|weer|Wanneer komen de eerste bloemen en blaadjes?|In de lente|In de herfst § In de herfst vallen de blaadjes juist af. In de lente komen ze.|In de winter|Nooit|In de lente wordt het warmer. Alles gaat groeien.',
  '1|weer|Waaraan zie je dat het gevroren heeft?|Er ligt ijs op de plassen|De bomen staan in bloei § Bomen bloeien in de lente. Vorst zie je aan ijs.|Het is buiten heel warm|Er vliegen veel vlinders|Als het vriest, wordt water ijs.',
  '1|weer|Wat is mist?|Een wolk die laag bij de grond blijft|Rook van een groot vuur in de verte § Rook komt van vuur. Mist zijn kleine waterdruppeltjes, net als een wolk.|Sneeuw die in de lucht smelt|Een soort wind die je kunt zien|In de mist kun je niet ver kijken.',
@@ -93,7 +93,7 @@ INVUL.push(...[
  '3|A|weer|Wat meet je met een regenmeter?|neerslag|regen;de neerslag|temperatuur § Temperatuur meet je met een thermometer. Een regenmeter meet neerslag.;wind;luchtdruk|Je leest af hoeveel millimeter regen er is gevallen.',
  '3|A|weer|Hoe heet het effect waardoor gassen warmte bij de aarde vasthouden?|broeikaseffect|het broeikaseffect|klimaat § Klimaat is het gemiddelde weer. Warmte vasthouden heet het broeikaseffect.;golfstroom;smeltwater|Broeikasgassen werken als een deken.',
  '3|A|weer|In welke klimaatzone liggen landen met vier seizoenen en zachte zomers?|gematigde zone|gematigd;gematigde;de gematigde zone|tropische zone;poolzone;subtropische zone § Subtropisch is warmer, zoals rond de Middellandse Zee. Nederland ligt in de gematigde zone.|Niet heel heet en niet heel koud.',
- '3|A|weer|Hoe heten bevroren regendruppels uit een buienwolk?|hagel|hagelstenen;hagelbollen|sneeuw;rijp;ijzel § IJzel is regen die op de koude grond bevriest. IJsbolletjes uit een buienwolk: hagel.|Hagel valt vaak bij een onweersbui.',
+ '3|A|weer|Hoe heten balletjes ijs die uit een buienwolk vallen?|hagel|hagelstenen;hagelbollen|sneeuw;rijp;ijzel § IJzel is regen die op de koude grond bevriest. IJsbolletjes uit een buienwolk: hagel.|Hagel valt vaak bij een onweersbui.',
  '3|A|weer|Hoe heet een wolk die vlak boven de grond zweeft?|mist|de mist;nevel|dauw § Dauw zijn druppels op het gras. Een wolk op de grond heet mist.;rijp;hagel|In de mist kun je niet ver kijken.',
  '3|A|weer|Welk instituut maakt in Nederland de weerberichten en geeft weeralarm?|KNMI|het KNMI|NASA;RIVM § Het RIVM gaat over gezondheid en milieu. Het weer doet het KNMI.;ANWB|Het KNMI geeft codes geel, oranje en rood.',
  '4|A|weer|Hoe heet de warme zeestroom die onze winters milder maakt?|Golfstroom|de Golfstroom;golfstroom|Noordzeestroom;Atlantische stroom;passaatwind § Een passaatwind is een wind bij de evenaar. De warme zeestroom heet de Golfstroom.|Hij brengt warm water uit het zuiden.',

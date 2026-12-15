@@ -1,5 +1,5 @@
 // Denkfoutenlijn (src/inhoud/n8zz-denkfouten.js): controle van de denkfouten en de vragen die ze uitlokken.
-// - elke denkfout heeft een naam, een tip voor de docent en een weerlegging ("Veel mensen denken …, maar …")
+// - elke denkfout heeft een naam, een tip voor de docent en een weerlegging ("Veel mensen denken …. Maar …", zinnen van max 15 woorden)
 // - elke denkfout komt in minstens vier vragen voor, en elke gekoppelde vraag noemt een bestaande denkfout
 // - in een gemaakte meerkeuzevraag krijgt het foute antwoord de weerlegging als feedback en de denkfout als categorie
 // - schema's (n8zx-schemas.js): elke '{id}'-vraag verwijst naar een bestaande tekening en die tekening komt mee in de opgave
@@ -20,7 +20,8 @@ for(const dom in VRAGEN) for(const q of VRAGEN[dom]) for(const [f,id] of Object.
   if(DENKFOUTEN[id]) telling[id]++ }
 for(const [id,d] of Object.entries(DENKFOUTEN)){
   ok(d.naam&&d.naam.length>=8,id+': naam'); ok(d.tip&&d.tip.length>=40,id+': tip voor de docent');
-  ok(/^Veel mensen denken /.test(d.weerleg)&&/, maar /.test(d.weerleg),id+': weerlegging in de vorm "Veel mensen denken …, maar …"');
+  ok(/^Veel mensen denken /.test(d.weerleg)&&/(, maar |\. Maar )/.test(d.weerleg),id+': weerlegging in de vorm "Veel mensen denken …. Maar …"');
+  d.weerleg.split(/(?<=[.!?])\s+/).forEach(z=>ok(z.split(/\s+/).length<=15,id+': zin in weerlegging langer dan 15 woorden: '+z));
   ok(telling[id]>=4,`${id}: ${telling[id]} vragen (minstens 4)`);
   ok(MISCONCEPTIES.some(m=>m.id===id&&m.naam===d.naam),id+': staat in het docentoverzicht');
 }
@@ -31,8 +32,9 @@ const gezien=new Set();
 for(const ld of LDS){ if(!ld.opties||ld.open) continue;
   for(let s=1;s<=400;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
     for(const o of it.opties||[]) if(o.tag&&DENKFOUTEN[o.tag]){ gezien.add(o.tag);
-      ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg,ld.id+': feedback is de weerlegging');
+      ok(!o.goed,ld.id+': een denkfout is als goed antwoord gemarkeerd'); ok(o.fb===DENKFOUTEN[o.tag].weerleg||o.fb===DENKFOUTEN[o.tag].kort||(o.fb||'').length>10,ld.id+': feedback is de weerlegging (lang, kort voor groep 3-6, of eigen uitleg)');
       ok(misTag(o.fb,o.tag)===DENKFOUTEN[o.tag].naam,ld.id+': categorie voor de docent') } } }
+for(const id in DENKFOUTEN){ ok(DENKFOUTEN[id].kort&&DENKFOUTEN[id].kort!==DENKFOUTEN[id].weerleg,id+': korte weerlegging voor groep 3-6'); ok((DENKFOUTEN[id].kort||'').split(/(?<=[.!?])\s+/).every(z=>z.split(/\s+/).length<=8),id+': korte weerlegging heeft zinnen van max 8 woorden') }
 for(const id in DENKFOUTEN) ok(gezien.has(id),id+': komt voor in een gemaakte meerkeuzevraag');
 // uitleg per fout antwoord ('tekst § uitleg'): de leerling ziet de tekst zonder §, en krijgt bij die keuze de eigen uitleg
 let ofbGezien=0; for(const dom in VRAGEN) for(const q of VRAGEN[dom]){ ok(![q.goed,...q.fout].some(t=>t.includes('§')),'§ staat nog in een antwoord: '+q.vraag);

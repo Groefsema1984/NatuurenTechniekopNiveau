@@ -37,6 +37,6 @@ VOLGORDE.push(...[
 INVUL.push(...[
  '2|D|samen|Hoe heet het stugge gras dat het zand van de duinen vasthoudt?|helm|helmgras|riet § Riet groeit bij water. Op de droge duinen groeit helm.;mos;klaver|Helm groeit door als het onder het zand raakt.',
  '3|A|aarde|Hoe heet laag land waar het water uit wordt gepompt?|polder|een polder;de polder|duin;dijk § Een dijk ligt om de polder heen. Het lage land zelf heet polder.;delta|Nederland heeft heel veel polders.',
- '2|D|dier|Deze schelp heeft ribbels en lijkt op een hartje. Hoe heet hij?|kokkel|een kokkel;kokkels|mossel § Een mossel is langwerpig en blauwzwart, zonder ribbels.;scheermes;oester|Kokkels leven ingegraven in de zeebodem.',
+ '2|D|dier|Een schelp met ribbels lijkt op een hartje. Hoe heet hij?|kokkel|een kokkel;kokkels;hartschelp|mossel § Een mossel is langwerpig en blauwzwart, zonder ribbels.;scheermes;oester|Kokkels leven ingegraven in de zeebodem.',
  '3|A|aarde|Hoe heet de streep met wier en schelpen die de zee bij hoog water achterlaat?|vloedlijn|de vloedlijn|duinvoet § De duinvoet is waar de duinen beginnen. De streep van de zee heet de vloedlijn.;horizon;branding|Strandvlooien en vogels zoeken voedsel in de vloedlijn.',
 ].map(invulRegel));

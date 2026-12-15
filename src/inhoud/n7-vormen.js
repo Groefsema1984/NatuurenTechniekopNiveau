@@ -21,7 +21,7 @@ const KOPPEL = [
  '3|D|plant|bestuiving|stuifmeel op de stamper','3|D|plant|fotosynthese|suiker maken met licht','3|D|plant|ontkieming|zaad begint te groeien','3|D|plant|vrucht|daar zitten de zaden in','3|D|plant|uitloper|nieuwe plant zonder zaad',
  '4|D|plant|bladgroenkorrel|plek van fotosynthese','4|D|plant|huidmondje|opening voor gassen','4|D|plant|celwand|stevige wand van een plantencel','4|D|plant|zetmeel|opgeslagen glucose','4|D|plant|vaatbundel|vervoert water en voedsel',
  '1|D|samen|uil|muizen','1|D|samen|koe|gras','1|D|samen|eekhoorn|nootjes','1|D|samen|merel|wormen','1|D|samen|reiger|vissen',
- '3|D|samen|producent|plant die zelf voedsel maakt','3|D|samen|consument|dier dat andere organismen eet','3|D|samen|reducent|breekt dode resten af','3|D|samen|roofdier|jaagt op andere dieren','3|D|samen|alleseter|eet planten en vlees',
+ '3|D|samen|producent|plant die zelf voedsel maakt','3|D|samen|consument|eet planten of dieren, maakt zelf geen voedsel','3|D|samen|reducent|breekt dode resten af','3|D|samen|roofdier|jaagt op andere dieren','3|D|samen|alleseter|eet planten en vlees',
  '4|D|samen|parasiet|leeft ten koste van een ander','4|D|samen|symbiose|samenleven met voordeel voor allebei','4|D|samen|mutatie|verandering in het DNA','4|D|samen|natuurlijke selectie|best aangepast overleeft vaker','4|D|samen|biodiversiteit|verscheidenheid aan soorten',
  // Stoffen
  '1|S|eigen|raam|glas','1|S|eigen|trui|wol','1|S|eigen|tafel|hout','1|S|eigen|sleutel|metaal','1|S|eigen|regenjas|plastic',
@@ -29,7 +29,7 @@ const KOPPEL = [
  '4|S|eigen|element|één soort atomen','4|S|eigen|verbinding|twee of meer soorten atomen gebonden','4|S|eigen|legering|mengsel van metalen','4|S|eigen|smeltpunt|van vast naar vloeibaar','4|S|eigen|kookpunt|van vloeibaar naar gas',
  '2|S|fase|smelten|vast wordt vloeibaar','2|S|fase|stollen|vloeibaar wordt vast','2|S|fase|verdampen|vloeibaar wordt gas','2|S|fase|condenseren|gas wordt vloeibaar','2|S|fase|sublimeren|vast wordt direct gas',
  '4|S|fase|vaste stof|deeltjes op een vaste plek','4|S|fase|vloeistof|deeltjes schuiven langs elkaar','4|S|fase|gas|deeltjes ver uit elkaar en snel','4|S|fase|oplossing|stof verdeeld in een vloeistof','4|S|fase|verzadigd|er kan niets meer oplossen',
- '2|S|reactie|zand uit water|filtreren','2|S|reactie|zout uit zout water|indampen','2|S|reactie|ijzer uit zand|magneet','2|S|reactie|stukjes uit sap|zeven','2|S|reactie|vuur doven|zuurstof weghalen',
+ '2|S|reactie|zand uit water|filtreren','2|S|reactie|zout uit zout water|indampen','2|S|reactie|ijzer uit zand|magneet','2|S|reactie|stenen uit zand|zeven','2|S|reactie|vuur doven|zuurstof weghalen',
  '4|S|reactie|alcohol uit water|destilleren','4|S|reactie|kleurstoffen uit inkt|chromatografie','4|S|reactie|klei uit water|bezinken','4|S|reactie|geur uit lucht|adsorberen aan koolstof','4|S|reactie|olie van water|afschenken',
  // Krachten en energie
  '2|K|kracht|zwaartekracht|trekt alles naar beneden','2|K|kracht|wrijving|remt beweging af','2|K|kracht|magnetische kracht|trekt ijzer aan','2|K|kracht|opwaartse kracht|duwt omhoog in water','2|K|kracht|spierkracht|duwen of trekken met je lichaam',
@@ -40,7 +40,7 @@ const KOPPEL = [
  '4|K|energie|volt|spanning','4|K|energie|ampère|stroomsterkte','4|K|energie|watt|vermogen','4|K|energie|ohm|weerstand','4|K|energie|kilowattuur|energie op je energierekening',
  // Aarde en heelal
  '1|A|weer|thermometer|temperatuur','1|A|weer|regenmeter|neerslag','1|A|weer|windvaan|windrichting','1|A|weer|barometer|luchtdruk','1|A|weer|windzak|wind op een vliegveld',
- '3|A|weer|broeikaseffect|warmte wordt vastgehouden','3|A|weer|klimaat|gemiddeld weer over jaren','3|A|weer|hagel|bevroren regendruppels','3|A|weer|mist|wolk op de grond','3|A|weer|dauw|druppels op het gras in de ochtend',
+ '3|A|weer|broeikaseffect|warmte wordt vastgehouden','3|A|weer|klimaat|gemiddeld weer over jaren','3|A|weer|hagel|ijsbolletjes uit een buienwolk','3|A|weer|mist|wolk op de grond','3|A|weer|dauw|druppels op het gras in de ochtend',
  '2|A|aarde|grondwater|water in de bodem','2|A|aarde|dijk|houdt het water tegen','2|A|aarde|riool|voert vies water af','2|A|aarde|recyclen|nieuw van oud materiaal','2|A|aarde|zwerfafval|afval in de natuur',
  '4|A|aarde|vulkaan|magma komt naar boven','4|A|aarde|aardbeving|aardplaten verschuiven','4|A|aarde|sedimentgesteente|samengeperste lagen','4|A|aarde|grondstof|materiaal uit de natuur','4|A|aarde|circulaire economie|zo weinig mogelijk afval',
  '2|A|heelal|zon|ster','2|A|heelal|maan|draait om de aarde','2|A|heelal|aarde|planeet waar wij wonen','2|A|heelal|Jupiter|grootste planeet','2|A|heelal|Mars|rode planeet',
