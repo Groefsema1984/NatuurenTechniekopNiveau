@@ -1,6 +1,7 @@
 // Natuur & Techniek op Niveau © 2026 Op Niveau. Niveautest (ronde 23): niveaus binnen een band moeten verschillen.
 // Per leerdoel (meerkeuze en zelf invullen) meet de test welk deel van de trekkingen uit het eigen stuk van het niveau komt
-// (zie nivPool in src/inhoud/n7-vormen.js). Eis: gemiddeld per niveau minstens 40%, en elk leerdoel houdt minstens 8 verschillende vragen.
+// (zie nivPool in src/inhoud/n7-vormen.js). Eis: gemiddeld per niveau minstens 40%, elk leerdoel houdt minstens 8 verschillende vragen,
+// en vanaf groep 5 heeft elk niveau per onderdeel minstens 6 eigen invulvragen.
 // Ook: de stukken van een band lopen op in leeslast (laagste niveau = lichtste vragen).
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/niveautest.js
 const {chromium}=require('playwright');
@@ -14,6 +15,7 @@ const {chromium}=require('playwright');
         if(!basis.length) continue;
         const pool=nivPool(lijst,basis,n), uniek=new Set(pool).size;
         if(uniek<(naam==='mc'?8:n>=3?6:0)) fout.push(`${d.id}${n}.${s.id} ${naam}: maar ${uniek} verschillende vragen`);
+        if(naam==='in'&&n>=3&&new Set(basis.filter(x=>x.deel===n)).size<6) fout.push(`${d.id}${n}.${s.id} in: minder dan 6 eigen invulvragen op dit niveau`);
         const eigen=pool.filter(x=>x.deel===n).length/pool.length;
         (perNiv[n]=perNiv[n]||[]).push(eigen);
       }

@@ -102,9 +102,11 @@ MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen re
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Mila maakt een indicator van rodekoolsap en ziet aan de kleur of een stof zuur, neutraal of basisch is, en dat een zuur en een base elkaar neutraliseren.
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een basische oplossing, zoals soda?
+MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een zure oplossing, zoals azijn?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | seizoensproefje | Doe een opdracht in Natuur buiten en tik op Gedaan! Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe st
 MORFOLOGIK_RULE_NL_NL | stiftinkt | Hoe heet het scheiden van kleurstoffen door water langs papier omhoog te laten trekken, zoals bij stiftinkt?
+MORFOLOGIK_RULE_NL_NL | stiftinkt | Je scheidt stiftinkt door water langs papier omhoog te laten trekken. Hoe heet dat?
 MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor allebei. Een parasiet doet schade.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
