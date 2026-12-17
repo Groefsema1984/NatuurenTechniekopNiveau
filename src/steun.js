@@ -19,12 +19,13 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 // Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt op het apparaat bewaard, zodat hij maar één keer tekens kost.
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('nton-stem-actief')==='1' }catch(e){ return false } })()};
 // uitspraak: tekens en eenheden die de stem anders vreemd of niet uitspreekt, als gewone woorden (alleen voor het voorlezen)
-const UITSPRAAK=[[/km\/h/g,'kilometer per uur'],[/m\/s\b/g,'meter per seconde'],[/g\/cm³/g,'gram per kubieke centimeter'],[/N\/cm²/g,'newton per vierkante centimeter'],[/N\/m²/g,'newton per vierkante meter'],
- [/cm³/g,'kubieke centimeter'],[/dm³/g,'kubieke decimeter'],[/m³/g,'kubieke meter'],[/cm²/g,'vierkante centimeter'],[/m²/g,'vierkante meter'],[/\s?°C\b/g,' graden Celsius'],[/kWh\b/g,'kilowattuur'],
+const EENHEID_WOORD={km:'kilometer',m:'meter',cm:'centimeter',kg:'kilogram',g:'gram',N:'newton',W:'watt',kW:'kilowatt',J:'joule',V:'volt',A:'ampère',Pa:'pascal',Hz:'hertz',s:'seconden',h:'uur',Wh:'wattuur'};
+const UITSPRAAK=[[/\beenheid ([A-Za-z]+)(?![\/³²\w])/g,(m,e)=>'eenheid '+(EENHEID_WOORD[e]||e)],[/km\/h/g,'kilometer per uur'],[/m\/s\b/g,'meter per seconde'],[/g\/cm³/g,'gram per kubieke centimeter'],[/N\/cm²/g,'newton per vierkante centimeter'],[/N\/m²/g,'newton per vierkante meter'],
+ [/cm³/g,'kubieke centimeter'],[/dm³/g,'kubieke decimeter'],[/m³/g,'kubieke meter'],[/cm²/g,'vierkante centimeter'],[/m²/g,'vierkante meter'],[/\s?°C\b/g,' graden Celsius'],[/kWh\b/g,'kilowattuur'],[/\bWh\b/g,'wattuur'],
  [/(\d) ?kW\b/g,'$1 kilowatt'],[/(\d) ?W\b/g,'$1 watt'],[/(\d) ?V\b/g,'$1 volt'],[/(\d) ?A\b/g,'$1 ampère'],[/(\d) ?N\b/g,'$1 newton'],[/(\d) ?Pa\b/g,'$1 pascal'],[/(\d) ?Ω/g,'$1 ohm'],[/(\d) ?J\b/g,'$1 joule'],
  [/(\d) ?kg\b/g,'$1 kilogram'],[/(\d) ?g\b/g,'$1 gram'],[/(\d) ?mg\b/g,'$1 milligram'],[/(\d) ?km\b/g,'$1 kilometer'],[/(\d) ?cm\b/g,'$1 centimeter'],[/(\d) ?mm\b/g,'$1 millimeter'],[/(\d) ?ml\b/g,'$1 milliliter'],[/(\d) ?m\b/g,'$1 meter'],[/(\d) ?l\b/g,'$1 liter'],
  [/(\d) ?s\b/g,'$1 seconden'],[/(\d) ?min\b/g,'$1 minuten'],[/(\d) ?u\b/g,'$1 uur'],[/(\d) ?Hz\b/g,'$1 hertz'],[/(\d) ?dB\b/g,'$1 decibel'],
- [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*↔\s*/g,' pijl naar twee kanten '],[/\s*→\s*/g,' pijl '],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
+ [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*↔\s*/g,' pijl naar twee kanten '],[/\s*→\s*/g,' pijl naar '],[/\s=\s*(?=[.?!]|$)/g,' is puntje puntje puntje'],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
  [/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)],[/\b(NIET|GEEN|NOOIT|WEL|EN|OF)\b/g,w=>w.toLowerCase()]];
 function spreekbaar(t){ let x=String(t??''); for(const [r,v] of UITSPRAAK) x=x.replace(r,v); return x.replace(/\s+/g,' ').trim() }
 // alles wat de stem voorleest gaat langs spreekbaar(), ook Lees en ontdek, Leg het uit, begrippen en ontwerpen
@@ -37,7 +38,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(^|\s)(\d+)\.?(?=\p{Lu})/gu,'$1$2. ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').trim().replace(/^.*$/s,spreekbaar);
+  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(^|\s)(\d+)\.?(?=\p{Lu}\p{Ll})/gu,'$1$2. ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').trim().replace(/^.*$/s,spreekbaar);
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

@@ -11,7 +11,7 @@ function MC(def){
   const d=Object.assign({
     gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,v.ofb&&v.ofb[f]||(v.b<=2?DENKFOUTEN[id].kort:DENKFOUTEN[id].weerleg),id]:v.ofb&&v.ofb[f]?[f,false,v.ofb[f],v.tag||def.tag||'']:[f,false,v.fb||'',v.tag||def.tag||''] })),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>{ const id=v.denk&&v.denk[f]; return id&&DENKFOUTEN[id]?[f,false,v.ofb&&v.ofb[f]||(def.niv<=5?DENKFOUTEN[id].kort:DENKFOUTEN[id].weerleg),id]:v.ofb&&v.ofb[f]?[f,false,v.ofb[f],v.tag||def.tag||'']:[f,false,v.fb||'',v.tag||def.tag||''] })),
     goedUitleg:v=>v.uitleg||'',
     fig:v=>v.schema&&SCHEMA[v.schema]||''
   },def);
