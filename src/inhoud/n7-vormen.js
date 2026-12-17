@@ -269,8 +269,9 @@ function nivDelen(lijst){
 const NIV_MIN = 8;
 function nivPool(lijst, basis, n, min=NIV_MIN){
   nivDelen(lijst);
-  const binnen = basis.filter(x=>x.deel>=n-2&&x.deel<=n+1);
-  const bron = new Set(binnen).size>=min ? binnen : basis;
+  // te weinig in het venster? Dan het venster eerst naar beneden en daarna naar boven verbreden, niet meteen de hele bank
+  let onder=n-2, boven=n+1, bron=basis.filter(x=>x.deel>=onder&&x.deel<=boven);
+  while(new Set(bron).size<min && (onder>0||boven<13)){ if(onder>0) onder--; else boven++; bron=basis.filter(x=>x.deel>=onder&&x.deel<=boven) }
   const uit=[];
   for(const x of bron){
     const w = x.deel===n ? NIV_GEWICHT.eigen : x.deel===n-1 ? NIV_GEWICHT.vorig : NIV_GEWICHT.rest;
