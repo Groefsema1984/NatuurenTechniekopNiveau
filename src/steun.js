@@ -36,7 +36,13 @@ function voorleesTekst(){
   // standaard voorlezen (alle vakken, ronde/VOORLEZEN-STANDAARD.md): geen verborgen tekst, geen plaatjes, losse stukjes met een pauze
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
-  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
+  // checkronde 17-12: knoppen als "Opnieuw" niet voorlezen; zinsnummer los van de zin ("2. Amsterdam", ook met aanhalingsteken);
+  // een vraag zonder leesteken aan het eind (ook na een open plek) krijgt een pauze, anders plakt de stem hem aan de eerste keuze
+  kloon.querySelectorAll('.knop').forEach(x=>x.remove());
+  kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });
+  kloon.querySelectorAll('.vraag').forEach(v=>{ const t=v.textContent.trim(); if(t&&!/[.?!:]$/.test(t)||/(…|\.{3}|_{2,})[\s"'”’)]*$/.test(t)) v.append('. ') });
+  // een keuze die al op een leesteken (eventueel met aanhalingsteken erachter) eindigt, krijgt geen tweede punt
+  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.trim(); o.textContent=t?' '+(/[.?!]["'”’)]*$/.test(t)?t+' ':t.replace(/:$/,'')+'. '):' ' }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(^|\s)(\d+)\.?(?=\p{Lu})/gu,'$1$2. ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').trim().replace(/^.*$/s,spreekbaar);
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
