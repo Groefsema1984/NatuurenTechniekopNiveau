@@ -53,9 +53,9 @@ function normTekst(s,ld={}){
   return t;
 }
 // checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
-// zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
+// zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Alleen een koppelteken tussen letters: "-100" blijft min 100. Kennisvak: de inhoud telt, niet de spelling.
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
-const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/(?<=\p{L})-(?=\p{L})/gu,' ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
   // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
@@ -275,17 +275,19 @@ function nakijk(){
 // een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
 // woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
 const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
-function tikfoutMag(a,b){ const wa=normTekst(a).split(' '), wb=normTekst(b).split(' '); if(wa.length!==wb.length) return false;
+function tikfoutMag(a,b){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
+  const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' '); if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
-  const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,''), x=zacht(wa[d[0]]), y=zacht(wb[d[0]]);
-  if(x===y) return true;   // alleen een trema of accent anders (polytheisme)
-  if(FUNCTIEWOORD.test(y)) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
+  const x=wa[d[0]], y=wb[d[0]];
+  // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
+  if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
   return !VAKWOORDEN.has(x) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
   if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
+    ||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) }   // twee letters omgedraaid (zoals Geschiedenis)
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){
