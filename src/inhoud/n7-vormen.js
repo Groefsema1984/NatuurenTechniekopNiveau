@@ -18,7 +18,7 @@ const KOPPEL = [
  '2|D|dier|kikker|amfibie','2|D|dier|hagedis|reptiel','2|D|dier|walvis|zoogdier','2|D|dier|haai|vis','2|D|dier|pinguïn|vogel','2|D|dier|mier|insect',
  '4|D|dier|soort|kunnen samen vruchtbare jongen krijgen','4|D|dier|aangeboren gedrag|hoeft niet geleerd te worden','4|D|dier|camouflage|niet opvallen in de omgeving','4|D|dier|warmbloedig|maakt zelf warmte','4|D|dier|koudbloedig|temperatuur volgt de omgeving',
  '1|D|plant|wortel|neemt water op','1|D|plant|blad|vangt licht','1|D|plant|bloem|lokt bijen','1|D|plant|zaadje|wordt een nieuwe plant','1|D|plant|stengel|houdt de plant rechtop',
- '3|D|plant|bestuiving|stuifmeel op de stamper','3|D|plant|fotosynthese|suiker maken met licht','3|D|plant|ontkieming|zaad begint te groeien','3|D|plant|vrucht|daar zitten de zaden in','3|D|plant|uitloper|nieuwe plant zonder zaad',
+ '3|D|plant|bestuiving|stuifmeel op de stempel','3|D|plant|fotosynthese|suiker maken met licht','3|D|plant|ontkieming|zaad begint te groeien','3|D|plant|vrucht|daar zitten de zaden in','3|D|plant|uitloper|nieuwe plant zonder zaad',
  '4|D|plant|bladgroenkorrel|plek van fotosynthese','4|D|plant|huidmondje|opening voor gassen','4|D|plant|celwand|stevige wand van een plantencel','4|D|plant|zetmeel|opgeslagen glucose','4|D|plant|vaatbundel|vervoert water en voedsel',
  '1|D|samen|uil|muizen','1|D|samen|koe|gras','1|D|samen|eekhoorn|nootjes','1|D|samen|merel|wormen','1|D|samen|reiger|vissen',
  '3|D|samen|producent|plant die zelf voedsel maakt','3|D|samen|consument|eet planten of dieren, maakt zelf geen voedsel','3|D|samen|reducent|breekt dode resten af','3|D|samen|roofdier|jaagt op andere dieren','3|D|samen|alleseter|eet planten en vlees',
@@ -140,7 +140,7 @@ const INVUL = [
  '4|D|samen|Hoe heet een verandering in het DNA?|mutatie|een mutatie|selectie;evolutie § Evolutie is verandering over heel veel generaties. Een verandering in het DNA is een mutatie.;bevruchting|Mutaties zorgen voor nieuwe varianten.',
  '4|D|samen|Welke wetenschapper bedacht de evolutietheorie met natuurlijke selectie?|Darwin|Charles Darwin|Linnaeus;Newton;Mendel § Mendel onderzocht erfelijkheid bij erwten. De evolutietheorie is van Darwin.|Darwin beschreef natuurlijke selectie.',
  '2|S|eigen|Van welk materiaal is een kaars gemaakt?|was|kaarsvet;paraffine;kaarsvet (was)|plastic § Een kaars lijkt soms op plastic, maar is van was. Was smelt als het warm wordt.;hout;klei|Een kaars is van was. Die smelt en brandt.',
- '2|S|eigen|Wat trekt een magneet aan: ijzer of hout?|ijzer|ijzer.|hout § Een magneet trekt geen hout aan. Wel ijzer.;plastic;glas|Magneten trekken ijzer aan.',
+ '2|S|eigen|Welk metaal trekt een magneet aan?|ijzer|staal;nikkel;kobalt;van ijzer|koper § Koper is een metaal, maar een magneet trekt het niet aan.;aluminium § Een blikje van aluminium blijft liggen bij een magneet.;goud|Magneten trekken ijzer aan, en ook staal, want daar zit ijzer in.',
  '2|S|eigen|Welk materiaal maak je van aardolie?|plastic|kunststof|glas § Glas maak je van zand. Plastic maak je van aardolie.;hout;wol|Plastic wordt van aardolie gemaakt.',
  '2|S|eigen|Hoe heet een materiaal dat warmte of stroom slecht doorlaat?|isolator|een isolator|geleider § Een geleider laat juist veel door. Slecht doorlaten doet een isolator.;magneet;metaal|Plastic en hout zijn isolatoren.',
  '4|S|eigen|Water heeft een dichtheid van ... g/cm³|1|1,0;1 g/cm³;1,0 g/cm³|0;10 § Dat is te veel: 1 cm³ water weegt 1 gram, dus 1 g/cm³.;100|De dichtheid van water is 1,0 g/cm³.',
@@ -249,7 +249,7 @@ const voorBand = (lijst,dom,sub,n) => { const b=band(n); return lijst.filter(x=>
 const BAND_NIV = {1:[1,2],2:[3,4,5],3:[6,7,8],4:[9,10,11,12]};
 const NIV_GEWICHT = {eigen:8, vorig:2, rest:1};
 function leeslast(x){
-  const t=String((x.vraag||'')+' '+(x.goed||x.antw||'')).replace(/<[^>]*>|\{[^}]*\}/g,' ').split(/\s+/).filter(Boolean);
+  const t=String((x.vraag||x.l||'')+' '+(x.goed||x.antw||x.r||'')).replace(/<[^>]*>|\{[^}]*\}/g,' ').split(/\s+/).filter(Boolean);
   return t.length + t.filter(w=>w.replace(/[^a-zà-ü]/gi,'').length>=10).length;
 }
 const _deelKlaar = new WeakSet();
@@ -263,12 +263,24 @@ function nivDelen(lijst){
   }
 }
 // gewogen keuzelijst voor niveau n (elke vraag komt 1 tot 8 keer voor; r.pick blijft werken)
-function nivPool(lijst, basis, n){
+// Checkronde 17-12: vragen van ver onder het niveau (meer dan twee niveaus lager) en van boven het niveau (meer dan één
+// niveau hoger) vallen weg, zolang er genoeg verschillende vragen overblijven. Zo is groep 7 (verder) geen kopie van groep 7
+// en klas 3 havo/vwo geen kopie van klas 3.
+const NIV_MIN = 8;
+function nivPool(lijst, basis, n, min=NIV_MIN){
   nivDelen(lijst);
+  const binnen = basis.filter(x=>x.deel>=n-2&&x.deel<=n+1);
+  const bron = new Set(binnen).size>=min ? binnen : basis;
   const uit=[];
-  for(const x of basis){
+  for(const x of bron){
     const w = x.deel===n ? NIV_GEWICHT.eigen : x.deel===n-1 ? NIV_GEWICHT.vorig : NIV_GEWICHT.rest;
     for(let i=0;i<w;i++) uit.push(x);
   }
   return uit;
+}
+// koppelen: vier paren, vooral uit het eigen stuk van het niveau (zelfde verdeling als nivPool)
+function koppelKies(kp, n, r){
+  const pool = nivPool(KOPPEL, kp, n, 4), uit=[];
+  for(let i=0;i<200&&uit.length<4;i++){ const x=r.pick(pool); if(!uit.includes(x)) uit.push(x) }
+  return r.shuffle(uit);
 }

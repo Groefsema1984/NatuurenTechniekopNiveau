@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
       for(const [lijst,basis,naam] of [[VRAGEN[d.id],vragenVoor(d.id,s.id,n),'mc'],[INVUL,voorBand(INVUL,d.id,s.id,n),'in']]){
         if(naam==='in'&&(n<3||basis.length<4)) continue;
         if(!basis.length) continue;
-        const pool=nivPool(lijst,basis,n), uniek=new Set(pool).size;
+        const pool=nivPool(lijst,basis,n,naam==='mc'?8:6), uniek=new Set(pool).size;
         if(uniek<(naam==='mc'?8:n>=3?6:0)) fout.push(`${d.id}${n}.${s.id} ${naam}: maar ${uniek} verschillende vragen`);
         if(naam==='in'&&n>=3&&new Set(basis.filter(x=>x.deel===n)).size<6) fout.push(`${d.id}${n}.${s.id} in: minder dan 6 eigen invulvragen op dit niveau`);
         const eigen=pool.filter(x=>x.deel===n).length/pool.length;
