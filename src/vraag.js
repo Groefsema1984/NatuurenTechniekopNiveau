@@ -281,7 +281,7 @@ function tikfoutMag(a,b){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,''
   if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
   const x=wa[d[0]], y=wb[d[0]];
-  if(wb.length>=2&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij (vast stof, elektrisch energie); de hele invoer is geen ander antwoord, anders was hij al goed
+  if(d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
   // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
   if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
