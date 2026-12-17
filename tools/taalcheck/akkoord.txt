@@ -2,12 +2,14 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 BASEN_BAZEN | basen | Dat zijn basen, en soda is de sterkste base van de twee.
+BETEKENT_HEEFT | worden gaat | Je gehoor zit ook in je oor, maar daarmee hoor je geluid. Draaierig worden gaat over je evenwicht.
 BETEKENT_HEEFT | worden zegt | Groter of kleiner worden zegt niets. Bij een reactie zie je bijvoorbeeld belletjes, een andere kleur of warmte.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
 DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
 DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.
 DUBBEL_WOORD | het het | Het materiaal zit aan de buitenkant, waar het het meest helpt tegen buigen
+DUBBEL_WOORD | puntje puntje | is puntje puntje puntje
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 DUBBEL_WOORD | zaag zaag | Papier knip je met een schaar. Met een zaag zaag je hout.
 DUTCH_WRONG_WORD_IN_CONTEXT_RIJZEN_REIZEN | rijzen | Welk klein levend wezen gebruik je om brood te laten rijzen?
@@ -21,6 +23,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het m
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
 KOMMA_MAAR | je maar | Met een katrol met twee wielen hoef je maar half zo hard te trekken. Wat is de prijs?
+KOMMA_MAAR | ziet maar | Je ziet maar de helft van de verlichte kant
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
@@ -63,6 +66,7 @@ MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Seizoensproefjes | Seizoensproefjes 3 van 3
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | als-dan-regel | Altijd rechtdoor betekent dat hij tegen de muur botst. Je hebt een als-dan-regel nodig.
 MORFOLOGIK_RULE_NL_NL | als-dan-regels | Waarom wordt een robot geprogrammeerd met als-dan-regels?
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
@@ -94,6 +98,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | oxygenium | Het symbool komt van de Latijnse naam oxygenium.
 MORFOLOGIK_RULE_NL_NL | poolzone | De poolzone ligt veel noordelijker, waar het bijna altijd koud is. Nederland ligt in de gematigde zone.
 MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een reducent. Een consument eet andere organismen.
 MORFOLOGIK_RULE_NL_NL | reducent | Een reducent ruimt dode resten op.
@@ -110,6 +115,7 @@ MORFOLOGIK_RULE_NL_NL | stiftinkt | Je scheidt stiftinkt door water langs papier
 MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor allebei. Een parasiet doet schade.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
+MORFOLOGIK_RULE_NL_NL | tongkaartje | Je proeft elke smaak overal op je tong. Het oude tongkaartje klopt niet.
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
@@ -135,6 +141,7 @@ NL_SIMPLE_REPLACE_VER_HOREN | ver horen | Waarom kunnen walvissen elkaar onder w
 NL_SIMPLE_REPLACE_VER_TELLEN | ver tellen | Computers kunnen heel ver tellen, maar ze schrijven alles met alleen 0 en 1.
 NL_SIMPLE_REPLACE_VER_TREKKEN | ver trekken | Je moet het touw twee keer zo ver trekken
 NL_SIMPLE_REPLACE_VER_VLIEGT | ver vliegt | Je wilt een vliegtuigje vouwen dat ver vliegt. Wat doe je als hij niet ver vliegt?
+OP_GLAD_IJS | op glad ijs | Er is weinig wrijving op glad ijs
 T | t | Energie = vermogen x tijd (E = P x t). Met kilowatt en uur krijg je kilowattuur (kWh). Vermogen = spanning x stroomsterkte (P = U x I), in watt.
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).

@@ -26,7 +26,11 @@ const ex=await p.evaluate(()=>{ const z=[]; const echt=aoedeLees; aoedeLees=st=>
   try{ for(const t of LO_TEKSTEN){ loStart(t.id); loLeesTekst(); loLeesVraag() } for(const x of LEGUIT) lgLees(x.vraag) }catch(e){ z.push('FOUT '+e.message) }
   aoedeLees=echt; return z });
 const exFout=ex.filter(t=>/^FOUT|\p{Extended_Pictographic}/u.test(t)||/\p{Ll}\p{Lu}/u.test(t.replace(/\b(?:[A-Z]{2,}|[a-z]+[A-Z][a-z]+)\b/g,'')));
-const n=r.emoji.length+r.geplakt.length+r.verborgen.length+r.verklapt.length+r.fout+exFout.length;
+// uitspraak van eenheden en tekens (checkronde 17-12): spreekbaar() moet deze zinnen zo voorlezen
+const UIT=[['met de eenheid g/cm³','met de eenheid gram per kubieke centimeter'],['met de eenheid km/h','met de eenheid kilometer per uur'],['met de eenheid N/cm²','met de eenheid newton per vierkante centimeter'],['met de eenheid cm³','met de eenheid kubieke centimeter'],['met de eenheid km','met de eenheid kilometer'],['met de eenheid kWh','met de eenheid kilowattuur'],['met de eenheid W','met de eenheid watt'],['Uitrekenen: 8 : 2 =.','Uitrekenen: 8 gedeeld door 2 is puntje puntje puntje.'],['500 Wh','500 wattuur'],['worm → merel','worm pijl naar merel']];
+const uitFout=(await p.evaluate(U=>U.map(([a,b])=>[a,spreekbaar(a),b]),UIT)).filter(([a,g,b])=>g!==b);
+uitFout.forEach(([a,g,b])=>console.log(`  UITSPRAAK "${a}" klinkt als "${g}", moet "${b}"`));
+const n=r.emoji.length+r.geplakt.length+r.verborgen.length+r.verklapt.length+r.fout+exFout.length+uitFout.length;
 exFout.slice(0,5).forEach(x=>console.log('  LEES/LEG '+x.slice(0,120)));
 console.log(n?`✗ voorlezen: ${n} problemen`:`✓ voorlezen: ${r.n} vragen en ${ex.length} stukken Lees en ontdek / Leg het uit zonder plaatjes, plakwoorden of verborgen tekst`);
 await b.close(); process.exit(n?1:0)})();

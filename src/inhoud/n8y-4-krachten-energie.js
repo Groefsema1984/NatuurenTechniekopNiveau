@@ -29,7 +29,7 @@ intro('K','energie',4,'Elektrische stroom heeft een spanning (volt) en een stroo
 // ---------- meer meerkeuzevragen ----------
 vragen('K',[
  // krachten en bewegen
- '1|kracht|{p_slee}Hoe krijg je een slee de heuvel op?|Je trekt hem aan het touw|Je blaast er hard tegen § Blazen geeft veel te weinig kracht. Je moet hem trekken.|Je kijkt er heel lang naar|Je zingt er een liedje bij|Trekken is een kracht.',
+ '1|kracht|{p_slee}Hoe krijg je een slee de heuvel op?|Je trekt hem aan het touw|Je blaast er hard tegen § Blazen geeft veel te weinig kracht. Je moet hem trekken.|Je wacht tot hij vanzelf gaat § Een slee gaat niet vanzelf omhoog. Daar is een kracht voor nodig.|Je duwt hem naar beneden|Trekken is een kracht.',
  '1|kracht|Waarom rolt een bal van een helling af?|De aarde trekt hem naar beneden|De wind blaast hem altijd|De bal wil graag rollen § Een bal wil niets. De aarde trekt hem naar beneden.|Iemand duwt hem altijd|Alles wordt naar beneden getrokken.',
  '1|kracht|Je trapt hard tegen een bal. Wat gebeurt er?|Hij gaat ver en snel|Hij blijft liggen|Hij wordt groter|Hij gaat zachter rollen § Een harde trap geeft juist een grote kracht. De bal gaat snel.|Hoe harder je trapt, hoe sneller hij gaat.',
  '1|kracht|Waarom heb je noppen onder je voetbalschoenen?|Zodat je niet uitglijdt op het gras|Zodat je veel harder kunt schoppen § Noppen geven grip op het gras. Je schopt er niet harder door.|Omdat het er mooi en stoer uitziet|Zodat je voeten niet nat worden|Noppen geven grip.',
@@ -84,7 +84,7 @@ vragen('K',[
  '3|energie|Welke energiebron gebruikt de warmte uit de grond?|Aardwarmte (geothermie)|Zonne-energie (zonlicht) § Zonne-energie komt uit zonlicht, niet uit de grond.|Windenergie (wind) § Wind komt niet uit de grond. Warmte uit de grond heet aardwarmte.|Waterkracht (stromend water)|Diep in de grond is het warm.',
  '4|energie|Een waterkoker van 2000 W staat 3 minuten aan. Hoeveel kWh gebruikt hij?|0,1 kWh|6 kWh § 3 minuten is 0,05 uur. 2 kW x 0,05 h = 0,1 kWh.|0,6 kWh § 3 minuten is geen 0,3 uur maar 0,05 uur. 2 kW x 0,05 h = 0,1 kWh.|1 kWh|2 kW × 0,05 h = 0,1 kWh.',
  '4|energie|Een lamp heeft een rendement van 20%. Wat gebeurt er met de rest van de energie?|Die wordt vooral warmte|Die verdwijnt § Energie verdwijnt niet. De rest wordt vooral warmte.|Die wordt geluid § Een lamp maakt bijna geen geluid. De rest van de energie wordt vooral warmte.|Die gaat terug naar het stopcontact|Energie gaat nooit verloren, maar wordt wel omgezet in warmte.',
- '4|energie|Over een weerstand van 10 Ω staat 5 V. Hoe groot is de stroomsterkte?|0,5 A|50 A § Je deelt spanning door weerstand: 5 : 10 = 0,5 A.|2 A § Je hebt 10 gedeeld door 5. Het moet andersom: I = U : R = 5 : 10 = 0,5 A.|15 A|I = U : R = 5 : 10 = 0,5 A.'
+ '4|energie|Over een weerstand van 10 Ω staat 5 V. Hoe groot is de stroomsterkte?|0,5 A|50 A § Je vermenigvuldigde 5 x 10. Deel de spanning door de weerstand: 5 : 10 = 0,5 A.|2 A § Je hebt 10 gedeeld door 5. Het moet andersom: I = U : R = 5 : 10 = 0,5 A.|15 A|I = U : R = 5 : 10 = 0,5 A.'
 ]);
 
 // ---------- invulvragen (vanaf groep 5) ----------
@@ -103,10 +103,10 @@ INVUL.push(...[
  '2|K|licht|Wat ontstaat er als een snaar heen en weer beweegt?|geluid|een geluid;een toon|licht § Een trillende snaar geeft geen licht. Hij maakt geluid.;warmte;wind|Een trillende snaar maakt geluid.',
  '3|K|licht|Met welk glazen voorwerp haal je wit licht uit elkaar in alle kleuren?|prisma|een prisma;glazen prisma|spiegel § Een spiegel kaatst licht terug, maar splitst het niet in kleuren.;loep;lens|Een prisma buigt elke kleur een beetje anders af.',
  '3|K|licht|Welke soort lens zit er in een vergrootglas?|bolle lens|een bolle lens;positieve lens|holle lens § Een holle lens is in het midden juist dunner.;platte lens;spiegel|Een vergrootglas is een bolle lens.',
- '3|K|licht|Waarom hoor je in de ruimte niets? Er is geen ...|lucht|stof;materie|licht § In de ruimte is wel licht. Er is geen lucht die kan trillen.;zwaartekracht;warmte|Geluid heeft een stof nodig om te trillen.',
+ '3|K|licht|In de ruimte hoor je niets. Wat ontbreekt daar om geluid door te geven?|lucht|stof;materie;een stof;de lucht|licht § In de ruimte is wel licht. Er is geen lucht die kan trillen.;zwaartekracht;warmte|Geluid heeft een stof nodig om te trillen.',
  '3|K|licht|Hoe heet het als licht van richting verandert bij een overgang van lucht naar glas?|breking|lichtbreking;breken|terugkaatsing § Terugkaatsen doet een spiegel. Van richting veranderen in glas is breking.;schaduw;absorptie|Lenzen werken door breking.',
- '3|K|licht|Welke kleur licht kaatst een rode appel vooral terug?|rood|rood licht|groen § Groen licht neemt een rode appel juist op. Rood kaatst hij terug.;blauw;wit|De andere kleuren neemt de appel vooral op.',
- '3|K|licht|Hoe heet het hoe hoog of laag een geluid klinkt?|toonhoogte|de toonhoogte|geluidssterkte § Geluidssterkte is hoe hard. Hoog of laag heet toonhoogte.;echo;klankkleur|Een korte snaar geeft een hoge toon.',
+ '3|K|licht|Welke kleur heeft een voorwerp dat al het licht terugkaatst?|wit|witte kleur;helder wit|zwart § Zwart neemt juist al het licht op.;grijs § Grijs kaatst maar een deel van het licht terug.;rood|Wit licht bevat alle kleuren. Kaatst iets ze allemaal terug, dan zie je wit.',
+ '3|K|licht|Een geluid kan hoog of laag klinken. Hoe heet dat?|toonhoogte|de toonhoogte|geluidssterkte § Geluidssterkte is hoe hard. Hoog of laag heet toonhoogte.;echo;klankkleur|Een korte snaar geeft een hoge toon.',
  '4|K|licht|Hoeveel meter per seconde gaat geluid ongeveer door lucht?|340|340 m/s;343|300000 § 300.000 km per seconde is de snelheid van licht. Geluid gaat 340 meter per seconde.;34;3400|Licht is bijna een miljoen keer sneller.',
  '4|K|licht|Hoe heet het opnemen van licht door een voorwerp?|absorptie|absorberen|reflectie § Reflectie is terugkaatsen. Licht opnemen heet absorptie.;breking;terugkaatsing|Een zwart voorwerp absorbeert bijna al het licht.',
  '2|K|energie|Hoe heet een gesloten rondje waardoor stroom loopt?|stroomkring|een stroomkring;kring|schakelaar § Een schakelaar is een onderdeel. Het gesloten rondje heet stroomkring.;batterij;stopcontact|Is de kring open, dan loopt er geen stroom.',
@@ -117,7 +117,7 @@ INVUL.push(...[
  '3|K|energie|Welk apparaat op een fiets maakt stroom van beweging?|dynamo|een dynamo|batterij § Een batterij maakt stroom uit stoffen, niet uit beweging. Dat doet de dynamo.;lampje;schakelaar|De dynamo draait mee met het wiel.',
  '3|K|energie|Welk gas komt vrij bij het verbranden van fossiele brandstoffen en versterkt het broeikaseffect?|koolstofdioxide|CO2;kooldioxide|zuurstof § Zuurstof wordt juist opgebruikt bij verbranden. Er komt koolstofdioxide vrij.;waterstof;stikstof|Koolstofdioxide houdt warmte vast in de dampkring.',
  '3|K|energie|Welk soort lamp is zuiniger: een ledlamp of een gloeilamp?|ledlamp|led;een ledlamp|gloeilamp § Een gloeilamp maakt vooral warmte. Een ledlamp is zuiniger.;halogeenlamp;tl-lamp|Een ledlamp maakt minder warmte.',
- '4|K|energie|Hoe heet het deel van de energie dat nuttig wordt gebruikt?|rendement|het rendement|vermogen § Vermogen is energie per seconde. Het nuttige deel is het rendement.;spanning;weerstand|Rendement = nuttige energie : totale energie × 100%.',
+ '4|K|energie|Hoe heet het percentage van de energie dat een apparaat nuttig gebruikt?|rendement|het rendement|vermogen § Vermogen is energie per seconde. Het nuttige deel is het rendement.;spanning;weerstand|Rendement = nuttige energie : totale energie × 100%.',
  '4|K|energie|In welke eenheid meet je weerstand?|ohm|Ω|volt § In volt meet je spanning. Weerstand meet je in ohm.;ampère;watt|De wet van Ohm: U = I × R.'
 ].map(invulRegel));
 
