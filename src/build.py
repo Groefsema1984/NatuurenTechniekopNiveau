@@ -38,7 +38,9 @@ def _buren(w):
       yield w[:i]+w[i+1:]
       for c in _ab: yield w[:i]+c+w[i+1:]
     if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
-_echt=sorted({x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]})   # alleen letter anders of omgedraaid
+_echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]}   # alleen letter anders of omgedraaid
+# ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
+_echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
