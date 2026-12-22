@@ -26,8 +26,9 @@ const UITSPRAAK=[[/\beenheid ([A-Za-z]+)(?![\/³²\w])/g,(m,e)=>'eenheid '+(EENH
  [/(\d) ?kg\b/g,'$1 kilogram'],[/(\d) ?g\b/g,'$1 gram'],[/(\d) ?mg\b/g,'$1 milligram'],[/(\d) ?km\b/g,'$1 kilometer'],[/(\d) ?cm\b/g,'$1 centimeter'],[/(\d) ?mm\b/g,'$1 millimeter'],[/(\d) ?ml\b/g,'$1 milliliter'],[/(\d) ?m\b/g,'$1 meter'],[/(\d) ?l\b/g,'$1 liter'],
  [/(\d) ?s\b/g,'$1 seconden'],[/(\d) ?min\b/g,'$1 minuten'],[/(\d) ?u\b/g,'$1 uur'],[/(\d) ?Hz\b/g,'$1 hertz'],[/(\d) ?dB\b/g,'$1 decibel'],
  [/\s\((?:N|W|Hz|dB|V|A|Pa|J|Ω|°C)\)/g,''],[/(\d):(\d)/g,'$1 op $2'],[/\s*↔\s*/g,' pijl naar twee kanten '],[/\s*→\s*/g,' pijl naar '],[/\s=\s*(?=[.?!]|$)/g,' is puntje puntje puntje'],[/\s=\s/g,' is '],[/\s:\s/g,' gedeeld door '],[/ρ/g,'rho'],[/\s[x×]\s/g,' keer '],[/\s\+\s/g,' plus '],[/%/g,' procent'],
- [/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)],[/\b(NIET|GEEN|NOOIT|WEL|EN|OF)\b/g,w=>w.toLowerCase()]];
-function spreekbaar(t){ let x=String(t??''); for(const [r,v] of UITSPRAAK) x=x.replace(r,v); return x.replace(/\s+/g,' ').trim() }
+ [/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)],[/(^|\s)N(?=\s|[.,;?!]|$)/g,'$1newton'],[/\b(NIET|GEEN|NOOIT|WEL|EN|OF)\b/g,w=>w.toLowerCase()]];
+// eerst de regels die in alle vakken gelijk zijn (uitspraak.js), daarna wat alleen N&T nodig heeft (ampère, eenheid X, pijlen)
+function spreekbaar(t){ let x=String(t??''); if(typeof aoedeUitspraak==='function') x=aoedeUitspraak(x); for(const [r,v] of UITSPRAAK) x=x.replace(r,v); return x.replace(/\s+/g,' ').trim() }
 // alles wat de stem voorleest gaat langs spreekbaar(), ook Lees en ontdek, Leg het uit, begrippen en ontwerpen
 if(typeof aoedeLees==='function'&&!aoedeLees._uitspraak){ const _al=aoedeLees; aoedeLees=function(st,o){ return _al((st||[]).map(x=>x&&x.taal==='nl'?Object.assign({},x,{t:spreekbaar(x.t)}):x),o) }; aoedeLees._uitspraak=1 }
 function voorleesTekst(){
