@@ -5,8 +5,8 @@ SLO-kerndoelen (definitieve conceptkerndoelen mens en natuur, november 2025; zie
 Taal en Rekenen op Niveau (adaptief oefenen, foutenbank, herhaalplanning, instaptoets, niveautoets, oefentoetsen, docentenscherm,
 ouders, offline wachtrij) en de huisstijl Op Niveau v1 (vakkleur natuur #2E7D32, banner #8FD67E).
 
-**Status: niet live.** Geen domein, geen GitHub Pages, `robots.txt` met `Disallow: /` en `noindex` in de pagina. De koppeling met de
-ouderomgeving staat uit (`GEZIN.url` is leeg in `src/gezin.js`) tot de lancering.
+**Status: live** op https://natuurentechniekopniveau.nl (sinds 11-12-2026, GitHub Pages, in Google te vinden). De app is gekoppeld
+aan de ouderomgeving op op-niveau.nl (`GEZIN.url` in `src/gezin.js`), telt mee in Compleet en staat in de Op Niveau-app.
 
 | Niveau | Doelgroep | Voorbeelden |
 |---|---|---|
@@ -96,8 +96,7 @@ Extra in deze app:
 - `python3 -m http.server 8765` en dan `node tools/rooktest.js`, `node tools/voorpaginatest.js`, `node tools/installtest.js`, `node tools/instaptest.js`
 - Deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
 
-Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). Een schoolserver (Google Apps Script) is er nog niet;
-die komt bij de lancering, op dezelfde manier als bij de andere apps.
+Voortgang en koppeling lopen via de ouderomgeving (Supabase, EU). Zonder koppeling blijft alles op het apparaat.
 
 ## Aantal vragen per onderdeel en band
 

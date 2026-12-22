@@ -16,7 +16,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const uit={}, sz=seizoenNu().id;
     go('buiten'); buitenKies(''); uit.lijst=document.body.textContent;
     buitenKies('strand',3); uit.pagina=document.body.textContent;
-    uit.zoekBos=SEIZOENEN.some(s=>zoekLijst('strand',s).some(x=>['🍄','🟢','🪵','🍂'].includes(x[0])));
+    uit.zoekBos=SEIZOENEN.some(s=>zoekLijst('strand',s).some(x=>['🍄','🟢','🌳','🍂'].includes(x[0])));
     uit.zoekGenoeg=SEIZOENEN.every(s=>zoekLijst('strand',s).length>=16);
     go('buiten',{id:'vloedlijn'}); uit.knop=!!document.querySelector('button[onclick^="pasStempel(\'strand\',\'vloedlijn\')"]');
     pasStempel('strand','vloedlijn'); uit.na=document.body.textContent;
