@@ -36,11 +36,12 @@ SCHEMA.water = svg(400,250,'Waterkringloop met zon, zee, wolk, berg en rivier, e
 const KRING = (dicht,label) => svg(360,220,label,
   `<rect x="40" y="35" width="280" height="150" rx="6" fill="none" stroke="#333" stroke-width="4"/>
    <rect x="30" y="85" width="20" height="50" fill="#fff"/>
-   <rect x="22" y="92" width="36" height="12" fill="#e53935"/><rect x="22" y="108" width="36" height="22" fill="#424242"/>
-   <text x="68" y="100" style="font-size:14px">+</text><text x="68" y="132" style="font-size:16px">−</text>
+   <line x1="40" y1="85" x2="40" y2="102" stroke="#333" stroke-width="4"/><line x1="40" y1="118" x2="40" y2="135" stroke="#333" stroke-width="4"/>
+   <line x1="20" y1="102" x2="60" y2="102" stroke="#333" stroke-width="3"/><line x1="30" y1="118" x2="50" y2="118" stroke="#333" stroke-width="8"/>
+   <text x="66" y="100" style="font-size:16px">+</text><text x="66" y="126" style="font-size:18px">−</text>
    <rect x="150" y="25" width="60" height="20" fill="#fff"/>
    <circle cx="150" cy="35" r="5" fill="#333"/><circle cx="210" cy="35" r="5" fill="#333"/>
-   ${dicht?'<line x1="150" y1="35" x2="210" y2="35" stroke="#333" stroke-width="4"/>':'<line x1="150" y1="35" x2="200" y2="8" stroke="#333" stroke-width="4"/>'}
+   ${dicht?'<line x1="150" y1="35" x2="210" y2="31" stroke="#555" stroke-width="6" stroke-linecap="round"/><circle cx="210" cy="31" r="7" fill="#555"/>':'<line x1="150" y1="35" x2="200" y2="8" stroke="#333" stroke-width="4"/>'}
    <rect x="300" y="85" width="40" height="50" fill="#fff"/>
    <circle cx="320" cy="110" r="22" fill="${dicht?'#fff59d':'#f5f5f5'}" stroke="#333" stroke-width="3"/>
    <line x1="304" y1="94" x2="336" y2="126" stroke="#333" stroke-width="3"/><line x1="336" y1="94" x2="304" y2="126" stroke="#333" stroke-width="3"/>
@@ -58,24 +59,24 @@ SCHEMA.dagnacht = svg(400,200,'De zon links en de aarde rechts. De linkerhelft v
    <circle cx="290" cy="100" r="60" fill="#1e3a5f"/>
    <path d="M290 40 A60 60 0 0 0 290 160 Z" fill="#64b5f6"/>
    <circle cx="250" cy="90" r="5" fill="#fff"/>${SVG_L(250,120,'A')}
-   <circle cx="330" cy="90" r="5" fill="#fff"/>${SVG_L(330,120,'B')}
-   <text x="40" y="180" text-anchor="middle" class="op" style="font-size:14px">zon</text><text x="290" y="185" text-anchor="middle" class="op" style="font-size:14px">aarde</text>`);
+   <circle cx="338" cy="100" r="5" fill="#fff"/>${SVG_L(322,128,'B')}
+   <text x="40" y="180" text-anchor="middle" class="op" style="font-size:14px">zon</text><text x="290" y="185" text-anchor="middle" class="op" style="font-size:14px">aarde</text>`).replace(/r="13" fill="#1d3a6e"\/>/g,'r="13" fill="#1d3a6e" stroke="#fff" stroke-width="2"/>');
 
 SCHEMA.insect = svg(360,200,'Tekening van een insect met drie lichaamsdelen A, B en C en zes poten',
   `<g stroke="#5d4037" stroke-width="3" fill="none">
-     ${[[150,112,118,150,104,166],[170,114,168,156,160,174],[190,112,218,150,236,164]].map(([x,y,a,b,c,d])=>`<path d="M${x} ${y} L${a} ${b} L${c} ${d}"/><path d="M${x} ${200-y} L${a} ${200-b} L${c} ${200-d}"/>`).join('')}
+     ${[[150,112,126,144,116,156],[170,114,168,150,160,162],[190,112,214,146,230,158]].map(([x,y,a,b,c,d])=>`<path d="M${x} ${y} L${a} ${b} L${c} ${d}"/><path d="M${x} ${200-y} L${a} ${200-b} L${c} ${200-d}"/>`).join('')}
      <path d="M95 90 Q80 55 60 45 M95 92 Q75 70 50 68"/></g>
    <ellipse cx="100" cy="100" rx="22" ry="20" fill="#6d4c41"/>
    <ellipse cx="170" cy="100" rx="35" ry="22" fill="#795548"/>
    <ellipse cx="260" cy="100" rx="60" ry="30" fill="#8d6e63"/>
-   ${SVG_L(100,170,'A')}<line x1="100" y1="157" x2="100" y2="121" stroke="#1d3a6e" stroke-width="2"/>
-   ${SVG_L(205,170,'B')}<line x1="200" y1="158" x2="180" y2="122" stroke="#1d3a6e" stroke-width="2"/>
-   ${SVG_L(300,170,'C')}<line x1="295" y1="157" x2="275" y2="128" stroke="#1d3a6e" stroke-width="2"/>`);
+   ${SVG_L(100,184,'A')}<line x1="100" y1="171" x2="100" y2="121" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(205,184,'B')}<line x1="201" y1="171" x2="182" y2="122" stroke="#1d3a6e" stroke-width="2"/>
+   ${SVG_L(300,184,'C')}<line x1="296" y1="171" x2="276" y2="128" stroke="#1d3a6e" stroke-width="2"/>`);
 // zonder letters, voor groep 3 en 4: letters in de tekening botsen anders met de keuzeletters A tot en met D
-const ZONDER_LETTERS = (h,label) => h.replace(/<circle cx="\d+" cy="\d+" r="13" fill="#1d3a6e"\/><text[^>]*>[A-D]<\/text>/g,'').replace(/<line x1="250" y1="185" x2="200" y2="185"[^>]*\/>/g,'').replace(/aria-label="[^"]*"/,`aria-label="${label}"`);
+const ZONDER_LETTERS = (h,label) => h.replace(/<circle cx="\d+" cy="\d+" r="13" fill="#1d3a6e"\/><text[^>]*>[A-D]<\/text>/g,'').replace(/<line x1="250" y1="185" x2="200" y2="185"[^>]*\/>/g,'').replace(/<line [^>]*stroke="#1d3a6e" stroke-width="2"\/>/g,'').replace(/aria-label="[^"]*"/,`aria-label="${label}"`);
 SCHEMA.insectkaal = ZONDER_LETTERS(SCHEMA.insect,'Tekening van een insect met drie lichaamsdelen en zes poten');
 SCHEMA.kringdichtkaal = ZONDER_LETTERS(SCHEMA.kringdicht,'Stroomkring met een batterij, een gesloten schakelaar en een brandend lampje');
-SCHEMA.dagnachtstip = ZONDER_LETTERS(SCHEMA.dagnacht,'De zon links en de aarde rechts. De linkerhelft van de aarde is licht, de rechterhelft donker. Er staat een rode stip op de lichte kant').replace('<circle cx="250" cy="90" r="5" fill="#fff"/>','<circle cx="250" cy="100" r="9" fill="#e53935" stroke="#fff" stroke-width="2"/>').replace('<circle cx="330" cy="90" r="5" fill="#fff"/>','');
+SCHEMA.dagnachtstip = ZONDER_LETTERS(SCHEMA.dagnacht,'De zon links en de aarde rechts. De linkerhelft van de aarde is licht, de rechterhelft donker. Er staat een rode stip op de lichte kant').replace('<circle cx="250" cy="90" r="5" fill="#fff"/>','<circle cx="250" cy="100" r="9" fill="#e53935" stroke="#fff" stroke-width="2"/>').replace('<circle cx="338" cy="100" r="5" fill="#fff"/>','');
 SCHEMA.plantkaal = ZONDER_LETTERS(SCHEMA.plant,'Tekening van een plant met bloem, blad, stengel en wortels');
 
 const DEELTJES = (pos) => pos.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#1b8fb0"/>`).join('');
@@ -85,13 +86,17 @@ const DT_GAS=[[30,40],[85,55],[50,90],[95,110],[25,125],[65,130]];
 SCHEMA.fasen = svg(390,180,'Drie bakjes met deeltjes. A: deeltjes dicht op elkaar in vaste rijen. B: deeltjes dicht bij elkaar maar door elkaar. C: weinig deeltjes ver uit elkaar',
   [[0,DT_VAST,'A'],[130,DT_VLOEI,'B'],[260,DT_GAS,'C']].map(([dx,p,t])=>`<g transform="translate(${dx+10} 0)"><rect x="10" y="20" width="100" height="125" rx="4" fill="#f3f7fb" stroke="#333" stroke-width="3"/>${DEELTJES(p)}</g>${SVG_L(dx+70,165,t)}`).join(''));
 
-SCHEMA.hefboom = svg(400,190,'Een plank op een steuntje. Links ligt een zware steen bij punt A, het steuntje is punt B, rechts duwt een hand bij punt C naar beneden',
+const HEFBOOM = (b,label) => svg(400,190,label,
   `<rect x="0" y="160" width="400" height="30" fill="#c9a77c"/>
-   <polygon points="130,160 150,125 170,160" fill="#607d8b"/>
-   <rect x="30" y="115" width="340" height="10" fill="#a1887f" transform="rotate(-4 150 120)"/>
+   <polygon points="${b-20},160 ${b},125 ${b+20},160" fill="#607d8b"/>
+   <rect x="30" y="115" width="340" height="10" fill="#a1887f" transform="rotate(-4 ${b} 120)"/>
    <path d="M40 112 Q35 80 70 78 Q100 76 100 108 Z" fill="#757575"/>
-   ${SVG_P(350,40,350,95)}<text x="355" y="35" style="font-size:14px" class="zacht">duwen</text>
-   ${SVG_L(70,50,'A')}${SVG_L(150,180,'B')}${SVG_L(320,60,'C')}`);
+   ${SVG_P(350,40,350,95)}<text x="300" y="35" style="font-size:14px" class="zacht">duwen</text>
+   ${SVG_L(70,50,'A')}${SVG_L(b,180,'B')}${SVG_L(325,70,'C')}`);
+// hefboom: van B tot C (waar je duwt, x 350) is vier keer zo ver als van A (midden van de steen, x 70) tot B: 224 tegen 56
+SCHEMA.hefboom = HEFBOOM(126,'Een plank op een steuntje. Links ligt een zware steen bij punt A, het steuntje is punt B, rechts duwt een hand bij punt C naar beneden. Van B tot C is vier keer zo ver als van A tot B');
+// steuntje in het midden: bij de vraag waar het steuntje moet liggen verraadt de tekening het antwoord dan niet
+SCHEMA.hefboommidden = HEFBOOM(210,'Een plank op een steuntje in het midden. Links ligt een zware steen bij punt A, het steuntje is punt B, rechts duwt een hand bij punt C naar beneden');
 
 SCHEMA.keten = svg(420,120,'Voedselketen: gras, pijl naar konijn, pijl naar vos',
   `${[['gras','#7cb342',60],['konijn','#bcaaa4',210],['vos','#ff8a65',360]].map(([t,k,x])=>`<rect x="${x-50}" y="35" width="100" height="50" rx="10" fill="${k}"/><text x="${x}" y="66" text-anchor="middle" style="font-size:17px;font-weight:700">${t}</text>`).join('')}
@@ -104,7 +109,7 @@ vragen('D',[
  '1|plant|{plantkaal}Welk deel brengt water naar boven?|De stengel|De bloem|Het blad § In het blad wordt voedsel gemaakt. Het water gaat via de stengel omhoog.|De grond|Via de stengel gaat water naar het blad.',
  '2|dier|{insect}Aan welk deel van het insect zitten de zes poten?|B, het borststuk|A, de kop § Aan de kop zitten de ogen en voelsprieten. De poten zitten aan het borststuk.|C, het achterlijf § Aan het achterlijf (C) zitten geen poten. Alle zes poten zitten aan het borststuk (B).|Aan alle drie de delen|Bij een insect zitten alle poten aan het borststuk.',
  '1|dier|{insectkaal}Hoeveel poten heeft dit insect?|Zes|Acht § Acht poten heeft een spin. Een insect heeft er zes.|Vier|Tien|Een insect heeft zes poten.',
- '2|dier|{insect}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee § Kop, borststuk en achterlijf: dat zijn drie delen.|Vier § Tel de delen in de tekening: kop, borststuk en achterlijf. Dat zijn er drie, niet vier.|Eén|Kop, borststuk en achterlijf: drie delen.',
+ '2|dier|{insectkaal}Uit hoeveel delen bestaat het lijf van dit insect?|Drie|Twee § Kop, borststuk en achterlijf: dat zijn drie delen.|Vier § Tel de delen in de tekening: kop, borststuk en achterlijf. Dat zijn er drie, niet vier.|Eén|Kop, borststuk en achterlijf: drie delen.',
  '3|samen|{keten}Wat betekent een pijl in deze voedselketen?|Wordt gegeten door|!pijlketen!Eet|Is groter dan § Een pijl gaat niet over grootte. Hij wijst naar wie het eten opeet: gras wordt gegeten door het konijn.|Woont in hetzelfde bos als|De pijl wijst van het voedsel naar wie het eet.',
  '2|samen|{keten}Welke soort in deze voedselketen is de producent?|Het gras|Het konijn § Het konijn eet het gras. Het gras maakt zelf voedsel: dat is de producent.|De vos § De vos eet andere dieren en maakt geen voedsel. De producent is het gras.|Geen van drieën|Een producent maakt zelf voedsel met zonlicht. Dat doen planten.',
  '3|samen|{keten}Wat gebeurt er eerst met de konijnen als er veel minder vossen zijn?|Er komen meer konijnen|Er komen minder konijnen § Minder vossen betekent minder konijnen die worden opgegeten. Er komen er dus meer.|Er verandert niets § Er verandert wel iets: minder vossen betekent dat er minder konijnen worden opgegeten.|De konijnen gaan gras planten|Minder vossen betekent dat er minder konijnen worden opgegeten.',
@@ -116,7 +121,7 @@ vragen('A',[
  '2|aarde|{water}Wat laat pijl D zien?|Water stroomt via een rivier terug naar zee|Water verdampt uit de rivier naar de wolk § Water verdampt omhoog. Pijl D loopt over de grond van de berg naar zee.|Regen valt in zee en stroomt de berg op § Water stroomt nooit een berg op. Via de rivier stroomt het terug naar zee.|De zee stroomt via de rivier de berg op|Zo is de kringloop rond: zee, wolk, land en terug.',
  '1|heelal|{dagnachtstip}Kijk naar de rode stip. Is het daar dag of nacht?|Dag|Nacht § De stip ligt aan de zonkant. Daar is het licht, dus dag.|Je kunt het niet weten|Het is altijd schemer|De kant naar de zon toe heeft dag.',
  '2|heelal|{dagnacht}Waarom is het bij punt B nacht?|Die kant van de aarde is van de zon af gedraaid|!dagnacht!De zon is naar de andere kant van de aarde gegaan|De zon is uit § De zon gaat nooit uit. Die kant van de aarde is van de zon af gedraaid.|Er zit een wolk voor de zon|De aarde draait om haar as. Wat van de zon af gedraaid is, heeft nacht.',
- '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand § De aarde draait in een dag om haar as. Na ongeveer een halve dag is B weer bij de zon.|Ongeveer een jaar § Een jaar is één rondje om de zon. De aarde draait in één dag om haar as. Na een halve dag heeft B dus weer dag.|Ongeveer een week|De aarde draait in 24 uur één keer rond. Na ongeveer 12 uur is B naar de zon gedraaid.',
+ '3|heelal|{dagnacht}Hoe lang duurt het tot punt B weer dag heeft?|Ongeveer een halve dag|Ongeveer een maand § De aarde draait in een dag om haar as. Na ongeveer een halve dag is B weer bij de zon.|Ongeveer een jaar § Een jaar is één rondje om de zon. De aarde draait in één dag om haar as. Na een halve dag heeft B dus weer dag.|Ongeveer een week|De aarde draait in 24 uur één keer rond. B ligt midden in de nacht. Na ongeveer een halve dag is B weer naar de zon gedraaid.',
 ]);
 vragen('K',[
  '1|energie|{kringopen}Brandt het lampje in deze stroomkring?|Nee, de schakelaar is open|Ja, er zit een batterij in|Ja, maar heel zwak|Nee, de batterij zit verkeerd § De batterij zit goed. De schakelaar is open, dus geen licht.|Stroom loopt alleen in een gesloten kring.',
@@ -132,7 +137,7 @@ vragen('S',[
 ]);
 vragen('T',[
  '3|techniek|{hefboom}Hoe heet punt B?|Het draaipunt|De last § De last is de steen bij A. B is het steuntje waar de plank om draait.|Het krachtpunt § Het krachtpunt is waar je duwt, bij C. Punt B is het draaipunt.|De arm|Een hefboom draait om het draaipunt.',
- '3|techniek|{hefboom}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand § Dicht bij je hand maakt jouw arm juist kort. Dan heb je meer kracht nodig.|Precies in het midden § In het midden moet je even hard duwen als de steen zwaar is. Dicht bij de steen gaat het makkelijker.|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
+ '3|techniek|{hefboommidden}Waar moet het steuntje B liggen om de steen zo makkelijk mogelijk op te tillen?|Dicht bij de steen|Dicht bij je hand § Dicht bij je hand maakt jouw arm juist kort. Dan heb je meer kracht nodig.|Precies in het midden § In het midden moet je even hard duwen als de steen zwaar is. Dicht bij de steen gaat het makkelijker.|Dat maakt niet uit|Hoe langer de arm aan jouw kant, hoe minder kracht je nodig hebt.',
  '4|techniek|{hefboom}Je duwt bij C met 100 N. De afstand van C tot B is vier keer zo groot als van A tot B. Hoe zwaar mag de steen dan ongeveer zijn?|400 N|100 N § Een langere arm vergroot je kracht. 4 keer zo lang geeft 4 x 100 = 400 N.|25 N § Je hebt gedeeld in plaats van vermenigvuldigd. Een vier keer langere arm geeft 4 x 100 = 400 N.|40 N|Hefboomregel: kracht × arm = last × arm. 100 × 4 = 400.',
 ]);
 
@@ -160,6 +165,7 @@ SCHEMA.gHart = lijnGrafiek('Lijngrafiek van de hartslag na een minuut springen: 
 SCHEMA.gPlant = lijnGrafiek('Lijngrafiek van de lengte van een plant: week 0: 0 cm, week 1: 2, week 2: 5, week 3: 9, week 4: 14','week','lengte (cm)',[[0,0],[1,2],[2,5],[3,9],[4,14]],15,5);
 SCHEMA.gSmelt = staafGrafiek('Staafgrafiek: hoe lang het duurt tot een ijsblokje gesmolten is. Met zout 6 minuten, in de zon 9 minuten, gewoon 15 minuten','smelttijd (minuten)',[['met zout',6],['in de zon',9],['gewoon',15]],16,4);
 SCHEMA.gRol = staafGrafiek('Staafgrafiek: hoe ver een knikker rolt na dezelfde duw. Op tapijt 40 cm, op een houten vloer 120 cm, op een gladde tafel 190 cm','afstand (cm)',[['tapijt',40],['houten vloer',120],['gladde tafel',190]],200,50);
+SCHEMA.tSmelt = meetTabel('Hoe lang het duurt tot een ijsblokje gesmolten is',['ijsblokje','smelttijd'],[['met zout','6 min'],['in de zon','9 min'],['gewoon','15 min']]);
 SCHEMA.tSlinger = meetTabel('Metingen met een slinger',['lengte touw','gewicht','tijd voor één keer heen en weer'],[['25 cm','sleutel','1,0 s'],['50 cm','sleutel','1,4 s'],['100 cm','sleutel','2,0 s'],['50 cm','sleutelbos (zwaarder)','1,4 s']]);
 SCHEMA.tIsoleer = meetTabel('Temperatuur van warm water in drie potjes (°C)',['tijd','met sok','met folie','zonder jasje'],[['0 min','50','50','50'],['10 min','45','43','41'],['20 min','41','37','34'],['30 min','38','33','29']]);
 
@@ -178,11 +184,11 @@ vragen('M',[
 vragen('D',[
  '2|plant|{gPlant}Hoe lang was de plant na week 3?|9 cm|5 cm § 5 cm was hij na week 2. Na week 3 was hij 9 cm.|14 cm § 14 cm was hij na week 4. Na week 3 was hij 9 cm.|3 cm|Zoek week 3 op de onderste as. Lees bij de lijn links de lengte af.',
  '3|plant|{gPlant}Groeide de plant elke week evenveel?|Nee, hij groeide elke week sneller|Ja, elke week 2 cm § De stappen zijn 2, 3, 4 en 5 cm. Hij groeide elke week een beetje meer.|Nee, hij groeide steeds langzamer § De stappen worden groter, niet kleiner: 2, 3, 4 en 5 cm. Hij groeide steeds sneller.|Ja, elke week 5 cm|De lijn wordt steeds steiler: 2, 3, 4 en 5 cm per week.',
- '3|plant|{gPlant}Hoeveel centimeter groeide de plant in week 4?|5 cm|14 cm § 14 cm is de hele lengte. In week 4 kwam er 14 - 9 = 5 cm bij.|9 cm § 9 cm was de lengte na week 3. In week 4 kwam er 14 - 9 = 5 cm bij.|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
+ '3|plant|{gPlant}Hoeveel centimeter groeide de plant tussen week 3 en week 4?|5 cm|14 cm § 14 cm is de hele lengte na week 4. Erbij kwam 14 - 9 = 5 cm.|9 cm § 9 cm was de lengte na week 3. Erbij kwam 14 - 9 = 5 cm.|4 cm|Na week 3 was hij 9 cm, na week 4 14 cm. 14 − 9 = 5.',
 ]);
 vragen('S',[
  '2|fase|{gSmelt}Welk ijsblokje was het eerst gesmolten?|Het ijsblokje met zout|Het ijsblokje in de zon § In de zon duurde het 9 minuten, met zout maar 6 minuten.|Het gewone ijsblokje § Het gewone ijsblokje heeft de langste staaf: 15 minuten. Het smolt het laatst.|Ze smolten tegelijk|De kortste staaf hoort bij de kortste smelttijd: met zout, 6 minuten.',
- '2|fase|{gSmelt}Hoeveel minuten langer deed het gewone ijsblokje erover?|9 minuten|6 minuten § 6 minuten is de tijd van het blokje met zout zelf. Het verschil is 15 - 6 = 9 minuten.|15 minuten|21 minuten § 21 is 15 + 6. Je zoekt het verschil: 15 - 6 = 9 minuten.|15 − 6 = 9 minuten.',
+ '2|fase|{gSmelt}Het gewone ijsblokje smolt later dan het ijsblokje met zout. Hoeveel minuten later?|9 minuten|6 minuten § 6 minuten is de tijd van het blokje met zout zelf. Het verschil is 15 - 6 = 9 minuten.|15 minuten|21 minuten § 21 is 15 + 6. Je zoekt het verschil: 15 - 6 = 9 minuten.|15 − 6 = 9 minuten.',
  '3|fase|{gSmelt}Wat moest gelijk zijn om deze proef eerlijk te maken?|Even grote ijsblokjes|Evenveel zon voor alle blokjes § De zon was juist iets wat je vergeleek. Gelijk moest zijn: even grote blokjes.|Alle blokjes met zout § Als alle blokjes zout krijgen, kun je niet meer vergelijken. De blokjes moesten even groot zijn.|Het moest buiten regenen|Alleen wat je onderzoekt mag verschillen. De blokjes moeten even groot zijn.',
  '3|eigen|{tIsoleer}Welk potje bleef het langst warm?|Het potje met de sok|Het potje met folie § Met folie was het na 30 minuten 33 °C, met de sok nog 38 °C.|Het potje zonder jasje § Het potje zonder jasje was na 30 minuten het koudst: 29 °C. De sok hield het warmst.|Ze bleven even warm|Na 30 minuten was het potje met de sok nog 38 °C. De andere waren kouder.',
  '4|eigen|{tIsoleer}Hoeveel graden koelde het potje zonder jasje af in 30 minuten?|21 graden|29 graden § 29 graden is de eindtemperatuur. Hij koelde 50 - 29 = 21 graden af.|12 graden § 12 graden is de daling bij de sok. Zonder jasje: 50 - 29 = 21 graden.|9 graden|Van 50 °C naar 29 °C is 21 graden.',
@@ -196,7 +202,7 @@ vragen('K',[
 vragen('T',[
  '4|onderzoek|{tSlinger}Welke twee metingen moet je vergelijken om te zien of het gewicht uitmaakt?|50 cm met sleutel en 50 cm met sleutelbos|25 cm en 100 cm met sleutel § Bij 25 en 100 cm verandert de lengte. Om het gewicht te testen, moet de lengte gelijk blijven.|25 cm met sleutel en 50 cm met sleutelbos|Alle vier tegelijk § Als je alles tegelijk bekijkt, verandert de lengte ook. Vergelijk alleen het gewicht bij 50 cm.|Vergelijk metingen waarin alleen het gewicht verschilt en de lengte gelijk is.',
  '3|onderzoek|{tIsoleer}Waarom begonnen alle potjes met water van 50 °C?|Anders is de proef niet eerlijk|Omdat water altijd 50 °C is § Water is niet altijd 50 °C. Alle potjes moesten hetzelfde beginnen, anders is de proef niet eerlijk.|Zodat het sneller gaat|Dat maakt niet uit § Als het ene potje warmer begint, kun je niet eerlijk vergelijken.|Bij een eerlijke proef verschilt alleen het jasje, de rest blijft gelijk.',
- '3|onderzoek|{gSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd § Het gaat niet om tijd die verloopt. Je vergelijkt drie losse proefjes met staven.|Een cirkeldiagram, want het zijn delen van een geheel § Een cirkeldiagram is voor delen van een geheel. Hier vergelijk je drie losse proefjes.|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
+ '3|onderzoek|{tSmelt}Welke grafiek past het best bij deze metingen?|Een staafgrafiek, want je vergelijkt drie losse proefjes|Een lijngrafiek, want het gaat over tijd § Het gaat niet om tijd die verloopt. Je vergelijkt drie losse proefjes met staven.|Een cirkeldiagram, want het zijn delen van een geheel § Een cirkeldiagram is voor delen van een geheel. Hier vergelijk je drie losse proefjes.|Geen grafiek, alleen een tekening|Een staafgrafiek gebruik je om losse dingen te vergelijken. Een lijngrafiek laat zien hoe iets verandert.',
 ]);
 
 // Ronde 3: tekeningen van het oog, het oor, de bloedsomloop en de standen van de maan.

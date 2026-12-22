@@ -44,7 +44,8 @@ SCHEMA.p_jas = beeld('🧥 ❄️','Een winterjas en sneeuw');
 SCHEMA.p_vlinder = beeld('🦋','Een vlinder');
 SCHEMA.p_zwaluw = beeld('🐦 🍂','Een vogel in de herfst');
 SCHEMA.p_bij = beeld('🐝 🌼','Een bij en een bloem');
-SCHEMA.p_gelebloem = beeld('🌼','Een gele bloem');
+// pluizenbol van een paardenbloem: zelf getekend, want de emoji 🌼 is een andere bloem
+SCHEMA.p_pluisbol = svg(240,110,'Plaatje: een uitgebloeide paardenbloem met een pluizenbol',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M120 104 Q118 80 120 58" stroke="#5b8f3a" stroke-width="4" fill="none"/><path d="M119 92 Q100 84 92 96 Q106 98 119 94 Z" fill="#6aa84f"/><circle cx="120" cy="45" r="4" fill="#8d8d8d"/>${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180,x=120+30*Math.cos(a),y=45+30*Math.sin(a);return `<line x1="120" y1="45" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#b0b0b0" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#ffffff" stroke="#c8c8c8"/>`}).join('')}`);
 SCHEMA.p_cactus = beeld('🌵','Een cactus');
 SCHEMA.p_worm = beeld('🪱','Een regenworm');
 SCHEMA.p_bijenhotel = beeld('🐝 🏠','Een bij en een huisje');
@@ -61,7 +62,8 @@ SCHEMA.p_onweer = beeld('⛈️','Een onweerswolk');
 SCHEMA.p_gitaar = beeld('🎸','Een gitaar');
 SCHEMA.p_autozon = beeld('🚗 ☀️','Een auto in de zon');
 SCHEMA.p_bril = beeld('🥽','Een veiligheidsbril');
-SCHEMA.p_brug = beeld('🌉','Een brug');
+// brug met een stalen raamwerk: zelf getekend, want de emoji 🌉 laat geen raamwerk zien
+SCHEMA.p_brug = svg(240,110,'Plaatje: een stalen brug over het water',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><rect x="14" y="80" width="212" height="20" fill="#4fa3d1"/><rect x="20" y="72" width="200" height="8" fill="#607d8b"/><g stroke="#455a64" stroke-width="4" fill="none"><line x1="30" y1="72" x2="210" y2="72"/><line x1="50" y1="32" x2="190" y2="32"/><line x1="30" y1="72" x2="50" y2="32"/><line x1="210" y1="72" x2="190" y2="32"/>${[50,85,120,155].map(x=>`<line x1="${x}" y1="32" x2="${x+17.5}" y2="72"/><line x1="${x+35}" y1="32" x2="${x+17.5}" y2="72"/>`).join('')}</g>`);
 SCHEMA.p_huiswinter = beeld('🏠 ❄️','Een huis in de winter');
 SCHEMA.p_schijf = beeld('🥦 🧀','Groente en kaas');
 SCHEMA.p_snoep = beeld('🍬','Snoepjes');
