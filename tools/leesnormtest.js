@@ -22,6 +22,11 @@ const LIJST=process.argv.includes('--lijst');
     for(const x of VOLGORDE){ const q=typeof x==='string'?(d=>({b:+d[0],dom:d[1],sub:d[2],vraag:d[3]}))(x.split('|')):x; meet(q.b,q.dom+q.b+'.'+q.sub+' volgorde',q.vraag) }
     for(const k in INTRO) for(const bb in INTRO[k]){ const x=INTRO[k][bb]; x.tekst.forEach(t=>meet(+bb,k+' intro',t)); x.woorden.forEach(([w,u])=>meet(+bb,k+' intro-woord',u)) }
     for(const l of LDS) meet(band(l.niv),l.id+' uitleg',l.uitleg);
+    // Ontwerpen en Teken het zelf (keuring 16, 22-12): elke tekst op de band van de opdracht; de stappen op de laagste band die ze ziet
+    if(typeof ONTWERPEN!=='undefined'){ for(const x of ONTWERPEN){ const w='ontwerp '+x.id; meet(x.b,w,x.opdracht); meet(x.b,w,x.spullen);
+        for(const q of x.vragen){ meet(x.b,w+'-vraag',q.v); if(q.na) meet(x.b,w+'-na',q.na); (q.o||[]).forEach(o=>Array.isArray(o)?o.filter(t=>typeof t==='string').forEach(t=>meet(x.b,w+'-keuze',t)):meet(x.b,w+'-stap',o)) } }
+      const laag=Math.min(...ONTWERPEN.map(x=>x.b)); OW_STAPPEN.forEach(s=>[s.naam,s.uitleg,s.doe].forEach(t=>meet(laag,'ontwerpstap '+s.id,t))) }
+    if(typeof TEKEN!=='undefined') for(const x of TEKEN){ const w='teken '+x.id; meet(x.b,w,x.opdracht); x.keuzes.forEach(k=>k.uitleg&&meet(x.b,w+'-uitleg',k.uitleg)); (x.check||[]).forEach(t=>meet(x.b,w+'-check',t)) }
     const tel={1:0,2:0,3:0,4:0}; uit.forEach(x=>tel[x.b]++);
     return {tel,uit:uit.sort((a,c)=>a.b-c.b||c.n-a.n),totaal:zie.size};
   });
