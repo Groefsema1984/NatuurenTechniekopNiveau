@@ -20,7 +20,7 @@ function begripRegex(){
     for(const f of begripVormen(w)){ const k=f.toLowerCase(); if(!_begripVan[k]){ _begripVan[k]=w; vormen.push(f) } } }
   vormen.sort((a,b)=>b.length-a.length);   // langste eerst: "duurzame energie" vóór "energie"
   const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  _begripRegex=new RegExp('(?<![\\p{L}\\p{N}])('+vormen.map(rx).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  _begripRegex=new RegExp('(?:^|[^\\p{L}\\p{N}])('+vormen.map(rx).join('|')+')(?![\\p{L}\\p{N}])','giu')   // zonder terugkijken: werkt ook in oude Safari; m[1] = het begrip;
   return _begripRegex;
 }
 // maak in een stuk tekst op het scherm de begrippen aantikbaar (elk begrip één keer, hoogstens 3 per keer)
@@ -31,11 +31,11 @@ function markeerBegrippen(el,max=3,niet=null){
   const teksten=[]; while(loop.nextNode()) teksten.push(loop.currentNode);
   for(const t of teksten){ if(n>=max) break;
     const s=t.nodeValue; re.lastIndex=0; let m, laatst=0; const frag=document.createDocumentFragment(); let iets=false;
-    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()]; if(!w||gehad.has(w)||(niet&&niet.has(w))) continue;
+    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()], plek=m.index+m[0].length-m[1].length; if(!w||gehad.has(w)||(niet&&niet.has(w))) continue;
       gehad.add(w); n++; iets=true;
-      frag.appendChild(document.createTextNode(s.slice(laatst,m.index)));
+      frag.appendChild(document.createTextNode(s.slice(laatst,plek)));
       const k=document.createElement('button'); k.type='button'; k.className='begrip'; k.textContent=m[1]; k.dataset.b=w; k.title='Wat betekent '+w+'?';
-      k.addEventListener('click',e=>{ e.stopPropagation(); toonBegrip(w) }); frag.appendChild(k); laatst=m.index+m[1].length }
+      k.addEventListener('click',e=>{ e.stopPropagation(); toonBegrip(w) }); frag.appendChild(k); laatst=plek+m[1].length }
     if(iets){ frag.appendChild(document.createTextNode(s.slice(laatst))); t.parentNode.replaceChild(frag,t) } }
   return n;
 }

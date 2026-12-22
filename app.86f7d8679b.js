@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ef0bbffacb';
+const BOUW = '86f7d8679b';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -589,7 +589,7 @@ function normTekst(s,ld={}){
 // checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
 // zonder trema of accent (hindoeïsme zonder trema) en met spatie in plaats van koppelteken ("wij zij denken"). Alleen een koppelteken tussen letters: "-100" blijft min 100. Kennisvak: de inhoud telt, niet de spelling.
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
-const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/(?<=[\p{L}\p{N}])\s*-+\s*(?=\p{L})/gu,' ').replace(/\s+/g,' ').trim();
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/([\p{L}\p{N}])\s*-+\s*(?=\p{L})/gu,'$1 ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
   // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
@@ -7794,7 +7794,7 @@ function begripRegex(){
     for(const f of begripVormen(w)){ const k=f.toLowerCase(); if(!_begripVan[k]){ _begripVan[k]=w; vormen.push(f) } } }
   vormen.sort((a,b)=>b.length-a.length);   // langste eerst: "duurzame energie" vóór "energie"
   const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  _begripRegex=new RegExp('(?<![\\p{L}\\p{N}])('+vormen.map(rx).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  _begripRegex=new RegExp('(?:^|[^\\p{L}\\p{N}])('+vormen.map(rx).join('|')+')(?![\\p{L}\\p{N}])','giu')   // zonder terugkijken: werkt ook in oude Safari; m[1] = het begrip;
   return _begripRegex;
 }
 // maak in een stuk tekst op het scherm de begrippen aantikbaar (elk begrip één keer, hoogstens 3 per keer)
@@ -7805,11 +7805,11 @@ function markeerBegrippen(el,max=3,niet=null){
   const teksten=[]; while(loop.nextNode()) teksten.push(loop.currentNode);
   for(const t of teksten){ if(n>=max) break;
     const s=t.nodeValue; re.lastIndex=0; let m, laatst=0; const frag=document.createDocumentFragment(); let iets=false;
-    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()]; if(!w||gehad.has(w)||(niet&&niet.has(w))) continue;
+    while((m=re.exec(s))&&n<max){ const w=_begripVan[m[1].toLowerCase()], plek=m.index+m[0].length-m[1].length; if(!w||gehad.has(w)||(niet&&niet.has(w))) continue;
       gehad.add(w); n++; iets=true;
-      frag.appendChild(document.createTextNode(s.slice(laatst,m.index)));
+      frag.appendChild(document.createTextNode(s.slice(laatst,plek)));
       const k=document.createElement('button'); k.type='button'; k.className='begrip'; k.textContent=m[1]; k.dataset.b=w; k.title='Wat betekent '+w+'?';
-      k.addEventListener('click',e=>{ e.stopPropagation(); toonBegrip(w) }); frag.appendChild(k); laatst=m.index+m[1].length }
+      k.addEventListener('click',e=>{ e.stopPropagation(); toonBegrip(w) }); frag.appendChild(k); laatst=plek+m[1].length }
     if(iets){ frag.appendChild(document.createTextNode(s.slice(laatst))); t.parentNode.replaceChild(frag,t) } }
   return n;
 }
