@@ -17,43 +17,47 @@ const TK_GROND = `<rect x="0" y="130" width="300" height="30" fill="#c8e6c9"/>`;
 const TK_SCHADUW = (x,w) => `<ellipse cx="${x}" cy="134" rx="${w}" ry="6" fill="#555" opacity=".55"/>`;
 const TK_DOOS = (t,x,k) => `<rect x="${x-38}" y="60" width="76" height="40" rx="8" fill="${k}"/><text x="${x}" y="86" text-anchor="middle" style="font-size:15px;font-weight:700">${t}</text>`;
 const TK_PIJL = (x1,x2) => SVG_P(x1,80,x2,80);
-const TK_BAKJE = (dx,pos,r=7) => `<g transform="translate(${dx} 0)"><rect x="5" y="20" width="85" height="110" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>${pos.map(([x,y])=>`<circle cx="${x*0.8}" cy="${y*0.85}" r="${r}" fill="#1b8fb0"/>`).join('')}</g>`;
+// Eigen deeltjesposities (geen overlap: deeltjes raken elkaar hooguit, ijs en water ongeveer even vol)
+const TK_VAST=[]; for(let r=0;r<4;r++) for(let k=0;k<5;k++) TK_VAST.push([18+k*15,75+r*15]);
+const TK_VLOEI=[[16,120],[31,121],[46,119],[62,121],[78,120],[24,106],[40,105],[55,107],[71,105],[17,92],[33,91],[49,93],[66,91],[82,93],[26,77],[57,78],[74,77]];
+const TK_GAS=[[24,38],[70,50],[42,82],[78,102],[20,118],[55,125]];
+const TK_BAKJE = (dx,pos,r=6) => `<g transform="translate(${dx} 0)"><rect x="5" y="20" width="85" height="110" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>${pos.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1b8fb0"/>`).join('')}</g>`;
 const TK_DTLABELS = `<text x="50" y="150" text-anchor="middle" style="font-size:13px">ijs</text><text x="150" y="150" text-anchor="middle" style="font-size:13px">water</text><text x="250" y="150" text-anchor="middle" style="font-size:13px">waterdamp</text>`;
 const TEKEN = [
   { id:'schaduw', b:1, titel:'De schaduw van een boom', ic:'🌳',
-    opdracht:'Teken een lamp, een boom en de schaduw van de boom.',
+    opdracht:'Teken een lamp en een boom. Teken ook de schaduw.',
     keuzes:[
       { goed:1, svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(205,45) },
       { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(100,45), uitleg:'De schaduw valt niet naar de lamp toe. De boom houdt het licht tegen. Achter de boom is het donker.' },
-      { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(110,30)+TK_SCHADUW(195,30), uitleg:'Met één lamp is er één schaduw. Die valt aan de kant van de boom die van de lamp af ligt.' } ],
+      { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(110,30)+TK_SCHADUW(195,30), uitleg:'Met één lamp is er één schaduw. De schaduw valt achter de boom.' } ],
     check:['De schaduw ligt achter de boom.','Aan de kant waar de lamp niet is.'] },
   { id:'kring', b:2, titel:'Een lampje laten branden', ic:'💡',
     opdracht:'Teken een batterij, een lampje en de draden. Teken het zo dat het lampje brandt.',
     keuzes:[
-      { goed:1, svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48')+TK_DRAAD('M50 115 L50 140 L230 140 L230 108') },
-      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48'), uitleg:'Met één draad is de kring niet rond. De stroom moet van de ene pool via het lampje naar de andere pool.' },
-      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48')+TK_DRAAD('M60 55 L60 35 L120 35 L120 140 L230 140 L230 108'), uitleg:'Beide draden zitten aan de pluspool. Dan kan de stroom niet rond. Eén draad moet naar de minpool.' } ],
+      { goed:1, svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100')+TK_DRAAD('M50 115 L50 140 L230 140 L230 108') },
+      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100'), uitleg:'Met één draad is de kring niet rond. De stroom gaat via het lampje van pool naar pool.' },
+      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100')+TK_DRAAD('M60 55 L60 35 L120 35 L120 140 L230 140 L230 108'), uitleg:'Beide draden zitten aan de pluspool. Dan kan de stroom niet rond. Eén draad moet naar de minpool.' } ],
     check:['Er loopt een draad van de pluspool naar het lampje.','Er loopt een draad van het lampje naar de minpool.','De kring is helemaal rond, zonder open plek.'] },
   { id:'dagnacht', b:2, titel:'Dag en nacht op aarde', ic:'🌍',
     opdracht:'Teken de zon en de aarde. Kleur de kant van de aarde waar het nacht is donker.',
     keuzes:[
       { goed:1, svg:TK_ZON+TK_AARDE('rechts') },
       { svg:TK_ZON+TK_AARDE('links'), uitleg:'Aan de kant waar de zon op schijnt, is het dag. Nacht is aan de kant die van de zon af ligt.' },
-      { svg:TK_ZON+TK_AARDE('boven'), uitleg:'Nacht is niet boven of onder. Nacht is de kant van de aarde die van de zon af gedraaid is.' } ],
+      { svg:TK_ZON+TK_AARDE('boven'), uitleg:'Nacht is niet boven of onder. Het is nacht aan de kant die van de zon af ligt.' } ],
     check:['De helft van de aarde naar de zon toe is licht.','De helft van de zon af is donker.'] },
   { id:'keten', b:2, titel:'Een voedselketen met pijlen', ic:'🦊',
     opdracht:'Teken een voedselketen met gras, een konijn en een vos. Zet pijlen tussen de plaatjes.',
     keuzes:[
       { goed:1, svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(86,110)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(191,215)+TK_DOOS('vos',255,'#ff8a65') },
-      { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(110,86)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(215,191)+TK_DOOS('vos',255,'#ff8a65'), uitleg:'De pijl wijst naar wie eet. Het konijn eet het gras, dus de pijl gaat van gras naar konijn.' },
+      { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(110,86)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(215,191)+TK_DOOS('vos',255,'#ff8a65'), uitleg:'De pijl wijst naar wie eet. Het konijn eet gras. Dus de pijl gaat van gras naar konijn.' },
       { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(86,110)+TK_DOOS('vos',150,'#ff8a65')+TK_PIJL(191,215)+TK_DOOS('konijn',255,'#bcaaa4'), uitleg:'Een vos eet geen gras. Het konijn eet het gras, en de vos eet het konijn.' } ],
     check:['Je begint bij de plant: het gras.','Elke pijl wijst naar het dier dat eet.'] },
   { id:'deeltjes', b:3, titel:'Deeltjes in ijs, water en waterdamp', ic:'🧊',
     opdracht:'Teken drie bakjes: ijs, water en waterdamp. Teken in elk bakje de deeltjes.',
     keuzes:[
-      { goed:1, svg:TK_BAKJE(5,DT_VAST)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_GAS)+TK_DTLABELS },
-      { svg:TK_BAKJE(5,DT_GAS)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_VAST)+TK_DTLABELS, uitleg:'Het is andersom. In ijs zitten de deeltjes vast in rijen. In waterdamp zitten ze ver uit elkaar.' },
-      { svg:TK_BAKJE(5,DT_VAST)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_GAS,13)+TK_DTLABELS, uitleg:'De deeltjes worden niet groter als water verdampt. Ze komen alleen verder uit elkaar.' } ],
+      { goed:1, svg:TK_BAKJE(5,TK_VAST)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_GAS)+TK_DTLABELS },
+      { svg:TK_BAKJE(5,TK_GAS)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_VAST)+TK_DTLABELS, uitleg:'Het is andersom. In ijs zitten de deeltjes vast in rijen. In waterdamp zitten ze ver uit elkaar.' },
+      { svg:TK_BAKJE(5,TK_VAST)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_GAS,11)+TK_DTLABELS, uitleg:'De deeltjes worden niet groter als water verdampt. Ze komen alleen verder uit elkaar.' } ],
     check:['In ijs zitten de deeltjes vast in rijen.','In water zitten ze dicht bij elkaar, door elkaar.','In waterdamp zitten ze ver uit elkaar.','De deeltjes zijn overal even groot.'] },
 ];
 let TK = null;   // {id, stap: 'teken' | 'kies' | 'klaar', volgorde, fout}

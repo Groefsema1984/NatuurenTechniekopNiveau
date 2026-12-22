@@ -262,7 +262,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4f6cd4745d';
+const BOUW = 'c0046072c1';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -4243,7 +4243,7 @@ SCHEMA.p_bij = beeld('🐝 🌼','Een bij en een bloem');
 SCHEMA.p_pluisbol = svg(240,110,'Plaatje: een uitgebloeide paardenbloem met een pluizenbol',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M120 104 Q118 80 120 58" stroke="#5b8f3a" stroke-width="4" fill="none"/><path d="M119 92 Q100 84 92 96 Q106 98 119 94 Z" fill="#6aa84f"/><circle cx="120" cy="45" r="4" fill="#8d8d8d"/>${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180,x=120+30*Math.cos(a),y=45+30*Math.sin(a);return `<line x1="120" y1="45" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#b0b0b0" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#ffffff" stroke="#c8c8c8"/>`}).join('')}`);
 SCHEMA.p_cactus = beeld('🌵','Een cactus');
 // regenworm, glijbaan en ijsbeer: zelf getekend, want die emoji zijn te nieuw voor oudere iPads (na emojiversie 12)
-SCHEMA.p_worm = svg(240,110,'Plaatje: een regenworm',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><rect x="4" y="74" width="232" height="32" fill="#a1887f"/><path d="M50 70 C 70 40, 95 40, 115 62 S 160 84, 190 52" stroke="#e57373" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M98 50 l0 12 M106 52 l0 12" stroke="#c75a5a" stroke-width="2"/><circle cx="188" cy="50" r="2" fill="#5d4037"/>`);
+SCHEMA.p_worm = svg(240,110,'Plaatje: een regenworm',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M50 100 C 55 60, 95 40, 115 62 S 160 84, 190 52" stroke="#e57373" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M4 74 H236 V88 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#a1887f"/><path d="M98 50 l0 12 M106 52 l0 12" stroke="#c75a5a" stroke-width="2"/><circle cx="188" cy="50" r="2" fill="#5d4037"/>`);
 SCHEMA.p_bijenhotel = beeld('🐝 🏠','Een bij en een huisje');
 SCHEMA.p_pan = beeld('🍳','Een koekenpan');
 SCHEMA.p_regenjas = beeld('🧥 🌧️','Een jas in de regen');
@@ -4267,11 +4267,11 @@ SCHEMA.p_skate = beeld('🛹','Een skateboard');
 SCHEMA.p_gamen = beeld('🎮 🌙','Een spelcomputer in de avond');
 SCHEMA.p_wegwinter = beeld('🛣️ ❄️','Een weg in de winter');
 SCHEMA.p_thee = beeld('🍵','Een kop thee');
-SCHEMA.p_glijbaan = svg(240,110,'Plaatje: een glijbaan',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><rect x="4" y="96" width="232" height="10" fill="#c8e6c9"/><g stroke="#455a64" stroke-width="4"><line x1="60" y1="30" x2="60" y2="96"/><line x1="80" y1="30" x2="80" y2="96"/>${[45,60,75,90].map(y=>`<line x1="60" y1="${y}" x2="80" y2="${y}"/>`).join('')}</g><path d="M80 30 L95 30 Q120 32 150 80 Q160 96 190 96" stroke="#ef5350" stroke-width="9" fill="none" stroke-linecap="round"/>`);
+SCHEMA.p_glijbaan = svg(240,110,'Plaatje: een glijbaan',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M4 88 H236 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#c8e6c9"/><g stroke="#455a64" stroke-width="4"><line x1="60" y1="30" x2="60" y2="96"/><line x1="80" y1="30" x2="80" y2="96"/>${[45,60,75,90].map(y=>`<line x1="60" y1="${y}" x2="80" y2="${y}"/>`).join('')}</g><path d="M80 30 L95 30 Q120 32 150 80 Q160 96 190 96" stroke="#ef5350" stroke-width="9" fill="none" stroke-linecap="round"/>`);
 SCHEMA.p_boot = beeld('⛵','Een zeilboot');
 SCHEMA.p_walvis = beeld('🐋','Een walvis');
 SCHEMA.p_schildpad = beeld('🐢 🌊','Een schildpad in de zee');
-SCHEMA.p_ijsbeer = svg(240,110,'Plaatje: een ijsbeer op het ijs',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#dcecf7"/><rect x="4" y="84" width="232" height="22" fill="#ffffff"/><g fill="#fbfaf3" stroke="#b0bec5" stroke-width="2"><ellipse cx="115" cy="62" rx="48" ry="24"/><rect x="80" y="70" width="14" height="22" rx="6"/><rect x="132" y="70" width="14" height="22" rx="6"/><circle cx="168" cy="54" r="16"/><circle cx="160" cy="40" r="5"/></g><circle cx="174" cy="51" r="2" fill="#333"/><circle cx="183" cy="57" r="3" fill="#333"/>`);
+SCHEMA.p_ijsbeer = svg(240,110,'Plaatje: een ijsbeer op het ijs',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#dcecf7"/><path d="M4 84 H236 V88 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#eef4f8" stroke="#9cc3dc" stroke-width="2"/><g fill="#fbfaf3" stroke="#b0bec5" stroke-width="2"><ellipse cx="115" cy="62" rx="48" ry="24"/><rect x="80" y="70" width="14" height="22" rx="6"/><rect x="132" y="70" width="14" height="22" rx="6"/><circle cx="168" cy="54" r="16"/><circle cx="160" cy="40" r="5"/></g><circle cx="174" cy="51" r="2" fill="#333"/><circle cx="183" cy="57" r="3" fill="#333"/>`);
 SCHEMA.p_boom = beeld('🌳','Een boom');
 SCHEMA.p_mug = beeld('🦟','Een mug');
 SCHEMA.p_kamerplant = beeld('🌱','Een plantje');
@@ -8308,8 +8308,8 @@ const OW_STAPPEN = [
   { id: 'probleem', naam: 'Het probleem', uitleg: 'Een ontwerp lost een probleem op. Zeg eerst precies wat het moet kunnen.', doe: 'Schrijf in één zin op wat je ontwerp moet doen.' },
   { id: 'eisen', naam: 'De eisen', uitleg: 'Eisen zeggen waar het ontwerp aan moet voldoen. Later kijk je met de eisen of het gelukt is.', doe: 'Schrijf de eisen onder elkaar op.' },
   { id: 'ideeen', naam: 'Ideeën bedenken', uitleg: 'Bedenk meerdere ideeën voordat je kiest. Het eerste idee is niet altijd het beste.', doe: 'Maak van minstens drie ideeën een snelle schets.' },
-  { id: 'kiezen', naam: 'Kiezen', uitleg: 'Kies het idee dat het best aan de eisen voldoet, niet het idee dat je het leukst vindt.', doe: 'Zet een sterretje bij het idee dat je kiest en schrijf erbij waarom.' },
-  { id: 'testen', naam: 'Maken en testen', uitleg: 'Bouw je ontwerp en test het eerlijk: steeds op dezelfde manier, en liefst een paar keer.', doe: 'Bouw je ontwerp, test het en schrijf de uitkomst op.' },
+  { id: 'kiezen', naam: 'Kiezen', uitleg: 'Kies het idee dat het best aan de eisen voldoet. Niet het idee dat je het leukst vindt.', doe: 'Zet een sterretje bij het idee dat je kiest. Schrijf erbij waarom.' },
+  { id: 'testen', naam: 'Maken en testen', uitleg: 'Bouw je ontwerp en test het eerlijk. Doe het steeds op dezelfde manier, en liefst een paar keer.', doe: 'Bouw je ontwerp, test het en schrijf de uitkomst op.' },
   { id: 'verbeteren', naam: 'Verbeteren', uitleg: 'Een test die mislukt, laat zien wat beter kan. Verander één ding en test opnieuw.', doe: 'Schrijf op wat je verandert, en test nog een keer.' }
 ];
 // Stap 3 (ideeën) is bij elke opdracht gelijk.
@@ -8319,8 +8319,8 @@ const ONTWERPEN = [
     opdracht: 'Maak een brug van papier tussen twee stapels boeken. De stapels staan 20 centimeter uit elkaar. Een speelgoedauto moet eroverheen kunnen.',
     spullen: 'Papier, plakband, twee stapels boeken, een speelgoedauto, een liniaal.',
     vragen: [
-      { vorm: 'mc', v: 'Wat is het probleem dat je ontwerp moet oplossen?', o: [['Een auto moet over een gat van 20 cm kunnen', 1], ['Je moet een zo mooi mogelijke tekening maken', 0, 'Mooi mag, maar het gaat erom dat de auto over het gat kan.'], ['Je moet zo veel mogelijk papier gebruiken', 0, 'Hoeveel papier je gebruikt, is niet het probleem. De auto moet over het gat.']] },
-      { vorm: 'meer', v: 'Welke zinnen zijn eisen voor deze brug? Kies er 3.', o: [['De brug is minstens 20 cm lang', 1, 'Het gat is 20 cm, dus de brug moet minstens zo lang zijn.'], ['De brug draagt de speelgoedauto', 1, 'Dat is juist waar het om gaat: de auto moet eroverheen.'], ['De brug is rood', 0, 'De kleur staat niet in de opdracht. Dat is geen eis.'], ['Je maakt de brug van papier', 1, 'De opdracht zegt: een brug van papier. Dat is een eis.']] },
+      { vorm: 'mc', v: 'Wat is het probleem dat je ontwerp moet oplossen?', o: [['Een auto moet over een gat van 20 cm kunnen', 1], ['Je moet een zo mooi mogelijke tekening maken', 0, 'Mooi mag. Maar de auto moet over het gat kunnen.'], ['Je moet zo veel mogelijk papier gebruiken', 0, 'Hoeveel papier je gebruikt, is niet het probleem. De auto moet over het gat.']] },
+      { vorm: 'meer', v: 'Welke zinnen zijn eisen voor deze brug? Kies er 3.', o: [['De brug is minstens 20 cm lang', 1, 'Het gat is 20 cm. Dus de brug moet minstens zo lang zijn.'], ['De brug draagt de speelgoedauto', 1, 'Dat is juist waar het om gaat: de auto moet eroverheen.'], ['De brug is rood', 0, 'De kleur staat niet in de opdracht. Dat is geen eis.'], ['Je maakt de brug van papier', 1, 'De opdracht zegt: een brug van papier. Dat is een eis.']] },
       OW_IDEEEN,
       { vorm: 'volg', v: 'Je kiest tussen drie ideeën. Tik de stappen aan in de goede volgorde.', o: ['Lees de eisen nog eens', 'Kijk bij elk idee of het aan de eisen voldoet', 'Kies het idee dat het best past'] },
       { vorm: 'mc', v: 'Je test twee bruggen. Wat is een eerlijke test?', o: [['Elke brug met dezelfde auto en hetzelfde gat', 1], ['De ene auto hard duwen en de andere zacht', 0, 'Dan verander je twee dingen tegelijk. Test elke brug op dezelfde manier.'], ['Alleen de brug testen die je het mooist vindt', 0, 'Dan weet je niet of de andere brug misschien sterker is.']] },
@@ -8333,9 +8333,9 @@ const ONTWERPEN = [
       { vorm: 'mc', v: 'Wanneer is je bootje goed gelukt?', o: [['Als het veel knikkers draagt en blijft drijven', 1], ['Als het lijkt op een echte boot met zeil', 0, 'Hoe het eruitziet, is niet de opdracht. Het moet veel knikkers dragen.'], ['Als het in één minuut klaar is', 0, 'Snel klaar zijn is geen doel van deze opdracht.']] },
       { vorm: 'meer', v: 'Welke zinnen zijn eisen voor het bootje? Kies er 2.', o: [['Je gebruikt één vel folie van 20 bij 20 cm', 1, 'Dat staat in de opdracht, dus het is een eis.'], ['Het bootje blijft drijven met knikkers erin', 1, 'Dat is het doel van het ontwerp.'], ['Het bootje heeft een zeil', 0, 'Een zeil staat niet in de opdracht.'], ['Het bootje is zo zwaar mogelijk', 0, 'Zwaar helpt niet. Dan zakt het bootje juist dieper.']] },
       OW_IDEEEN,
-      { vorm: 'volg', v: 'Je kiest de vorm van je bootje. Tik de stappen aan in de goede volgorde.', o: ['Lees de eisen nog eens', 'Kijk bij elke schets hoe breed de bodem en hoe hoog de randen zijn', 'Kies de vorm die het meeste water opzij kan duwen'] },
-      { vorm: 'mc', v: 'Bij je test rollen alle knikkers naar één kant en het bootje kantelt. Wat verander je?', o: [['Je legt de knikkers verspreid over de bodem', 1], ['Je gebruikt voortaan grotere knikkers', 0, 'Grotere knikkers zijn zwaarder. Het kantelen komt doordat ze aan één kant liggen.'], ['Je doet minder water in de bak', 0, 'De hoeveelheid water in de bak maakt voor het kantelen niet uit.']] },
-      { vorm: 'meer', v: 'Je bootje zinkt al bij 10 knikkers. Welke verbeteringen kunnen helpen? Kies er 2.', o: [['De bodem breder maken', 1, 'Een bredere bodem duwt meer water opzij, dus het bootje draagt meer.'], ['De randen een stukje hoger maken', 1, 'Met hogere randen kan het bootje dieper zakken voordat er water in loopt.'], ['Een gaatje in de bodem prikken', 0, 'Door een gaatje loopt water naar binnen en zinkt het bootje sneller.'], ['De folie dubbelvouwen tot een kleiner bootje', 0, 'Een kleiner bootje duwt minder water opzij en draagt minder.']] }
+      { vorm: 'volg', v: 'Je kiest de vorm van je bootje. Tik de stappen aan in de goede volgorde.', o: ['Lees de eisen nog eens', 'Kijk bij elke schets naar de bodem en de randen', 'Kies de vorm die het meeste water opzij kan duwen'] },
+      { vorm: 'mc', v: 'Bij je test rollen alle knikkers naar één kant. Het bootje kantelt. Wat verander je?', o: [['Je legt de knikkers verspreid over de bodem', 1], ['Je gebruikt voortaan grotere knikkers', 0, 'Grotere knikkers zijn zwaarder. Het kantelen komt doordat ze aan één kant liggen.'], ['Je doet minder water in de bak', 0, 'De hoeveelheid water in de bak maakt voor het kantelen niet uit.']] },
+      { vorm: 'meer', v: 'Je bootje zinkt al bij 10 knikkers. Welke verbeteringen kunnen helpen? Kies er 2.', o: [['De bodem breder maken', 1, 'Een bredere bodem duwt meer water opzij, dus het bootje draagt meer.'], ['De randen een stukje hoger maken', 1, 'Met hogere randen kan het bootje dieper zakken. Pas later loopt er water in.'], ['Een gaatje in de bodem prikken', 0, 'Door een gaatje loopt water naar binnen en zinkt het bootje sneller.'], ['De folie dubbelvouwen tot een kleiner bootje', 0, 'Een kleiner bootje duwt minder water opzij en draagt minder.']] }
     ] },
   { id: 'ei', b: 3, titel: 'Een ei dat een val overleeft', ic: '🥚',
     opdracht: 'Ontwerp een verpakking waarmee een rauw ei een val van 2 meter heel overleeft. Je mag alleen papier, rietjes, plakband en elastiekjes gebruiken.',
@@ -8592,43 +8592,47 @@ const TK_GROND = `<rect x="0" y="130" width="300" height="30" fill="#c8e6c9"/>`;
 const TK_SCHADUW = (x,w) => `<ellipse cx="${x}" cy="134" rx="${w}" ry="6" fill="#555" opacity=".55"/>`;
 const TK_DOOS = (t,x,k) => `<rect x="${x-38}" y="60" width="76" height="40" rx="8" fill="${k}"/><text x="${x}" y="86" text-anchor="middle" style="font-size:15px;font-weight:700">${t}</text>`;
 const TK_PIJL = (x1,x2) => SVG_P(x1,80,x2,80);
-const TK_BAKJE = (dx,pos,r=7) => `<g transform="translate(${dx} 0)"><rect x="5" y="20" width="85" height="110" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>${pos.map(([x,y])=>`<circle cx="${x*0.8}" cy="${y*0.85}" r="${r}" fill="#1b8fb0"/>`).join('')}</g>`;
+// Eigen deeltjesposities (geen overlap: deeltjes raken elkaar hooguit, ijs en water ongeveer even vol)
+const TK_VAST=[]; for(let r=0;r<4;r++) for(let k=0;k<5;k++) TK_VAST.push([18+k*15,75+r*15]);
+const TK_VLOEI=[[16,120],[31,121],[46,119],[62,121],[78,120],[24,106],[40,105],[55,107],[71,105],[17,92],[33,91],[49,93],[66,91],[82,93],[26,77],[57,78],[74,77]];
+const TK_GAS=[[24,38],[70,50],[42,82],[78,102],[20,118],[55,125]];
+const TK_BAKJE = (dx,pos,r=6) => `<g transform="translate(${dx} 0)"><rect x="5" y="20" width="85" height="110" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>${pos.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1b8fb0"/>`).join('')}</g>`;
 const TK_DTLABELS = `<text x="50" y="150" text-anchor="middle" style="font-size:13px">ijs</text><text x="150" y="150" text-anchor="middle" style="font-size:13px">water</text><text x="250" y="150" text-anchor="middle" style="font-size:13px">waterdamp</text>`;
 const TEKEN = [
   { id:'schaduw', b:1, titel:'De schaduw van een boom', ic:'🌳',
-    opdracht:'Teken een lamp, een boom en de schaduw van de boom.',
+    opdracht:'Teken een lamp en een boom. Teken ook de schaduw.',
     keuzes:[
       { goed:1, svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(205,45) },
       { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(100,45), uitleg:'De schaduw valt niet naar de lamp toe. De boom houdt het licht tegen. Achter de boom is het donker.' },
-      { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(110,30)+TK_SCHADUW(195,30), uitleg:'Met één lamp is er één schaduw. Die valt aan de kant van de boom die van de lamp af ligt.' } ],
+      { svg:TK_GROND+TK_LAMPJE+TK_BOOM+TK_SCHADUW(110,30)+TK_SCHADUW(195,30), uitleg:'Met één lamp is er één schaduw. De schaduw valt achter de boom.' } ],
     check:['De schaduw ligt achter de boom.','Aan de kant waar de lamp niet is.'] },
   { id:'kring', b:2, titel:'Een lampje laten branden', ic:'💡',
     opdracht:'Teken een batterij, een lampje en de draden. Teken het zo dat het lampje brandt.',
     keuzes:[
-      { goed:1, svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48')+TK_DRAAD('M50 115 L50 140 L230 140 L230 108') },
-      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48'), uitleg:'Met één draad is de kring niet rond. De stroom moet van de ene pool via het lampje naar de andere pool.' },
-      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L230 25 L230 48')+TK_DRAAD('M60 55 L60 35 L120 35 L120 140 L230 140 L230 108'), uitleg:'Beide draden zitten aan de pluspool. Dan kan de stroom niet rond. Eén draad moet naar de minpool.' } ],
+      { goed:1, svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100')+TK_DRAAD('M50 115 L50 140 L230 140 L230 108') },
+      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100'), uitleg:'Met één draad is de kring niet rond. De stroom gaat via het lampje van pool naar pool.' },
+      { svg:TK_BAT+TK_LAMP(false)+TK_DRAAD('M50 55 L50 25 L190 25 L190 100 L222 100')+TK_DRAAD('M60 55 L60 35 L120 35 L120 140 L230 140 L230 108'), uitleg:'Beide draden zitten aan de pluspool. Dan kan de stroom niet rond. Eén draad moet naar de minpool.' } ],
     check:['Er loopt een draad van de pluspool naar het lampje.','Er loopt een draad van het lampje naar de minpool.','De kring is helemaal rond, zonder open plek.'] },
   { id:'dagnacht', b:2, titel:'Dag en nacht op aarde', ic:'🌍',
     opdracht:'Teken de zon en de aarde. Kleur de kant van de aarde waar het nacht is donker.',
     keuzes:[
       { goed:1, svg:TK_ZON+TK_AARDE('rechts') },
       { svg:TK_ZON+TK_AARDE('links'), uitleg:'Aan de kant waar de zon op schijnt, is het dag. Nacht is aan de kant die van de zon af ligt.' },
-      { svg:TK_ZON+TK_AARDE('boven'), uitleg:'Nacht is niet boven of onder. Nacht is de kant van de aarde die van de zon af gedraaid is.' } ],
+      { svg:TK_ZON+TK_AARDE('boven'), uitleg:'Nacht is niet boven of onder. Het is nacht aan de kant die van de zon af ligt.' } ],
     check:['De helft van de aarde naar de zon toe is licht.','De helft van de zon af is donker.'] },
   { id:'keten', b:2, titel:'Een voedselketen met pijlen', ic:'🦊',
     opdracht:'Teken een voedselketen met gras, een konijn en een vos. Zet pijlen tussen de plaatjes.',
     keuzes:[
       { goed:1, svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(86,110)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(191,215)+TK_DOOS('vos',255,'#ff8a65') },
-      { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(110,86)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(215,191)+TK_DOOS('vos',255,'#ff8a65'), uitleg:'De pijl wijst naar wie eet. Het konijn eet het gras, dus de pijl gaat van gras naar konijn.' },
+      { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(110,86)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(215,191)+TK_DOOS('vos',255,'#ff8a65'), uitleg:'De pijl wijst naar wie eet. Het konijn eet gras. Dus de pijl gaat van gras naar konijn.' },
       { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(86,110)+TK_DOOS('vos',150,'#ff8a65')+TK_PIJL(191,215)+TK_DOOS('konijn',255,'#bcaaa4'), uitleg:'Een vos eet geen gras. Het konijn eet het gras, en de vos eet het konijn.' } ],
     check:['Je begint bij de plant: het gras.','Elke pijl wijst naar het dier dat eet.'] },
   { id:'deeltjes', b:3, titel:'Deeltjes in ijs, water en waterdamp', ic:'🧊',
     opdracht:'Teken drie bakjes: ijs, water en waterdamp. Teken in elk bakje de deeltjes.',
     keuzes:[
-      { goed:1, svg:TK_BAKJE(5,DT_VAST)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_GAS)+TK_DTLABELS },
-      { svg:TK_BAKJE(5,DT_GAS)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_VAST)+TK_DTLABELS, uitleg:'Het is andersom. In ijs zitten de deeltjes vast in rijen. In waterdamp zitten ze ver uit elkaar.' },
-      { svg:TK_BAKJE(5,DT_VAST)+TK_BAKJE(105,DT_VLOEI)+TK_BAKJE(205,DT_GAS,13)+TK_DTLABELS, uitleg:'De deeltjes worden niet groter als water verdampt. Ze komen alleen verder uit elkaar.' } ],
+      { goed:1, svg:TK_BAKJE(5,TK_VAST)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_GAS)+TK_DTLABELS },
+      { svg:TK_BAKJE(5,TK_GAS)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_VAST)+TK_DTLABELS, uitleg:'Het is andersom. In ijs zitten de deeltjes vast in rijen. In waterdamp zitten ze ver uit elkaar.' },
+      { svg:TK_BAKJE(5,TK_VAST)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_GAS,11)+TK_DTLABELS, uitleg:'De deeltjes worden niet groter als water verdampt. Ze komen alleen verder uit elkaar.' } ],
     check:['In ijs zitten de deeltjes vast in rijen.','In water zitten ze dicht bij elkaar, door elkaar.','In waterdamp zitten ze ver uit elkaar.','De deeltjes zijn overal even groot.'] },
 ];
 let TK = null;   // {id, stap: 'teken' | 'kies' | 'klaar', volgorde, fout}
