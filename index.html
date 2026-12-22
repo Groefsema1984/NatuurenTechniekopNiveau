@@ -848,6 +848,11 @@ body.filmopen{overflow:hidden}
 .filmtegel span{padding:8px 10px}
 .filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
 .filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
+/* Teken het zelf (grote ronde 22-12) */
+.tkkeuzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.tkkeuze{padding:6px;height:auto}
+.tkkeuze svg,.kaart>svg.fig{width:100%;height:auto;display:block}
+.tkcheck li{margin:4px 0}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Natuur & Techniek op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -927,7 +932,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.15726a1b9c.js"></script>
+<script src="app.b12f0ae303.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

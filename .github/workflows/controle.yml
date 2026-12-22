@@ -77,6 +77,7 @@ jobs:
           node tools/niveautest.js
           node tools/zelfchecktest.js
           node tools/ontwerptest.js
+          node tools/tekentest.js
           node tools/filmtest.js
           node tools/paspoorttest.js
           node tools/dossiertest.js
