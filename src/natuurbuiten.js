@@ -62,11 +62,14 @@ const REGIOS = [
 ];
 
 // Zoekkaart: [icoon, wat zoek je, seizoenen (l z h w)]. Algemene dingen die je bijna overal vindt staan in ZOEK_ALGEMEEN.
+// Eigen plaatje: er is geen emoji van een mossel tot en met versie 11 (oude iPads).
+const MOSSEL_IC='<svg viewBox="0 0 40 24" width="1.2em" height="1em" style="vertical-align:-.15em"><path d="M3 13 C8 3 26 1 37 8 C30 20 12 23 3 13 Z" fill="#1f2a44"/><path d="M5 13 C12 8 25 7 34 9" stroke="#5b6b8c" stroke-width="1.5" fill="none"/></svg>';
+const NONNETJE_IC='<svg viewBox="0 0 40 32" width="1.1em" height="1em" style="vertical-align:-.15em"><path d="M20 4 C31 4 37 14 35 22 C33 28 7 28 5 22 C3 14 9 4 20 4 Z" fill="#f2a7b8"/><path d="M20 26 V8 M14 26 L17 8 M26 26 L23 8" stroke="#d97a92" stroke-width="1.4" fill="none"/></svg>';
 const ZOEK_ALGEMEEN = [
   ['🕊️','een veer','lzhw'],['🐾','een pootafdruk','lzhw'],['🕸️','een spinnenweb','lzh'],['🐦','een vogel die zingt','lzhw'],
-  ['🌿','mos op een stam of steen','lzhw'],['🍂','een dood blad','hw'],['🌸','een bloeiende bloem','lz'],['🐞','een kever of lieveheersbeestje','lz'],
+  ['💚','mos op een stam of steen','lzhw'],['🍂','een dood blad','hw'],['🌸','een bloeiende bloem','lz'],['🐞','een kever of lieveheersbeestje','lz'],
   ['🦋','een vlinder','lz'],['🍄','een paddenstoel','h'],['🐌','een slak of slakkenhuisje','lzh'],['☁️','een wolk met een vorm','lzhw'],
-  ['🗑️','afval dat je opruimt (met handschoen)','lzhw'],['❄️','rijp of ijs','w'],['🌳','een dode boomstam of tak','lzhw']
+  ['🗑️','afval dat je opruimt (met handschoen)','lzhw'],['🌫️','rijp op gras of blad','w'],['🌳','een dode boomstam of tak','lzhw']
 ];
 
 // Landschap: dezelfde ids en namen als de set "Landschappen van Nederland" in Topo op Niveau
@@ -123,7 +126,7 @@ const GEBIEDEN = {
     algemeen:['🕊️','🐾','🐦','☁️','🗑️'],
     kort:'Het strand verandert elke dag. Twee keer per dag komt het water hoog (vloed) en twee keer per dag zakt het weer (eb). Waar het water het hoogst kwam, laat de zee een streep achter: de vloedlijn. Daar vind je schelpen, zeewier, eikapsels van roggen en helaas ook plastic.',
     jong:'Aan zee komt het water een paar keer per dag dichterbij en gaat het weer weg. Waar het water het verst kwam, ligt een streep met schelpen en wier. Daar kun je van alles vinden.',
-    zoek:[['🐚','een kokkel (schelp met ribbels)','lzhw'],['🐚','een mossel (blauwzwarte schelp)','lzhw'],['📏','een scheermes (lange smalle schelp)','lzhw'],['🐚','een nonnetje (klein roze schelpje)','lzhw'],
+    zoek:[['🐚','een kokkel (schelp met ribbels)','lzhw'],[MOSSEL_IC,'een mossel (blauwzwarte schelp)','lzhw'],['📏','een scheermes (lange smalle schelp)','lzhw'],[NONNETJE_IC,'een nonnetje (klein roze schelpje)','lzhw'],
       ['🕳️','een schelp met een rond gaatje','lzhw'],['⚫','een eikapsel van een rog (zwart zakje met vier punten)','lzhw'],['🌿','zeewier','lzhw'],['🦀','het schild van een krab','lzhw'],
       ['〰️','de vloedlijn','lzhw'],['🌊','schuim op het strand','lzh'],['⚠️','een kwal (niet aanraken)','z'],['🐦','een scholekster (zwart-wit met oranje snavel)','lzhw'],
       ['🏃','strandlopertjes die langs het water rennen','lhw'],['🔭','een zeehond (alleen van ver bekijken)','lhw'],['🌾','helm op de duinvoet','lzhw'],['🏝️','een zandribbel of geultje met water bij eb','lzhw']],
@@ -266,7 +269,7 @@ const GEBIEDEN = {
     kort:'De Oosterschelde is een zeearm in Zeeland en het grootste nationale park van Nederland. Bij de stormvloedkering kan de zee dicht, maar meestal staan de deuren open. Daardoor komt elke dag eb en vloed binnen. Bij eb vallen de slikken droog: modderige platen met wormen, krabben en schelpdieren. Daar zoeken wadvogels hun eten. De schorren liggen hoger en lopen alleen bij heel hoog water onder. Op de zandplaten rusten zeehonden.',
     jong:'Hier komt de zee twee keer per dag hoog en gaat hij weer weg. Bij laag water zie je modder met wormen en krabbetjes. Daar eten veel vogels van.',
     zoek:[['🌊','de stormvloedkering of een dijk','lzhw'],['⬛','het slik bij eb (modder met gaatjes)','lzhw'],['🌀','hoopjes van een zeepier (zandkrulletjes)','lzhw'],['🦀','een strandkrab','lzh'],
-      ['🐚','een oester of mossel','lzhw'],['🐦','een scholekster (zwart-wit met oranje snavel)','lzhw'],['🐦','een lepelaar (witte vogel met lepelsnavel)','lz'],['🌿','zeekraal of lamsoor op het schor','zh'],
+      ['🐚','een oester of mossel','lzhw'],['🐦','een scholekster (zwart-wit met oranje snavel)','lzhw'],['🥄','een lepelaar (witte vogel met lepelsnavel)','lz'],['🌿','zeekraal of lamsoor op het schor','zh'],
       ['🔭','een zeehond op een zandplaat (van ver)','lzhw'],['⛵','een boot of een mosselkotter','lzhw'],['⚪','stenen met wier en zeepokken aan de dijkvoet','lzhw'],['🐦','rotganzen (kleine donkere ganzen)','hw']],
     eigen:[
       {id:'slik', ic:'⬛', titel:'Leven in het slik', stappen:{
@@ -317,7 +320,7 @@ const GEBIEDEN = {
     jong:'Hier is heel veel water met kleine riviertjes, riet en wilgenbomen. Het water gaat een beetje op en neer. Er wonen bevers.',
     zoek:[['💧','een kreek (smal water tussen het land)','lzhw'],['🌳','een wilg met veel rechte takken','lzhw'],['🌿','riet langs het water','lzhw'],['🐾','een spoor van een bever (afgeknaagde tak of boom)','lzhw'],
       ['🦆','een eend of meerkoet','lzhw'],['🐦','ganzen in een grote groep','hw'],['🐦','een blauwe reiger','lzhw'],['🐟','een visdief of aalscholver die vist','lz'],
-      ['⛵','een fluisterboot of kano','lzh'],['📏','een paal of steiger waar je ziet hoe hoog het water kwam','lzhw'],['🌊','modder van de rivier op de oever','lzhw'],['🌸','bloeiend moerasspirea of kattenstaart','z']],
+      ['⛵','een fluisterboot of kano','lzh'],['📏','een paal of steiger waar je ziet hoe hoog het water kwam','lzhw'],['🥾','modder van de rivier op de oever','lzhw'],['🌸','bloeiend moerasspirea of kattenstaart','z']],
     eigen:[
       {id:'getijzoet', ic:'🌊', titel:'Eb en vloed in zoet water', stappen:{
         1:['Ga met een volwassene naar een steiger of oever.','Kijk naar het water: staat het hoog of laag?','Zie je een natte rand op de paal of de oever?'],
@@ -390,7 +393,7 @@ const GEBIEDEN = {
     naam:'Nationaal Park Loonse en Drunense Duinen', landschap:['zand'], soort:'stuifzand, bos en heide', plaats:'tussen Tilburg, Waalwijk en Den Bosch', beheer:'Natuurmonumenten', water:false,
     kort:'Midden in Brabant ligt een van de grootste stuifzandgebieden van West-Europa. Vroeger lieten boeren hier te veel schapen grazen en haalden ze hei en plaggen weg. Toen er niets meer op de grond groeide, kon de wind het zand meenemen. Zo ontstonden zandvlaktes en duinen ver van zee. Aan de randen staat bos, en op het zand groeien eerst mossen en korstmossen.',
     jong:'Hier ligt heel veel zand, net als in een woestijn, maar dan midden in Brabant. De wind blaast het zand over de grond.',
-    zoek:[['🏜️','een zandvlakte','lzhw'],['🌬️','zand dat waait of rimpels in het zand','lzhw'],['🌲','een vliegden (laag, scheef dennetje)','lzhw'],['🌿','mos op het zand','lzhw'],
+    zoek:[['🏜️','een zandvlakte','lzhw'],['🌬️','zand dat waait of rimpels in het zand','lzhw'],['🌲','een vliegden (laag, scheef dennetje)','lzhw'],['🌱','mos op het zand','lzhw'],
       ['⚪','korstmos (grijs en krokant)','lzhw'],['🐾','een pootafdruk in het zand','lzhw'],['🐜','een mierenhoop','lz'],['🦎','een hagedis in de zon','lz'],
       ['💜','bloeiende heide','z'],['🌳','een berk','lzhw'],['🐦','een boompieper of andere vogel op een tak','lz'],['🍄','een paddenstoel aan de bosrand','h'],['🌳','een omgevallen boom','lzhw'],['🐾','sporen in rijp of sneeuw op het zand','w']],
     eigen:[
