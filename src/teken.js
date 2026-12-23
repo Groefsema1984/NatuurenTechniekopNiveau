@@ -52,7 +52,7 @@ const TEKEN = [
       { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(110,86)+TK_DOOS('konijn',150,'#bcaaa4')+TK_PIJL(215,191)+TK_DOOS('vos',255,'#ff8a65'), uitleg:'De pijl wijst naar wie eet. Het konijn eet gras. Dus de pijl gaat van gras naar konijn.' },
       { svg:TK_DOOS('gras',45,'#7cb342')+TK_PIJL(86,110)+TK_DOOS('vos',150,'#ff8a65')+TK_PIJL(191,215)+TK_DOOS('konijn',255,'#bcaaa4'), uitleg:'Een vos eet geen gras. Het konijn eet het gras, en de vos eet het konijn.' } ],
     check:['Je begint bij de plant: het gras.','Elke pijl wijst naar het dier dat eet.'] },
-  { id:'deeltjes', b:3, titel:'Deeltjes in ijs, water en waterdamp', ic:'🧊',
+  { id:'deeltjes', b:3, titel:'Deeltjes in ijs, water en waterdamp', ic:'❄️',
     opdracht:'Teken drie bakjes: ijs, water en waterdamp. Teken in elk bakje de deeltjes.',
     keuzes:[
       { goed:1, svg:TK_BAKJE(5,TK_VAST)+TK_BAKJE(105,TK_VLOEI)+TK_BAKJE(205,TK_GAS)+TK_DTLABELS },
