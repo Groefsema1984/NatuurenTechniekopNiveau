@@ -67,6 +67,8 @@ jobs:
           node tools/instaptest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
+          node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/itemtest.js
           node tools/keuzelabeltest.js
@@ -111,3 +113,7 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 63.1 --max-kaal 0 --max-weinig 0 --max-algemeen 0
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
+      - name: Naar de inhoud-link (toegankelijkheid)
+        run: node tools/naarinhoudtest.js
+      - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
+        run: node tools/houdbaarcheck.js
