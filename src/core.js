@@ -53,7 +53,7 @@ function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); ret
 const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
 function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
 const DOMEINEN = [
-  {id:'M',naam:'Mens en gezondheid',kort:'Mens',k:'#d6453d',ic:'🧍'},
+  {id:'M',naam:'Mens en gezondheid',kort:'Mens',k:'#d6453d',ic:'👤'},
   {id:'D',naam:'Dieren en planten',kort:'Dieren en planten',k:'#3f8f3a',ic:'🌱'},
   {id:'S',naam:'Stoffen en materialen',kort:'Stoffen',k:'#7a5bd6',ic:'🧪'},
   {id:'K',naam:'Krachten en energie',kort:'Krachten en energie',k:'#f08a09',ic:'⚡'},
