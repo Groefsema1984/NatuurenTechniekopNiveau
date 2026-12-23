@@ -118,7 +118,7 @@ const ONTWERPEN = [
       { vorm: 'mc', v: 'Waarom bouw je met driehoeken?', o: [['Een driehoek wordt niet scheef', 1], ['Driehoeken zijn mooier dan vierkanten', 0, 'Het gaat niet om mooi. Driehoeken zijn stijver.'], ['Met driehoeken heb je meer spaghetti nodig', 0, 'Dat is juist een nadeel. Het voordeel is dat ze niet scheef worden, zoals een vierkant wel.']] },
       { vorm: 'meer', v: 'Je toren buigt door als de marshmallow erop ligt. Wat kan helpen? Kies er 2.', o: [['Twee stokjes samen plakken waar de toren buigt', 1, 'Twee stokjes samen buigen veel minder door.'], ['Schuine stokjes toevoegen die driehoeken maken', 1, 'Driehoeken maken de toren stijver.'], ['De voet smaller maken', 0, 'Een smalle voet maakt de toren juist wankel.'], ['Een tweede marshmallow erop leggen', 0, 'Dan wordt de last zwaarder en buigt hij nog meer.']] }
     ] },
-  { id: 'koelbox', b: 4, titel: 'Een koelbox voor een ijsblokje', ic: '🧊',
+  { id: 'koelbox', b: 4, titel: 'Een koelbox voor een ijsblokje', ic: '❄️',
     opdracht: 'Ontwerp een koelbox van een beker of doosje waarin een ijsblokje zo lang mogelijk blijft. Vergelijk met een ijsblokje in een gewone beker.',
     spullen: 'Bekers of kleine doosjes, krantenpapier, aluminiumfolie, wol of een oude sok, piepschuim, plakband, ijsblokjes van gelijke grootte, een klok.',
     vragen: [
