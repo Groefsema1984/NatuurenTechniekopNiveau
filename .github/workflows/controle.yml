@@ -75,6 +75,7 @@ jobs:
           node tools/proefjetest.js
           node tools/begrippentest.js
           node tools/denkfoutenik-test.js
+          node tools/mastertest.js
           node tools/dubbelcheck.js
           node tools/niveautest.js
           node tools/zelfchecktest.js
