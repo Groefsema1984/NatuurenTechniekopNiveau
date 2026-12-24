@@ -8,7 +8,7 @@ const r=await p.evaluate(()=>{try{startOefen({modus:'slim'})}catch(e){};const pe
   const q=document.querySelector('#qbody');const k=q.cloneNode(true);k.querySelectorAll('.leegstap,svg,.cijferpad,input').forEach(x=>x.remove());
   k.querySelectorAll('li,div,p,span,td').forEach(e=>e.append(' '));const t=k.textContent.replace(/\s+/g,' ');const v=String(val).replace('.',',');n++;
   const re=new RegExp('(?:=|is|:) '+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\d,:])');
-  let vl='';try{vl=voorleesTekst()}catch(e){}
+  let vl='';try{vl=voorleesTekst().replace(/(\d) komma (\d)/g,'$1,$2')}catch(e){}   /* de stem zegt 10,5 als '10 komma 5' (uitspraak.js): terug naar het getal, anders lijkt 'is 10 komma 5' op het antwoord 10 */
   const scherm=re.test(t), stem=re.test(vl);
   if(scherm||stem){per[ld.id]=(per[ld.id]||0)+1; if(ex.length<25&&!ex.find(e=>e.id===ld.id))ex.push({id:ld.id,niv:ld.niv,leeg:Array.isArray(st)?st[0]:st,val,scherm,stem,t:t.slice(0,200)})}}}
  return {n,lds:Object.keys(per).length,per,ex}});
