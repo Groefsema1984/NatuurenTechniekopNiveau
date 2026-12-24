@@ -3,6 +3,7 @@
  "vak": "mens en natuur",
  "bron": "https://slo.nl/publish/pages/23184/kerndoelen-en-toelichtingsdocument-mens-en-natuur.pdf",
  "toelichting": "Niveau 1-8 basisschool (PO-codes, kerndoel 29-32), 9-12 onderbouw vo (VO-codes, kerndoel 29-33). Letter = doelzin. Natuur en techniek heeft geen referentieniveaus.",
+ "opmerking": "PO 31 volgt de kerndoelen van 21-11-2025: A organismen, B leefstijl, gezondheid en ziekte. Pas definitief bij de vaststelling van de AMvB.",
  "leerdoelen": {
   "S9.rk-dichtheid": {
    "kd": [
@@ -108,22 +109,19 @@
   },
   "M1.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D1.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D1.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -224,22 +222,19 @@
   },
   "M2.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D2.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D2.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -352,43 +347,37 @@
   },
   "M3.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M3.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D3.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D3.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D3.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D3.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -584,43 +573,37 @@
   },
   "M4.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M4.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D4.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D4.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D4.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D4.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -816,43 +799,37 @@
   },
   "M5.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M5.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D5.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D5.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D5.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D5.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -1048,43 +1025,37 @@
   },
   "M6.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M6.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D6.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D6.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D6.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D6.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -1280,43 +1251,37 @@
   },
   "M7.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M7.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D7.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D7.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D7.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D7.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -1512,43 +1477,37 @@
   },
   "M8.gezond": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "M8.gezond.in": {
    "kd": [
-    "PO-31C",
-    "PO-31D"
+    "PO-31B"
    ],
    "ref": ""
   },
   "D8.dier": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D8.dier.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D8.plant": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
   "D8.plant.in": {
    "kd": [
-    "PO-31A",
-    "PO-31B"
+    "PO-31A"
    ],
    "ref": ""
   },
@@ -2663,10 +2622,8 @@
   "PO-30A": "Technische systemen",
   "PO-30B": "Stoffen en hun eigenschappen",
   "PO-30C": "Licht, geluid, energie en krachten",
-  "PO-31A": "Bouw en werking van organismen",
-  "PO-31B": "Voortbestaan: levenscyclus, voortplanting en evolutie",
-  "PO-31C": "Leefstijl en gezondheid",
-  "PO-31D": "Relationele en seksuele gezondheid",
+  "PO-31A": "Organismen: bouw, werking, levenscyclus en voortplanting",
+  "PO-31B": "Leefstijl, gezondheid en ziekte",
   "PO-32A": "De aarde: dag en nacht, seizoenen, landschap",
   "PO-32B": "Weer, klimaat en water",
   "PO-32C": "Ecosystemen, voedselrelaties en kringlopen",
