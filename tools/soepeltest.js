@@ -35,7 +35,7 @@ const TOEGESTAAN = new Set(require('./soepel-toegestaan.json'));
   });
   // vaste voorbeelden: deze moeten goed tellen
   const vb = await p.evaluate(() => [['lampje', ['licht', 'lamp']], ['lampje', ['licht', 'lampen']], ['je lampjes aan', ['licht', 'lamp']], ['lichtje', ['licht']], ['hartje', ['hart']], ['de bloemen', ['bloem']], ['bloemetje', ['bloem']], ['bomen', ['boom']], ['maag', ['magen']],
-    ['spiegelen', ['spiegel'], false], ['molen', ['mol'], false], ['koken', ['kok'], false], ['bomen', ['bom'], false], ['platen', ['plat'], false], ['lam', ['lampje'], false], ['gras', ['grapje'], false], ['lucht', ['licht'], false]]
+    ['spiegelen', ['spiegel'], false], ['molen', ['mol'], false], ['koken', ['kok'], false], ['bomen', ['bom'], false], ['platen', ['plat'], false], ['lam', ['lampje'], false], ['gras', ['grapje'], false], ['lucht', ['licht'], false], ['toeslagen', ['toeslag']], ['sectoren', ['sector']], ['werkdagen', ['werkdag']], ['toeslaggen', ['toeslag'], false], ['sectorren', ['sector'], false], ['sensors', ['sensor']], ['computerspellen', ['computerspel']], ['bevror', ['bevroren'], false], ['geslot', ['gesloten'], false], ['beweg', ['bewegen'], false], ['overdagen', ['overdag'], false]]
     .map(([x, g, moet]) => [x, vormGelijk(x, g, {}), moet !== false])
     // keuring 16 r2: jonge dieren en woorden uit de vraag
     .concat([['kat', ['kitten', 'poesje', 'katje'], 'Hoe heet een jonge kat?', false], ['katten', ['kitten', 'poesje', 'katje'], 'Hoe heet een jonge kat?', false],
