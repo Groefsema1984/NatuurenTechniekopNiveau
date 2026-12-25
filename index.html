@@ -415,8 +415,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
-.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
-.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
+.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 40px;font-size:16px;min-height:54px}
+.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:24px;height:24px;border-radius:50%;transform:translateY(-50%);display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
 textarea{width:100%;font:inherit;padding:12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink)}
 .v3ant{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
@@ -451,7 +452,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 @media (max-width:1180px){.gotdash{grid-template-columns:270px minmax(0,1fr)}.rechterkol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.domlayout{grid-template-columns:1fr}}
 @media (max-width:860px){.gotdash,.gotdash.docent{grid-template-columns:1fr}.rechterkol{grid-template-columns:1fr}.domgrid{grid-template-columns:1fr}.niveaukop h1{font-size:34px}}
-@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
+@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr;gap:22px}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
 .kp .mini{width:120px;height:auto;display:block;color:var(--zacht)}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
@@ -935,7 +936,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Natuur en techniek oefenen op het eigen niveau, van groep 3 tot en met klas 3</h1><p>Natuur & Techniek op Niveau laat uw kind oefenen met alles over het eigen lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek. De vragen passen bij het niveau van uw kind.</p><h2>Wat oefent uw kind?</h2><ul><li><b>Het lichaam</b>: organen, gezondheid en de zintuigen.</li><li><b>Dieren en planten</b>: levenscycli, voedselketens en de natuur buiten.</li><li><b>Stoffen, krachten en energie</b>: drijven en zinken, licht, geluid en elektriciteit.</li><li><b>Aarde, heelal en techniek</b>: het weer, de seizoenen, de planeten en hoe apparaten werken.</li></ul><h2>Zo werkt het</h2><p>Bij een nieuw onderdeel krijgt uw kind eerst een korte uitleg met de belangrijke woorden. Uw kind kan die uitleg ook laten voorlezen. Bij een fout krijgt het meteen uitleg waarom. De vragen wisselen van vorm, en er komen nooit drie keuzevragen achter elkaar. Er zijn ook proefjes voor thuis.</p><p><a href="https://natuurentechniekopniveau.nl/uitleg/">Zo werkt Natuur & Techniek op Niveau</a></p><p>Natuur & Techniek op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.46a3c8bcfc.js"></script>
+<script src="app.5d0ec19914.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
