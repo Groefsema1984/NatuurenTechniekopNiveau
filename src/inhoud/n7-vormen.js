@@ -72,7 +72,7 @@ const VOLGORDE = [
  '3|D|samen|Zet de voedselketen in de goede volgorde.|alg > watervlo > stekelbaars > reiger',
  '1|S|fase|Zet in volgorde: van ijs tot waterdamp.|ijs > water > waterdamp',
  '3|S|reactie|Zout water met zand: zet in volgorde hoe je zuiver zout krijgt.|filtreren > het heldere water opvangen > indampen > zoutkristallen over',
- '2|K|energie|Zet de stroomkring van een zaklamp in de goede volgorde.|batterij > draad > schakelaar > lampje > terug naar de batterij',
+ '2|K|energie|In deze zaklamp zit de schakelaar vlak na de batterij. Zet de stroomkring in de goede volgorde.|batterij > schakelaar > lampje > terug naar de batterij',
  '4|K|energie|Zet de energieomzetting in een waterkrachtcentrale in de goede volgorde.|hoogte-energie van water > bewegingsenergie > turbine draait > generator maakt elektrische energie',
  '1|A|weer|Zet de seizoenen in volgorde. Begin bij de lente.|lente > zomer > herfst > winter',
  '2|A|aarde|Zet de waterkringloop in de goede volgorde. Begin bij: water verdampt.|water verdampt > waterdamp stijgt op > wolken ontstaan > regen valt > water stroomt naar zee',

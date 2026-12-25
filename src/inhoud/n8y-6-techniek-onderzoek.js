@@ -147,7 +147,7 @@ VOLGORDE.push(...[
  '1|T|onderzoek|Zet de stappen van een proefje in volgorde.|vraag bedenken > verwachting zeggen > proefje doen > kijken wat er gebeurt',
  '3|T|onderzoek|Zet in de goede volgorde: zo maak je een grafiek van je metingen.|metingen in een tabel zetten > assen tekenen met grootheid en eenheid > punten zetten > lijn of staven tekenen > titel erboven',
  '1|T|ontwerp|Zet in volgorde: een bootje maken.|bedenken > tekenen > bouwen > testen in water',
- '3|T|ontwerp|Zet in de goede volgorde: zo ontwerp je een nieuwe tas.|gebruiker vragen wat nodig is > eisen opschrijven > schetsen maken > prototype maken > testen met de gebruiker > verbeteren',
+ '3|T|ontwerp|Zet in de goede volgorde: zo ontwerp je een nieuwe tas. Begin bij de gebruiker.|gebruiker vragen wat nodig is > eisen opschrijven > schetsen maken > prototype maken > testen met de gebruiker > verbeteren',
  '4|T|ontwerp|Zet de levensloop van een product in de goede volgorde.|grondstof winnen > product maken > vervoeren > gebruiken > recyclen of afval',
  '2|T|techniek|Zet in volgorde: een schip gaat omhoog in een sluis.|schip vaart de sluis in > deuren achter gaan dicht > water stroomt in de sluis > schip gaat omhoog > deuren voor gaan open',
  '3|T|techniek|Zet in de goede volgorde: zo werkt een automatische deur.|iemand loopt naar de deur > sensor ziet beweging > besturing geeft een signaal > motor opent de deur',
