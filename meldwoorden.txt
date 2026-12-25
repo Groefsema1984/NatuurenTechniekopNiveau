@@ -1,4 +1,4 @@
-#meldwoorden 2 natuur
+#meldwoorden 3 natuur
 #blok
 account
 adres
@@ -214,6 +214,7 @@ adelind
 adeline
 adella
 adelle
+adem
 adena
 adey
 adi
@@ -401,6 +402,7 @@ alizée
 alkmaar
 alla
 allan
+alleen
 allegra
 allene
 alli
@@ -555,6 +557,7 @@ andeee
 andel
 andelst
 anderea
+anderen
 andi
 andie
 andijk
@@ -1166,6 +1169,7 @@ bes
 bess
 bessie
 bessy
+best
 beth
 bethanne
 bethany
@@ -1295,6 +1299,7 @@ bodegraven
 bodhi
 boekel
 boelenslaan
+boer
 boerakker
 boesingheliede
 boijl
@@ -2190,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2325,6 +2331,7 @@ diena
 diepenheim
 diepenveen
 dierdre
+dieren
 diessen
 diete
 dieter
@@ -2333,6 +2340,7 @@ diever
 dieverbrug
 diewke
 diffelen
+dijken
 dikra
 dila
 dilan
@@ -2363,6 +2371,7 @@ diëgo
 djayden
 djordy
 dniren
+dode
 dodewaard
 dodi
 dodie
@@ -2412,6 +2421,7 @@ donni
 donnie
 donny
 donovan
+door
 doorn
 doornenburg
 doornspijk
@@ -2568,6 +2578,7 @@ ebonee
 ebony
 ebru
 ece
+echt
 echteld
 echten
 echtenerbrug
@@ -2610,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -2712,6 +2724,7 @@ elizabeth
 elizan
 elize
 elka
+elke
 elkenrade
 ell
 ella
@@ -2896,6 +2909,7 @@ erichem
 ericka
 erik
 erika
+erin
 erina
 erinn
 erinna
@@ -3425,6 +3439,7 @@ giel
 giesbeek
 giessen
 giessenburg
+gieten
 gieterveen
 giethmen
 giethoorn
@@ -3480,6 +3495,7 @@ giuseppe
 giustina
 gizela
 gizem
+glad
 gladi
 gladys
 glane
@@ -3779,6 +3795,7 @@ hedwiga
 hedy
 hee
 heeg
+heel
 heelsum
 heelweg
 heemserveen
@@ -3820,6 +3837,7 @@ hekendorp
 helaina
 helaine
 helden
+helder
 heleen
 helen
 helen-elizabeth
@@ -3840,6 +3858,7 @@ heloise
 helsa
 helvoirt
 helyn
+hem
 hemelum
 hemmen
 hempens
@@ -3929,6 +3948,7 @@ hiranur
 hitzum
 hobrede
 hoedekenskerke
+hoek
 hoenderloo
 hoensbroek
 hoenzadriel
@@ -3983,6 +4003,7 @@ horst
 hortense
 hortensia
 houda
+houten
 houtigehage
 houwerzijl
 hugo
@@ -4155,6 +4176,7 @@ irem
 irena
 irene
 irina
+iris
 irita
 irma
 isa
@@ -4792,6 +4814,7 @@ kary
 karyl
 karylin
 karyn
+kas
 kasey
 kasper
 kass
@@ -4981,6 +5004,7 @@ kinderdijk
 kinna
 kinnum
 kiona
+kip
 kipp
 kippie
 kippy
@@ -5320,6 +5344,7 @@ lenny
 lenora
 lenore
 lent
+lente
 lentel
 lenthe
 lentl
@@ -5623,6 +5648,7 @@ lorrin
 lorry
 lory
 losdorp
+losser
 lot
 lothar
 lotta
@@ -5817,6 +5843,7 @@ mady
 mae
 maegan
 maeva
+mag
 magali
 magalie
 magda
@@ -6233,6 +6260,7 @@ meerkerk
 meerlo
 meerssen
 meerstad
+mees
 meeuwen
 meg
 megan
@@ -6309,6 +6337,7 @@ mercie
 mercy
 meredith
 meredithe
+merel
 meridel
 meridith
 meriel
@@ -6651,6 +6680,7 @@ nariko
 narjis
 nasim
 nassim
+nat
 nata
 natacha
 natala
@@ -6696,6 +6726,7 @@ nedi
 neede
 neel
 neely
+neer
 neerijnen
 neeritter
 neerkant
@@ -6864,6 +6895,7 @@ ninette
 ninke
 ninnetta
 ninnette
+nino
 ninon
 ninthe
 nio
@@ -7283,6 +7315,7 @@ peperga
 pepi
 pepijn
 pepita
+per
 peri
 peria
 perl
@@ -7808,6 +7841,7 @@ rozalin
 rozamond
 rozanna
 rozanne
+roze
 rozele
 rozella
 rozelle
@@ -8270,6 +8304,7 @@ slijkenburg
 slochteren
 slootdorp
 sloten
+sluis
 sluiskil
 smakt
 smallebrugge
@@ -8322,6 +8357,7 @@ spanga
 spankeren
 spannum
 spaubeek
+spier
 spierdijk
 spijk
 spijkenisse
@@ -8412,6 +8448,7 @@ stoddard
 stokkum
 stolwijk
 stompetoren
+storm
 stormi
 stormie
 stormy
@@ -8763,6 +8800,7 @@ tonie
 tony
 tonya
 tonye
+toon
 toornwerd
 tootsie
 torben
@@ -8878,6 +8916,7 @@ utrecht
 vaals
 vaassen
 vadim
+val
 valaree
 valaria
 valburg
@@ -8908,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -8922,6 +8962,7 @@ varsseveld
 vasse
 veda
 veelerveen
+veen
 veendam
 veenendaal
 veenhuizen
@@ -8967,6 +9008,7 @@ veronike
 veronique
 vessem
 vethuizen
+veulen
 vevay
 vi
 vianen
@@ -8988,6 +9030,7 @@ vierpolders
 viggo
 vigo
 vijfhuizen
+vijlen
 vik
 viki
 vikki
@@ -8997,6 +9040,7 @@ viktoria
 vilhelmina
 vilma
 vilsteren
+vin
 vina
 vince
 vincent
@@ -9091,6 +9135,7 @@ waaksens
 waal
 waalre
 waalwijk
+waarde
 waardenburg
 waarder
 waardhuizen
@@ -9276,6 +9321,7 @@ windraak
 windy
 wini
 winifred
+winkel
 winna
 winnah
 winne
@@ -9290,6 +9336,7 @@ winschoten
 winssen
 winsum
 wintelre
+winter
 winterswijk
 wirdum
 wissal
@@ -9524,6 +9571,7 @@ zenia
 zenna
 zennewijnen
 zeno
+zetten
 zevenaar
 zevenbergen
 zevenhoven
@@ -10308,8 +10356,6 @@ cpu
 cv-ketel
 cycloon
 cytoplasma
-d-printen
-d-tekening
 daalt
 daar
 daardoor
@@ -12306,7 +12352,6 @@ opruimt
 opschrijft
 opschrijven
 opslaat
-opslag
 opstijgende
 opstijgt
 opticien
@@ -13319,7 +13364,6 @@ toch
 toe
 toebrengt
 toegankelijk
-toestanden
 toetsen
 toetsenbord
 toeval
@@ -14256,3 +14300,519 @@ zwerm
 zweten
 zweven
 én
+#groep
+'s avonds
+'s middags
+aan een boom
+aangeboren gedrag
+aangeleerd gedrag
+aantal trillingen per seconde
+abiotische factor
+abiotische factoren
+actie en reactie
+actie is reactie
+acuut giftig
+afhankelijke variabele
+afval scheiden
+afval sorteren
+alle lampjes gaan uit
+als brandstof voor energie
+als hefboom
+als zetmeel
+antagonistische spieren
+antwoord op je onderzoeksvraag
+appels met pitten erin
+arm van de hefboom
+as van de aarde
+astronomische eenheid
+beetje schuin aflopen
+behoud van energie
+besmettelijke ziekte
+bevroren water
+beweegbare brug
+big bang
+bij een maansverduistering
+biotische factor
+biotische factoren
+blaasontsteking door bacteriën
+blijft gelijk
+blind onderzoek
+blinde proef
+blinde vlek
+bolle lens
+brandpunt afstand
+bredere onderkant maken
+buis van eustachius
+causaal verband
+centraal zenuwstelsel
+centrale zenuwstelsel
+charles darwin
+chemische energie
+chemische reactie
+circulair ontwerp
+circulair ontwerpen
+circulaire economie
+computer-aided design
+constante snelheid
+dat het waait
+derde wet van newton
+dicht bij de steen
+dichter bij elkaar
+die blijft gelijk
+die geleiden warmte slecht
+die neemt toe
+die stijgt
+die wordt groter
+die wordt vooral warmte
+dier met een ruggengraat
+dikke darm
+dominant allel
+donkere lucht
+donkere wolken
+door de wind
+door glas
+door trillingen
+door water
+draaien om haar as
+driedimensionale printer
+droog en rustig
+druk op de sneeuw
+dunne darm
+duurzaam ontwerp
+duurzaam ontwerpen
+duurzame energie
+duurzame grondstof
+dwerg planeet
+echt beeld
+ecologische niche
+ecologische piramide
+ecologische voetafdruk
+eenparige beweging
+eerlijke proef
+eikapsel van een rog
+el nino
+el niño
+elastische energie
+elektrisch signaal
+elektrische energie
+elektrische oven
+elektrische signalen
+endotherme reactie
+energie uit je eten
+energie uit voedsel
+engelse sleutel
+er is zetmeel gemaakt
+er komen meer konijnen
+erfelijk materiaal
+eten en drinken
+eten verspillen
+even grote ijsblokjes
+exotherme reactie
+fossiele brandstof
+fossiele brandstoffen
+fruit en groente
+gaan uit
+gaat uit
+gecontroleerde variabele
+geen wrijving
+gele vlek
+gelijk stroom
+gematigd zeeklimaat
+gematigde zone
+gemiddelde snelheid
+gemiddelde waarde
+geografische breedte
+geostationaire baan
+gesloten kring
+gesloten stroomkring
+gespleten tong
+gewerveld dier
+gist of bakpoeder
+glas laat licht door
+glazen pot
+glazen potten
+glazen prisma
+goede warmtegeleiding
+grijze wolken
+groenblijvende plant
+groene bak
+groene energie
+groente en fruit
+groenten en fruit
+grote bloedsomloop
+grote hersenen
+groter worden
+grotere schaduw
+hamer aambeeld stijgbeugel
+handen wassen
+harde oogrok
+hefboom vergroot je kracht
+helder glas water
+helder kalkwater
+helder wit
+hele verlichte helft
+hellend vlak
+hernieuwbare energie
+hernieuwbare grondstof
+hij drijft
+hij gaat roesten
+hij gaat rotten
+hij heeft acht poten
+hij houdt een winterslaap
+hij houdt eten koud
+hij rot
+hij smelt
+hij valt
+hij valt naar beneden
+hij verbrandt
+hij wordt boller
+hij wordt groter
+hij wordt kleiner
+hoek van inval
+hoeveelheid water
+hoeveelheid water en zout
+hoeveelheid zout
+hogere temperatuur
+holle buis
+holle lens
+hommels bestuiven de bloemen
+hoog water
+hormoon glucagon
+hout verbranden
+houten blokje
+houten blokken
+houten lepel
+huisje van een weekdier
+hulp halen
+hygiënisch werken
+ijsblokje met zout
+ijzeren spijker
+in de avond
+in de bladeren
+in de bladgroenkorrels
+in de celkern
+in de dunne darm
+in de elleboog
+in de glasbak gooien
+in de grond
+in de haarvaten
+in de lente
+in de ochtend
+in de zomer
+in de zon
+in evenwicht
+in het water
+in het westen
+in je borst
+in je bovenbeen
+in je elleboog
+in je elleboog niezen
+in serie
+in water
+inclusief ontwerp
+internationaal ruimtestation
+internet of things
+invasieve exoot
+je duwt
+je handen wassen
+je hart
+je hartslag
+je hersenen
+je huid
+je krijgt groen
+je mond
+je neus
+je ogen
+je ogen kunnen kapotgaan
+je oren
+je reukzintuig
+je ribbenkast
+je schedel
+je tanden
+je temperatuur
+je vingers
+je wenkbrauwen
+je zenuwen
+jong katje
+kaars die brandt
+kaatst terug
+kankerverwekkende stoffen
+katoenen stof
+kinetische energie
+kleine bloedsomloop
+kleine hersenen
+kleine ijskristallen
+kleine waterdruppeltjes
+kleinere druk
+kleren wassen
+konijnen en muizen
+koolstof dioxide
+koolstofdioxide en water
+koolstofdioxide en waterdamp
+korter douchen
+koud water
+koudbloedig dier
+kringloop van water
+kunstmatige intelligentie
+laag water
+lage druk
+lage luchtdruk
+langer worden
+langste dag
+langzamer bewegen
+laser snijden
+licht ontvlambaar
+lichtgevoelige weerstand
+linker kamer
+loopt zomaar weg
+los en luchtig
+losneembare verbinding
+losse verbinding
+lost op
+lucht heeft massa
+luchtdruk is daar lager
+luchtig en los
+maakt je tandglazuur sterker
+maan en sterren
+machine learning
+magnetische kracht
+maximale oplosbaarheid
+medisch analist
+meer ruimte
+meer ruimte innemen
+met een maatbeker
+met een magneet
+met een regenmeter
+met een spiegel
+met een theezeefje
+met een thermometer
+met een veerunster
+met een vergrootglas
+met een weegschaal
+met een zeef
+met je hersenen
+met je huid
+met je longen
+met je neus
+met je oren
+met je tong
+met kieuwen
+met lijm of plakband
+met teruggekaatst geluid
+met water
+metaal geleidt warmte goed
+metamorf gesteente
+middelste waarde
+milieuvriendelijk ontwerpen
+minder druk
+minder hard
+minder wrijving
+minstens een uur
+modulair ontwerp
+motorisch neuron
+motorische zenuwcel
+naaktzadige plant
+naar beneden
+naar de grond
+naar je longen
+naar je maag
+nationaal park
+natuurlijke selectie
+neemt toe
+negatieve lens
+neil armstrong
+nieuwe maan
+nieuwe plant
+nieuwe stof
+noord en zuid
+normaal kracht
+nul en een
+nul en één
+om anderen te waarschuwen
+om je borst
+om te knippen
+om te kunnen stoppen
+om water te besparen
+omzetten naar digitaal
+onafhankelijke variabele
+onbewuste reactie
+onderzoek naar de gebruiker
+ongeslachtelijke voortplanting
+ongeveer een halve dag
+ongeveer een kilometer
+ongeveer een maand
+ongeveer zes uur
+ongewerveld dier
+onweer met regen
+oorzaak en gevolg
+oorzakelijk verband
+op de gladde tafel
+opnieuw testen
+opwaartse druk
+opwaartse kracht
+opwarming van de aarde
+oud papier
+overal evenveel stroom
+overal op je tong
+paperclip van ijzer
+papier en karton
+papier en potlood
+papiertje verbranden
+parallel geschakeld
+periodiek systeem
+piramide van aantallen
+planeet neptunus
+plas water
+plastic soep
+plastic vergaat heel langzaam
+positieve lens
+potentiële energie
+potje met de sok
+precieze maten
+probleem onderzoeken
+probleem verkennen
+proefje doen
+programma van eisen
+recessief allel
+reeel beeld
+rekenkundig gemiddelde
+rekt uit
+reëel beeld
+rode bloedcellen
+rode reus
+roestvrij staal
+rol trap
+ruimtelijke tekening
+rulle grond
+rupsen en zaadjes
+schaal van beaufort
+schakelaar dichtdoen
+scheikundige energie
+schijf van vijf
+schone energie
+schoon water
+sensorische zenuwcel
+signalen van het netvlies
+siliconen rubber
+smaakpapillen op je tong
+smelt langzamer
+snoep en chips
+spanning keer stroomsterkte
+spierkracht uit je eten
+steen is eerder beneden
+stevig papier
+stijgende zeespiegel
+stijging van de zeespiegel
+systematische fout
+tanden en kiezen
+technische tekening
+tektonische platen
+temperatuur van het water
+teruggekaatst licht
+testen en verbeteren
+toegankelijk ontwerp
+toevallige fout
+totale massa
+trager bewegen
+trompet van eustachius
+tropische cycloon
+twee keer
+twee keer per dag
+twee keer zo groot
+twee noordpolen
+tweehoofdige armspier
+u x i
+uil die roept
+uit cellen
+uit de wolken
+uit het westen
+uitwendig skelet
+ultrasoon geluid
+ultraviolette straling
+universeel ontwerp
+vallende ster
+van de koe
+van een hoge
+van een peen
+van glas
+van ijzer
+van metaal
+van wol
+vaste fase
+vaste stof
+vaste variabele
+vaste verbinding
+vegetatieve voortplanting
+verandering in het dna
+verbeteren van het ontwerp
+verbrandt tot as
+verspreiding door de wind
+versterkt broeikaseffect
+verzadigde oplossing
+vetbollen en zaden
+virtueel beeld
+vitamine d
+vloeibaar gas
+vloeibare fase
+voer en water neerzetten
+volle maan
+vraag bedenken
+vulkanisch gesteente
+warm front
+warmbloedig dier
+warmte geleiden
+water duwt hem omhoog
+water en licht
+water laten verdampen
+water verdampt
+waterdamp condenseert
+weerkaatst licht
+weinig wrijving
+wet van massabehoud
+wet van ohm
+wit licht
+witte bloedcel
+witte bloedcellen
+witte bloedlichaampjes
+witte dwerg
+witte kleur
+wondje schoonmaken en afdekken
+wordt gegeten door
+wordt grondwater
+wordt groter
+wordt hard
+wordt ijs
+wordt met maagsap fijngemaakt
+wordt zachter
+wordt zuur
+wordt zwart
+wrijving met de lucht
+zand en schelpen
+ze bewegen langzamer
+ze duwen elkaar weg
+ze gaan sneller bewegen
+ze gaan uit
+ze komen tegelijk neer
+ze ruimen plaagbeestjes op
+ze stoten af
+ze wordt groter
+ze zetten uit
+ze zijn even warm
+ze zijn kleurloos
+zeer giftig
+zeer licht ontvlambaar
+zet uit
+zetten uit
+zijn tong
+zijn vleugels
+zo staat hij stevig
+zodat je niet verbrandt
+zon staat dan laag
+zuchtje wind
+zuivere stof
+zure melk
+zure oplossing
+zuurstof raakt op
+zwaartekracht van de zon
+zwart gat
+één kilometer
