@@ -67,4 +67,4 @@ function startDenkfout(id){
 const _volgendeZonderDenkfout = volgende;
 volgende = function(ctx){ if(ctx&&ctx.modus==='denkfout') return (ctx.items||[]).shift()||null; return _volgendeZonderDenkfout(ctx) };
 const _startOefenZonderDenkfout = startOefen;
-startOefen = function(ctx){ if(ctx&&ctx.modus==='denkfout') return startDenkfout(ctx.df); return _startOefenZonderDenkfout(ctx) };
+startOefen = function(ctx,vormenVan){ if(ctx&&ctx.modus==='denkfout') return startDenkfout(ctx.df); return _startOefenZonderDenkfout(ctx,vormenVan) };
