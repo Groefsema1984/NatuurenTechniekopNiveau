@@ -133,6 +133,6 @@ VOLGORDE.push(...[
  '4|A|weer|Zet in de goede volgorde: zo ontstaat een stapelwolk.|zon verwarmt de grond > warme lucht stijgt op > lucht koelt af > waterdamp condenseert > er ontstaat een wolk',
  '1|A|aarde|Zet in volgorde: oude krant wordt papier.|krant in de papierbak > vrachtwagen haalt het op > fabriek maakt er nieuw papier van > nieuwe krant',
  '4|A|aarde|Zet in de goede volgorde: zo ontstaat zandsteen.|gesteente verweert > zand wordt meegevoerd door een rivier > zand bezinkt in lagen > lagen worden samengeperst tot zandsteen',
- '1|A|heelal|Zet in volgorde: zo gaat een dag.|ochtend: de zon komt op > middag: de zon staat hoog > avond: de zon gaat onder > nacht: het is donker',
+ '1|A|heelal|Zet in volgorde: zo gaat een dag. Begin bij de ochtend.|ochtend: de zon komt op > middag: de zon staat hoog > avond: de zon gaat onder > nacht: het is donker',
  '4|A|heelal|Zet op volgorde van klein naar groot.|maan > aarde > zon > Melkweg'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} }));
