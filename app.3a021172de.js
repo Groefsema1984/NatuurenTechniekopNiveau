@@ -362,7 +362,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'deb41c0e95';
+const BOUW = '3a021172de';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -2232,7 +2232,7 @@ const VOLGORDE = [
  '3|D|samen|Zet de voedselketen in de goede volgorde.|alg > watervlo > stekelbaars > reiger',
  '1|S|fase|Zet in volgorde: van ijs tot waterdamp.|ijs > water > waterdamp',
  '3|S|reactie|Zout water met zand: zet in volgorde hoe je zuiver zout krijgt.|filtreren > het heldere water opvangen > indampen > zoutkristallen over',
- '2|K|energie|Zet de stroomkring van een zaklamp in de goede volgorde.|batterij > draad > schakelaar > lampje > terug naar de batterij',
+ '2|K|energie|In deze zaklamp zit de schakelaar vlak na de batterij. Zet de stroomkring in de goede volgorde.|batterij > schakelaar > lampje > terug naar de batterij',
  '4|K|energie|Zet de energieomzetting in een waterkrachtcentrale in de goede volgorde.|hoogte-energie van water > bewegingsenergie > turbine draait > generator maakt elektrische energie',
  '1|A|weer|Zet de seizoenen in volgorde. Begin bij de lente.|lente > zomer > herfst > winter',
  '2|A|aarde|Zet de waterkringloop in de goede volgorde. Begin bij: water verdampt.|water verdampt > waterdamp stijgt op > wolken ontstaan > regen valt > water stroomt naar zee',
@@ -3376,7 +3376,7 @@ VOLGORDE.push(...[
  '1|T|onderzoek|Zet de stappen van een proefje in volgorde.|vraag bedenken > verwachting zeggen > proefje doen > kijken wat er gebeurt',
  '3|T|onderzoek|Zet in de goede volgorde: zo maak je een grafiek van je metingen.|metingen in een tabel zetten > assen tekenen met grootheid en eenheid > punten zetten > lijn of staven tekenen > titel erboven',
  '1|T|ontwerp|Zet in volgorde: een bootje maken.|bedenken > tekenen > bouwen > testen in water',
- '3|T|ontwerp|Zet in de goede volgorde: zo ontwerp je een nieuwe tas.|gebruiker vragen wat nodig is > eisen opschrijven > schetsen maken > prototype maken > testen met de gebruiker > verbeteren',
+ '3|T|ontwerp|Zet in de goede volgorde: zo ontwerp je een nieuwe tas. Begin bij de gebruiker.|gebruiker vragen wat nodig is > eisen opschrijven > schetsen maken > prototype maken > testen met de gebruiker > verbeteren',
  '4|T|ontwerp|Zet de levensloop van een product in de goede volgorde.|grondstof winnen > product maken > vervoeren > gebruiken > recyclen of afval',
  '2|T|techniek|Zet in volgorde: een schip gaat omhoog in een sluis.|schip vaart de sluis in > deuren achter gaan dicht > water stroomt in de sluis > schip gaat omhoog > deuren voor gaan open',
  '3|T|techniek|Zet in de goede volgorde: zo werkt een automatische deur.|iemand loopt naar de deur > sensor ziet beweging > besturing geeft een signaal > motor opent de deur',
