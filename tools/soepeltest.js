@@ -14,13 +14,13 @@ const TOEGESTAAN = new Set(require('./soepel-toegestaan.json'));
     const ids = Object.keys(LD).filter(k => LD[k].antw && LD[k].gen), pool = {}, items = [];
     for (const k of ids) { const ld = LD[k]; for (let s = 1; s <= 12; s++) { let v; try { v = ld.gen(RNG(s * 7919)) } catch (e) { continue }
       const alle = [ld.antw(v)].concat(ld.alt ? ld.alt(v) : []).filter(x => typeof x === 'string' && x.trim());
-      if (!alle.length) continue; items.push({ k, alle }); (pool[ld.dom] = pool[ld.dom] || new Set()); alle.forEach(x => pool[ld.dom].add(x)) } }
+      if (!alle.length) continue; let vr = ''; try { vr = ld.vraag ? String(ld.vraag(v)) : '' } catch (e) {} items.push({ k, alle, vr }); (pool[ld.dom] = pool[ld.dom] || new Set()); alle.forEach(x => pool[ld.dom].add(x)) } }
     const nieuw = new Set(), pos = [];
-    const tikNieuw = (g, alle, ld) => typeof tikfoutGoed === 'function' && !ld.tikfout && !ld.streng && !/\d/.test(g) && normTekst(g).length >= 4 &&
+    const tikNieuw = (g, alle, ld, vr) => typeof tikfoutGoed === 'function' && !ld.tikfout && !ld.streng && !isBegrip(alle, ld, vr) && !alleenVraagWoorden(g, vr) && !/\d/.test(g) && normTekst(g).length >= 4 &&
       soepelTekst(normTekst(g)).replace(/^(?:de|het|een) /, '').length >= 5 && alle.some(a => tikfoutGoed(g, a, alle));
     for (const it of items) { const ld = LD[it.k];
       for (const c of pool[ld.dom]) { if (tekstGelijk(c, it.alle, ld)) continue;
-        if (vormGelijk(c, it.alle, ld) || tikNieuw(c, it.alle, ld)) nieuw.add(it.k + ' | ' + it.alle[0] + ' <- ' + c) } }
+        if (vormGelijk(c, it.alle, ld, it.vr) || tikNieuw(c, it.alle, ld, it.vr)) nieuw.add(it.k + ' | ' + it.alle[0] + ' <- ' + c) } }
     // vormen van foute antwoorden (fouten-lijst van de makers) blijven fout, ook als meervoud of verkleinwoord
     let fv = 0, fvGoed = []; const kaal = x => soepelTekst(normTekst(x, {}));
     for (const k of ids) { const ld = LD[k]; if (!ld.fouten) continue; for (let s = 1; s <= 4; s++) { let v; try { v = ld.gen(RNG(s * 7919)) } catch (e) { continue }
@@ -29,14 +29,19 @@ const TOEGESTAAN = new Set(require('./soepel-toegestaan.json'));
         for (const vorm of nlVormen(w)) { fv++; if (vormGelijk(vorm, alle, ld)) fvGoed.push(k + ' | ' + alle[0] + ' <- ' + vorm + ' (fout: ' + w + ')') } } } }
     // nieuwe vormen die NIET in de lijst staan: meervoud/verkleinwoord van een goed woord telt goed
     let pv = 0, pvGoed = 0, pvMis = [];
-    for (const it of items) { const ld = LD[it.k]; const g = kaal(it.alle[0]); if (!/^[a-z]{4,}$/.test(g) || isBegrip(it.alle, ld) || it.alle.some(x => /\p{Lu}/u.test(x))) continue;   // namen: niet soepel
-      for (const vorm of nlVormen(g)) { if (it.alle.some(x => kaal(x) === vorm)) continue; pv++; if (vormGelijk(vorm, it.alle, ld)) pvGoed++; else if (pvMis.length < 5) pvMis.push(g + '->' + vorm) } }
+    for (const it of items) { const ld = LD[it.k]; const g = kaal(it.alle[0]); if (!/^[a-z]{4,}$/.test(g) || isBegrip(it.alle, ld, it.vr) || alleenVraagWoorden(g, it.vr) || it.alle.some(x => /\p{Lu}/u.test(x))) continue;   // namen: niet soepel
+      for (const vorm of nlVormen(g)) { if (it.alle.some(x => kaal(x) === vorm)) continue; pv++; if (vormGelijk(vorm, it.alle, ld, it.vr) || alleenVraagWoorden(vorm, it.vr)) pvGoed++; else if (pvMis.length < 5) pvMis.push(g + '->' + vorm) } }
     return { n: items.length, nieuw: [...nieuw].sort(), fv, fvGoed: [...new Set(fvGoed)], pv, pvGoed, pvMis };
   });
   // vaste voorbeelden: deze moeten goed tellen
   const vb = await p.evaluate(() => [['lampje', ['licht', 'lamp']], ['lampje', ['licht', 'lampen']], ['je lampjes aan', ['licht', 'lamp']], ['lichtje', ['licht']], ['hartje', ['hart']], ['de bloemen', ['bloem']], ['bloemetje', ['bloem']], ['bomen', ['boom']], ['maag', ['magen']],
     ['spiegelen', ['spiegel'], false], ['molen', ['mol'], false], ['koken', ['kok'], false], ['bomen', ['bom'], false], ['platen', ['plat'], false], ['lam', ['lampje'], false], ['gras', ['grapje'], false], ['lucht', ['licht'], false]]
-    .map(([x, g, moet]) => [x, vormGelijk(x, g, {}), moet !== false]));
+    .map(([x, g, moet]) => [x, vormGelijk(x, g, {}), moet !== false])
+    // keuring 16 r2: jonge dieren en woorden uit de vraag
+    .concat([['kat', ['kitten', 'poesje', 'katje'], 'Hoe heet een jonge kat?', false], ['katten', ['kitten', 'poesje', 'katje'], 'Hoe heet een jonge kat?', false],
+      ['poes', ['kitten', 'poesje', 'katje'], 'Hoe heet een jonge kat?', false], ['eend', ['eendje', 'eendjes'], 'Hoe heet een jonge eend?', false],
+      ['blikjes', ['blik'], 'Waar is een blikje van gemaakt?', false], ['lampje', ['licht', 'lamp'], 'Wat moet er aan op je fiets in het donker?', true]]
+      .map(([x, g, vr, moet]) => [x + ' (' + vr + ')', vormGelijk(x, g, {}, vr) || (!isBegrip(g, {}, vr) && !alleenVraagWoorden(x, vr) && g.some(a => tikfoutGoed(x, a, g))), moet])));
   await b.close();
   let fout = 0;
   vb.forEach(([x, r, moet]) => { const ok = r === moet; console.log((ok ? '✓' : '✗') + ' "' + x + '" telt ' + (moet ? 'goed' : 'fout')); if (!ok) fout++ });

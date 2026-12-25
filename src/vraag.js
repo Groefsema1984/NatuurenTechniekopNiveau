@@ -70,7 +70,12 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
 // Niet bij ld.streng, niet bij vakbegrippen uit BEGRIP (daar alleen de lijst), niet bij namen en niet bij getallen.
 let VORMEN_SOEPEL=true;
 const BEGRIP=new Set(['programma van eisen','herhalen','itereren','condens','condensatie','stekken','platen']);   // vakbegrippen waar een andere vorm een ander begrip is (keuring 16, 25-12)
-const isBegrip=(goed,ld)=>!!(ld&&ld.streng)||[].concat(goed).some(g=>BEGRIP.has(soepelTekst(normTekst(g,{}))));
+// keuring 16 r2: bij "jonge kat/eend" geen vormen (kat, katten, poes van poesje blijven fout)
+const JONG_VRAAG=/\bjong(?:e|en)?\b/i;
+// een antwoord dat alleen uit (vormen van) woorden uit de vraag bestaat, telt niet via soepel nakijken
+function alleenVraagWoorden(x,vraag){ if(!vraag) return false; const w=t=>soepelTekst(normTekst(zonderHtml(t),{})).split(/[^\p{L}]+/u).filter(y=>y.length>=3);
+  const vw=w(vraag), xw=w(x).filter(y=>!/^(?:de|het|een|je)$/.test(y)); return xw.length>0&&xw.every(y=>vw.some(q=>y===q||nlZelfdeWoord(y,q))) }
+const isBegrip=(goed,ld,vraag)=>!!(ld&&ld.streng)||JONG_VRAAG.test(vraag||'')||[].concat(goed).some(g=>BEGRIP.has(soepelTekst(normTekst(g,{}))));
 // ---------- Nederlandse woordvormen (soepel nakijken, keuring 16 r2, 25-12) ----------
 // Twee woorden zijn "hetzelfde woord" als ze allebei een vorm zijn van één grondwoord: het woord zelf, het meervoud,
 // het verkleinwoord (ook meervoud) of de vorm met -e (rode, witte). De vormen worden met de echte spellingregels gemaakt,
@@ -129,7 +134,7 @@ function nlZelfdeWoord(t, g) {
   for (const b of new Set([...nlGrondwoorden(t), ...nlGrondwoorden(g)])) { const v = nlVormen(b); if (v.has(t) && v.has(g)) return true; }
   return false;
 }
-function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return false;
+function vormGelijk(x,goed,ld,vraag){ if(!VORMEN_SOEPEL||isBegrip(goed,ld,vraag)||alleenVraagWoorden(x,vraag)) return false;
   const alle=[].concat(goed), naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim())); if(naam) return false;
   const kaal=t=>soepelTekst(zonderLidwoord(normTekst(t,Object.assign({},ld,{hoofd:false})))).replace(/'/g,''), woorden=t=>t.split(/[\s/]+/).filter(Boolean);
   const a=kaal(x); if(!a||/\d/.test(a)) return false;
@@ -330,11 +335,11 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
     case 'open': {
-      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld); juist=it.antw;
+      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]), vr=ld.vraag?String(ld.vraag(it.v)):'';
+      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld,vr); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
-      if(!goed&&!fb&&(ld.tikfout||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&(ld.tikfout||(VORMEN_SOEPEL&&!isBegrip(alle,ld,vr)&&!alleenVraagWoorden(gegeven,vr)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
