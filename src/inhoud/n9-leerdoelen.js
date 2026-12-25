@@ -59,3 +59,9 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
     maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt,ofb:q.ofb} } });
 }
+// Een plaatje hoort bij de meerkeuzevraag van het leerdoel. Bij koppelen of volgorde gaat de vraag over iets anders,
+// dus dan laten we het plaatje weg (anders staat er bijvoorbeeld een schildpad bij de waterkringloop).
+if(typeof maakItem==='function'){
+  const _ntMaakItem=maakItem;
+  maakItem=function(ldId,opt){ const it=_ntMaakItem(ldId,opt); if(it&&(it.vorm==='volgorde'||it.vorm==='koppel')) it.fig=''; return it };
+}
