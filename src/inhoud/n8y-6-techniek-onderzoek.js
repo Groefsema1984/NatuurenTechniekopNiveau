@@ -151,5 +151,5 @@ VOLGORDE.push(...[
  '4|T|ontwerp|Zet de levensloop van een product in de goede volgorde.|grondstof winnen > product maken > vervoeren > gebruiken > recyclen of afval',
  '2|T|techniek|Zet in volgorde: een schip gaat omhoog in een sluis.|schip vaart de sluis in > deuren achter gaan dicht > water stroomt in de sluis > schip gaat omhoog > deuren voor gaan open',
  '3|T|techniek|Zet in de goede volgorde: zo werkt een automatische deur.|iemand loopt naar de deur > sensor ziet beweging > besturing geeft een signaal > motor opent de deur',
- '4|T|techniek|Zet de regelkring van een verwarming in de goede volgorde.|thermostaat meet de temperatuur > vergelijkt met de gewenste temperatuur > ketel gaat aan > kamer warmt op > thermostaat meet opnieuw'
+ '4|T|techniek|Zet de regelkring van een verwarming in de goede volgorde. Begin bij: de thermostaat meet de temperatuur.|thermostaat meet de temperatuur > vergelijkt met de gewenste temperatuur > ketel gaat aan > kamer warmt op > thermostaat meet opnieuw'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],vraag:d[3],delen:d[4].split('>').map(y=>y.trim())} }));
