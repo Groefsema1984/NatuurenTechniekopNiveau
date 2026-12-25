@@ -560,3 +560,11 @@ body.filmopen{overflow:hidden}
 .tkkeuze{padding:6px;height:auto}
 .tkkeuze svg,.kaart>svg.fig{width:100%;height:auto;display:block}
 .tkcheck li{margin:4px 0}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmna{margin:10px 0 0}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
