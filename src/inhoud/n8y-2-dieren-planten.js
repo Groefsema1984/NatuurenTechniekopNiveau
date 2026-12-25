@@ -125,9 +125,9 @@ KOPPEL.push(...[
  '2|D|plant|stuifmeel|geel poeder in een bloem','2|D|plant|bladgroen|maakt bladeren groen','2|D|plant|cactus|bewaart water in zijn dikke stengel','2|D|plant|paardenbloem|zaadjes waaien weg met pluisjes','2|D|plant|loofboom|verliest in de herfst zijn bladeren'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} }));
 VOLGORDE.push(...[
- '3|D|dier|Zet de levenscyclus van een mug in de goede volgorde.|eitje op het water > larve in het water > pop > volwassen mug',
+ '3|D|dier|Zet de levenscyclus van een mug in de goede volgorde. Begin bij het eitje.|eitje op het water > larve in het water > pop > volwassen mug',
  '4|D|dier|Zet de indeling in de goede volgorde, van groot naar klein.|rijk > stam > klasse > orde > familie > geslacht > soort',
- '2|D|plant|Zet in de goede volgorde: zo groeit een appel.|bloesem > bij bestuift de bloem > kleine groene vrucht > rijpe appel',
+ '2|D|plant|Zet in de goede volgorde: zo groeit een appel. Begin bij de bloesem.|bloesem > bij bestuift de bloem > kleine groene vrucht > rijpe appel',
  '4|D|plant|Zet de weg van water door een plant in de goede volgorde.|bodem > wortelharen > vaatbundels in de stengel > blad > huidmondjes',
  '4|D|samen|Zet de successie in de goede volgorde.|kaal zand > mossen en grassen > struiken > bos',
  '2|D|samen|Zet in de goede volgorde: zo wordt een dood blad weer voeding.|blad valt op de grond > regenwormen en schimmels breken het af > er ontstaat humus > een plant neemt de voedingsstoffen op'
