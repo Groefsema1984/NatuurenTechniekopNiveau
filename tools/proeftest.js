@@ -70,9 +70,11 @@ async function open(b, staat, app) {
   const ap = await p.evaluate(() => { demoModus = false; const thuis = apparaatNr(); tijdPerApparaat('2026-12-26', 60);
     const tpa = JSON.parse(JSON.stringify(S.tpa)); const opnieuw = apparaatNr();
     const bewaar = S; S = Object.assign({}, S, { gezin: false, pilot: true, id: 'L9' }); const school = apparaatNr(); S = bewaar;
-    return { thuis, opnieuw, school, tpa } });
+    return { thuis, opnieuw, school, tpa, oudeSleutel: localStorage.getItem('opn-apparaat') } });
   ok(ap.thuis !== ap.school && ap.thuis !== 'k3x9q2ab' && ap.school !== 'k3x9q2ab', 'school- en thuisaccount op één apparaat krijgen elk een eigen nummer, niet het oude gedeelde');
   ok(ap.thuis === ap.opnieuw, 'hetzelfde account houdt zijn nummer');
+  ok(/^p[a-z0-9]{8}$/.test(ap.thuis) && /^p[a-z0-9]{8}$/.test(ap.school), 'nieuwe nummers zijn p + 8 tekens (de server houdt alleen die): ' + ap.thuis + ' ' + ap.school);
+  ok(ap.oudeSleutel === null, 'het oude gedeelde nummer is na het omzetten van het apparaat gehaald');
   ok(!ap.tpa.k3x9q2ab && ap.tpa[ap.thuis] && ap.tpa[ap.thuis]['2026-12-25'] === 300 && ap.tpa[ap.thuis]['2026-12-26'] === 60, 'het oude nummer in S.tpa is omgezet naar het nieuwe: ' + JSON.stringify(ap.tpa));
   await c.close();
   await b.close();
