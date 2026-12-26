@@ -58,13 +58,23 @@ async function open(b, staat, app) {
   ok(ander !== r.ids.map(k => r.groep[k]).join(''), 'een ander kind op hetzelfde apparaat krijgt een andere verdeling');
   ok(!errs.length, 'geen fouten op de pagina ' + errs.join(' | '));
   await c.close();
-  for (const [naam, extra] of [['school (pilot)', { pilot: true }], ['schoolaccount met gezin en pilot', { gezin: true, pilot: true }], ['schoolaccount', { school: { naam: 'X' } }],
-    ['schooldemo (thuiskind van een democode)', { gezin: true, demoAcc: true }], ['demo', { gezin: true, demo: true }], ['zonder account', {}]]) {
-    ({ p, c } = await open(b, kind(extra), 'k3x9q2ab')); await p.evaluate(() => { demoModus = false });
-    const s = await p.evaluate(ids => ({ groep: ids.map(k => proefGroep(k, 'beeldvragen')).join(''), met: ids.some(k => { for (let x = 1; x <= 60; x++) { if (maakItem(k, { seed: x * 31, vorm: 'mc' }).fig) return true } return false }) }), r.ids);
-    ok(s.groep === '' && s.met, `${naam}: doet niet mee en krijgt alle vragen, ook met plaatje`);
-    await c.close();
-  }
+  /* uitzonderingen: zet telkens één vlag op een thuiskind dat wel meedoet; dan moet de groep leeg zijn en komen alle vragen terug */
+  ({ p, c } = await open(b, kind({ gezin: true }), 'k3x9q2ab'));
+  const uitz = await p.evaluate(ids => {
+    demoModus = false; const basis = JSON.parse(JSON.stringify(S)), uit = {};
+    const groepen = () => ids.map(k => proefGroep(k, 'beeldvragen')).join('');
+    const metPlaatje = () => ids.some(k => { for (let x = 1; x <= 60; x++) { if (maakItem(k, { seed: x * 31, vorm: 'mc' }).fig) return true } return false });
+    uit.thuis = groepen().length === ids.length;
+    for (const [naam, zet] of [['pilot', () => { S.pilot = true }], ['schoolaccount', () => { S.school = { naam: 'X' } }], ['demo', () => { S.demo = true }],
+      ['schooldemo (democode)', () => { S.demoAcc = true }], ['demomodus', () => { demoModus = true }], ['zonder gezin', () => { delete S.gezin }], ['zonder id', () => { delete S.id }]]) {
+      S = JSON.parse(JSON.stringify(basis)); demoModus = false; zet();
+      uit[naam] = { groep: groepen(), met: metPlaatje() };
+    }
+    S = basis; demoModus = false; return uit;
+  }, r.ids);
+  ok(uitz.thuis, 'het thuiskind zelf doet mee (anders zegt de controle hieronder niets)');
+  for (const [naam, s] of Object.entries(uitz)) if (naam !== 'thuis') ok(s.groep === '' && s.met, `${naam}: doet niet mee en krijgt alle vragen, ook met plaatje`);
+  await c.close();
   /* privacy 26-12: hetzelfde apparaat geeft een schoolaccount en een thuisaccount elk een eigen nummer; het oude gedeelde nummer verdwijnt uit S.tpa */
   ({ p, c } = await open(b, kind({ gezin: true, tpa: { k3x9q2ab: { '2026-12-25': 300 } } }), 'k3x9q2ab'));
   const ap = await p.evaluate(() => { demoModus = false; const thuis = apparaatNr(); tijdPerApparaat('2026-12-26', 60);
