@@ -416,7 +416,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ac467bc8b7';
+const BOUW = '9eeb13a25a';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -5443,7 +5443,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   // tabel en genoeg vragen zonder, dan krijgt groep B alleen de vragen zonder plaatje. Groep A (en elke school) krijgt alles.
   const zonder=pool.filter(q=>!q.schema), proef=zonder.length>=4&&zonder.length<pool.length;
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen':undefined,
-    maak:r=>{ const q=r.pick(proef&&proefArm(`${d.id}${n}.${s.id}`)==='B'?zonder:pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
+    maak:r=>{ const q=r.pick(proef&&typeof proefArm==='function'&&proefArm(`${d.id}${n}.${s.id}`)==='B'?zonder:pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:koppelKies(kp,n,r).map(x=>[x.l,x.r])});
   // volgorde: een reeks uit het onderdeel
