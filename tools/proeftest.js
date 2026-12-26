@@ -75,17 +75,23 @@ async function open(b, staat, app) {
   ok(uitz.thuis, 'het thuiskind zelf doet mee (anders zegt de controle hieronder niets)');
   for (const [naam, s] of Object.entries(uitz)) if (naam !== 'thuis') ok(s.groep === '' && s.met, `${naam}: doet niet mee en krijgt alle vragen, ook met plaatje`);
   await c.close();
-  /* privacy 26-12: hetzelfde apparaat geeft een schoolaccount en een thuisaccount elk een eigen nummer; het oude gedeelde nummer verdwijnt uit S.tpa */
+  /* privacy 26-12 + keuring 16 r3: school en thuis op één apparaat elk een eigen nummer; het oude gedeelde nummer wordt niet meer
+     bijgeschreven en niet weggegooid (de server zet het om); pas na een sync met een omgezet nummer ('o...') haalt de app het weg */
   ({ p, c } = await open(b, kind({ gezin: true, tpa: { k3x9q2ab: { '2026-12-25': 300 } } }), 'k3x9q2ab'));
   const ap = await p.evaluate(() => { demoModus = false; const thuis = apparaatNr(); tijdPerApparaat('2026-12-26', 60);
     const tpa = JSON.parse(JSON.stringify(S.tpa)); const opnieuw = apparaatNr();
     const bewaar = S; S = Object.assign({}, S, { gezin: false, pilot: true, id: 'L9' }); const school = apparaatNr(); S = bewaar;
-    return { thuis, opnieuw, school, tpa, oudeSleutel: localStorage.getItem('opn-apparaat') } });
+    const zonderO = tpaNaSync({ tpa: { k3x9q2ab: { d: 1 }, [thuis]: { d: 2 } } }), metO = tpaNaSync({ tpa: { k3x9q2ab: { d: 1 }, o1a2b3c4d: { d: 1 }, [thuis]: { d: 2 }, x: { d: 3 } } });
+    return { thuis, opnieuw, school, tpa, oudeSleutel: localStorage.getItem('opn-apparaat'), sleutels: Object.keys(localStorage).filter(k => k.startsWith('opn-apparaat')),
+      zonderO: Object.keys(zonderO.tpa).sort(), metO: Object.keys(metO.tpa).sort(), thuisNr: thuis } });
   ok(ap.thuis !== ap.school && ap.thuis !== 'k3x9q2ab' && ap.school !== 'k3x9q2ab', 'school- en thuisaccount op één apparaat krijgen elk een eigen nummer, niet het oude gedeelde');
   ok(ap.thuis === ap.opnieuw, 'hetzelfde account houdt zijn nummer');
-  ok(/^p[a-z0-9]{8}$/.test(ap.thuis) && /^p[a-z0-9]{8}$/.test(ap.school), 'nieuwe nummers zijn p + 8 tekens (de server houdt alleen die): ' + ap.thuis + ' ' + ap.school);
-  ok(ap.oudeSleutel === null, 'het oude gedeelde nummer is na het omzetten van het apparaat gehaald');
-  ok(!ap.tpa.k3x9q2ab && ap.tpa[ap.thuis] && ap.tpa[ap.thuis]['2026-12-25'] === 300 && ap.tpa[ap.thuis]['2026-12-26'] === 60, 'het oude nummer in S.tpa is omgezet naar het nieuwe: ' + JSON.stringify(ap.tpa));
+  ok(/^p[a-z0-9]{8}$/.test(ap.thuis) && /^p[a-z0-9]{8}$/.test(ap.school), 'nieuwe nummers zijn p + 8 tekens: ' + ap.thuis + ' ' + ap.school);
+  ok(ap.oudeSleutel === null, 'het oude gedeelde nummer staat niet meer op het apparaat');
+  ok(ap.sleutels.length === 2 && ap.sleutels.every(k => /^opn-apparaat:[0-9a-f]{8}$/.test(k) && !/T1|L9/.test(k)), 'de sleutel op het apparaat bevat alleen een hash van het account: ' + ap.sleutels.join(' '));
+  ok(ap.tpa.k3x9q2ab && ap.tpa.k3x9q2ab['2026-12-25'] === 300 && !ap.tpa.k3x9q2ab['2026-12-26'] && ap.tpa[ap.thuis]['2026-12-26'] === 60 && !ap.tpa[ap.thuis]['2026-12-25'], 'oude tijd blijft onder het oude nummer (niet gekopieerd, dus niet dubbel); nieuwe tijd onder het nieuwe: ' + JSON.stringify(ap.tpa));
+  ok(ap.zonderO.join() === [ap.thuisNr, 'k3x9q2ab'].sort().join(), 'zonder omgezet nummer van de server blijft het oude nummer staan (anders zakt de tijd)');
+  ok(ap.metO.join() === ['o1a2b3c4d', ap.thuisNr, 'x'].sort().join(), 'na een sync met een omgezet nummer haalt de app het oude nummer weg: ' + ap.metO.join());
   await c.close();
   await b.close();
   console.log(fouten ? fouten + ' fout(en)' : 'Werkvormen meten: proef beeldvragen in orde');
