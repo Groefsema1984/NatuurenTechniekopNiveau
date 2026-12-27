@@ -31,11 +31,30 @@ function zcWoorden(t) { return zcNorm(t).split(/\s+/).filter(Boolean); }
 function zcBevat(woorden, kern) {
   return String(kern).split('|').some(k => {
     const delen = zcWoorden(k); if (!delen.length) return false;
-    const stam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
-    if (delen.length === 1) { const s = stam(delen[0]); return woorden.some(w => w === delen[0] || (s.length >= 4 && w.startsWith(s))); }
-    const zin = ' ' + woorden.join(' ') + ' ';
-    return zin.includes(' ' + delen.join(' ') + ' ');   // woordgroep: precies zo
+    if (delen.length > 1) { const zin = ' ' + woorden.join(' ') + ' '; return zin.includes(' ' + delen.join(' ') + ' '); }   // woordgroep: precies zo
+    const d = delen[0], s = zcStam(d), vormen = zcVormen(d);
+    return woorden.some(w => vormen.has(w) || (s.length >= 4 && w.startsWith(s))
+      // woorddeel achteraan (keuring 16, 27-12): "huisdieren" bevat "dieren", "pendelbus" bevat "bus". Alleen bij kernwoorden van 3+ letters.
+      || (d.length >= 3 && w.length > d.length + 2 && [...vormen].some(v => v.length >= 3 && w.endsWith(v))))
+      || zcScheidbaar(woorden, d);
   });
+}
+const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
+// Vormen van een kort kernwoord (keuring 16, 27-12): meervoud en verkleinwoord ook bij korte woorden (bus: bussen, busje, busjes)
+// en meervoud met klinkerwissel (vraag: vragen, staat: staten).
+function zcVormen(d) {
+  const v = new Set([d, d + 's', d + 'en', d + 'je', d + 'jes', d + 'tje', d + 'tjes']);
+  const kort = d.match(/^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/); if (kort) { const dd = d + kort[3]; v.add(dd + 'en'); v.add(dd + 'etje'); v.add(dd + 'etjes'); }
+  const lang = d.match(/^(.*?)([aeou])\2([^aeiou])$/); if (lang) { const z = { f: 'v', s: 'z' }[lang[3]] || lang[3]; v.add((lang[1] || '') + lang[2] + z + 'en'); v.add((lang[1] || '') + lang[2] + lang[3] + 'en'); }
+  if (/[aeiou][fs]$/.test(d)) v.add(d.slice(0, -1) + (d.endsWith('f') ? 'v' : 'z') + 'en');   // brief: brieven, huis: huizen
+  return v;
+}
+// Gescheiden werkwoord (keuring 16, 27-12): "anders gooien ze het weg" telt voor weggooien/weggegooid.
+const ZC_PARTIKELS = ['terug', 'samen', 'door', 'over', 'weg', 'aan', 'uit', 'mee', 'toe', 'vast', 'los', 'op', 'af', 'in', 'om', 'na'];
+function zcScheidbaar(woorden, d) {
+  const p = ZC_PARTIKELS.find(x => d.startsWith(x) && d.length - x.length >= 4); if (!p || !woorden.includes(p)) return false;
+  const rest = d.slice(p.length).replace(/^ge(?=[^e])/, ''), s = rest.slice(0, 4);
+  return woorden.some(w => w !== p && w.length >= 4 && w.startsWith(s));
 }
 
 // De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
