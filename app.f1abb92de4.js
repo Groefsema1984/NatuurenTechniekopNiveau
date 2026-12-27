@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '74cd5281bc';
+const BOUW = 'f1abb92de4';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -1102,14 +1102,13 @@ function invoerVak(id,extra=''){
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
 // Staan er letters (A, B, C ...) in de tekening, dan krijgen de keuzes cijfers (1, 2, 3 ...), zodat "pijl B" en keuze B niet door elkaar lopen
-const keuzeLabels = html => /<svg[\s\S]*>\s*[A-F]\s*<\/text>/.test(html||'') ? '123456' : 'ABCDEF';
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
   switch(it.vorm){
     case 'open': h=vraag+invoerVak('antw'); break;
     case 'mc':
-      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${keuzeLabels(vraag)[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${keuzeLabels(vraag,it.opties)[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
@@ -1344,6 +1343,16 @@ function foutAnalyseVraag(ld,v,r){
 }
 // dictee: het woord of de zin laten horen (zonder het in beeld te zetten)
 function spreekDictee(){ try{ if(Q&&Q.it&&Q.it.dictee) spreek(Q.it.dictee) }catch(e){} }
+
+/* Keuzeletters (keuring 16, 27-12; gelijk in de zes motorvakken). Staan er losse letters in het plaatje (svg-tekst), in een
+   tabelcel of in de keuzes zelf ("Toren C", "B", "Land A"), dan krijgen de keuzeknoppen cijfers, zodat knop A nooit "Toren C" is. */
+function keuzeLabels(html, opties){
+  const h=String(html||''), los=/^\s*(?:[A-F]|[\p{L}]+\s+[A-F])\s*$/u, kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,'');
+  if(/<svg[\s\S]*>\s*[A-F]\s*<\/text>/.test(h)) return '123456';
+  if(/<t[dh][^>]*>\s*(?:[\p{L}]+\s+)?[A-F]\s*<\/t[dh]>/u.test(h)) return '123456';
+  if(Array.isArray(opties)&&opties.some(o=>los.test(kaal(o&&o.t!==undefined?o.t:o)))) return '123456';
+  return 'ABCDEF';
+}
 
 // ===== Adaptieve engine: beheersing, treden, foutenbank (spaced repetition), vraagkeuze en niveau omhoog/omlaag =====
 // Gewichten van de beheersing (lopend gemiddelde). Een fout weegt iets minder zwaar dan vroeger (.40/.30), zodat één
