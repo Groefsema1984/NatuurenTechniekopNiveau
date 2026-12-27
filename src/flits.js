@@ -13,8 +13,12 @@ function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
   FIT.it=it; $('#fitSom').innerHTML=it.vraag+(it.fig?`<div class="fitfig">${it.fig}</div>`:'')+(it.tekst?`<div class="fittekst">${it.tekst}</div>`:'');   // het plaatje hoort bij de vraag (keuring 16, 27-12)
   $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+  // de tijd loopt: vraag, plaatje en knoppen samen in beeld (keuring 16: knoppen stonden onder de vouw op 360x740)
+  try{ const k=document.querySelector('.fitkaart'); if(k&&k.getBoundingClientRect().bottom>innerHeight) document.getElementById('fitScherm').scrollIntoView({block:'start'}) }catch(e){}
 }
-function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
+function fitTik(){ const nu=Date.now(), d=nu-(FIT.t0||nu); FIT.t0=nu;   // staan de knoppen nog onder de vouw, dan staat de tijd stil tot ze in beeld zijn
+  try{ const o=document.querySelector('#fitOpties .optie:last-child'); if(o&&o.getBoundingClientRect().bottom>innerHeight+2){ FIT.start+=d; FIT.stil=(FIT.stil||0)+d } }catch(e){}
+  const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
 function fitAntw(i){
   const it=FIT.it; if(!it) return; FIT.n++; laatsteTik=Date.now(); const o=it.opties[i]; const ok=o.goed; const juist=it.opties.find(x=>x.goed).t;
   if(ok) FIT.goed++; else FIT.fout.push({vraag:zonderHtml(it.vraag),juist:zonderHtml(juist),type:LD[it.ld].naam});

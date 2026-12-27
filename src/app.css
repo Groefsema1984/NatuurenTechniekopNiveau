@@ -572,3 +572,8 @@ body.filmopen{overflow:hidden}
 
 /* Natuurflits: plaatje bij de vraag (keuring 16, 27-12) */
 .fitfig{max-width:320px;margin:10px auto 0}.fitfig svg,.fitfig img{max-width:100%;height:auto;max-height:200px}.fittekst{font-size:16px;margin-top:8px}
+/* Natuurflits op een telefoon: plaatje en knoppen samen in beeld (keuring 16, 27-12) */
+@media (max-width:600px){#fitScherm .fitkaart{padding:12px 14px}#fitScherm .fitbalk{margin:4px 0 10px}#fitScherm .fitvraag{font-size:18px}
+ #fitScherm .fitfig{margin-top:6px}#fitScherm .fitfig svg,#fitScherm .fitfig img{max-height:min(150px,20vh)}
+ #fitScherm .fitfig table{font-size:13px}#fitScherm .fitfig td,#fitScherm .fitfig th{padding:3px 4px}
+ #fitOpties{grid-template-columns:1fr 1fr;gap:8px}#fitOpties .optie{padding:8px 10px;min-height:44px;font-size:15px;min-width:0;overflow-wrap:break-word;hyphens:auto}#fitOpties .optie>span:not(.l){min-width:0}#fitScherm .fitfb{margin-top:8px;min-height:24px;font-size:16px}}
