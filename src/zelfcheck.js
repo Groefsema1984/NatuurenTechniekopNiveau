@@ -33,28 +33,44 @@ function zcBevat(woorden, kern) {
     const delen = zcWoorden(k); if (!delen.length) return false;
     if (delen.length > 1) { const zin = ' ' + woorden.join(' ') + ' '; return zin.includes(' ' + delen.join(' ') + ' '); }   // woordgroep: precies zo
     const d = delen[0], s = zcStam(d), vormen = zcVormen(d);
-    return woorden.some(w => vormen.has(w) || (s.length >= 4 && w.startsWith(s))
-      // woorddeel achteraan (keuring 16, 27-12): "huisdieren" bevat "dieren", "pendelbus" bevat "bus". Alleen bij kernwoorden van 3+ letters.
-      || (d.length >= 3 && w.length > d.length + 2 && [...vormen].some(v => v.length >= 3 && w.endsWith(v))))
-      || zcScheidbaar(woorden, d);
+    return woorden.some(w => vormen.has(w) || (s.length >= 4 && w.startsWith(s)) || zcAchteraan(w, d, vormen)) || zcScheidbaar(woorden, d);
   });
 }
 const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
-// Vormen van een kort kernwoord (keuring 16, 27-12): meervoud en verkleinwoord ook bij korte woorden (bus: bussen, busje, busjes)
-// en meervoud met klinkerwissel (vraag: vragen, staat: staten).
+// Woorddeel achteraan (keuring 16, 27-12, punt 5 r2): "huisdieren" bevat "dieren". Alleen bij een kernwoord van 5+ letters dat geen
+// voegwoord is, en het voorstuk heeft 3+ letters en is geen voorvoegsel (verkracht/kracht, vergeten/eten niet). Korte kernwoorden
+// (bus, cel, vet, dan, dus, maar) tellen alleen als heel woord of vorm: anders tellen Columbus, Marcel, servet, Soedan en exodus mee.
+const ZC_VOEGWOORD = new Set('dan dus maar want en of als omdat doordat zodat terwijl toen tenzij hoewel noch'.split(' '));
+function zcAchteraan(w, d, vormen) {
+  if (d.length < 5 || ZC_VOEGWOORD.has(d)) return false;
+  return [...vormen].some(v => { if (!w.endsWith(v)) return false; const voor = w.slice(0, w.length - v.length);
+    return voor.length >= 3 && !/^(ver|be|ge|ont|her|er|on|mis)$/.test(voor); });
+}
+// Vormen van een kernwoord (keuring 16, 27-12): meervoud en verkleinwoord ook bij korte woorden (bus: bussen, busje, busjes)
+// en meervoud met klinkerwissel (vraag: vragen, staat: staten). Een voegwoord heeft geen vormen (dan/dans, want/wanten).
+// Verkleinwoord: -tje na een klinker of na een lange klank + l/n/r (stoeltje, deurtje), -etje na een korte klank + l/m/n/r
+// (balletje, pennetje), anders -je (gasje, busje). Niet "gastje".
 function zcVormen(d) {
-  const v = new Set([d, d + 's', d + 'en', d + 'je', d + 'jes', d + 'tje', d + 'tjes']);
-  const kort = d.match(/^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/); if (kort) { const dd = d + kort[3]; v.add(dd + 'en'); v.add(dd + 'etje'); v.add(dd + 'etjes'); }
+  const v = new Set([d]); if (ZC_VOEGWOORD.has(d)) return v;
+  [d + 's', d + 'en', d + 'je', d + 'jes'].forEach(x => v.add(x));
+  if (/[aeiouy]$|[aeiou]{2}[lnr]$|[lnr]$/.test(d) && !/^(.*[^aeiou])?[aeiou][lnr]$/.test(d)) { v.add(d + 'tje'); v.add(d + 'tjes'); }
+  const kort = d.match(/^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/); if (kort) { const dd = d + kort[3]; v.add(dd + 'en'); if (/[lmnr]/.test(kort[3])) { v.add(dd + 'etje'); v.add(dd + 'etjes'); } }
   const lang = d.match(/^(.*?)([aeou])\2([^aeiou])$/); if (lang) { const z = { f: 'v', s: 'z' }[lang[3]] || lang[3]; v.add((lang[1] || '') + lang[2] + z + 'en'); v.add((lang[1] || '') + lang[2] + lang[3] + 'en'); }
   if (/[aeiou][fs]$/.test(d)) v.add(d.slice(0, -1) + (d.endsWith('f') ? 'v' : 'z') + 'en');   // brief: brieven, huis: huizen
   return v;
 }
-// Gescheiden werkwoord (keuring 16, 27-12): "anders gooien ze het weg" telt voor weggooien/weggegooid.
+// Gescheiden werkwoord (keuring 16, 27-12): "anders gooien ze het weg" telt voor weggooien/weggegooid. Alleen echte vervoegingen
+// van de rest (gooi, gooit, gooien, gooide, gooiden, gegooid), niet elk woord dat met dezelfde vier letters begint (punt 5 r2).
 const ZC_PARTIKELS = ['terug', 'samen', 'door', 'over', 'weg', 'aan', 'uit', 'mee', 'toe', 'vast', 'los', 'op', 'af', 'in', 'om', 'na'];
 function zcScheidbaar(woorden, d) {
   const p = ZC_PARTIKELS.find(x => d.startsWith(x) && d.length - x.length >= 4); if (!p || !woorden.includes(p)) return false;
-  const rest = d.slice(p.length).replace(/^ge(?=[^e])/, ''), s = rest.slice(0, 4);
-  return woorden.some(w => w !== p && w.length >= 4 && w.startsWith(s));
+  let rest = d.slice(p.length); if (/^ge[^e]/.test(rest) && /[dt]$/.test(rest)) rest = rest.slice(2);   // weggegooid: gegooid -> gooid
+  const stam = rest.replace(/(en|d|t)$/, '').replace(/([^aeiou])\1$/, '$1'), stammen = new Set([stam]);
+  const cvc = stam.match(/^(.*[^aeiou])?([aeou])([^aeiou])$/); if (cvc && /en$/.test(rest) && !/([^aeiou])\1en$/.test(rest)) stammen.add((cvc[1] || '') + cvc[2] + cvc[2] + cvc[3]);   // eten: eet
+  // verleden tijd met 't kofschip: -te/-ten na t, k, f, s, ch, p, anders -de/-den (ruimde, niet ruimte)
+  const vormen = new Set(); stammen.forEach(x => { const t = /(t|k|f|s|ch|p)$/.test(x) ? 't' : 'd'; ['', 't', 'en', t + 'e', t + 'en'].forEach(u => vormen.add(x + u)); vormen.add('ge' + x + t); vormen.add('ge' + x + 'en'); });
+  vormen.add(rest);
+  return woorden.some(w => w !== p && vormen.has(w));
 }
 
 // De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
