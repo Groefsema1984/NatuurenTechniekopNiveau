@@ -40,7 +40,7 @@ const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
 // Woorddeel achteraan (keuring 16, 27-12, punt 5 r2): "huisdieren" bevat "dieren". Alleen bij een kernwoord van 5+ letters dat geen
 // voegwoord is, en het voorstuk heeft 3+ letters en is geen voorvoegsel (verkracht/kracht, vergeten/eten niet). Korte kernwoorden
 // (bus, cel, vet, dan, dus, maar) tellen alleen als heel woord of vorm: anders tellen Columbus, Marcel, servet, Soedan en exodus mee.
-const ZC_VOEGWOORD = new Set('dan dus maar want en of als omdat doordat zodat terwijl toen tenzij hoewel noch'.split(' '));
+const ZC_VOEGWOORD = new Set(['dan', 'dus', 'maar', 'want', 'en', 'of', 'als', 'omdat', 'doordat', 'zodat', 'terwijl', 'toen', 'tenzij', 'hoewel', 'noch']);
 function zcAchteraan(w, d, vormen) {
   if (d.length < 5 || ZC_VOEGWOORD.has(d)) return false;
   return [...vormen].some(v => { if (!w.endsWith(v)) return false; const voor = w.slice(0, w.length - v.length);

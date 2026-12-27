@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '23d3774703';
+const BOUW = '22e56d481e';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -9273,7 +9273,7 @@ const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
 // Woorddeel achteraan (keuring 16, 27-12, punt 5 r2): "huisdieren" bevat "dieren". Alleen bij een kernwoord van 5+ letters dat geen
 // voegwoord is, en het voorstuk heeft 3+ letters en is geen voorvoegsel (verkracht/kracht, vergeten/eten niet). Korte kernwoorden
 // (bus, cel, vet, dan, dus, maar) tellen alleen als heel woord of vorm: anders tellen Columbus, Marcel, servet, Soedan en exodus mee.
-const ZC_VOEGWOORD = new Set('dan dus maar want en of als omdat doordat zodat terwijl toen tenzij hoewel noch'.split(' '));
+const ZC_VOEGWOORD = new Set(['dan', 'dus', 'maar', 'want', 'en', 'of', 'als', 'omdat', 'doordat', 'zodat', 'terwijl', 'toen', 'tenzij', 'hoewel', 'noch']);
 function zcAchteraan(w, d, vormen) {
   if (d.length < 5 || ZC_VOEGWOORD.has(d)) return false;
   return [...vormen].some(v => { if (!w.endsWith(v)) return false; const voor = w.slice(0, w.length - v.length);
