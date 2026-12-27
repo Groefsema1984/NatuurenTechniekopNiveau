@@ -111,6 +111,8 @@ jobs:
           # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
           POORT=8797 node tools/opdrachtvormcheck.js --max 0
           POORT=8797 node tools/tikkoptest.js
+          # werkvormen meten (proef beeldvragen; school en pilot doen niet mee)
+          POORT=8797 node tools/proeftest.js
       - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
         run: |
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
