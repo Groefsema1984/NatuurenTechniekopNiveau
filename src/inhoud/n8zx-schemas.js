@@ -207,7 +207,7 @@ vragen('T',[
 
 // Ronde 3: tekeningen van het oog, het oor, de bloedsomloop en de standen van de maan.
 const LIJN = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d3a6e" stroke-width="2"/>`;
-SCHEMA.oog = svg(400,220,'Doorsnede van een oog van opzij. A: de opening voorin, B: het doorzichtige bolletje achter de opening, C: de binnenkant achterin het oog, D: de zenuw die naar achteren loopt',
+SCHEMA.oog = svg(400,220,'Doorsnede van een oog van opzij met vier delen: A, B, C en D',
   `<path d="M276 100 L360 90 L360 134 L276 122 Z" fill="#ffcc80" stroke="#333" stroke-width="2"/>
    <circle cx="200" cy="110" r="80" fill="#ffffff" stroke="#333" stroke-width="3"/>
    <path d="M226 39 A76 76 0 0 1 226 181" fill="none" stroke="#e57373" stroke-width="6"/>
@@ -219,7 +219,7 @@ SCHEMA.oog = svg(400,220,'Doorsnede van een oog van opzij. A: de opening voorin,
    ${SVG_L(290,200,'C')}${LIJN(281,190,260,160)}
    ${SVG_L(372,50,'D')}${LIJN(366,62,345,96)}`);
 
-SCHEMA.oor = svg(400,220,'Doorsnede van een oor. A: het deel buiten aan je hoofd, B: een deel aan het eind van de gang, C: drie kleine botjes, D: een opgerold buisje',
+SCHEMA.oor = svg(400,220,'Doorsnede van een oor met vier delen: A, B, C en D',
   `<path d="M60 40 C 10 60, 10 170, 60 200 C 80 190, 70 150, 85 132 L85 100 C 75 80, 90 50, 60 40 Z" fill="#ffcc99" stroke="#333" stroke-width="2"/>
    <rect x="85" y="100" width="110" height="32" fill="#fde0c5" stroke="#333" stroke-width="2"/>
    <line x1="195" y1="92" x2="195" y2="140" stroke="#c62828" stroke-width="4"/>

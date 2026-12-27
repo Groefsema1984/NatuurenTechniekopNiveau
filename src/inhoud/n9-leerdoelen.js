@@ -5,7 +5,7 @@
 const SYNONIEMEN = [
   ['filtreren','filteren','filtratie'],
   ['verbranden','verbrandt','het verbrandt','hij verbrandt','verbranding'],
-  ['stollen','stolling','stolt','het stolt','vast worden'],
+  ['stollen','stolling','stolt','het stolt'],
   ['uitzetten','uitzetting','zet uit','het zet uit'],
   ['terugkaatsen','terugkaatsing','weerkaatsen','weerkaatsing','reflectie','reflecteren'],
   ['koolstofdioxide','kooldioxide','koolzuurgas'],
@@ -33,7 +33,8 @@ function altMetSynoniemen(antw,alt,fout,vraag){
   // alleen het hoofdantwoord haakt in (keuring 16: via een alt kwamen er valse goede antwoorden bij), en nooit een woord
   // dat al in de vraag staat ("Hoe heten alle botten samen?" -> botten telt niet)
   const k=x=>String(x).trim().toLowerCase(), uit=new Set((fout||[]).map(k)), heb=new Set([antw].concat(alt||[]).filter(Boolean).map(k));
-  const vw=k(vraag||'').split(/[^a-zà-ÿ0-9]+/).filter(w=>w.length>=6), inVraag=w=>k(w).split(' ').some(d=>d.length>=6&&vw.some(q=>q.slice(0,6)===d.slice(0,6)));
+  // een synoniem valt af als al zijn inhoudswoorden (4 letters of meer, op stam) in de vraag staan: "vast worden" bij "… weer vast wordt?"
+  const stam=w=>w.replace(/(en|t|d|e|s)$/,''), vw=new Set(k(vraag||'').split(/[^a-zà-ÿ0-9]+/).filter(w=>w.length>=4).map(stam)), inVraag=w=>{ const d=k(w).split(/\s+/).filter(x=>x.length>=4); return d.length>0&&d.every(x=>vw.has(stam(x))) };
   const extra=[]; SYNONIEMEN.forEach(g=>{ if(g.some(w=>k(w)===k(antw))) g.forEach(w=>{ if(!heb.has(k(w))&&!uit.has(k(w))&&!inVraag(w)){ heb.add(k(w)); extra.push(w) } }) });
   return (alt||[]).concat(extra);
 }
@@ -103,6 +104,8 @@ if(typeof maakItem==='function'){
   const _ntMaakItem=maakItem;
   maakItem=function(ldId,opt){ const it=_ntMaakItem(ldId,opt); if(it&&(it.vorm==='volgorde'||it.vorm==='koppel')) it.fig='';
     // keuzes die alleen een letter uit de tekening zijn, staan op volgorde (A, B, C, D): knop 1 toont dan A (keuring 16, 27-12)
-    if(it&&Array.isArray(it.opties)&&it.opties.length&&it.opties.every(o=>/^[A-F]$/.test(String(o.t).trim()))) it.opties.sort((a,b)=>String(a.t).trim().localeCompare(String(b.t).trim()));
+    // een tekstkeuze zoals "Geen van de drie" komt daarna
+    const lt=o=>/^[A-F]$/.test(String(o.t).trim());
+    if(it&&Array.isArray(it.opties)&&it.opties.filter(lt).length>=2) it.opties.sort((a,b)=>lt(a)!==lt(b)?(lt(a)?-1:1):lt(a)?String(a.t).trim().localeCompare(String(b.t).trim()):0);
     return it };
 }
