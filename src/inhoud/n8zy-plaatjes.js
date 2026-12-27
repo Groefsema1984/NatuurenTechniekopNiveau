@@ -1,82 +1,10 @@
 // Natuur & Techniek op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
-// ===== Plaatjes bij vragen voor groep 3 tot en met 6: het onderwerp van de vraag als plaatje, zodat jonge lezers meteen zien
-// waar de vraag over gaat. Het plaatje laat nooit het antwoord zien. Zelfde opzet als de schema's: vraag '{p_id}tekst'.
+// ===== Plaatjes bij vragen voor groep 3 tot en met 6. Zelfde opzet als de schema's: vraag '{p_id}tekst'.
+// Ronde 27-12 (werkvormen-advies, keuring 16): plaatjes die alleen het onderwerp herhalen zijn weg, want versiering
+// leidt af. Over blijven de pluizenbol en de brug (je hebt ze nodig voor het antwoord) en de eekhoorn (keuze Sander).
 const beeld = (tekens,label) => svg(240,110,'Plaatje: '+label.charAt(0).toLowerCase()+label.slice(1),`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><text x="120" y="76" text-anchor="middle" class="emoji" style="font-size:60px">${tekens}</text>`);
-SCHEMA.p_bal = beeld('⚽','Een bal in een hand');
-SCHEMA.p_ijs = beeld('⛸️','Een schaats op het ijs');
-SCHEMA.p_trommel = beeld('🥁','Een trommel');
-SCHEMA.p_regenboog = beeld('🌈','Een regenboog');
-SCHEMA.p_zaklamp = beeld('🔦','Een zaklamp');
-SCHEMA.p_schaap = beeld('🐑','Een schaap');
-SCHEMA.p_ijsje = beeld('🍦 ☀️','Een ijsje en de zon');
-SCHEMA.p_kampvuur = beeld('🔥','Een kampvuur');
-SCHEMA.p_appel = beeld('🍎','Een appel');
-SCHEMA.p_fietsregen = beeld('🚲 🌧️','Een fiets in de regen');
-SCHEMA.p_koe = beeld('🐄','Een koe');
-SCHEMA.p_vis = beeld('🐟','Een vis');
-SCHEMA.p_konijn = beeld('🐇','Een konijn');
-SCHEMA.p_uil = beeld('🦉','Een uil');
 SCHEMA.p_eekhoorn = beeld('🐿️','Een eekhoorn');
-SCHEMA.p_hond = beeld('🐕','Een hond');
-SCHEMA.p_vos = beeld('🦊','Een vos');
-SCHEMA.p_rups = beeld('🐛','Een rups');
-SCHEMA.p_mees = beeld('🐦','Een vogeltje');
-SCHEMA.p_citroen = beeld('🍋','Een citroen');
-SCHEMA.p_niezen = beeld('🤧','Iemand die moet niezen');
-SCHEMA.p_petzon = beeld('🧢 ☀️','Een pet en de zon');
-SCHEMA.p_fruit = beeld('🥕 🍎','Een wortel en een appel');
-SCHEMA.p_tanden = beeld('🦷','Een tand');
-SCHEMA.p_beestje = beeld('🐞','Een lieveheersbeestje');
-SCHEMA.p_paraplu = beeld('☂️','Een paraplu in de regen');
-SCHEMA.p_schaar = beeld('✂️','Een schaar');
-SCHEMA.p_fietsbel = beeld('🚲 🔔','Een fiets en een bel');
-SCHEMA.p_zon = beeld('☀️','De zon');
-SCHEMA.p_regen = beeld('🌧️','Een regenwolk');
-SCHEMA.p_raket = beeld('🚀','Een raket');
-SCHEMA.p_slee = beeld('🛷','Een slee');
-SCHEMA.p_sleutel = beeld('🔑','Een sleutel');
-SCHEMA.p_sneeuwpop = beeld('⛄','Een sneeuwpop');
-SCHEMA.p_ei = beeld('🥚','Een ei');
-SCHEMA.p_brood = beeld('🍞','Een boterham');
-SCHEMA.p_dolfijn = beeld('🐬','Een dolfijn');
-SCHEMA.p_jas = beeld('🧥 ❄️','Een winterjas en sneeuw');
-// groep 5 en 6 (band 2, ronde 8): het onderwerp van de vraag, nooit het antwoord
-SCHEMA.p_vlinder = beeld('🦋','Een vlinder');
-SCHEMA.p_zwaluw = beeld('🐦 🍂','Een vogel in de herfst');
-SCHEMA.p_bij = beeld('🐝 🌼','Een bij en een bloem');
 // pluizenbol van een paardenbloem: zelf getekend, want de emoji 🌼 is een andere bloem
 SCHEMA.p_pluisbol = svg(240,110,'Plaatje: een uitgebloeide paardenbloem met een pluizenbol',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M120 104 Q118 80 120 58" stroke="#5b8f3a" stroke-width="4" fill="none"/><path d="M119 92 Q100 84 92 96 Q106 98 119 94 Z" fill="#6aa84f"/><circle cx="120" cy="45" r="4" fill="#8d8d8d"/>${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180,x=120+30*Math.cos(a),y=45+30*Math.sin(a);return `<line x1="120" y1="45" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#b0b0b0" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#ffffff" stroke="#c8c8c8"/>`}).join('')}`);
-SCHEMA.p_cactus = beeld('🌵','Een cactus');
-// regenworm, glijbaan en ijsbeer: zelf getekend, want die emoji zijn te nieuw voor oudere iPads (na emojiversie 12)
-SCHEMA.p_worm = svg(240,110,'Plaatje: een regenworm',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M50 100 C 55 60, 95 40, 115 62 S 160 84, 190 52" stroke="#e57373" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M4 74 H236 V88 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#a1887f"/><path d="M98 50 l0 12 M106 52 l0 12" stroke="#c75a5a" stroke-width="2"/><circle cx="188" cy="50" r="2" fill="#5d4037"/>`);
-SCHEMA.p_bijenhotel = beeld('🐝 🏠','Een bij en een huisje');
-SCHEMA.p_pan = beeld('🍳','Een koekenpan');
-SCHEMA.p_regenjas = beeld('🧥 🌧️','Een jas in de regen');
-SCHEMA.p_limonade = beeld('🥤','Een glas limonade');
-SCHEMA.p_kaars = beeld('🕯️','Een kaarsje');
-SCHEMA.p_panvuur = beeld('🍳 🔥','Een pan op het vuur');
-SCHEMA.p_chocola = beeld('🍫','Een reep chocola');
-SCHEMA.p_fiets = beeld('🚲','Een fiets');
-SCHEMA.p_kompas = beeld('🧭','Een kompas');
-SCHEMA.p_ballon = beeld('🎈','Een ballon');
-SCHEMA.p_onweer = beeld('⛈️','Een onweerswolk');
-SCHEMA.p_gitaar = beeld('🎸','Een gitaar');
-SCHEMA.p_autozon = beeld('🚗 ☀️','Een auto in de zon');
-SCHEMA.p_bril = beeld('🥽','Een veiligheidsbril');
 // brug met een stalen raamwerk: zelf getekend, want de emoji 🌉 laat geen raamwerk zien
 SCHEMA.p_brug = svg(240,110,'Plaatje: een stalen brug over het water',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><rect x="14" y="80" width="212" height="20" fill="#4fa3d1"/><rect x="20" y="72" width="200" height="8" fill="#607d8b"/><g stroke="#455a64" stroke-width="4" fill="none"><line x1="30" y1="72" x2="210" y2="72"/><line x1="50" y1="32" x2="190" y2="32"/><line x1="30" y1="72" x2="50" y2="32"/><line x1="210" y1="72" x2="190" y2="32"/>${[50,85,120,155].map(x=>`<line x1="${x}" y1="32" x2="${x+17.5}" y2="72"/><line x1="${x+35}" y1="32" x2="${x+17.5}" y2="72"/>`).join('')}</g>`);
-SCHEMA.p_huiswinter = beeld('🏠 ❄️','Een huis in de winter');
-SCHEMA.p_schijf = beeld('🥦 🧀','Groente en kaas');
-SCHEMA.p_snoep = beeld('🍬','Snoepjes');
-SCHEMA.p_skate = beeld('🛹','Een skateboard');
-SCHEMA.p_gamen = beeld('🎮 🌙','Een spelcomputer in de avond');
-SCHEMA.p_wegwinter = beeld('🛣️ ❄️','Een weg in de winter');
-SCHEMA.p_thee = beeld('🍵','Een kop thee');
-SCHEMA.p_glijbaan = svg(240,110,'Plaatje: een glijbaan',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#eef6ee"/><path d="M4 88 H236 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#c8e6c9"/><g stroke="#455a64" stroke-width="4"><line x1="60" y1="30" x2="60" y2="96"/><line x1="80" y1="30" x2="80" y2="96"/>${[45,60,75,90].map(y=>`<line x1="60" y1="${y}" x2="80" y2="${y}"/>`).join('')}</g><path d="M80 30 L95 30 Q120 32 150 80 Q160 96 190 96" stroke="#ef5350" stroke-width="9" fill="none" stroke-linecap="round"/>`);
-SCHEMA.p_boot = beeld('⛵','Een zeilboot');
-SCHEMA.p_walvis = beeld('🐋','Een walvis');
-SCHEMA.p_schildpad = beeld('🐢 🌊','Een schildpad in de zee');
-SCHEMA.p_ijsbeer = svg(240,110,'Plaatje: een ijsbeer op het ijs',`<rect x="4" y="4" width="232" height="102" rx="18" fill="#dcecf7"/><path d="M4 84 H236 V88 A18 18 0 0 1 218 106 H22 A18 18 0 0 1 4 88 Z" fill="#eef4f8" stroke="#9cc3dc" stroke-width="2"/><g fill="#fbfaf3" stroke="#b0bec5" stroke-width="2"><ellipse cx="115" cy="62" rx="48" ry="24"/><rect x="80" y="70" width="14" height="22" rx="6"/><rect x="132" y="70" width="14" height="22" rx="6"/><circle cx="168" cy="54" r="16"/><circle cx="160" cy="40" r="5"/></g><circle cx="174" cy="51" r="2" fill="#333"/><circle cx="183" cy="57" r="3" fill="#333"/>`);
-SCHEMA.p_boom = beeld('🌳','Een boom');
-SCHEMA.p_mug = beeld('🦟','Een mug');
-SCHEMA.p_kamerplant = beeld('🌱','Een plantje');
