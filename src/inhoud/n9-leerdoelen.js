@@ -6,9 +6,9 @@ const SYNONIEMEN = [
   ['filtreren','filteren','filtratie'],
   ['verbranden','verbrandt','het verbrandt','hij verbrandt','verbranding'],
   ['stollen','stolling','stolt','het stolt','vast worden'],
-  ['uitzetten','uitzetting','groter worden','het wordt groter','zet uit','het zet uit'],
+  ['uitzetten','uitzetting','zet uit','het zet uit'],
   ['terugkaatsen','terugkaatsing','weerkaatsen','weerkaatsing','reflectie','reflecteren'],
-  ['koolstofdioxide','kooldioxide','koolzuurgas','CO2'],
+  ['koolstofdioxide','kooldioxide','koolzuurgas'],
   ['rode bloedcellen','rode bloedlichaampjes'],
   ['vloed','hoogwater','hoog water'],
   ['ruggengraat','wervelkolom'],
@@ -16,7 +16,7 @@ const SYNONIEMEN = [
   ['hersenen','hersens'],
   ['vallen','naar beneden vallen','hij valt naar beneden','valt naar beneden'],
   ['stroomkring','stroomcircuit','circuit'],
-  ['zweten','transpireren','transpiratie'],
+  ['zweten','transpireren'],
   ['eiwitten','eiwit','proteïne','proteïnen','proteïnes'],
   ['digitaliseren','digitalisatie','digitalisering'],
   ['röntgenstraling','röntgenstralen'],
@@ -29,9 +29,12 @@ const SYNONIEMEN = [
   ['ledlamp','ledlampje','led-lamp'],
   ['pupil','pupillen']
 ];
-function altMetSynoniemen(antw,alt,fout){
-  const k=x=>String(x).trim().toLowerCase(), uit=new Set((fout||[]).map(k)), alle=[antw].concat(alt||[]).filter(Boolean), heb=new Set(alle.map(k));
-  const extra=[]; SYNONIEMEN.forEach(g=>{ if(g.some(w=>heb.has(k(w)))) g.forEach(w=>{ if(!heb.has(k(w))&&!uit.has(k(w))){ heb.add(k(w)); extra.push(w) } }) });
+function altMetSynoniemen(antw,alt,fout,vraag){
+  // alleen het hoofdantwoord haakt in (keuring 16: via een alt kwamen er valse goede antwoorden bij), en nooit een woord
+  // dat al in de vraag staat ("Hoe heten alle botten samen?" -> botten telt niet)
+  const k=x=>String(x).trim().toLowerCase(), uit=new Set((fout||[]).map(k)), heb=new Set([antw].concat(alt||[]).filter(Boolean).map(k));
+  const vw=k(vraag||'').split(/[^a-zà-ÿ0-9]+/).filter(w=>w.length>=6), inVraag=w=>k(w).split(' ').some(d=>d.length>=6&&vw.some(q=>q.slice(0,6)===d.slice(0,6)));
+  const extra=[]; SYNONIEMEN.forEach(g=>{ if(g.some(w=>k(w)===k(antw))) g.forEach(w=>{ if(!heb.has(k(w))&&!uit.has(k(w))&&!inVraag(w)){ heb.add(k(w)); extra.push(w) } }) });
   return (alt||[]).concat(extra);
 }
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
@@ -92,11 +95,14 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
   const ipb=voorBand(INVUL,d.id,s.id,n), ip=nivPool(INVUL,ipb,n,6);
   if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
-    maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:altMetSynoniemen(q.antw,q.alt,q.fout),ofb:q.ofb} } });
+    maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:altMetSynoniemen(q.antw,q.alt,q.fout,q.vraag),ofb:q.ofb} } });
 }
 // Een plaatje hoort bij de meerkeuzevraag van het leerdoel. Bij koppelen of volgorde gaat de vraag over iets anders,
 // dus dan laten we het plaatje weg (anders staat er bijvoorbeeld een schildpad bij de waterkringloop).
 if(typeof maakItem==='function'){
   const _ntMaakItem=maakItem;
-  maakItem=function(ldId,opt){ const it=_ntMaakItem(ldId,opt); if(it&&(it.vorm==='volgorde'||it.vorm==='koppel')) it.fig=''; return it };
+  maakItem=function(ldId,opt){ const it=_ntMaakItem(ldId,opt); if(it&&(it.vorm==='volgorde'||it.vorm==='koppel')) it.fig='';
+    // keuzes die alleen een letter uit de tekening zijn, staan op volgorde (A, B, C, D): knop 1 toont dan A (keuring 16, 27-12)
+    if(it&&Array.isArray(it.opties)&&it.opties.length&&it.opties.every(o=>/^[A-F]$/.test(String(o.t).trim()))) it.opties.sort((a,b)=>String(a.t).trim().localeCompare(String(b.t).trim()));
+    return it };
 }
