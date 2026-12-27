@@ -24,8 +24,22 @@ const POORT = process.env.POORT || 8765;
       if (document.documentElement.scrollWidth > innerWidth + 1) breed++ } }
     // tijd stil onder de vouw
     scrollTo(0, 0); document.querySelector('#fitSom').style.minHeight = '2000px'; FIT.start = Date.now(); FIT.t0 = Date.now() - 1000; const s0 = FIT.start; fitTik();
-    const stil = FIT.start - s0 >= 900; document.querySelector('#fitSom').style.minHeight = ''; return { n, onder, breed, stil } });
-  const ok2 = t.onder <= Math.ceil(t.n * 0.06) && t.breed === 0 && t.stil;
-  console.log((ok2 ? '✓ ' : '✗ ') + `telefoon: ${t.n} plaatjesvragen, ${t.onder} met knoppen onder de vouw (tijd staat dan stil: ${t.stil}), ${t.breed} te breed`);
-  await b.close(); if (!ok || !ok2) process.exit(1);
+    const stil = FIT.start - s0 >= 900;
+    // hooguit 5 seconden stil per vraag
+    FIT.stilV = 0; FIT.start = Date.now(); FIT.t0 = Date.now() - 9000; const s1 = FIT.start; fitTik(); const max5 = FIT.start - s1 <= 5000 && FIT.start - s1 >= 4900;
+    document.querySelector('#fitSom').style.minHeight = '';
+    // alleen stil als de bovenste rij buiten beeld is: met de bovenste rij in beeld loopt de tijd
+    scrollTo(0, 0); FIT.stilV = 0; const o1 = document.querySelector('#fitOpties .optie'); const inBeeld = o1.getBoundingClientRect().top < innerHeight - 20; FIT.start = Date.now(); FIT.t0 = Date.now() - 1000; const s2 = FIT.start; fitTik(); const loopt = !inBeeld || FIT.start === s2;
+    // lange keuzes: één kolom; tekst in tekeningen minstens 9 px
+    let lang = 0, eenKol = 0, klein = 99;
+    for (const ld of lds) { FIT.lds = [ld]; for (let k = 0; k < 3; k++) { fitVolgende(); if (!FIT.it) continue;
+      if (FIT.it.opties.some(x => zonderHtml(x.t).length > 22)) { lang++; const bs = [...document.querySelectorAll('#fitOpties .optie')]; if (bs.every(x => Math.abs(x.getBoundingClientRect().left - bs[0].getBoundingClientRect().left) < 2)) eenKol++ }
+      const svg = document.querySelector('#fitSom .fitfig svg'); if (svg) svg.querySelectorAll('text').forEach(t => { if (!t.textContent.trim()) return; const sc = svg.getScreenCTM(); klein = Math.min(klein, parseFloat(getComputedStyle(t).fontSize) * (sc ? sc.a : 1)) }) } }
+    return { n, onder, breed, stil, max5, loopt, lang, eenKol, klein: Math.round(klein * 10) / 10 } });
+  const ok2 = t.onder <= Math.ceil(t.n * 0.2) && t.breed === 0 && t.stil;
+  console.log((ok2 ? '✓ ' : '✗ ') + `telefoon: ${t.n} plaatjesvragen, ${t.onder} met de onderste knop onder de vouw (tijd staat stil als de bovenste rij buiten beeld is: ${t.stil}), ${t.breed} te breed`);
+  const ok3 = t.max5 && t.loopt; console.log((ok3 ? '✓ ' : '✗ ') + `tijd staat hooguit 5 s stil (${t.max5}) en loopt als de bovenste rij in beeld is (${t.loopt})`);
+  const ok4 = t.lang > 0 && t.eenKol === t.lang; console.log((ok4 ? '✓ ' : '✗ ') + `lange keuzes in één kolom: ${t.eenKol}/${t.lang}`);
+  const ok5 = t.klein >= 9; console.log((ok5 ? '✓ ' : '✗ ') + `kleinste tekst in een tekening op 360 px: ${t.klein} px (minstens 9)`);
+  await b.close(); if (!ok || !ok2 || !ok3 || !ok4 || !ok5) process.exit(1);
 })();
