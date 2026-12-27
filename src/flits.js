@@ -11,7 +11,7 @@ function startFit(){
 }
 function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
-  FIT.it=it; $('#fitSom').innerHTML=it.vraag;
+  FIT.it=it; $('#fitSom').innerHTML=it.vraag+(it.fig?`<div class="fitfig">${it.fig}</div>`:'')+(it.tekst?`<div class="fittekst">${it.tekst}</div>`:'');   // het plaatje hoort bij de vraag (keuring 16, 27-12)
   $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
 }
 function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
