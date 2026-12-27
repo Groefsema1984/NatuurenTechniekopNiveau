@@ -1,4 +1,39 @@
 // ===== Leerdoelen: per niveau, domein en onderdeel één leerdoel dat kiest uit de vragenbank =====
+// Synoniemen bij zelf invullen (ronde 27-12, keuring 16): woorden die in de Woordenlijst naast elkaar staan of die
+// kinderen gewoon gebruiken, tellen in elke vraag goed. Staat een synoniem bij die vraag als fout antwoord, dan niet.
+// Strenge paren (verwering/verweren, vaccinatie/vaccineren) staan hier bewust niet in.
+const SYNONIEMEN = [
+  ['filtreren','filteren','filtratie'],
+  ['verbranden','verbrandt','het verbrandt','hij verbrandt','verbranding'],
+  ['stollen','stolling','stolt','het stolt','vast worden'],
+  ['uitzetten','uitzetting','groter worden','het wordt groter','zet uit','het zet uit'],
+  ['terugkaatsen','terugkaatsing','weerkaatsen','weerkaatsing','reflectie','reflecteren'],
+  ['koolstofdioxide','kooldioxide','koolzuurgas','CO2'],
+  ['rode bloedcellen','rode bloedlichaampjes'],
+  ['vloed','hoogwater','hoog water'],
+  ['ruggengraat','wervelkolom'],
+  ['barometer','luchtdrukmeter'],
+  ['hersenen','hersens'],
+  ['vallen','naar beneden vallen','hij valt naar beneden','valt naar beneden'],
+  ['stroomkring','stroomcircuit','circuit'],
+  ['zweten','transpireren','transpiratie'],
+  ['eiwitten','eiwit','proteïne','proteïnen','proteïnes'],
+  ['digitaliseren','digitalisatie','digitalisering'],
+  ['röntgenstraling','röntgenstralen'],
+  ['botten','geraamte','skelet'],
+  ['iris','regenboogvlies'],
+  ['netvlies','retina'],
+  ['hoornvlies','cornea'],
+  ['maatbeker','maatglas'],
+  ['kunstmatige intelligentie','KI','AI'],
+  ['ledlamp','ledlampje','led-lamp'],
+  ['pupil','pupillen']
+];
+function altMetSynoniemen(antw,alt,fout){
+  const k=x=>String(x).trim().toLowerCase(), uit=new Set((fout||[]).map(k)), alle=[antw].concat(alt||[]).filter(Boolean), heb=new Set(alle.map(k));
+  const extra=[]; SYNONIEMEN.forEach(g=>{ if(g.some(w=>heb.has(k(w)))) g.forEach(w=>{ if(!heb.has(k(w))&&!uit.has(k(w))){ heb.add(k(w)); extra.push(w) } }) });
+  return (alt||[]).concat(extra);
+}
 // Elk leerdoel op niveau n gebruikt de vragen van zijn eigen band en de band eronder (zie n0-basis.js).
 // De korte uitleg hieronder ziet de leerling bij "Uitleg" en na een fout.
 const UITLEG = {
@@ -57,7 +92,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
   const ipb=voorBand(INVUL,d.id,s.id,n), ip=nivPool(INVUL,ipb,n,6);
   if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
-    maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:q.alt,ofb:q.ofb} } });
+    maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:altMetSynoniemen(q.antw,q.alt,q.fout),ofb:q.ofb} } });
 }
 // Een plaatje hoort bij de meerkeuzevraag van het leerdoel. Bij koppelen of volgorde gaat de vraag over iets anders,
 // dus dan laten we het plaatje weg (anders staat er bijvoorbeeld een schildpad bij de waterkringloop).
