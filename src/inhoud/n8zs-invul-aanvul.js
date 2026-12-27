@@ -258,7 +258,7 @@ INVUL.push(...[
  '3|S|eigen|Welke eigenschap van metaal zorgt dat een lepel in hete thee heet wordt?|warmtegeleiding|warmte geleiden;geleiding;goede warmtegeleiding|isolatie § Isoleren is juist warmte tegenhouden.;magnetisme;hardheid|Metaal geleidt warmte goed.',
  '4|S|eigen|Hoe heten de positieve deeltjes in de kern van een atoom?|protonen|proton|elektronen § Elektronen zijn negatief en zitten om de kern.;neutronen;moleculen|Het aantal protonen bepaalt welk element het is.',
  '4|S|eigen|Hoe heten de deeltjes zonder lading in de kern van een atoom?|neutronen|neutron|protonen § Protonen zijn positief geladen.;elektronen;ionen|In de kern zitten protonen en neutronen.',
- '4|S|eigen|Wat is het symbool van zuurstof?|O|o;O2|Z § Het symbool komt van de Latijnse naam oxygenium.;Zu;Ox|Elk element heeft een eigen symbool.',
+ '4|S|eigen|Wat is het symbool van zuurstof?|O|o|Z § Het symbool komt van de Latijnse naam oxygenium.;Zu;Ox|Het symbool van zuurstof is O. Zuurstofgas bestaat uit twee atomen aan elkaar: O2.',
  '4|S|eigen|Hoe heet een stof die uit maar één soort moleculen bestaat?|zuivere stof|zuiver;een zuivere stof|mengsel § In een mengsel zitten verschillende stoffen.;oplossing;legering|Gedestilleerd water is een zuivere stof.',
  '4|S|eigen|Hoe heet een stof uit geladen deeltjes, zoals keukenzout?|zout|zouten;ionverbinding|metaal § Een metaal bestaat uit metaalatomen.;gas;edelgas|Keukenzout heet ook natriumchloride.',
  '4|S|eigen|Wat is de formule van koolstofdioxide?|CO2|co2|CO § CO is koolstofmonoxide, een giftig gas.;C2O;O2|Eén koolstofatoom en twee zuurstofatomen.',

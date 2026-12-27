@@ -25,6 +25,7 @@ KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de koge
 KOMMA_MAAR | je maar | Met een katrol met twee wielen hoef je maar half zo hard te trekken. Wat is de prijs?
 KOMMA_MAAR | ziet maar | Je ziet maar de helft van de verlichte kant
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
+LICHT_AMANDELGEUR | medisch analist | Een medisch analist
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
@@ -117,6 +118,7 @@ MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor al
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
 MORFOLOGIK_RULE_NL_NL | tongkaartje | Je proeft elke smaak overal op je tong. Het oude tongkaartje klopt niet.
+MORFOLOGIK_RULE_NL_NL | toppredatoren | Welke twee soorten zijn in dit web toppredatoren?
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too

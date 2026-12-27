@@ -151,12 +151,12 @@ function lijnGrafiek(label,xn,yn,pts,ymax,stap){
     <polyline points="${pts.map(([,v],i)=>xs(i)+','+ys(v)).join(' ')}" fill="none" stroke="#2E7D32" stroke-width="3"/>${pts.map(([,v],i)=>`<circle cx="${xs(i)}" cy="${ys(v)}" r="4.5" fill="#2E7D32"/>`).join('')}
     <text x="${L+pw/2}" y="${H-6}" text-anchor="middle" class="zacht" style="font-size:13px">${xn}</text><text x="12" y="${T+ph/2}" text-anchor="middle" class="zacht" style="font-size:13px" transform="rotate(-90 12 ${T+ph/2})">${yn}</text>`);
 }
-function staafGrafiek(label,yn,staven,ymax,stap){
+function staafGrafiek(label,yn,staven,ymax,stap,xn){
   const W=380,H=240,L=52,R=16,T=18,B=40, pw=W-L-R, ph=H-T-B, bw=pw/staven.length, ys=v=>T+ph-v*ph/ymax;
   let g=''; for(let v=0;v<=ymax;v+=stap) g+=`<line x1="${L}" y1="${ys(v)}" x2="${W-R}" y2="${ys(v)}" class="rast"/><text x="${L-6}" y="${ys(v)+5}" text-anchor="end" style="font-size:13px">${v}</text>`;
   staven.forEach(([n,v],i)=>g+=`<rect x="${L+i*bw+bw*.2}" y="${ys(v)}" width="${bw*.6}" height="${T+ph-ys(v)}" fill="#1b8fb0"/><text x="${L+i*bw+bw/2}" y="${H-B+18}" text-anchor="middle" style="font-size:13px">${n}</text>`);
   return svg(W,H,label,`${g}<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" class="ax"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" class="ax"/>
-    <text x="12" y="${T+ph/2}" text-anchor="middle" class="zacht" style="font-size:13px" transform="rotate(-90 12 ${T+ph/2})">${yn}</text>`);
+    <text x="12" y="${T+ph/2}" text-anchor="middle" class="zacht" style="font-size:13px" transform="rotate(-90 12 ${T+ph/2})">${yn}</text>${xn?`<text x="${L+pw/2}" y="${H-3}" text-anchor="middle" class="zacht" style="font-size:13px">${xn}</text>`:''}`);
 }
 const meetTabel = (titel,kop,rijen) => `<table class="meettabel"><caption>${titel}</caption><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
