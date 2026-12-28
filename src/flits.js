@@ -11,10 +11,16 @@ function startFit(){
 }
 function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
-  FIT.it=it; $('#fitSom').innerHTML=it.vraag;
-  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+  FIT.it=it; $('#fitSom').innerHTML=it.vraag+(it.fig?`<div class="fitfig${/<text/.test(it.fig)?' mettekst':''}">${it.fig}</div>`:'')+(it.tekst?`<div class="fittekst">${it.tekst}</div>`:'');   // het plaatje hoort bij de vraag (keuring 16, 27-12)
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
+  FIT.stilV=0; $('#fitOpties').classList.toggle('een',it.opties.some(o=>zonderHtml(o.t).length>22));   // lange keuzes: één kolom (keuring 16)
+  // de tijd loopt: vraag, plaatje en knoppen samen in beeld (keuring 16: knoppen stonden onder de vouw op 360x740)
+  try{ const k=document.querySelector('.fitkaart'); if(k&&k.getBoundingClientRect().bottom>innerHeight) document.getElementById('fitScherm').scrollIntoView({block:'start'}) }catch(e){}
 }
-function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
+function fitTik(){ const nu=Date.now(), d=nu-(FIT.t0||nu); FIT.t0=nu;   // staan de knoppen nog onder de vouw, dan staat de tijd stil tot ze in beeld zijn
+  // alleen als de bovenste rij knoppen buiten beeld staat, en hooguit 5 seconden per vraag (keuring 16)
+  try{ const o=document.querySelector('#fitOpties .optie'); if(o&&o.getBoundingClientRect().top>innerHeight-20&&(FIT.stilV||0)<5000){ const s=Math.min(d,5000-(FIT.stilV||0)); FIT.start+=s; FIT.stilV=(FIT.stilV||0)+s; FIT.stil=(FIT.stil||0)+s } }catch(e){}
+  const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
 function fitAntw(i){
   const it=FIT.it; if(!it) return; FIT.n++; laatsteTik=Date.now(); const o=it.opties[i]; const ok=o.goed; const juist=it.opties.find(x=>x.goed).t;
   if(ok) FIT.goed++; else FIT.fout.push({vraag:zonderHtml(it.vraag),juist:zonderHtml(juist),type:LD[it.ld].naam});
