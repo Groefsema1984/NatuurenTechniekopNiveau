@@ -101,6 +101,8 @@ jobs:
           node tools/voorleestest.js
           node tools/leesnormtest.js --streng
           node tools/invulstaptest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
         run: node tools/zelfcheckkerntest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
