@@ -5,8 +5,8 @@ const fs=require('fs'), path=require('path'), vm=require('vm');
 const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
 const ctx={}; vm.createContext(ctx);
 vm.runInContext('var SCHEMA={};function vragen(){}\n'+src('inhoud/n8zx-schemas.js')+'\n;this.SCHEMA=SCHEMA;',ctx);
-const m=src('vraag.js').match(/^const keuzeLabels = .*$/m); if(!m){ console.error('keuzeLabels ontbreekt in src/vraag.js'); process.exit(1) }
-vm.runInContext(m[0].replace('const keuzeLabels','this.keuzeLabels'),ctx);
+const v=src('vraag.js'), i=v.indexOf('function keuzeLabels('); if(i<0){ console.error('keuzeLabels ontbreekt in src/vraag.js'); process.exit(1) }
+vm.runInContext(v.slice(i, v.indexOf('\n}\n',i)+3)+'\nthis.keuzeLabels=keuzeLabels;',ctx);
 let fout=0, metLetters=0;
 for(const [id,s] of Object.entries(ctx.SCHEMA)){ if(typeof s!=='string') continue;
   const letters=/>\s*[A-F]\s*<\/text>/.test(s); if(letters) metLetters++;

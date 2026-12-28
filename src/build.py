@@ -5,7 +5,7 @@ r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
 # volgorde: kern, vraagmodel, engine, dan de vragenbanken (b*) en leerdoelen (l*), dan de schermen
 basis=['opnapp.js','opnkop.js','master.js','core.js','sociaal.js','vraag.js','adaptief.js','grafiek.js']
 inhoud=sorted(glob.glob(os.path.join(d,'inhoud','*.js')))
-app=['kerndoelen-nt.js','didactiek.js','opdracht.js','ui.js','intro.js','gezin.js','school.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','natuurkaart.js','natuurbuiten.js','begrippen.js','denkfoutenik.js','zelfcheck.js','leguit.js','ontwerp.js','beroepen.js','teken.js','films.js','leesontdek-teksten.js','leesontdek.js','dossier.js','voorpagina.js','opnvak.js','opnkoppel.js']
+app=['kerndoelen-nt.js','didactiek.js','opdracht.js','ui.js','overtik.js','intro.js','gezin.js','school.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','natuurkaart.js','natuurbuiten.js','begrippen.js','denkfoutenik.js','zelfcheck.js','leguit.js','ontwerp.js','beroepen.js','teken.js','films.js','leesontdek-teksten.js','leesontdek.js','dossier.js','voorpagina.js','opnvak.js','opnkoppel.js']
 js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app])
 # begrippenlijst (begrippen/begrippen.json, vakoverstijgende vorm) als BEGRIPPEN in de app
 import json
@@ -42,6 +42,12 @@ _echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x n
 # ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
 _echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
+# keuring 16 T2 (27-12): een letter erbij of eraf die een ander bestaand woord maakt (helpen/helen, kopen/knopen, kerk/klerk) telt niet als
+# tikfout, behalve een buiging: -s, -e of -n erbij of eraf aan het eind (feit/feite niet, maar wel staat/staats, rode/roden)
+def _buiging(x,v): k,l=(x,v) if len(x)>len(v) else (v,x); return k[:-1]==l and k[-1] in 'sen'
+_plus=sorted({x for v in _vws for x in _buren(v) if abs(len(x)-len(v))==1 and len(v)>=4 and x in _nl and x not in _vws and x[:1]==v[:1] and not _buiging(x,v)})
+assert "'/*ECHTPLUS*/'" in js, 'vraag.js: /*ECHTPLUS*/ niet gevonden'
+js=js.replace("'/*ECHTPLUS*/'",json.dumps(' '.join(_plus),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
