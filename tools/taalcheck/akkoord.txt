@@ -25,6 +25,7 @@ KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de koge
 KOMMA_MAAR | je maar | Met een katrol met twee wielen hoef je maar half zo hard te trekken. Wat is de prijs?
 KOMMA_MAAR | ziet maar | Je ziet maar de helft van de verlichte kant
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
+LICHT_AMANDELGEUR | geluid harder | Versterken maakt een geluid harder. Het wordt er geen getallen van.
 LICHT_AMANDELGEUR | medisch analist | Een medisch analist
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
@@ -43,6 +44,7 @@ MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De Biesbosch is een van de grootste zoe
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De rivieren stromen hier naar zee. Bij vloed duwt de zee het water terug, zodat het rivierwater even hoger komt te staan. Bij eb zakt het weer. Het water blijft
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | Leg uit waarom het getij hier kleiner is geworden na de bouw van de Haringvlietdam.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Humboldtstroom | De Humboldtstroom is een koude zeestroom langs Zuid-Amerika.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is meestal van staal, niet van plastic. Het materiaal boven en onder vangt het meeste op.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet hol. Het materiaal zit boven en onder, waar het moet.
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
@@ -58,15 +60,18 @@ MORFOLOGIK_RULE_NL_NL | Noordhollands | PWN (beheerder van het Noordhollands Dui
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Reducenten | Planten zijn producenten. Reducenten breken dode resten af.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken dode resten af, aan het eind van de kringloop.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Roofdieren eten andere dieren op. Reducenten breken dode resten af tot stoffen in de bodem.
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap smaakt erg vies
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap verraadt of iets zuur is
+MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap wordt niet wit.
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Seizoensproefjes | Seizoensproefjes 3 van 3
 MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | Wisselwarm | Wisselwarm is een ander woord voor koudbloedig.
 MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | als-dan-regel | Altijd rechtdoor betekent dat hij tegen de muur botst. Je hebt een als-dan-regel nodig.
 MORFOLOGIK_RULE_NL_NL | als-dan-regels | Waarom wordt een robot geprogrammeerd met als-dan-regels?
@@ -95,6 +100,8 @@ MORFOLOGIK_RULE_NL_NL | niv | niv op de N&T-schaal: 1-8 = groep 3 t/m 8 (twee ni
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | oostpool | Een magneet heeft geen oostpool.
+MORFOLOGIK_RULE_NL_NL | oostpool | Oost is een windrichting. Een magneet heeft geen oostpool.
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -103,27 +110,36 @@ MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is
 MORFOLOGIK_RULE_NL_NL | oxygenium | Het symbool komt van de Latijnse naam oxygenium.
 MORFOLOGIK_RULE_NL_NL | poolzone | De poolzone ligt veel noordelijker, waar het bijna altijd koud is. Nederland ligt in de gematigde zone.
 MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een reducent. Een consument eet andere organismen.
+MORFOLOGIK_RULE_NL_NL | reducent | Een reducent breekt dode resten af. Hij leeft niet ten koste van een levend organisme.
+MORFOLOGIK_RULE_NL_NL | reducent | Een reducent eet geen levende organismen. Hij ruimt dode resten op.
 MORFOLOGIK_RULE_NL_NL | reducent | Een reducent ruimt dode resten op.
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
+MORFOLOGIK_RULE_NL_NL | rodekoolsap | Blauw of paars is rodekoolsap in neutraal water.
+MORFOLOGIK_RULE_NL_NL | rodekoolsap | Geel wordt rodekoolsap bij een heel sterke base.
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Mila maakt een indicator van rodekoolsap en ziet aan de kleur of een stof zuur, neutraal of basisch is, en dat een zuur en een base elkaar neutraliseren.
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een basische oplossing, zoals soda?
 MORFOLOGIK_RULE_NL_NL | rodekoolsap | Welke kleur krijgt rodekoolsap in een zure oplossing, zoals azijn?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | seizoensproefje | Doe een opdracht in Natuur buiten en tik op Gedaan! Dan komt er een stempel in je paspoort. Elk seizoen kun je dezelfde opdracht opnieuw doen voor een nieuwe st
+MORFOLOGIK_RULE_NL_NL | seizoenswind | Een moesson is een seizoenswind in Azië.
+MORFOLOGIK_RULE_NL_NL | seizoenswind | Een moesson is een seizoenswind, geen draaiende storm.
 MORFOLOGIK_RULE_NL_NL | stiftinkt | Hoe heet het scheiden van kleurstoffen door water langs papier omhoog te laten trekken, zoals bij stiftinkt?
 MORFOLOGIK_RULE_NL_NL | stiftinkt | Je scheidt stiftinkt door water langs papier omhoog te laten trekken. Hoe heet dat?
 MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor allebei. Een parasiet doet schade.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
 MORFOLOGIK_RULE_NL_NL | tongkaartje | Je proeft elke smaak overal op je tong. Het oude tongkaartje klopt niet.
+MORFOLOGIK_RULE_NL_NL | tongkaartje | Veel mensen denken dat je zoet alleen voorop je tong proeft en bitter achterop. Maar je kunt alle smaken overal op je tong proeven. Dat "tongkaartje" uit oude b
 MORFOLOGIK_RULE_NL_NL | toppredatoren | Welke twee soorten zijn in dit web toppredatoren?
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 MORFOLOGIK_RULE_NL_NL | westpool | Een magneet heeft geen westpool. De polen heten noord en zuid.
+MORFOLOGIK_RULE_NL_NL | westpool | Een westpool bestaat niet. Er is alleen noord en zuid.
+MORFOLOGIK_RULE_NL_NL | westpool | Een westpool bestaat niet. Er zijn alleen een noordpool en een zuidpool.
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
