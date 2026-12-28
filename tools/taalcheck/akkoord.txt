@@ -4,6 +4,7 @@ AFKO_PUNT | nr | Groep 3 nr 3
 BASEN_BAZEN | basen | Dat zijn basen, en soda is de sterkste base van de twee.
 BETEKENT_HEEFT | worden gaat | Je gehoor zit ook in je oor, maar daarmee hoor je geluid. Draaierig worden gaat over je evenwicht.
 BETEKENT_HEEFT | worden zegt | Groter of kleiner worden zegt niets. Bij een reactie zie je bijvoorbeeld belletjes, een andere kleur of warmte.
+BETEKENT_HEEFT | zijn helpt | Zwaarder zijn helpt niet bij drijven. Hout is licht voor zijn grootte.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
 DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
