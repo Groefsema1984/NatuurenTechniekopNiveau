@@ -16,6 +16,8 @@ function fitVolgende(){
   FIT.stilV=0; $('#fitOpties').classList.toggle('een',it.opties.some(o=>zonderHtml(o.t).length>22));   // lange keuzes: één kolom (keuring 16)
   // de tijd loopt: vraag, plaatje en knoppen samen in beeld (keuring 16: knoppen stonden onder de vouw op 360x740)
   try{ const k=document.querySelector('.fitkaart'); if(k&&k.getBoundingClientRect().bottom>innerHeight) document.getElementById('fitScherm').scrollIntoView({block:'start'}) }catch(e){}
+  FIT.it=it; $('#fitSom').innerHTML=it.vraag;
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
 }
 function fitTik(){ const nu=Date.now(), d=nu-(FIT.t0||nu); FIT.t0=nu;   // staan de knoppen nog onder de vouw, dan staat de tijd stil tot ze in beeld zijn
   // alleen als de bovenste rij knoppen buiten beeld staat, en hooguit 5 seconden per vraag (keuring 16)
