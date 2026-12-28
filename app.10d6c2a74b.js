@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5d7115d761';
+const BOUW = '10d6c2a74b';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -5636,14 +5636,15 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(!basis.length) continue;
   const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
-  // Werkvormen meten (proef 'beeldvragen2', besluit 25-12, keuring 16 en 19; 28-12 nieuwe naam omdat de dosis veranderde): heeft dit leerdoel vragen met een schema, grafiek of
+  // Werkvormen meten (proef 'beeldvragen3', besluit 25-12, keuring 16 en 19; 28-12 nieuwe naam omdat de dosis veranderde; 28-12 avond beeldvragen3: kans 0,6 + motorsturing, beeldvragen2 afgesloten): heeft dit leerdoel vragen met een schema, grafiek of
   // tabel en genoeg vragen zonder, dan krijgt groep B alleen de vragen zonder plaatje. Groep A (en elke school) krijgt alles.
   const zonder=pool.filter(q=>!q.schema), met=pool.filter(q=>q.schema), proef=zonder.length>=4&&zonder.length<pool.length;
-  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen2':undefined,
-    maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen2')==='o';
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen3':undefined,plaatjes:met.length?true:undefined,
+    maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen3')==='o';
       // ronde 28-12 (panel): maar 4% van een ronde had een plaatje. Heeft het leerdoel vragen met een schema, grafiek of tabel,
-      // dan komt bij ongeveer een op de drie opgaven zo'n vraag (niet in proefgroep B, die krijgt geen plaatjes)
-      const q=bGroep?r.pick(zonder):(met.length&&r.f()<0.35?r.pick(met):r.pick(pool)); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
+      // dan komt bij ongeveer zes op de tien opgaven zo'n vraag (niet in proefgroep B, die krijgt geen plaatjes).
+      // 28-12 avond (Sander): de schemavragen moeten echt voorkomen. plaatjes:true laat de motor (thread 20) een ronde naar minstens 2 plaatjes sturen
+      const q=bGroep?r.pick(zonder):(met.length&&r.f()<0.6?r.pick(met):r.pick(pool)); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:koppelKies(kp,n,r).map(x=>[x.l,x.r])});
   // volgorde: een reeks uit het onderdeel
