@@ -27,7 +27,7 @@ SCHEMA.jRuik = svg(320,220,'Een gezicht. Een pijl wijst naar de neus',
    <circle cx="125" cy="98" r="7" fill="#212121"/><circle cx="175" cy="98" r="7" fill="#212121"/>
    <path d="M150 105 L140 130 L158 130" stroke="${KL.lijn}" stroke-width="4" fill="none"/><path d="M128 150 Q150 162 172 150" stroke="${KL.lijn}" stroke-width="4" fill="none"/>
    <ellipse cx="78" cy="112" rx="10" ry="18" fill="${KL.huid}"/><ellipse cx="222" cy="112" rx="10" ry="18" fill="${KL.huid}"/>
-   ${SVG_P(285,200,165,130)}`);
+   ${SVG_P(300,172,160,124)}`);
 SCHEMA.jOren = svg(360,220,'Naast een grote trommel staat een kind. Het kind houdt de handen tegen de oren',
   `<rect width="360" height="220" fill="${KL.lucht}"/><rect y="200" width="360" height="20" fill="${KL.grond}"/>
    <rect x="25" y="120" width="110" height="70" fill="#e53935"/><ellipse cx="80" cy="190" rx="55" ry="14" fill="#c62828"/><ellipse cx="80" cy="120" rx="55" ry="18" fill="#ef9a9a"/>
