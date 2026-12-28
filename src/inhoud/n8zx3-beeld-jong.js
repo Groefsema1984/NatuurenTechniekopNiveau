@@ -224,3 +224,110 @@ vragen('T',[
  '1|techniek|{jStekker}Waarom brandt de lamp niet?|De stekker zit er niet in|De kap is wit § Een witte kap laat licht door. Kijk naar de stekker.|Het snoer is te lang § Een lang snoer geeft ook stroom.|De lamp staat op de grond § Ook op de grond kan een lamp branden.|Een lamp heeft stroom nodig. Doe de stekker in het stopcontact.',
  '1|techniek|{jSpijker}Wat heb je hier nodig?|Een hamer|Een schaar § Een schaar knipt. Een spijker sla je erin.|Een zaag § Een zaag maakt de plank stuk. De spijker gaat er niet in.|Een kwast § Met een kwast verf je. De spijker blijft dan zitten.|Met een hamer sla je de spijker erin.'
 ]);
+
+// ===== Plaatjesvragen groep 5 en 6 (band 2, Sander 28-12, keuring thread 16) =====
+// Letters P, Q, R en S staan in het plaatje bij het deel waar ze bij horen. De keuzes zijn alleen de letter.
+const LT = (x,y,t,g=18) => `<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${g}px;font-weight:700" fill="#1d3a6e">${t}</text>`;
+
+SCHEMA.kOog = svg(340,200,'Een oog van dichtbij. Een pijl wijst naar de kleine haartjes aan de rand van het ooglid',
+  `<rect width="340" height="200" fill="${KL.lucht}"/>
+   <path d="M40 100 Q170 0 300 100 Q170 200 40 100 Z" fill="#fff" stroke="${KL.lijn}" stroke-width="4"/>
+   <circle cx="170" cy="100" r="42" fill="#6d9bc3"/><circle cx="170" cy="100" r="18" fill="#212121"/><circle cx="160" cy="90" r="6" fill="#fff"/>
+   <path d="M40 100 Q170 0 300 100" fill="none" stroke="${KL.huid}" stroke-width="14"/>
+   <g stroke="#3e2723" stroke-width="3">${[70,100,130,160,190,220,250,275].map((x,i)=>{const y=100-Math.sin(Math.PI*(x-40)/260)*50;return `<line x1="${x}" y1="${y}" x2="${x+(x<170?-6:6)}" y2="${y-16}"/>`}).join('')}</g>
+   <path d="M60 30 Q170 -20 280 30" stroke="${KL.haar}" stroke-width="10" fill="none"/>
+   ${SVG_P(320,15,262,52)}`);
+SCHEMA.kNeusDicht = svg(320,200,'Een kind met een doek voor de ogen knijpt met één hand in de eigen neus. Met de andere hand stopt het een stukje appel in de mond',
+  `<rect width="320" height="200" fill="${KL.lucht}"/>
+   <circle cx="150" cy="100" r="70" fill="${KL.huid}"/><path d="M80 85 Q150 -5 220 85" fill="${KL.haar}"/>
+   <rect x="82" y="78" width="136" height="26" rx="8" fill="#5c6bc0"/>
+   <path d="M150 105 L140 128 L158 128" stroke="${KL.lijn}" stroke-width="4" fill="none"/>
+   <ellipse cx="150" cy="150" rx="18" ry="9" fill="#e57373"/>
+   <path d="M232 200 L215 150 L170 122" stroke="#e0a87c" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <ellipse cx="136" cy="118" rx="9" ry="14" fill="#e0a87c" stroke="#8d6e63" stroke-width="3"/><ellipse cx="164" cy="118" rx="9" ry="14" fill="#e0a87c" stroke="#8d6e63" stroke-width="3"/>
+   <path d="M70 200 L95 160 L128 152" stroke="#e0a87c" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <path d="M128 142 L150 150 L128 160 Z" fill="#fff59d" stroke="#c62828" stroke-width="4"/>`);
+
+SCHEMA.kBeweeg = staafGrafiek('Staafgrafiek: zoveel minuten bewegen vier kinderen per dag. P: 30, Q: 75, R: 45, S: 50. Een stippellijn staat bij 60 minuten','minuten per dag',[['P',30],['Q',75],['R',45],['S',50]],80,20,'kind').replace('</svg>','<line x1="52" y1="63.5" x2="364" y2="63.5" stroke="#e53935" stroke-width="3" stroke-dasharray="8 6"/><text x="362" y="56" text-anchor="end" style="font-size:13px" fill="#e53935">60</text></svg>');
+SCHEMA.kSuiker = staafGrafiek('Staafgrafiek: ongeveer zoveel suikerklontjes in een glas van 250 milliliter. Cola: 7, appelsap: 6, melk: 3, water: 0','suikerklontjes',[['cola',7],['appelsap',6],['melk',3],['water',0]],8,2,'drankje');
+
+SCHEMA.kStroomStof = svg(420,210,'Drie stroomkringen met een batterij en een lampje. In elke kring zit een andere stof: P, Q en R. Alleen bij Q brandt het lampje',
+  `<rect width="420" height="210" fill="${KL.lucht}"/>
+   ${[[70,'P',false],[210,'Q',true],[350,'R',false]].map(([x,l,aan])=>`<rect x="${x-50}" y="40" width="100" height="110" fill="none" stroke="#455a64" stroke-width="4"/>
+     <rect x="${x-14}" y="140" width="28" height="20" fill="#455a64"/><rect x="${x+14}" y="146" width="5" height="8" fill="#455a64"/>
+     <circle cx="${x}" cy="40" r="14" fill="${aan?'#ffeb3b':'#eceff1'}" stroke="#757575" stroke-width="3"/>${aan?`<g stroke="#fbc02d" stroke-width="3">${[[-24,-14],[24,-14],[0,-28]].map(([a,b])=>`<line x1="${x+a*.6}" y1="${40+b*.6}" x2="${x+a}" y2="${40+b}"/>`).join('')}</g>`:''}
+     <rect x="${x-62}" y="80" width="24" height="34" fill="${{P:'#a1887f',Q:'#b0bec5',R:'#ce93d8'}[l]}" stroke="#455a64" stroke-width="2"/>${LT(x,195,l,20)}`).join('')}`);
+SCHEMA.kBlokjes = svg(380,220,'Een bak water met drie blokjes. Blokje P drijft bovenop. Blokje Q zweeft in het midden. Blokje R ligt op de bodem',
+  `<rect width="380" height="220" fill="${KL.lucht}"/>
+   <rect x="40" y="60" width="300" height="140" fill="${KL.water}" opacity=".8"/><path d="M40 40 L40 200 L340 200 L340 40" stroke="#607d8b" stroke-width="6" fill="none"/>
+   <rect x="85" y="46" width="44" height="30" fill="#ffb74d"/>${LT(107,38,'P')}
+   <rect x="168" y="112" width="44" height="30" fill="#81c784"/>${LT(190,104,'Q')}
+   <rect x="250" y="166" width="44" height="30" fill="#e57373"/>${LT(272,158,'R')}`);
+
+SCHEMA.kRoest = svg(420,230,'Drie potjes met een spijker. In het plaatje staat het woord olie. Pot P: open, met een laagje water. De spijker is bruin van roest. Pot Q: dicht, zonder water. De spijker is grijs. Pot R: helemaal vol met water en een laagje olie erop. De spijker is grijs',
+  `<rect width="420" height="230" fill="${KL.lucht}"/>
+   ${[[70,'P','open'],[210,'Q','droog'],[350,'R','olie']].map(([x,l,s])=>`<path d="M${x-45} 50 L${x-45} 190 Q${x} 200 ${x+45} 190 L${x+45} 50" fill="#e3f2fd" stroke="#78909c" stroke-width="4"/>
+     ${s==='open'?`<rect x="${x-43}" y="150" width="86" height="42" fill="${KL.water}" opacity=".8"/>`:''}
+     ${s==='droog'?`<rect x="${x-50}" y="40" width="100" height="12" rx="3" fill="#455a64"/>`:''}
+     ${s==='olie'?`<rect x="${x-43}" y="62" width="86" height="130" fill="${KL.water}" opacity=".8"/><rect x="${x-43}" y="52" width="86" height="12" fill="#fbc02d" opacity=".9"/><text x="${x}" y="42" text-anchor="middle" style="font-size:15px" fill="#795548">olie</text>`:''}
+     <rect x="${x-3}" y="80" width="6" height="100" fill="${s==='open'?'#a0522d':'#9e9e9e'}"/><rect x="${x-12}" y="74" width="24" height="7" fill="${s==='open'?'#a0522d':'#757575'}"/>
+     ${LT(x,222,l,20)}`).join('')}`);
+SCHEMA.kKaarsGlas = svg(380,220,'Twee brandende kaarsjes. Over het kaarsje rechts zet je een glazen pot. Na een tijdje is dat kaarsje uit. Er komt een sliertje rook uit',
+  `<rect width="380" height="220" fill="${KL.lucht}"/><rect y="195" width="380" height="25" fill="#8d6e63"/>
+   <rect x="85" y="140" width="30" height="55" fill="#fff8e1" stroke="#ffcc80" stroke-width="2"/><line x1="100" y1="140" x2="100" y2="130" stroke="#212121" stroke-width="3"/><path d="M100 128 Q90 112 100 94 Q110 112 100 128 Z" fill="#ffa726"/>
+   <rect x="265" y="140" width="30" height="55" fill="#fff8e1" stroke="#ffcc80" stroke-width="2"/><line x1="280" y1="140" x2="280" y2="130" stroke="#212121" stroke-width="3"/>
+   <path d="M280 128 Q272 115 282 104 Q290 92 280 80" stroke="#9e9e9e" stroke-width="3" fill="none"/>
+   <path d="M220 195 L220 70 Q220 50 240 50 L320 50 Q340 50 340 70 L340 195" fill="#b3e5fc" opacity=".35" stroke="#4fc3f7" stroke-width="4"/>`);
+
+SCHEMA.kPlaten = svg(420,240,'Een lamp schijnt op drie platen P, Q en R. Achter plaat P is het licht. Achter plaat Q is het een beetje licht. Achter plaat R is het donker',
+  `<rect width="420" height="240" fill="${KL.lucht}"/>
+   <circle cx="45" cy="120" r="22" fill="#ffeb3b" stroke="#fbc02d" stroke-width="3"/>
+   ${[[45,'P',.85],[120,'Q',.4],[195,'R',0]].map(([y,l,o],i)=>`<line x1="68" y1="120" x2="200" y2="${y}" stroke="#fdd835" stroke-width="3"/>
+     <rect x="200" y="${y-26}" width="12" height="52" fill="${i===0?'#e1f5fe':i===1?'#fffde7':'#8d6e63'}" stroke="#607d8b" stroke-width="2"/>${LT(190,y-30,l)}
+     <path d="M214 ${y} L390 ${y-16} L390 ${y+16} Z" fill="${o?'#fff59d':'#455a64'}" opacity="${o||.5}"/>`).join('')}`);
+SCHEMA.kSchaduwDag = svg(420,200,'Drie plaatjes van dezelfde paal op één dag. Bij P staat de zon laag links en de schaduw is lang. Bij Q staat de zon hoog en de schaduw is kort. Bij R staat de zon laag rechts en de schaduw is lang',
+  `${[[0,'P',25,40,'r'],[140,'Q',70,20,'k'],[280,'R',115,40,'l']].map(([x,l,zx,zy,s])=>`<rect x="${x}" width="138" height="200" fill="${KL.lucht}"/><rect x="${x}" y="150" width="138" height="50" fill="#9ccc65"/>
+     <circle cx="${x+zx}" cy="${zy+10}" r="13" fill="#fdd835"/><rect x="${x+66}" y="90" width="6" height="62" fill="${KL.lijn}"/>
+     ${s==='r'?`<path d="M${x+72} 150 L${x+136} 150 L${x+136} 156 L${x+72} 156 Z" fill="#33691e"/>`:s==='k'?`<path d="M${x+72} 150 L${x+82} 150 L${x+82} 156 L${x+72} 156 Z" fill="#33691e"/>`:`<path d="M${x+2} 150 L${x+66} 150 L${x+66} 156 L${x+2} 156 Z" fill="#33691e"/>`}
+     ${LT(x+69,188,l,20)}`).join('')}`);
+
+SCHEMA.kOneerlijk = svg(400,220,'Twee plantjes in een proef. Plantje P staat in de zon en krijgt water. Plantje Q staat in een donkere kast en krijgt geen water',
+  `<rect width="200" height="220" fill="#fff9c4"/><rect x="200" width="200" height="220" fill="#90a4ae"/>
+   <circle cx="35" cy="35" r="20" fill="#fdd835"/>
+   ${[[100,'P',true],[300,'Q',false]].map(([x,l,w])=>`<path d="M${x-30} 160 L${x-24} 195 L${x+24} 195 L${x+30} 160 Z" fill="#a1662f"/><line x1="${x}" y1="160" x2="${x}" y2="100" stroke="#2e7d32" stroke-width="5"/>
+     <ellipse cx="${x-18}" cy="125" rx="18" ry="8" fill="${KL.groen}"/><ellipse cx="${x+18}" cy="112" rx="18" ry="8" fill="${KL.groen}"/>
+     ${w?`<path d="M${x+40} 70 L${x+75} 70 L${x+80} 100 L${x+35} 100 Z" fill="#26a69a"/><line x1="${x+35}" y1="80" x2="${x+12}" y2="98" stroke="#26a69a" stroke-width="6"/>${[0,1,2].map(i=>`<ellipse cx="${x+8-i*5}" cy="${108+i*10}" rx="3" ry="5" fill="${KL.water}"/>`).join('')}`:''}
+     ${LT(x,214,l,20)}`).join('')}`);
+SCHEMA.kAfkoel = lijnGrafiek('Lijngrafiek: de temperatuur van een kop thee. Minuut 0: 80 graden, 10: 60, 20: 45, 30: 35, 40: 28','tijd (minuten)','temperatuur (°C)',[[0,80],[10,60],[20,45],[30,35],[40,28]],80,20);
+
+SCHEMA.kTandwiel = svg(380,220,'Twee tandwielen die in elkaar grijpen. Tandwiel P is groot. Tandwiel Q is klein',
+  `<rect width="380" height="220" fill="${KL.lucht}"/>
+   ${[[140,110,80,16,'#90a4ae','P'],[262,110,42,8,'#ffb74d','Q']].map(([cx,cy,r,n,k,l])=>`<g fill="${k}">${Array.from({length:n},(_,i)=>{const a=i*360/n;return `<rect x="${cx-7}" y="${cy-r-12}" width="14" height="16" transform="rotate(${a} ${cx} ${cy})"/>`}).join('')}<circle cx="${cx}" cy="${cy}" r="${r}"/></g><circle cx="${cx}" cy="${cy}" r="7" fill="#37474f"/>${LT(cx,cy+28,l,22)}`).join('')}`);
+SCHEMA.kDeur = svg(340,240,'Een deur van voren. Links zitten de scharnieren. Op de deur staan drie plekken: P vlak bij de scharnieren, Q in het midden en R aan de rechterkant',
+  `<rect width="340" height="240" fill="${KL.lucht}"/><rect x="60" y="10" width="220" height="225" fill="#8d6e63"/>
+   <rect x="72" y="20" width="196" height="215" fill="#d7a35e" stroke="#a1662f" stroke-width="3"/>
+   <rect x="66" y="45" width="10" height="26" rx="3" fill="#616161"/><rect x="66" y="175" width="10" height="26" rx="3" fill="#616161"/>
+   ${[[95,'P'],[170,'Q'],[245,'R']].map(([x,l])=>`<circle cx="${x}" cy="125" r="7" fill="#e53935"/>${LT(x,108,l,20)}`).join('')}`);
+
+vragen('M',[
+ '2|zintuig|{kOog}Wat doet het deel bij de pijl voor je oog?|Het houdt stof tegen|Het laat je beter zien § Je ziet met de pupil en het netvlies, niet met haartjes.|Het maakt traanvocht § Traanvocht komt uit een klier boven je oog.|Het geeft je oog kleur § De kleur zit in de iris, de ring om de pupil.|Dit zijn je wimpers. Ze vangen stof en vuil op.',
+ '2|zintuig|{kNeusDicht}Dit kind proeft bijna niets van de appel. Waarom niet?|De neus zit dicht|De ogen zijn bedekt § Je proeft niet met je ogen. Kijk naar de neus.|De appel is te klein § Een klein stukje proef je ook gewoon.|De tong werkt niet § De tong werkt wel. Maar voor smaak heb je ook je neus nodig.|Je neus helpt bij proeven. Met een dichte neus proef je bijna niets.',
+ '2|gezond|{kBeweeg}Kinderen moeten minstens een uur per dag bewegen. Welk kind haalt dat?|Q|P § P beweegt 30 minuten. Dat is een half uur.|R § R beweegt 45 minuten. Dat is minder dan een uur.|S § S beweegt 50 minuten. Dat is nog net te weinig.|Een uur is 60 minuten. Alleen de staaf van Q komt boven de stippellijn.',
+ '2|gezond|{kSuiker}Hoeveel suikerklontjes zitten er meer in cola dan in melk?|4|3 § Melk heeft 3 klontjes. Je zoekt het verschil.|7 § Cola heeft 7 klontjes. Haal die van melk eraf.|10 § Je telde de klontjes op. Je moet ze aftrekken.|Cola heeft 7 klontjes en melk 3. 7 min 3 is 4.'
+]);
+vragen('S',[
+ '2|eigen|{kStroomStof}Welke stof geleidt stroom?|Q|P § Bij P brandt het lampje niet. Daar gaat geen stroom door.|R § Bij R brandt het lampje niet. Daar gaat geen stroom door.|Alle drie § Alleen bij Q brandt het lampje.|Gaat er stroom door een stof, dan brandt het lampje.',
+ '2|eigen|{kBlokjes}Welk blokje is gezonken?|R|P § Blokje P drijft bovenop het water.|Q § Blokje Q is niet op de bodem. Het zweeft in het water.|Geen enkel blokje § Kijk goed. Eén blokje ligt op de bodem.|Een blokje dat gezonken is, ligt op de bodem.',
+ '2|reactie|{kRoest}Wat heeft een spijker nodig om te roesten, volgens deze proef?|Water en lucht samen|Alleen lucht § In pot Q is lucht, maar geen water. Daar roest hij niet.|Alleen water § In pot R is water, maar de olie houdt lucht tegen.|Een dichte pot § Pot Q is dicht en daar roest hij niet.|Alleen in pot P is er water én lucht. Daar roest de spijker.',
+ '2|reactie|{kKaarsGlas}Waarom gaat het kaarsje onder de pot uit?|De zuurstof is op|Het wordt te koud § Onder de pot wordt het juist warmer.|Er komt te veel licht § Licht dooft geen vlam.|Het kaarsvet is op § Het kaarsje is nog net zo lang.|Vuur heeft zuurstof nodig. Onder de pot raakt de zuurstof op.'
+]);
+vragen('K',[
+ '2|licht|{kPlaten}Welke plaat laat geen licht door?|R|P § Achter P is het licht. P laat licht door.|Q § Achter Q is het nog een beetje licht.|Alle drie § Achter P en Q komt wel licht.|Achter R is het donker. R houdt al het licht tegen.',
+ '2|licht|{kSchaduwDag}Welk plaatje hoort bij het midden van de dag?|Q|P § Bij P staat de zon laag. Dat is ochtend of avond.|R § Bij R staat de zon laag. Dat is ochtend of avond.|Allemaal § De zon staat niet bij elk plaatje even hoog.|Midden op de dag staat de zon hoog. De schaduw is dan kort.'
+]);
+vragen('T',[
+ '2|onderzoek|{kOneerlijk}Waarom is deze proef niet eerlijk?|Er verschillen twee dingen|Q krijgt te veel water § Q krijgt juist helemaal geen water.|De potten zijn niet gelijk § De potten zijn even groot. Dat is goed.|Het zijn andere planten § Het zijn dezelfde plantjes. Kijk naar licht en water.|Bij een eerlijke proef verschilt er maar één ding.',
+ '2|onderzoek|{kAfkoel}Na hoeveel minuten is de thee 45 graden?|20|10 § Na 10 minuten is de thee nog 60 graden.|30 § Na 30 minuten is de thee al 35 graden.|45 § Je las de temperatuur af. Zoek de tijd eronder.|Zoek 45 graden. Ga dan recht naar beneden: 20 minuten.',
+ '2|techniek|{kTandwiel}Welk tandwiel draait het vaakst rond?|Q|P § P is groot. Die draait langzamer rond.|Allebei even vaak § Ze hebben niet evenveel tanden.|Geen van beide § Ze grijpen in elkaar. Ze draaien allebei.|Het kleine wiel heeft minder tanden. Het draait daarom vaker rond.',
+ '2|techniek|{kDeur}Op welke plek duw je de deur het makkelijkst open?|R|P § P zit vlak bij de scharnieren. Daar moet je hard duwen.|Q § Bij Q gaat het beter. Maar verder weg is nog makkelijker.|Overal even makkelijk § Hoe verder van de scharnieren, hoe makkelijker.|Ver van de scharnieren duw je het lichtst. Daarom zit de klink daar.'
+]);

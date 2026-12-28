@@ -110,9 +110,9 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
 if(typeof maakItem==='function'){
   const _ntMaakItem=maakItem;
   maakItem=function(ldId,opt){ const it=_ntMaakItem(ldId,opt); if(it&&(it.vorm==='volgorde'||it.vorm==='koppel')) it.fig='';
-    // keuzes die alleen een letter uit de tekening zijn, staan op volgorde (A, B, C, D): knop 1 toont dan A (keuring 16, 27-12)
+    // keuzes die alleen een letter uit de tekening zijn, staan op volgorde (A, B, C, D of P, Q, R, S): knop 1 toont dan A (keuring 16, 27-12)
     // een tekstkeuze zoals "Geen van de drie" komt daarna
-    const lt=o=>/^[A-F]$/.test(String(o.t).trim());
+    const lt=o=>/^[A-FP-S]$/.test(String(o.t).trim());
     if(it&&Array.isArray(it.opties)&&it.opties.filter(lt).length>=2) it.opties.sort((a,b)=>lt(a)!==lt(b)?(lt(a)?-1:1):lt(a)?String(a.t).trim().localeCompare(String(b.t).trim()):0);
     return it };
 }
