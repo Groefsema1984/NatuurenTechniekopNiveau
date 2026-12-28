@@ -44,6 +44,7 @@ MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De Biesbosch is een van de grootste zoe
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | De rivieren stromen hier naar zee. Bij vloed duwt de zee het water terug, zodat het rivierwater even hoger komt te staan. Bij eb zakt het weer. Het water blijft
 MORFOLOGIK_RULE_NL_NL | Haringvlietdam | Leg uit waarom het getij hier kleiner is geworden na de bouw van de Haringvlietdam.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Humboldtstroom | De Humboldtstroom is een koude zeestroom langs Zuid-Amerika.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is meestal van staal, niet van plastic. Het materiaal boven en onder vangt het meeste op.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet hol. Het materiaal zit boven en onder, waar het moet.
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
