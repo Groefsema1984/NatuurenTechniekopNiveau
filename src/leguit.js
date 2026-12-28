@@ -97,17 +97,22 @@ SCHERMEN.leguit=function(p={}){
 // Kernwoorden = begrippen uit begrippen.json die in de kernzinnen staan. Daarna vinkt het kind zelf de kernpunten aan.
 // De tekst van het kind wordt nergens bewaard of verstuurd en telt niet mee voor het niveau.
 const LG_MIN = 10;
+// Samenstellingen tellen alleen als ze in de lijst staan (keuring 16, punt 5 r3): vaste lijst hieronder plus de
+// samenstellingen die in de kernzinnen van deze opdracht zelf staan ("zaadcel" bij 'cel').
+const LG_SAMEN={cel:['eicel','zaadcel','plantencel','dierencel','lichaamscel','bloedcel','huidcel','zenuwcel'],ader:['slagader'],gas:['aardgas','uitlaatgas','broeikasgas']};
 function lgKernwoorden(x){
   if(typeof begripRegex!=='function') return [];
   const re=begripRegex(), w=[];
   for(const z of x.kern){ re.lastIndex=0; let m; while((m=re.exec(z))){ const b=_begripVan[m[1].toLowerCase()]; if(b&&!w.includes(b)) w.push(b) } }
-  return w.slice(0,3);
+  const tekst=typeof zcWoorden==='function'?zcWoorden(x.kern.join(' ')):[];
+  return w.slice(0,3).map(b=>{ const k=String(b).toLowerCase(); const s=(LG_SAMEN[k]||[]).concat(tekst.filter(t=>t.length>k.length+2&&t.endsWith(k)));
+    return [b].concat(s.filter((t,i)=>s.indexOf(t)===i)).join('|') });
 }
 function lgZelfcheck(x,hardop){
   if(typeof BEGRIPPEN!=='undefined'&&typeof ZC!=='undefined') Object.assign(ZC.begrip,BEGRIPPEN);
   const kw=lgKernwoorden(x);
   return `<p class="zacht klein" style="margin:0 0 8px">${hardop?'Leg het hardop uit, aan iemand thuis of aan jezelf.':'Schrijf je uitleg in je eigen woorden. Gebruik woorden als <i>omdat</i>, <i>daardoor</i> en <i>dus</i>. Je mag het ook hardop tegen iemand zeggen.'}</p>`+
-    zcHtml('lg-'+x.id,{kern:kw,begrippen:kw,min:hardop?0:LG_MIN,max:150,spreken:hardop,
+    zcHtml('lg-'+x.id,{kern:kw,begrippen:kw.map(k=>k.split('|')[0]),min:hardop?0:LG_MIN,max:150,spreken:hardop,
       checklist:['Ik leg uit waarom het zo gaat, niet alleen wat er gebeurt.','Ik gebruik een woord als omdat, daardoor of dus.'],
       klaar:()=>lgCheck(x.id,hardop)});
 }
