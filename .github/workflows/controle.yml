@@ -166,3 +166,5 @@ jobs:
         run: node tools/naarinhoudtest.js
       - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
         run: node tools/houdbaarcheck.js
+      - name: Natuurflits toont het plaatje bij de vraag
+        run: node tools/flitsplaatjetest.js
