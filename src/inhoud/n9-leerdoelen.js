@@ -86,11 +86,11 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   if(!basis.length) continue;
   const pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
-  // Werkvormen meten (proef 'beeldvragen', besluit 25-12, keuring 16 en 19): heeft dit leerdoel vragen met een schema, grafiek of
+  // Werkvormen meten (proef 'beeldvragen2', besluit 25-12, keuring 16 en 19; 28-12 nieuwe naam omdat de dosis veranderde): heeft dit leerdoel vragen met een schema, grafiek of
   // tabel en genoeg vragen zonder, dan krijgt groep B alleen de vragen zonder plaatje. Groep A (en elke school) krijgt alles.
   const zonder=pool.filter(q=>!q.schema), met=pool.filter(q=>q.schema), proef=zonder.length>=4&&zonder.length<pool.length;
-  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen':undefined,
-    maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen')==='o';
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen2':undefined,
+    maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen2')==='o';
       // ronde 28-12 (panel): maar 4% van een ronde had een plaatje. Heeft het leerdoel vragen met een schema, grafiek of tabel,
       // dan komt bij ongeveer een op de drie opgaven zo'n vraag (niet in proefgroep B, die krijgt geen plaatjes)
       const q=bGroep?r.pick(zonder):(met.length&&r.f()<0.35?r.pick(met):r.pick(pool)); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
