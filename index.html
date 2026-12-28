@@ -869,6 +869,16 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+
+/* Natuurflits: plaatje bij de vraag (keuring 16, 27-12) */
+.fitfig{max-width:320px;margin:10px auto 0}.fitfig svg,.fitfig img{max-width:100%;height:auto;max-height:200px}.fittekst{font-size:16px;margin-top:8px}
+/* Natuurflits op een telefoon: plaatje en knoppen samen in beeld (keuring 16, 27-12) */
+@media (max-width:600px){#fitScherm .fitkaart{padding:12px 14px}#fitScherm .fitbalk{margin:4px 0 10px}#fitScherm .fitvraag{font-size:18px}
+ #fitScherm .fitfig{margin-top:6px}#fitScherm .fitfig svg,#fitScherm .fitfig img{max-height:min(150px,20vh)}
+ #fitScherm .fitfig table{font-size:13px}#fitScherm .fitfig td,#fitScherm .fitfig th{padding:3px 4px}
+ #fitOpties{grid-template-columns:1fr 1fr;gap:8px}#fitOpties .optie{padding:8px 10px;min-height:44px;font-size:15px;min-width:0;overflow-wrap:break-word;hyphens:auto}#fitOpties .optie>span:not(.l){min-width:0}#fitScherm .fitfb{margin-top:8px;min-height:24px;font-size:16px}}
+@media (max-width:600px){#fitOpties.een{grid-template-columns:1fr}}
+@media (max-width:600px){#fitScherm .fitfig.mettekst{max-width:100%}#fitScherm .fitfig.mettekst svg{width:100%;max-height:min(250px,34vh)}}   /* tekst in een tekening leesbaar (keuring 16: 6,5 px) */
 /* spelfout bij een begrip: overtikken, in vakjes voor groep 3-6 (27-12, zoals Topo) */
 .overtik{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:#fff7e8;border:1px solid #f3d6a4}
 .overtik p{margin:0 0 8px}
@@ -973,7 +983,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Natuur en techniek oefenen op het eigen niveau, van groep 3 tot en met klas 3</h1><p>Natuur & Techniek op Niveau laat uw kind oefenen met alles over het eigen lichaam, dieren en planten, stoffen, krachten en energie, de aarde en het heelal, en techniek. De vragen passen bij het niveau van uw kind.</p><h2>Wat oefent uw kind?</h2><ul><li><b>Het lichaam</b>: organen, gezondheid en de zintuigen.</li><li><b>Dieren en planten</b>: levenscycli, voedselketens en de natuur buiten.</li><li><b>Stoffen, krachten en energie</b>: drijven en zinken, licht, geluid en elektriciteit.</li><li><b>Aarde, heelal en techniek</b>: het weer, de seizoenen, de planeten en hoe apparaten werken.</li></ul><h2>Zo werkt het</h2><p>Bij een nieuw onderdeel krijgt uw kind eerst een korte uitleg met de belangrijke woorden. Uw kind kan die uitleg ook laten voorlezen. Bij een fout krijgt het meteen uitleg waarom. De vragen wisselen van vorm, en er komen nooit drie keuzevragen achter elkaar. Er zijn ook proefjes voor thuis.</p><p><a href="https://natuurentechniekopniveau.nl/uitleg/">Zo werkt Natuur & Techniek op Niveau</a></p><p>Natuur & Techniek op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.619135c308.js"></script>
+<script src="app.0f8e1bc15f.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
