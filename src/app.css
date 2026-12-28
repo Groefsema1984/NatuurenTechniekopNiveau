@@ -578,7 +578,7 @@ body.filmopen{overflow:hidden}
  #fitScherm .fitfig table{font-size:13px}#fitScherm .fitfig td,#fitScherm .fitfig th{padding:3px 4px}
  #fitOpties{grid-template-columns:1fr 1fr;gap:8px}#fitOpties .optie{padding:8px 10px;min-height:44px;font-size:15px;min-width:0;overflow-wrap:break-word;hyphens:auto}#fitOpties .optie>span:not(.l){min-width:0}#fitScherm .fitfb{margin-top:8px;min-height:24px;font-size:16px}}
 @media (max-width:600px){#fitOpties.een{grid-template-columns:1fr}}
-@media (max-width:600px){#fitScherm .fitfig.mettekst{max-width:100%}#fitScherm .fitfig.mettekst svg{width:100%;max-height:min(220px,30vh)}}   /* tekst in een tekening leesbaar (keuring 16: 6,5 px) */
+@media (max-width:600px){#fitScherm .fitfig.mettekst{max-width:100%}#fitScherm .fitfig.mettekst svg{width:100%;max-height:min(250px,34vh)}}   /* tekst in een tekening leesbaar (keuring 16: 6,5 px) */
 /* spelfout bij een begrip: overtikken, in vakjes voor groep 3-6 (27-12, zoals Topo) */
 .overtik{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:#fff7e8;border:1px solid #f3d6a4}
 .overtik p{margin:0 0 8px}

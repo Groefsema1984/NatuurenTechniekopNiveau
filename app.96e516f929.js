@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a0d31cd16c';
+const BOUW = '96e516f929';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -4997,7 +4997,7 @@ SCHEMA.schaduw = svg(380,200,'Links een lamp, in het midden een blokje, rechts e
 SCHEMA.tLampen = meetTabel('Wat twee lampen maken van 100 J elektrische energie',['lamp','licht','warmte'],[['gloeilamp','5 J','95 J'],['ledlamp','40 J','60 J']]);
 
 // ---------- Aarde en heelal ----------
-const AARDE = (x,l) => `<circle cx="${x}" cy="110" r="28" fill="#64b5f6"/><line x1="${x+14}" y1="72" x2="${x-14}" y2="148" stroke="#333" stroke-width="2"/>${SVG_T(x+16,66,'N',12)}${SVG_L(x,182,l)}`;
+const AARDE = (x,l) => `<circle cx="${x}" cy="110" r="28" fill="#64b5f6"/><line x1="${x+14}" y1="72" x2="${x-14}" y2="148" stroke="#333" stroke-width="2"/>${SVG_T(x+16,66,'N',14)}${SVG_L(x,182,l)}`;
 SCHEMA.seizoen = svg(410,200,'De zon in het midden. Links de aarde op plek A, rechts op plek B. De as van de aarde staat op beide plekken even scheef: de noordpool wijst steeds naar rechtsboven',
   `<ellipse cx="200" cy="110" rx="160" ry="40" fill="none" stroke="#bbb" stroke-dasharray="5 5"/><circle cx="200" cy="110" r="30" fill="#fdd835"/>
    ${AARDE(360,'B')}${AARDE(40,'A')}`);

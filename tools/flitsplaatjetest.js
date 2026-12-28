@@ -32,7 +32,7 @@ const POORT = process.env.POORT || 8765;
     scrollTo(0, 0); FIT.stilV = 0; const o1 = document.querySelector('#fitOpties .optie'); const inBeeld = o1.getBoundingClientRect().top < innerHeight - 20; FIT.start = Date.now(); FIT.t0 = Date.now() - 1000; const s2 = FIT.start; fitTik(); const loopt = !inBeeld || FIT.start === s2;
     // lange keuzes: één kolom; tekst in tekeningen minstens 9 px
     let lang = 0, eenKol = 0, klein = 99;
-    for (const ld of lds) { FIT.lds = [ld]; for (let k = 0; k < 3; k++) { fitVolgende(); if (!FIT.it) continue;
+    for (const ld of lds) { FIT.lds = [ld]; for (let k = 0; k < 8; k++) { fitVolgende(); if (!FIT.it) continue;
       if (FIT.it.opties.some(x => zonderHtml(x.t).length > 22)) { lang++; const bs = [...document.querySelectorAll('#fitOpties .optie')]; if (bs.every(x => Math.abs(x.getBoundingClientRect().left - bs[0].getBoundingClientRect().left) < 2)) eenKol++ }
       const svg = document.querySelector('#fitSom .fitfig svg'); if (svg) svg.querySelectorAll('text').forEach(t => { if (!t.textContent.trim()) return; const sc = svg.getScreenCTM(); klein = Math.min(klein, parseFloat(getComputedStyle(t).fontSize) * (sc ? sc.a : 1)) }) } }
     return { n, onder, breed, stil, max5, loopt, lang, eenKol, klein: Math.round(klein * 10) / 10 } });
