@@ -118,6 +118,7 @@ MORFOLOGIK_RULE_NL_NL | symbiont | Een symbiont leeft samen met voordeel voor al
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | terugkaatsingswet | Wat zegt de terugkaatsingswet?
 MORFOLOGIK_RULE_NL_NL | tongkaartje | Je proeft elke smaak overal op je tong. Het oude tongkaartje klopt niet.
+MORFOLOGIK_RULE_NL_NL | tongkaartje | Veel mensen denken dat je zoet alleen voorop je tong proeft en bitter achterop. Maar je kunt alle smaken overal op je tong proeven. Dat "tongkaartje" uit oude b
 MORFOLOGIK_RULE_NL_NL | toppredatoren | Welke twee soorten zijn in dit web toppredatoren?
 MORFOLOGIK_RULE_NL_NL | touwtelefoon | Een touwtelefoon
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).

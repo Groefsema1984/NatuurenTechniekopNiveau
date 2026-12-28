@@ -117,7 +117,7 @@ const INVUL = [
  '4|M|gezond|Wat maakt je afweer om ziekteverwekkers onschadelijk te maken?|antistoffen|antilichamen|antibiotica § Antibiotica zijn medicijnen. Je afweer maakt zelf antistoffen.;hormonen;enzymen|Witte bloedcellen maken antistoffen.',
  '2|D|dier|Hoe heet een jong paard?|veulen|een veulen|kalf § Een kalf is een jonge koe. Een jong paard heet een veulen.;lam;big|Een jong paard is een veulen.',
  '2|D|dier|Hoe heet een rups als hij zich heeft ingepakt?|pop|een pop|cocon § Een cocon is het omhulsel. De rups zelf heet dan een pop.;larve;eitje|In de pop verandert de rups in een vlinder.',
- '2|D|dier|Hoeveel poten heeft een insect?|6|zes|8 § Acht poten heeft een spin. Een insect heeft er zes.;4;10|Insecten hebben zes poten.',
+ '2|D|dier|Hoeveel poten heeft een insect?|6|zes;6 poten;zes poten|8 § Acht poten heeft een spin. Een insect heeft er zes.;4;10|Insecten hebben zes poten.',
  '2|D|dier|Een vis ademt met rode spleten achter zijn kop. Hoe heten die?|kieuwen|met kieuwen|longen § Een vis heeft geen longen. Hij ademt met kieuwen.;vinnen;schubben|Kieuwen halen zuurstof uit het water.',
  '4|D|dier|Hoe heet de groep dieren met een vochtige huid die in water beginnen, zoals de kikker?|amfibieën|amfibie;amfibieen|reptielen § Reptielen hebben een droge huid met schubben. Kikkers zijn amfibieën.;vissen;zoogdieren|Amfibieën leven eerst in het water.',
  '4|D|dier|Hoe heet gedrag dat een dier niet hoeft te leren?|aangeboren gedrag|aangeboren|aangeleerd gedrag;imitatie;instinct leren § Instinct hoef je juist niet te leren. Dat heet aangeboren gedrag.|Een spin weet vanzelf hoe hij een web maakt.',
@@ -154,7 +154,7 @@ const INVUL = [
  '4|S|fase|Droogijs wordt meteen damp, zonder eerst te smelten. Hoe heet die faseovergang?|sublimeren|sublimatie|smelten;verdampen § Verdampen begint bij een vloeistof. Van vast meteen naar gas heet sublimeren.;condenseren|Ook sneeuw kan in de vrieskou langzaam sublimeren.',
  '4|S|fase|Hoe heet een oplossing waarin niets meer kan oplossen?|verzadigd|verzadigde oplossing;een verzadigde oplossing|onverzadigd;geconcentreerd § Geconcentreerd betekent veel opgelost, maar er kan nog meer bij. Vol is verzadigd.;neutraal|Wat je erbij doet, blijft liggen.',
  '4|S|fase|Hoe heet het model met kleine bewegende deeltjes?|deeltjesmodel|het deeltjesmodel|atoommodel § Het atoommodel gaat over wat er in een atoom zit. Bewegende deeltjes: deeltjesmodel.;celmodel;golfmodel|Met het deeltjesmodel verklaar je fasen.',
- '4|S|fase|Wat doen de meeste stoffen als je ze verwarmt: uitzetten of krimpen?|uitzetten|ze zetten uit;zetten uit;uitzetting|krimpen § De deeltjes bewegen sneller en hebben meer ruimte nodig. De stof zet dus uit.;smelten|Daarom hebben bruggen naden: in de zomer zet het staal uit.',
+ '4|S|fase|Wat doen de meeste stoffen als je ze verwarmt: uitzetten of krimpen?|uitzetten|ze zetten uit;zetten uit;uitzetting;groter worden;ze worden groter|krimpen § De deeltjes bewegen sneller en hebben meer ruimte nodig. De stof zet dus uit.;smelten|Daarom hebben bruggen naden: in de zomer zet het staal uit.',
  '2|S|reactie|Met welke methode haal je zand uit water?|filtreren|filter;een filter|indampen § Indampen gebruik je voor opgeloste stoffen zoals zout. Zand haal je eruit met een filter.;roeren;smelten|Het zand blijft in het filter.',
  '2|S|reactie|Een kaars onder een omgekeerd glas gaat na een tijdje uit. Welk gas is dan op?|zuurstof|de zuurstof|stikstof;koolstofdioxide § Koolstofdioxide dooft vuur juist. Vuur heeft zuurstof nodig.;helium|Zonder zuurstof dooft het vuur.',
  '2|S|reactie|Wat ontstaat er als ijzer lang nat wordt?|roest|het roest|kalk;zout;schimmel § Schimmel groeit op eten. Op nat ijzer komt roest.|Roest is een nieuwe stof.',
@@ -270,7 +270,8 @@ const NIV_MIN = 8;
 function nivPool(lijst, basis, n, min=NIV_MIN){
   nivDelen(lijst);
   // te weinig in het venster? Dan het venster eerst naar beneden en daarna naar boven verbreden, niet meteen de hele bank
-  let onder=n-2, boven=n+1, bron=basis.filter(x=>x.deel>=onder&&x.deel<=boven);
+  // groep 3 (niveau 1) kijkt niet omhoog naar het stuk van groep 4: anders krijgt groep 4 vooral dezelfde vragen (panel 28-12)
+  let onder=n-2, boven=n===1?1:n+1, bron=basis.filter(x=>x.deel>=onder&&x.deel<=boven);
   while(new Set(bron).size<min && (onder>0||boven<13)){ if(onder>0) onder--; else boven++; bron=basis.filter(x=>x.deel>=onder&&x.deel<=boven) }
   const uit=[];
   for(const x of bron){
