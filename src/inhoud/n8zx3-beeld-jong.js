@@ -21,24 +21,32 @@ SCHEMA.jTand = svg(320,200,'Een mond met een rij witte tanden. In een van de tan
    <path d="M30 70 Q160 10 290 70 L290 130 Q160 190 30 130 Z" fill="#e57373"/>
    ${[60,100,140,180,220,260].map((x,i)=>`<rect x="${x-17}" y="70" width="34" height="46" rx="8" fill="#fff" stroke="#bdbdbd" stroke-width="2"/>${i===3?`<circle cx="${x}" cy="88" r="8" fill="#212121"/>`:''}`).join('')}`);
 
-SCHEMA.jRuik = svg(320,220,'Een kind houdt een bloem vlak onder de neus',
+SCHEMA.jRuik = svg(320,220,'Een gezicht. Een pijl wijst naar de neus',
   `<rect width="320" height="220" fill="${KL.lucht}"/>
-   <circle cx="150" cy="105" r="70" fill="${KL.huid}"/><path d="M80 90 Q150 0 220 90" fill="${KL.haar}"/>
-   <circle cx="125" cy="95" r="7" fill="#212121"/><circle cx="175" cy="95" r="7" fill="#212121"/>
-   <path d="M150 105 L140 130 L158 130" stroke="${KL.lijn}" stroke-width="4" fill="none"/>
-   <line x1="190" y1="200" x2="168" y2="148" stroke="#3f8f3a" stroke-width="5"/>
-   ${[0,72,144,216,288].map(a=>`<circle cx="${165+12*Math.cos(a*Math.PI/180)}" cy="${138+12*Math.sin(a*Math.PI/180)}" r="9" fill="#f06292"/>`).join('')}<circle cx="165" cy="138" r="7" fill="#fdd835"/>`);
-SCHEMA.jBel = svg(320,200,'Een bel die rinkelt, met golven van geluid. Ernaast een groot oor',
-  `<rect width="320" height="200" fill="${KL.lucht}"/>
-   <path d="M60 140 Q60 60 100 55 Q140 60 140 140 Z" fill="#fbc02d"/><rect x="52" y="138" width="96" height="12" rx="5" fill="#f9a825"/><circle cx="100" cy="158" r="9" fill="#8d6e63"/>
-   <g stroke="#1d3a6e" stroke-width="3" fill="none">${[20,38,56].map(r=>`<path d="M${150+r} ${100-r} Q${165+r} 100 ${150+r} ${100+r}"/>`).join('')}</g>
-   <path d="M255 50 Q300 55 295 105 Q290 140 262 150 Q248 152 250 135 Q270 120 262 100 Q255 85 240 95 Q228 60 255 50 Z" fill="${KL.huid}" stroke="${KL.lijn}" stroke-width="3"/>`);
-SCHEMA.jProef = svg(320,220,'Een kind likt met de tong aan een ijsje',
-  `<rect width="320" height="220" fill="${KL.lucht}"/>
-   <circle cx="130" cy="110" r="70" fill="${KL.huid}"/><path d="M60 95 Q130 5 200 95" fill="${KL.haar}"/>
-   <circle cx="105" cy="95" r="7" fill="#212121"/><circle cx="155" cy="95" r="7" fill="#212121"/>
-   <path d="M120 140 Q150 150 170 138" stroke="${KL.lijn}" stroke-width="4" fill="none"/><ellipse cx="180" cy="143" rx="14" ry="8" fill="#e57373"/>
-   <path d="M215 150 L240 215 L265 150 Z" fill="#d7a35e"/><circle cx="240" cy="138" r="27" fill="#f8bbd0"/>`);
+   <circle cx="150" cy="110" r="70" fill="${KL.huid}"/><path d="M80 95 Q150 5 220 95" fill="${KL.haar}"/>
+   <circle cx="125" cy="98" r="7" fill="#212121"/><circle cx="175" cy="98" r="7" fill="#212121"/>
+   <path d="M150 105 L140 130 L158 130" stroke="${KL.lijn}" stroke-width="4" fill="none"/><path d="M128 150 Q150 162 172 150" stroke="${KL.lijn}" stroke-width="4" fill="none"/>
+   <ellipse cx="78" cy="112" rx="10" ry="18" fill="${KL.huid}"/><ellipse cx="222" cy="112" rx="10" ry="18" fill="${KL.huid}"/>
+   ${SVG_P(285,200,165,130)}`);
+SCHEMA.jOren = svg(360,220,'Naast een grote trommel staat een kind. Het kind houdt de handen tegen de oren',
+  `<rect width="360" height="220" fill="${KL.lucht}"/><rect y="200" width="360" height="20" fill="${KL.grond}"/>
+   <rect x="25" y="120" width="110" height="70" fill="#e53935"/><ellipse cx="80" cy="190" rx="55" ry="14" fill="#c62828"/><ellipse cx="80" cy="120" rx="55" ry="18" fill="#ef9a9a"/>
+   <line x1="40" y1="60" x2="70" y2="114" stroke="#8d6e63" stroke-width="6"/>
+   <g stroke="#1d3a6e" stroke-width="3" fill="none">${[18,34,50].map(r=>`<path d="M${150+r} ${110-r} Q${162+r} 110 ${150+r} ${110+r}"/>`).join('')}</g>
+   <circle cx="270" cy="70" r="28" fill="${KL.huid}"/><path d="M242 64 Q270 30 298 64" fill="${KL.haar}"/>
+   <rect x="252" y="100" width="36" height="62" rx="9" fill="#1b8fb0"/><line x1="262" y1="162" x2="260" y2="198" stroke="#37474f" stroke-width="8"/><line x1="278" y1="162" x2="280" y2="198" stroke="#37474f" stroke-width="8"/>
+   <path d="M260 70 Q266 64 272 70 M280 70 Q286 64 292 70" stroke="#212121" stroke-width="3" fill="none" transform="translate(-6 0)"/>
+   <path d="M254 106 L232 92 L240 72" stroke="${KL.huid}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M286 106 L308 92 L300 72" stroke="${KL.huid}" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <circle cx="241" cy="70" r="10" fill="#e0a87c"/><circle cx="299" cy="70" r="10" fill="#e0a87c"/>`);
+SCHEMA.jStank = svg(360,220,'Een kind staat bij een open vuilnisbak met vliegjes erboven. Het kind knijpt in de eigen neus',
+  `<rect width="360" height="220" fill="${KL.lucht}"/><rect y="200" width="360" height="20" fill="${KL.grond}"/>
+   <path d="M40 110 L60 200 L140 200 L160 110 Z" fill="#78909c"/><rect x="32" y="98" width="136" height="14" rx="4" fill="#546e7a"/>
+   <path d="M60 98 Q75 70 95 98 M100 98 Q115 75 130 98" fill="#8d6e63"/>
+   ${[[70,55],[110,40],[140,65],[90,30]].map(([x,y])=>`<ellipse cx="${x-4}" cy="${y-4}" rx="4" ry="2" fill="#b0bec5"/><ellipse cx="${x+4}" cy="${y-4}" rx="4" ry="2" fill="#b0bec5"/><circle cx="${x}" cy="${y}" r="4" fill="#212121"/>`).join('')}
+   <circle cx="270" cy="70" r="28" fill="${KL.huid}"/><path d="M242 64 Q270 30 298 64" fill="${KL.haar}"/>
+   <rect x="252" y="100" width="36" height="62" rx="9" fill="#1b8fb0"/><line x1="262" y1="162" x2="260" y2="198" stroke="#37474f" stroke-width="8"/><line x1="278" y1="162" x2="280" y2="198" stroke="#37474f" stroke-width="8"/>
+   <path d="M256 64 L266 68 M284 64 L274 68" stroke="#212121" stroke-width="3"/>
+   <path d="M258 108 L244 98 L266 82" stroke="${KL.huid}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="269" cy="80" r="8" fill="#e0a87c"/>`);
 
 SCHEMA.jBord = svg(340,220,'Een bord met een appel, een snoepje en een zakje chips',
   `<rect width="340" height="220" fill="${KL.lucht}"/>
@@ -150,7 +158,7 @@ SCHEMA.jPlant2 = svg(380,220,'Twee plantjes. Het plantje links staat in de zon e
    ${[[100,true],[280,false]].map(([x,licht])=>`<path d="M${x-35} 170 L${x-28} 205 L${x+28} 205 L${x+35} 170 Z" fill="#a1662f"/>
      <line x1="${x}" y1="170" x2="${x}" y2="${licht?70:55}" stroke="${licht?'#2e7d32':'#d4c26a'}" stroke-width="5"/>
      ${(licht?[[-25,110],[25,95],[-22,80]]:[[-10,110],[10,75]]).map(([d,y])=>`<ellipse cx="${x+d}" cy="${y}" rx="${licht?24:10}" ry="${licht?10:5}" fill="${licht?KL.groen:'#e6d77a'}"/>`).join('')}`).join('')}
-   <rect x="225" y="60" width="110" height="150" fill="none" stroke="#424242" stroke-width="4" stroke-dasharray="8 6"/>`);
+   <rect x="225" y="40" width="110" height="170" fill="#37474f" opacity=".45"/><rect x="225" y="40" width="110" height="170" fill="none" stroke="#263238" stroke-width="5"/>`);
 SCHEMA.jIjs2 = svg(380,200,'Twee schoteltjes met een ijsblokje. Links in de zon: het ijsblokje is bijna weg, er ligt veel water. Rechts in de schaduw: het ijsblokje is nog groot',
   `<rect width="190" height="200" fill="#fff9c4"/><rect x="190" width="190" height="200" fill="#cfd8dc"/>
    <circle cx="40" cy="40" r="24" fill="#fdd835"/>
@@ -161,32 +169,29 @@ SCHEMA.jTorens = svg(380,220,'Twee torens van blokken. De toren links is onderaa
   `<rect width="380" height="220" fill="${KL.lucht}"/><rect y="200" width="380" height="20" fill="${KL.grond}"/>
    <rect x="40" y="160" width="120" height="40" fill="#42a5f5"/><rect x="60" y="120" width="80" height="40" fill="#66bb6a"/><rect x="80" y="80" width="40" height="40" fill="#ffca28"/>
    <rect x="270" y="160" width="40" height="40" fill="#ffca28"/><rect x="250" y="120" width="80" height="40" fill="#66bb6a"/><rect x="230" y="80" width="120" height="40" fill="#42a5f5"/>`);
-SCHEMA.jBrug = svg(400,220,'Twee bruggen over een sloot met een speelgoedauto erop. De brug links is een dikke plank en blijft recht. De brug rechts is van dun papier en zakt door',
+SCHEMA.jBrug = svg(400,220,'Twee bruggen over een sloot met een speelgoedauto erop. De brug links is een dikke plank en blijft recht. De brug rechts is van dun papier. Die zakt door en de auto zakt mee in het water',
   `<rect width="400" height="220" fill="${KL.lucht}"/>
    ${[[0,true],[205,false]].map(([x,dik])=>`<rect x="${x}" y="130" width="40" height="90" fill="${KL.grond}"/><rect x="${x+155}" y="130" width="40" height="90" fill="${KL.grond}"/>
      <rect x="${x+40}" y="160" width="115" height="60" fill="${KL.water}"/>
-     ${dik?`<rect x="${x+25}" y="118" width="145" height="14" fill="#8d6e63"/>`:`<path d="M${x+25} 128 Q${x+97} 175 ${x+170} 128" stroke="#9e9e9e" stroke-width="5" fill="none"/>`}
-     <rect x="${x+77}" y="${dik?96:128}" width="40" height="18" rx="5" fill="#e53935"/><circle cx="${x+86}" cy="${dik?116:148}" r="5" fill="#212121"/><circle cx="${x+108}" cy="${dik?116:148}" r="5" fill="#212121"/>`).join('')}`);
+     ${dik?`<rect x="${x+25}" y="118" width="145" height="14" fill="#8d6e63"/>`:`<path d="M${x+25} 128 Q${x+97} 205 ${x+170} 128" stroke="#9e9e9e" stroke-width="5" fill="none"/>`}
+     ${dik?`<rect x="${x+77}" y="96" width="40" height="18" rx="5" fill="#e53935"/><circle cx="${x+86}" cy="116" r="5" fill="#212121"/><circle cx="${x+108}" cy="116" r="5" fill="#212121"/>`:`<g transform="rotate(18 ${x+97} 165)"><rect x="${x+77}" y="150" width="40" height="18" rx="5" fill="#e53935"/><circle cx="${x+86}" cy="170" r="5" fill="#212121"/><circle cx="${x+108}" cy="170" r="5" fill="#212121"/></g>`}`).join('')}`);
 SCHEMA.jStekker = svg(380,200,'Een lamp op een tafel. Het snoer van de lamp ligt op de vloer. De stekker zit niet in het stopcontact',
   `<rect width="380" height="200" fill="${KL.lucht}"/><rect y="180" width="380" height="20" fill="${KL.grond}"/>
    <path d="M60 60 L140 60 L120 20 L80 20 Z" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="2"/><rect x="96" y="60" width="8" height="80" fill="#757575"/><rect x="70" y="140" width="60" height="10" fill="#757575"/>
    <path d="M130 145 Q200 190 230 170" stroke="#424242" stroke-width="4" fill="none"/><rect x="228" y="160" width="24" height="18" rx="3" fill="#424242"/><line x1="252" y1="165" x2="262" y2="165" stroke="#9e9e9e" stroke-width="3"/><line x1="252" y1="173" x2="262" y2="173" stroke="#9e9e9e" stroke-width="3"/>
    <rect x="320" y="90" width="44" height="44" rx="6" fill="#fff" stroke="#9e9e9e" stroke-width="3"/><circle cx="335" cy="112" r="4" fill="#424242"/><circle cx="349" cy="112" r="4" fill="#424242"/>`);
-SCHEMA.jSchaar = svg(360,200,'Een open schaar knipt in een vel papier. Er zit al een knip in het papier',
+SCHEMA.jSpijker = svg(360,200,'Een plank. Een spijker steekt half uit de plank omhoog',
   `<rect width="360" height="200" fill="${KL.lucht}"/>
-   <path d="M200 40 L340 40 L340 160 L200 160 Z" fill="#fff" stroke="#bdbdbd" stroke-width="2"/><path d="M200 100 L265 100" stroke="#607d8b" stroke-width="3"/>
-   <path d="M110 96 L270 72 L274 80 L114 106 Z" fill="#b0bec5"/><path d="M110 104 L270 128 L274 120 L114 94 Z" fill="#90a4ae"/>
-   <circle cx="112" cy="100" r="5" fill="#455a64"/>
-   <ellipse cx="62" cy="70" rx="30" ry="20" fill="none" stroke="#e53935" stroke-width="10"/><ellipse cx="62" cy="130" rx="30" ry="20" fill="none" stroke="#e53935" stroke-width="10"/>
-   <line x1="88" y1="78" x2="112" y2="98" stroke="#e53935" stroke-width="10"/><line x1="88" y1="122" x2="112" y2="102" stroke="#e53935" stroke-width="10"/>`);
+   <rect x="40" y="120" width="280" height="45" fill="#d7a35e"/><path d="M60 135 Q120 128 180 138 M200 150 Q260 142 300 150" stroke="#b07c3c" stroke-width="3" fill="none"/>
+   <rect x="176" y="60" width="8" height="62" fill="#9e9e9e"/><rect x="164" y="54" width="32" height="8" rx="3" fill="#757575"/>`);
 
 vragen('M',[
  '1|lichaam|{jBeen}Waar wijst de pijl naar?|Naar de knie|Naar de voet § De voet staat onderaan op de grond.|Naar de heup § De heup zit helemaal bovenaan het been.|Naar de enkel § De enkel zit vlak boven de voet.|De pijl wijst naar het midden. Daar buigt je knie.',
- '1|lichaam|{jArm}Waar buigt deze arm?|Bij de elleboog|Bij de knie § Een knie zit in je been.|Bij de pols § De pols zit bij je hand. Deze arm buigt in het midden.|Bij de schouder § De schouder zit bovenaan. Deze arm buigt in het midden.|In het midden zit je elleboog.',
+ '1|lichaam|{jArm}Hoe heet de plek bij de pijl?|De elleboog|De knie § Een knie zit in je been. Dit is een arm.|De pols § De pols zit bij je hand. De pijl wijst naar het midden.|De schouder § De schouder zit bovenaan. De pijl wijst naar het midden.|In het midden zit je elleboog. Daar buigt je arm.',
  '1|lichaam|{jTand}Wat zie je in één tand?|Een gaatje|Een losse tand § Alle tanden zitten vast. Kijk naar het zwarte stipje.|Een beugel § Een beugel zit om alle tanden heen.|Niets bijzonders § Kijk goed. In één tand zit een zwart stipje.|Een gaatje komt vaak door snoep. Poets twee keer per dag.',
- '1|zintuig|{jRuik}Wat doet dit kind met de bloem?|Ruiken|Horen § Horen doe je met je oren. De bloem zit bij de neus.|Proeven § Proeven doe je met je tong. De bloem zit bij de neus.|Kijken § Kijken doe je met je ogen. De bloem zit bij de neus.|Met je neus ruik je hoe iets geurt.',
- '1|zintuig|{jBel}De bel rinkelt. Waarmee merk je dat?|Met je oren|Met je neus § Een neus ruikt. Geluid hoor je met je oren.|Met je tong § Een tong proeft. Geluid hoor je met je oren.|Met je handen § Met je handen voel je. Het rinkelen hoor je.|De golven in het plaatje zijn geluid. Dat vangt je oor op.',
- '1|zintuig|{jProef}Waarmee proeft dit kind het ijsje?|Met de tong|Met de neus § De neus zit erboven. Het ijsje zit bij de tong.|Met de ogen § Met je ogen kijk je naar het ijsje.|Met de oren § Met je oren hoor je. Proeven doe je met je tong.|Je tong proeft of iets zoet is.',
+ '1|zintuig|{jRuik}Wat doe je met dit deel?|Ruiken|Horen § Horen doe je met je oren. De pijl wijst naar je neus.|Proeven § Proeven doe je met je tong. De pijl wijst naar je neus.|Kijken § Kijken doe je met je ogen. De pijl wijst naar je neus.|Met je neus ruik je hoe iets geurt.',
+ '1|zintuig|{jOren}Waar heeft dit kind last van?|Van hard geluid|Van fel licht § Dan doe je je ogen dicht. Dit kind houdt zijn oren dicht.|Van een vieze geur § Dan knijp je in je neus. Dit kind houdt zijn oren dicht.|Van de kou § Dan trek je een jas aan. Dit kind houdt zijn oren dicht.|De trommel maakt hard geluid. Daarom houdt het kind zijn oren dicht.',
+ '1|zintuig|{jStank}Waarom knijpt dit kind in zijn neus?|Het stinkt hier|Het is hier te koud § Bij kou trek je een jas aan. Kijk naar de vuilnisbak.|Het is hier te lawaaiig § Bij lawaai houd je je oren dicht.|Het is hier te donker § Kijk goed. Het is licht.|Een open vuilnisbak stinkt. Je neus ruikt dat.',
  '1|gezond|{jBord}Welk gezond eten ligt op dit bord?|Een appel|Een banaan § Een banaan is gezond. Maar hij ligt niet op het bord.|Een snoepje § Het snoepje ligt er wel. Snoep is niet gezond.|Een zak chips § De chips liggen er wel. Chips zijn niet gezond.|Fruit is gezond. Snoep en chips eet je af en toe.',
  '1|gezond|{jHanden}Welke handen moet je nog wassen?|De handen links|De handen rechts § De handen rechts zijn al schoon.|Allebei § De handen rechts hebben geen vlekken. Die zijn schoon.|Geen van beide § De handen links zijn vies. Zie je de vlekken?|Was je handen met zeep. Dan zijn ze weer schoon.'
 ]);
@@ -195,7 +200,7 @@ vragen('S',[
  '1|eigen|{jBak}Wat ligt er onderin de bak?|De steen|De kurk § De kurk blijft bovenop het water drijven.|Het water § Water ligt niet op de bodem. Het vult de bak.|Niets § Kijk goed. Onderin de bak ligt iets grijs.|Een steen zinkt. Een kurk drijft.',
  '1|fase|{jIjs}Wat gebeurt er met dit ijsblokje?|Het smelt|Het groeit § Het ijsblokje wordt niet groter. Er komt water omheen.|Het bevriest § Het is al ijs. In de zon wordt het water.|Het kookt § Koken doe je in een hete pan.|In de warmte wordt ijs weer water. Dat heet smelten.',
  '1|fase|{jPan}Wat doet het water in de pan?|Het kookt|Het bevriest § Bevriezen gebeurt in de kou. Deze pan staat op het vuur.|Het smelt § Smelten doet ijs. Dit water borrelt.|Niets § Kijk goed. Er komen bellen en damp uit.|Heet water borrelt en dampt. Dat heet koken.',
- '1|reactie|{jKaars}Wat is er met de kaars gebeurd?|Hij is opgebrand|Hij is gegroeid § De kaars rechts is juist veel korter.|Hij is gesmolten tot water § Kaarsvet wordt geen water. Het brandt op.|Er is niets gebeurd § Kijk goed. De kaars rechts is veel korter.|Een brandende kaars wordt steeds korter. Het vet brandt op.',
+ '1|reactie|{jKaars}Wat is er met de kaars gebeurd?|Hij is korter geworden|Hij is gegroeid § De kaars rechts is juist veel korter.|Hij is gesmolten tot water § Kaarsvet wordt geen water. Het brandt op.|Er is niets gebeurd § Kijk goed. De kaars rechts is veel korter.|Een brandende kaars wordt steeds korter. Het vet brandt op.',
  '1|reactie|{jZeef}Wat blijft er in de zeef liggen?|Het zand|Het water § Het water druppelt eruit, in de kom.|De kom § De kom staat onder de zeef.|Niets § Kijk goed. Er ligt geel zand in de zeef.|De gaatjes zijn te klein voor het zand. Water gaat erdoor.'
 ]);
 vragen('K',[
@@ -214,8 +219,8 @@ vragen('A',[
 vragen('T',[
  '1|onderzoek|{jPlant2}Welk plantje kreeg geen licht?|Het plantje rechts|Het plantje links § Het plantje links is groot en groen. Het kreeg licht.|Allebei § Het plantje links stond in de zon.|Geen van beide § Het plantje rechts stond in een donkere doos.|Zonder licht wordt een plant geel en slap.',
  '1|onderzoek|{jIjs2}Welk ijsblokje stond in de zon?|Het ijsblokje links|Het ijsblokje rechts § Rechts is het schaduw. Dat ijsblokje is nog groot.|Allebei § Rechts staat het ijsblokje in de schaduw.|Geen van beide § Links schijnt de zon op het ijsblokje.|In de zon smelt ijs sneller. Links is het bijna weg.',
- '1|ontwerp|{jTorens}Welke toren valt het minst snel om?|De toren links|De toren rechts § Die is onderaan smal. Hij valt snel om.|Allebei even snel § Kijk naar de onderkant. Die is niet even breed.|Ze vallen allebei meteen om § De toren links staat stevig.|Een toren met een brede onderkant staat stevig.',
- '1|ontwerp|{jBrug}Welke brug houdt de auto goed?|De brug links|De brug rechts § Die brug is van dun papier. Hij zakt door.|Allebei § De brug rechts zakt door.|Geen van beide § De dikke plank links blijft recht.|Een dikke plank buigt niet door. Daarop kan de auto staan.',
- '1|techniek|{jStekker}Waarom brandt de lamp niet?|De stekker zit er niet in|De lamp is te klein § Een kleine lamp kan ook branden.|Het is dag § Ook overdag kan een lamp branden.|De lamp staat op tafel § Dat maakt niet uit. Kijk naar de stekker.|Een lamp heeft stroom nodig. Doe de stekker in het stopcontact.',
- '1|techniek|{jSchaar}Wat doet de schaar met het papier?|Knippen|Plakken § Plakken doe je met lijm. De schaar maakt twee stukken.|Vouwen § Vouwen doe je met je handen. Hier gaat het papier stuk.|Kleuren § Kleuren doe je met een potlood.|Een schaar knipt papier in stukken.'
+ '1|ontwerp|{jTorens}Welke toren staat het stevigst?|De toren links|De toren rechts § Die is onderaan smal. Hij valt snel om.|Allebei even stevig § Kijk naar de onderkant. Die is niet even breed.|Geen van beide § De toren links staat stevig.|Een toren met een brede onderkant staat stevig.',
+ '1|ontwerp|{jBrug}Welke brug is het stevigst?|De brug links|De brug rechts § Die brug is van dun papier. Hij zakt door.|Allebei § De brug rechts zakt door.|Geen van beide § De dikke plank links blijft recht.|Een dikke plank buigt niet door. Daarop kan de auto staan.',
+ '1|techniek|{jStekker}Waarom brandt de lamp niet?|De stekker zit er niet in|De kap is wit § Een witte kap laat licht door. Kijk naar de stekker.|Het snoer is te lang § Een lang snoer geeft ook stroom.|De lamp staat op de grond § Ook op de grond kan een lamp branden.|Een lamp heeft stroom nodig. Doe de stekker in het stopcontact.',
+ '1|techniek|{jSpijker}Wat heb je hier nodig?|Een hamer|Een schaar § Een schaar knipt. Een spijker sla je erin.|Een zaag § Een zaag maakt de plank stuk. De spijker gaat er niet in.|Een kwast § Met een kwast verf je. De spijker blijft dan zitten.|Met een hamer sla je de spijker erin.'
 ]);
