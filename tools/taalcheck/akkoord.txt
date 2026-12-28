@@ -128,6 +128,7 @@ MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voor
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 MORFOLOGIK_RULE_NL_NL | westpool | Een magneet heeft geen westpool. De polen heten noord en zuid.
 MORFOLOGIK_RULE_NL_NL | westpool | Een westpool bestaat niet. Er is alleen noord en zuid.
+MORFOLOGIK_RULE_NL_NL | westpool | Een westpool bestaat niet. Er zijn alleen een noordpool en een zuidpool.
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
