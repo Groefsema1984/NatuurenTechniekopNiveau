@@ -1,4 +1,4 @@
-// Werkvormen meten (besluit 25-12, keuring 16 en 19; r2 26-12): proef 'beeldvragen2'. Een thuiskind komt per leerdoel in
+// Werkvormen meten (besluit 25-12, keuring 16 en 19; r2 26-12): proef 'beeldvragen3'. Een thuiskind komt per leerdoel in
 // groep n (met en zonder plaatje) of o (alleen zonder plaatje). De groep volgt uit de pseudoniem-id van het kind (S.id): op
 // elk apparaat dezelfde, per leerdoel onafhankelijk, en er komt niets nieuws op het apparaat. School, pilot en demo doen niet
 // mee en krijgen alles. Het event krijgt alleen proef:{vorm:groep} en pi mee. Ook: apparaatnummer per account (privacy 26-12).
@@ -19,22 +19,22 @@ async function open(b, staat, app) {
   let { p, c, errs } = await open(b, kind({ gezin: true }), 'k3x9q2ab');
   await p.evaluate(() => { demoModus = false });
   const r = await p.evaluate(() => {
-    const ids = Object.keys(LD).filter(k => LD[k].proef === 'beeldvragen2');
-    const groep = Object.fromEntries(ids.map(k => [k, proefGroep(k, 'beeldvragen2')]));
+    const ids = Object.keys(LD).filter(k => LD[k].proef === 'beeldvragen3');
+    const groep = Object.fromEntries(ids.map(k => [k, proefGroep(k, 'beeldvragen3')]));
     const per = {}; for (const k of ids) { let met = 0, zonder = 0;
-      for (let s = 1; s <= 120; s++) { const it = maakItem(k, { seed: s * 7919 + 3, vorm: 'mc' }); if (!it.proef || it.proef.beeldvragen2 !== groep[k]) return { fout: 'groep ' + k };
+      for (let s = 1; s <= 120; s++) { const it = maakItem(k, { seed: s * 7919 + 3, vorm: 'mc' }); if (!it.proef || it.proef.beeldvragen3 !== groep[k]) return { fout: 'groep ' + k };
         if (it.pi) met++; else zonder++; if (!!it.pi !== !!it.fig) return { fout: 'pi zonder plaatje ' + k }; }
       per[k] = { met, zonder }; }
     const kz = maakItem(ids[0], { seed: 5, vorm: 'koppel' });
     const ex = itemExtra(maakItem(ids[0], { seed: 9, vorm: 'mc' }), { goed: true }, false);
     /* onafhankelijk per leerdoel: veel kinderen (ids) geven veel verschillende patronen, en twee leerdoelen stemmen ongeveer de helft overeen */
     const oud = S.id, pat = new Set(), gelijk = new Array(20).fill(0), N = 2000;
-    for (let i = 0; i < N; i++) { S.id = 'kind-' + i + '-' + (i * 7919 % 1000); const g = ids.map(k => proefGroep(k, 'beeldvragen2')); pat.add(g.join(''));
+    for (let i = 0; i < N; i++) { S.id = 'kind-' + i + '-' + (i * 7919 % 1000); const g = ids.map(k => proefGroep(k, 'beeldvragen3')); pat.add(g.join(''));
       for (let j = 0; j < 20; j++) if (g[j] === g[j + 1]) gelijk[j]++ }
     S.id = oud;
-    const nAandeel = (() => { let n = 0; for (let i = 0; i < N; i++) { S.id = 'x' + i; if (proefGroep(ids[0], 'beeldvragen2') === 'n') n++ } S.id = oud; return n / N })();
-    const andereVorm = ids.filter(k => proefGroep(k, 'beeldvragen2') !== proefGroep(k, 'filmpjes')).length;
-    return { ids, groep, per, koppelPi: kz.pi, ex, nogEens: ids.every(k => proefGroep(k, 'beeldvragen2') === groep[k]), patronen: pat.size, N, gelijk: gelijk.map(x => x / N), nAandeel, andereVorm };
+    const nAandeel = (() => { let n = 0; for (let i = 0; i < N; i++) { S.id = 'x' + i; if (proefGroep(ids[0], 'beeldvragen3') === 'n') n++ } S.id = oud; return n / N })();
+    const andereVorm = ids.filter(k => proefGroep(k, 'beeldvragen3') !== proefGroep(k, 'filmpjes')).length;
+    return { ids, groep, per, koppelPi: kz.pi, ex, nogEens: ids.every(k => proefGroep(k, 'beeldvragen3') === groep[k]), patronen: pat.size, N, gelijk: gelijk.map(x => x / N), nAandeel, andereVorm };
   });
   ok(!r.fout, 'groep en pi kloppen per vraag ' + (r.fout || ''));
   ok(r.ids.length >= 10, `leerdoelen met de proef beeldvragen: ${r.ids.length}`);
@@ -48,13 +48,13 @@ async function open(b, staat, app) {
   ok(r.nAandeel > 0.46 && r.nAandeel < 0.54, 'per leerdoel ongeveer de helft in groep n: ' + r.nAandeel);
   ok(r.andereVorm > r.ids.length * 0.25, 'een andere proefvorm geeft een andere verdeling (' + r.andereVorm + ' van ' + r.ids.length + ')');
   ok(r.koppelPi === 0, 'bij een koppelvraag telt het niet als beeldvraag (pi 0)');
-  ok(r.ex.proef && /^[no]$/.test(r.ex.proef.beeldvragen2) && Object.keys(r.ex.proef).length === 1 && [0, 1].includes(r.ex.pi) && Object.keys(r.ex).every(k => ['vc', 'vt', 'kz', 'proef', 'pi'].includes(k)), 'het event krijgt alleen proef en pi erbij: ' + JSON.stringify(r.ex));
+  ok(r.ex.proef && /^[no]$/.test(r.ex.proef.beeldvragen3) && Object.keys(r.ex.proef).length === 1 && [0, 1].includes(r.ex.pi) && Object.keys(r.ex).every(k => ['vc', 'vt', 'kz', 'proef', 'pi'].includes(k)), 'het event krijgt alleen proef en pi erbij: ' + JSON.stringify(r.ex));
   ok(await p.evaluate(() => Object.keys(localStorage).filter(k => /proef/i.test(k)).length === 0), 'er komt geen nieuwe sleutel op het apparaat');
   const tweede = await (async () => { const x = await open(b, kind({ gezin: true }), 'zz71mm04'); await x.p.evaluate(() => { demoModus = false });
-    const a = await x.p.evaluate(ids => ids.map(k => proefGroep(k, 'beeldvragen2')).join(''), r.ids); await x.c.close(); return a })();
+    const a = await x.p.evaluate(ids => ids.map(k => proefGroep(k, 'beeldvragen3')).join(''), r.ids); await x.c.close(); return a })();
   ok(tweede === r.ids.map(k => r.groep[k]).join(''), 'hetzelfde kind op een tweede apparaat zit in dezelfde groepen');
   const ander = await (async () => { const x = await open(b, kind({ gezin: true, id: 'T2' }), 'k3x9q2ab'); await x.p.evaluate(() => { demoModus = false });
-    const a = await x.p.evaluate(ids => ids.map(k => proefGroep(k, 'beeldvragen2')).join(''), r.ids); await x.c.close(); return a })();
+    const a = await x.p.evaluate(ids => ids.map(k => proefGroep(k, 'beeldvragen3')).join(''), r.ids); await x.c.close(); return a })();
   ok(ander !== r.ids.map(k => r.groep[k]).join(''), 'een ander kind op hetzelfde apparaat krijgt een andere verdeling');
   ok(!errs.length, 'geen fouten op de pagina ' + errs.join(' | '));
   await c.close();
@@ -62,7 +62,7 @@ async function open(b, staat, app) {
   ({ p, c } = await open(b, kind({ gezin: true }), 'k3x9q2ab'));
   const uitz = await p.evaluate(ids => {
     demoModus = false; const basis = JSON.parse(JSON.stringify(S)), uit = {};
-    const groepen = () => ids.map(k => proefGroep(k, 'beeldvragen2')).join('');
+    const groepen = () => ids.map(k => proefGroep(k, 'beeldvragen3')).join('');
     const metPlaatje = () => ids.some(k => { for (let x = 1; x <= 60; x++) { if (maakItem(k, { seed: x * 31, vorm: 'mc' }).fig) return true } return false });
     uit.thuis = groepen().length === ids.length;
     for (const [naam, zet] of [['pilot', () => { S.pilot = true }], ['schoolaccount', () => { S.school = { naam: 'X' } }], ['demo', () => { S.demo = true }],
