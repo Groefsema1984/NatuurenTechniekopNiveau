@@ -109,6 +109,8 @@ jobs:
         run: node tools/dashboardtoetstest.js
       - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
         run: node tools/zelfcheckkerntest.js
+      - name: Zelfcheck geen Sterk bij losse kernwoorden
+        run: node tools/zelfcheckzintest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
