@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '25df16d2fd';
+const BOUW = 'a0d31cd16c';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7184,12 +7184,10 @@ function startFit(){
 function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
   FIT.it=it; $('#fitSom').innerHTML=it.vraag+(it.fig?`<div class="fitfig${/<text/.test(it.fig)?' mettekst':''}">${it.fig}</div>`:'')+(it.tekst?`<div class="fittekst">${it.tekst}</div>`:'');   // het plaatje hoort bij de vraag (keuring 16, 27-12)
-  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
   FIT.stilV=0; $('#fitOpties').classList.toggle('een',it.opties.some(o=>zonderHtml(o.t).length>22));   // lange keuzes: één kolom (keuring 16)
   // de tijd loopt: vraag, plaatje en knoppen samen in beeld (keuring 16: knoppen stonden onder de vouw op 360x740)
   try{ const k=document.querySelector('.fitkaart'); if(k&&k.getBoundingClientRect().bottom>innerHeight) document.getElementById('fitScherm').scrollIntoView({block:'start'}) }catch(e){}
-  FIT.it=it; $('#fitSom').innerHTML=it.vraag;
-  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
 }
 function fitTik(){ const nu=Date.now(), d=nu-(FIT.t0||nu); FIT.t0=nu;   // staan de knoppen nog onder de vouw, dan staat de tijd stil tot ze in beeld zijn
   // alleen als de bovenste rij knoppen buiten beeld staat, en hooguit 5 seconden per vraag (keuring 16)
