@@ -84,17 +84,21 @@ const UITLEG1 = {
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const basis=vragenVoor(d.id,s.id,n);
   if(!basis.length) continue;
-  const pool=nivPool(VRAGEN[d.id],basis,n);
+  let pool=nivPool(VRAGEN[d.id],basis,n);
   const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
   // Werkvormen meten (proef 'beeldvragen3', besluit 25-12, keuring 16 en 19; 28-12 nieuwe naam omdat de dosis veranderde; 28-12 avond beeldvragen3: kans 0,6 + motorsturing, beeldvragen2 afgesloten): heeft dit leerdoel vragen met een schema, grafiek of
   // tabel en genoeg vragen zonder, dan krijgt groep B alleen de vragen zonder plaatje. Groep A (en elke school) krijgt alles.
+  // fotobank soortenkennis (29-12, keuring 16): een fotovraag telt niet als plaatje voor de proef of de motorsturing en komt in beide groepen.
+  // Ongeveer één op de vijf opgaven (minder bij weinig foto's), zodat een onderdeel niet alleen nog maar 'welk dier is dit' wordt.
+  const fotos=pool.filter(q=>q.foto), fotoKans=Math.min(0.2,0.04*fotos.length);
+  if(fotos.length&&fotos.length<pool.length) pool=pool.filter(q=>!q.foto);
   const zonder=pool.filter(q=>!q.schema), met=pool.filter(q=>q.schema), metUniek=new Set(met).size, proef=zonder.length>=4&&zonder.length<pool.length;
   const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen3':undefined,plaatjes:met.length?true:undefined,
     maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen3')==='o';
       // ronde 28-12 (panel): maar 4% van een ronde had een plaatje. Heeft het leerdoel vragen met een schema, grafiek of tabel,
       // dan komt bij ongeveer zes op de tien opgaven zo'n vraag (bij weinig verschillende schemavragen minder: 12% per vraag, anders ziet een kind steeds dezelfde) (niet in proefgroep B, die krijgt geen plaatjes).
       // 28-12 avond (Sander): de schemavragen moeten echt voorkomen. plaatjes:true laat de motor (thread 20) een ronde naar minstens 2 plaatjes sturen
-      const q=bGroep?r.pick(zonder):(met.length&&r.f()<Math.min(0.6,0.12*metUniek)?r.pick(met):r.pick(pool)); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
+      const q=fotos.length&&r.f()<fotoKans?r.pick(fotos):bGroep?r.pick(zonder):(met.length&&r.f()<Math.min(0.6,0.12*metUniek)?r.pick(met):r.pick(pool)); return {vraag:q.foto&&typeof fotoHtml==='function'?q.vraag+fotoHtml(q.foto):q.vraag,goed:q.goed,fout:q.fout.slice(),uitleg:q.uitleg,denk:q.denk,ofb:q.ofb,schema:q.schema,proefItem:!!q.schema,reeks:vp.length?r.pick(vp):null} } };
   // koppelen: vier paren uit het onderdeel (eigen band en de band eronder)
   if(kp.length>=4) def.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat erbij hoort.',paren:koppelKies(kp,n,r).map(x=>[x.l,x.r])});
   // volgorde: een reeks uit het onderdeel
