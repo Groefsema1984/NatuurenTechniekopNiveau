@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '00d7d12456';
+const BOUW = 'a152f842f2';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3974,7 +3974,7 @@ INVUL.push(...[
  '2|A|aarde|In welke bak gaan schillen van groente en fruit?|gft-bak|gft;groene bak;gftbak|glasbak § In de glasbak gaat glas.;papierbak § In de papierbak gaan kranten en dozen.;plasticbak § In de plasticbak gaan flessen en zakjes.|Van gft maken ze compost.',
  '2|A|aarde|Hoe heet het als het water in zee hoog staat?|vloed|hoog water|eb § Bij eb staat het water laag.;golf § Een golf is een bult water die rolt.;storm § Een storm is harde wind.|Twee keer per dag is het vloed.',
  '2|A|aarde|Hoe heet het als het water in zee laag staat?|eb|laag water|vloed § Bij vloed staat het water hoog.;golf § Een golf beweegt over het water.;wad § Het wad is de grond die bij eb droog valt.|Bij eb kun je ver over het strand lopen.',
- '2|A|aarde|Waaruit bestaat het strand?|zand|zandkorrels;zand en zee;zand en een zee;zand en de zee;zand en water;zand en schelpen;zand en schelpjes|klei § Klei vind je langs rivieren.;grind § Grind bestaat uit kleine steentjes.;aarde § Aarde zit in je tuin, niet op het strand.|Zand komt van fijngemalen steen en schelpen. De zee ligt naast het strand.',
+ '2|A|aarde|Waaruit bestaat het strand?|zand|zandkorrels;zand en zee;zand en een zee;zand en de zee;zand en water;zand en schelpen;zand en schelpjes;zee en zand;de zee en zand;water en zand;schelpen en zand;schelpjes en zand;zandkorrels en schelpen|klei § Klei vind je langs rivieren.;grind § Grind bestaat uit kleine steentjes.;aarde § Aarde zit in je tuin, niet op het strand.|Zand komt van fijngemalen steen en schelpen. De zee ligt naast het strand.',
  '2|A|aarde|Hoe heet een berg die vuur en lava spuwt?|vulkaan|een vulkaan|heuvel § Een heuvel spuwt geen lava.;gletsjer § Een gletsjer is een rivier van ijs.;duin § Een duin is een heuvel van zand.|In Nederland zijn geen actieve vulkanen.',
  '2|A|aarde|Hoe heet het land langs een rivier dat soms onderloopt?|uiterwaard|uiterwaarden|polder § Een polder ligt achter de dijk.;duin § Een duin is een zandheuvel aan zee.;wad § Het wad ligt bij de zee, niet bij een rivier.|In de uiterwaarden grazen vaak koeien.',
  '2|A|aarde|Hoe heet het grote water op de kaart tussen de continenten?|oceaan|zee;de oceaan|meer § Een meer is veel kleiner.;rivier § Een rivier stroomt over land.;sloot § Een sloot is een smal water in een weiland.|De grootste is de Stille Oceaan.',
