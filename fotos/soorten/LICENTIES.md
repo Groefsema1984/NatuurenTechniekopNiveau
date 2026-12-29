@@ -1,6 +1,6 @@
 # Licenties fotobank soortenkennis
 
-Alle foto's komen van Wikimedia Commons, verkleind tot 480 pixels breed. Verder is er niets aan veranderd.
+Alle foto's komen van Wikimedia Commons, verkleind tot 480 pixels breed. Verder is er niets aan veranderd. Onder elke foto staat "verkleind".
 
 | Bestand | Soort | Maker | Licentie | Bron |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Alle foto's komen van Wikimedia Commons, verkleind tot 480 pixels breed. Verder 
 | fotos/soorten/konijn.jpg | konijn (Oryctolagus cuniculus) | Alexis Lours | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:European_rabbit_(Oryctolagus_cuniculus)_kitten.jpg |
 | fotos/soorten/ree.jpg | ree (Capreolus capreolus) | Uoaei1 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Capreolus_capreolus_Wien_Zentralfriedhof_20221021_01.jpg |
 | fotos/soorten/bruine-kikker.jpg | bruine kikker (Rana temporaria) | Andreas Eichler | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2014.07.17.-29-Zadlitzgraben_Pressel--Grasfrosch-Weibchen.jpg |
-| fotos/soorten/gewone-pad.jpg | gewone pad (Bufo bufo) | Andreas Eichler | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:2013.04.13.-20-Kaefertaler_Wald_Mannheim-Erdkroete-Maennchen.jpg |
+| fotos/soorten/gewone-pad.jpg | gewone pad (Bufo bufo) | Armin Kübelbeck | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bufo_bufo_03-clean.jpg |
 | fotos/soorten/lieveheersbeestje.jpg | lieveheersbeestje (Coccinella septempunctata) | Alvesgaspar | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Coccinella_February_2013-1.jpg |
 | fotos/soorten/honingbij.jpg | honingbij (Apis mellifera) | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_Prunus_padus_-_Keila.jpg |
 | fotos/soorten/aardhommel.jpg | aardhommel (Bombus terrestris) | Alvesgaspar | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bombus_September_2007-2.jpg |
