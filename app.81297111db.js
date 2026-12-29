@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b4937b42c0';
+const BOUW = '81297111db';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -3297,7 +3297,7 @@ INVUL.push(...[
 
 // ---------- koppelen en volgorde ----------
 KOPPEL.push(...[
- '2|S|eigen|kurk|drijft op water','2|S|eigen|magneet|trekt ijzer aan','2|S|eigen|katoen|groeit als witte pluizen aan een plant','2|S|eigen|rubber|kun je buigen en rekken','2|S|eigen|aardolie|daar maak je plastic van',
+ '2|S|eigen|kurk|zit als dop op een fles','2|S|eigen|magneet|trekt ijzer aan','2|S|eigen|katoen|groeit als witte pluizen aan een plant','2|S|eigen|rubber|kun je buigen en rekken','2|S|eigen|aardolie|grondstof voor plastic',
  '1|S|fase|ijsje in de zon|smelt','1|S|fase|plas na een zonnige dag|verdampt','1|S|fase|water in de vriezer|bevriest','1|S|fase|kaarsvet dat afkoelt|wordt weer hard','1|S|fase|spiegel na het douchen|wordt beslagen',
  '3|S|fase|uitzetten|meer ruimte innemen door warmte','3|S|fase|krimpen|minder ruimte innemen door kou','3|S|fase|kookpunt van water|100 graden Celsius','3|S|fase|waterdamp|water als gas','3|S|fase|rijp|ijslaagje op het gras',
  '1|S|reactie|kampvuur|hout wordt as','1|S|reactie|oude appel|gaat rotten','1|S|reactie|cake bakken|beslag wordt cake','1|S|reactie|fiets in de regen|gaat roesten','1|S|reactie|zeef|haalt pitjes uit sap',
