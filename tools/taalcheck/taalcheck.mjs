@@ -47,7 +47,7 @@ for (const p of cfg.bestanden) verzamel(p, bestanden);
 const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", euro: '€', ndash: '–', mdash: '—', hellip: '…', eacute: 'é', euml: 'ë', iuml: 'ï', ouml: 'ö', uuml: 'ü', times: '×', divide: ':', middot: '·', rarr: '→', larr: '←', shy: '' };
 function schoon(s) {
   return s
-    .replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(script|style|svg|figcaption)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/\s[\w:-]+=("[^"]*"?|'[^']*'?|[\w-]+)/g, ' ')   // attributen (ook half, uit sjablonen)
     .replace(/^[^<]*?\/?>/, m => /[<\s]$|\w\s*\/?>$/.test(m) && !/[.!?]\s*\/?>$/.test(m) && /^\s*[\w"'-]*\s*\/?>$/.test(m) ? ' ' : m)
     .replace(/<[\w/!][^>]*$/, ' ')

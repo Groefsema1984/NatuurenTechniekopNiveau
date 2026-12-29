@@ -17,12 +17,13 @@ const sleutel=(a,b)=>[a,b].sort().join(' ⇔ ');
     const STOP=new Set('welke welk wat hoe heet heten waarom waar wanneer zijn het een de van in op met door voor naar als bij dat die dit deze is wordt worden je jij jouw ze zij hij er ook niet maar wel en of om uit aan tot dan nog meer veel kan kun moet zo'.split(' '));
     const woorden=t=>new Set(t.toLowerCase().replace(/\{[^}]*\}/g,' ').replace(/[^a-zà-ÿ0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>=3&&!STOP.has(x)));
     const norm=t=>String(t).toLowerCase().replace(/^(de|het|een) /,'').trim();
-    const alle=[]; for(const d in VRAGEN) for(const q of VRAGEN[d]) alle.push({v:'mc',b:q.b,dom:d,sub:q.sub,vraag:q.vraag,antw:q.goed});
+    const alle=[]; for(const d in VRAGEN) for(const q of VRAGEN[d]) alle.push({v:'mc',b:q.b,dom:d,sub:q.sub,vraag:q.vraag,antw:q.goed,foto:q.foto});
     for(const q of INVUL) alle.push({v:'in',b:q.b,dom:q.dom,sub:q.sub,vraag:q.vraag,antw:q.antw});
     alle.forEach(x=>{ x.w=woorden(x.vraag); x.a=norm(x.antw) });
     const uit=[];
     for(let i=0;i<alle.length;i++) for(let j=i+1;j<alle.length;j++){
       const a=alle[i], c=alle[j]; if(a.dom!==c.dom||a.sub!==c.sub||Math.abs(a.b-c.b)>1) continue;
+      if(a.foto&&c.foto&&a.foto!==c.foto) continue; // fotovragen: elke foto is een andere vraag
       let s=0; for(const x of a.w) if(c.w.has(x)) s++;
       const jac=s/Math.max(1,a.w.size+c.w.size-s);
       const zelf=a.a===c.a||(a.a.includes(c.a)&&c.a.length>3)||(c.a.includes(a.a)&&a.a.length>3);
@@ -43,6 +44,7 @@ const sleutel=(a,b)=>[a,b].sort().join(' ⇔ ');
     // Volgorde: twee opdrachten in aangrenzende banden met (bijna) dezelfde stappen overhoren hetzelfde.
     for(let i=0;i<VOLGORDE.length;i++) for(let j=i+1;j<VOLGORDE.length;j++){
       const a=VOLGORDE[i], c=VOLGORDE[j]; if(a.dom!==c.dom||a.sub!==c.sub||Math.abs(a.b-c.b)>1) continue;
+      if(a.foto&&c.foto&&a.foto!==c.foto) continue; // fotovragen: elke foto is een andere vraag
       const x=new Set(a.delen.map(norm)), y=new Set(c.delen.map(norm)); let s=0; for(const w of x) if(y.has(w)) s++;
       const jac=s/Math.max(1,x.size+y.size-s);
       if(jac>=.5) uit.push({a:'V:'+a.vraag+'|'+a.delen.join('>'),c:'V:'+c.vraag+'|'+c.delen.join('>'),t:`volgorde band ${a.b}/${c.b} ${a.dom}-${a.sub} (${jac.toFixed(2)}): "${a.delen.join(' > ')}"  |  "${c.delen.join(' > ')}"`});

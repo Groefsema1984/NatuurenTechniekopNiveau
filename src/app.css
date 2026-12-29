@@ -601,3 +601,4 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 .groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
 .groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
 .groeitoets p{margin:0 0 8px}
+.soortfoto{margin:6px 0 14px}.soortfoto img{display:block;max-width:100%;height:auto;max-height:300px;width:auto;border-radius:12px}.soortfoto figcaption{font-size:11px;color:var(--zacht);margin-top:4px}.soortfoto figcaption a{color:inherit}
