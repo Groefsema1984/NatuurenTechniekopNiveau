@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://natuurentechniekopniveau.nl/sitemap.xml
+Sitemap: https://op-niveau.nl/sitemap.xml
