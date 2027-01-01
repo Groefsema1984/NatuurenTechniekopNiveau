@@ -115,7 +115,7 @@ const KRING2 = (dx,par) => `<g transform="translate(${dx} 0)"><rect x="20" y="40
    <rect x="80" y="152" width="30" height="16" fill="#fff" stroke="#333" stroke-width="2"/><line x1="86" y1="148" x2="86" y2="172" stroke="#333" stroke-width="3"/><line x1="100" y1="154" x2="100" y2="166" stroke="#333" stroke-width="3"/>
    ${par?`<line x1="20" y1="90" x2="170" y2="90" stroke="#333" stroke-width="3"/><circle cx="95" cy="40" r="12" fill="#fff59d" stroke="#333" stroke-width="2"/><circle cx="95" cy="90" r="12" fill="#fff59d" stroke="#333" stroke-width="2"/>`
         :`<circle cx="65" cy="40" r="12" fill="#fff59d" stroke="#333" stroke-width="2"/><circle cx="125" cy="40" r="12" fill="#fff59d" stroke="#333" stroke-width="2"/>`}</g>`;
-SCHEMA.schakel = svg(400,200,'Twee stroomkringen met elk een batterij en twee lampjes. A: de lampjes zitten achter elkaar in één kring. B: elk lampje zit in een eigen tak',
+SCHEMA.schakel = svg(400,210,'Twee stroomkringen met elk een batterij en twee lampjes. A: de lampjes zitten achter elkaar in één kring. B: elk lampje zit in een eigen tak',
   `${KRING2(0,false)}${KRING2(200,true)}${SVG_L(95,190,'A')}${SVG_L(295,190,'B')}`);
 
 SCHEMA.spiegel = svg(360,220,'Een spiegel onderaan met een stippellijn recht omhoog op het punt waar een lichtstraal van linksboven de spiegel raakt. De hoek tussen de inkomende straal en de stippellijn is 40 graden. Drie mogelijke stralen terug: A naar rechtsboven met dezelfde hoek als de inkomende straal, B steiler omhoog, C terug langs de weg van de inkomende straal',
@@ -163,7 +163,7 @@ const TANDWIEL = (cx,cy,r,n,k) => `<g>${Array.from({length:n},(_,i)=>{const a=i*
 SCHEMA.tandwiel = svg(380,220,'Twee tandwielen die in elkaar grijpen. Links het grote tandwiel A met 30 tanden, rechts het kleine tandwiel B met 10 tanden',
   `${TANDWIEL(130,110,80,30,'#90a4ae')}${TANDWIEL(250,110,30,10,'#ffb74d')}${SVG_T(130,150,'30 tanden',13)}${SVG_T(250,170,'10 tanden',13)}${SVG_L(40,30,'A')}${SVG_L(320,50,'B')}`);
 
-SCHEMA.vakwerk = svg(380,200,'Twee frames van staven met scharnieren in de hoeken. A: een vierkant, met een stippellijn die laat zien dat het scheef kan worden tot een ruit. B: een driehoek. Bij allebei duwt een pijl opzij tegen de bovenkant',
+SCHEMA.vakwerk = svg(380,210,'Twee frames van staven met scharnieren in de hoeken. A: een vierkant, met een stippellijn die laat zien dat het scheef kan worden tot een ruit. B: een driehoek. Bij allebei duwt een pijl opzij tegen de bovenkant',
   `<rect x="40" y="60" width="110" height="110" fill="none" stroke="#5d4037" stroke-width="6"/>
    <path d="M40 170 L80 60 L190 60 L150 170" fill="none" stroke="#5d4037" stroke-width="2" stroke-dasharray="6 5"/>
    <polygon points="230,170 340,170 285,60" fill="none" stroke="#5d4037" stroke-width="6"/>

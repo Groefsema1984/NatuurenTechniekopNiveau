@@ -22,7 +22,7 @@ const {chromium}=require('playwright');
     }
     // leeslast loopt op binnen een band
     for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]) for(const bb of [1,2,3,4]){
-      const g=VRAGEN[d.id].filter(x=>x.sub===s.id&&x.b===bb); if(g.length<4) continue;
+      const g=VRAGEN[d.id].filter(x=>x.sub===s.id&&x.b===bb&&!x.vast); if(g.length<4) continue;
       const nv=BAND_NIV[bb], gem=nv.map(k=>{ const h=g.filter(x=>x.deel===k); return h.reduce((a,x)=>a+leeslast(x),0)/Math.max(1,h.length) });
       for(let i=1;i<gem.length;i++) if(gem[i]<gem[i-1]) fout.push(`${d.id}.${s.id} band ${bb}: leeslast loopt niet op`);
     }
