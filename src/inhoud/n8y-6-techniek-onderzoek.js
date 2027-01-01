@@ -145,7 +145,7 @@ KOPPEL.push(...[
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} }));
 VOLGORDE.push(...[
  '1|T|onderzoek|Zet de stappen van een proefje in volgorde.|vraag bedenken > verwachting zeggen > proefje doen > kijken wat er gebeurt',
- '3|T|onderzoek|Zet in de goede volgorde: zo maak je een grafiek van je metingen.|metingen in een tabel zetten > assen tekenen met grootheid en eenheid > punten zetten > lijn of staven tekenen > titel erboven',
+ '3|T|onderzoek|Zet in de goede volgorde: zo maak je een grafiek van je metingen.|metingen in een tabel zetten > assen tekenen met grootheid en eenheid > punten zetten > lijn of staven tekenen',
  '1|T|ontwerp|Zet in volgorde: een bootje maken.|bedenken > tekenen > bouwen > testen in water',
  '3|T|ontwerp|Zet in de goede volgorde: zo ontwerp je een nieuwe tas. Begin bij de gebruiker.|gebruiker vragen wat nodig is > eisen opschrijven > schetsen maken > prototype maken > testen met de gebruiker > verbeteren',
  '4|T|ontwerp|Zet de levensloop van een product in de goede volgorde.|grondstof winnen > product maken > vervoeren > gebruiken > recyclen of afval',
