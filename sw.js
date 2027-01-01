@@ -4,7 +4,7 @@
 // index.html is klein: de app-code zelf staat in app.<bouwcode>.js. Die naam verandert bij elke nieuwe versie, dus dat
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
-const APP = 'nton-app-v3', EXTRA = 'nton-extra-v1';
+const APP = 'nton-app-v4', EXTRA = 'nton-extra-v1';
 const KERN = ['./', './index.html', './actie.js', './verhuis.js', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-geschiedenis-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
@@ -24,7 +24,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(r.url);
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
-    const sleutel = r.mode === 'navigate' ? './index.html' : r;
+    // alleen de app zelf (de map of index.html) gebruikt de bewaarde index.html; een andere pagina, zoals uitleg/, heeft een eigen plek in de cache
+    // (controle 1-1-2027: na een bezoek aan uitleg/ opende de app offline de uitlegpagina)
+    const thuis = new URL('./', self.registration.scope).pathname, isApp = url.pathname === thuis || url.pathname === thuis + 'index.html';
+    const sleutel = r.mode === 'navigate' && isApp ? './index.html' : r;
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op
     if (APPJS.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(async c => { await c.put(r, k); for (const oud of await c.keys()) if (APPJS.test(new URL(oud.url).pathname) && oud.url !== r.url) c.delete(oud); }); } return res; }))); return; }
     // lettertype en iconen veranderen niet: uit de cache
@@ -44,7 +47,7 @@ self.addEventListener('fetch', e => {
       const tijd = setTimeout(() => caches.match(sleutel).then(geef), WACHT_MS);   // traag netwerk: bewaarde versie
       net.then(res => { clearTimeout(tijd); geef(res); }, () => {
         clearTimeout(tijd);
-        caches.match(sleutel).then(x => x || caches.match('./index.html')).then(x => { if (!gedaan) { gedaan = true; klaar(x || Response.error()); } });
+        caches.match(sleutel).then(x => x || (isApp ? caches.match('./index.html') : null)).then(x => { if (!gedaan) { gedaan = true; klaar(x || Response.error()); } });
       });
     }));
     return;
