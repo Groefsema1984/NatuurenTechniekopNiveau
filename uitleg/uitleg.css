@@ -2,3 +2,5 @@
 .tabel{width:100%;border-collapse:collapse;margin:12px 0 1.8rem;font-size:16px;background:#fff;border-radius:12px;overflow:hidden}
 .tabel th,.tabel td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--on-lijn,#DDE2EC)}
 .tabel th{background:#EEF4EE}
+/* telefoon: de tabel past in het scherm (controle 1-1-2027: 544 breed op een scherm van 390) */
+@media (max-width:600px){.tabel{table-layout:fixed;min-width:0;font-size:14px}.tabel th,.tabel td{padding:6px 8px;overflow-wrap:anywhere;hyphens:auto}}
