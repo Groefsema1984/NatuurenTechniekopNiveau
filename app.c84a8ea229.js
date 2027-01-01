@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Natuur & Techniek op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f235a88a20';
+const BOUW = 'c84a8ea229';
 const APP_NAAM = 'Natuur & Techniek op Niveau';
 // Groepen en klassen. Natuur & Techniek begint in groep 3 (op niveau 1 en 2 wordt alles voorgelezen) en loopt door tot
 // klas 3 van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en natuur gelden).
@@ -7094,7 +7094,7 @@ function naVraag(){
   volgendeItem();
 }
 function eindeSessie(){
-  if(SES&&SES.soort==='oefen'&&!SES.res.length){ oefenActief=false; if(SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)) melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // nooit "0 van de 0 goed" (2e controle 1-1-2027)
+  if(SES&&SES.soort==='oefen'&&!SES.res.length&&!SES.slimTot){ oefenActief=false; if(SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)) melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // nooit "0 van de 0 goed" (2e controle 1-1-2027)
   oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
