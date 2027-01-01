@@ -256,7 +256,8 @@ const _deelKlaar = new WeakSet();
 function nivDelen(lijst){
   if(_deelKlaar.has(lijst)) return; _deelKlaar.add(lijst);
   const groep = {};
-  lijst.forEach((x,i)=>{ const k=x.dom+'|'+x.sub+'|'+x.b; (groep[k]=groep[k]||[]).push([leeslast(x),i,x]) });
+  // een vraag met 'vast' hoort bij één niveau (eigen stof voor groep 8 en klas 3 havo/vwo, n8zk-kopniveaus.js) en doet niet mee met het verdelen
+  lijst.forEach((x,i)=>{ if(x.vast){ x.deel=x.vast; return } const k=x.dom+'|'+x.sub+'|'+x.b; (groep[k]=groep[k]||[]).push([leeslast(x),i,x]) });
   for(const k in groep){
     const g=groep[k].sort((a,c)=>a[0]-c[0]||a[1]-c[1]), nv=BAND_NIV[g[0][2].b]||[0];
     g.forEach(([, ,x],j)=>{ x.deel = nv[Math.min(nv.length-1, Math.floor(j*nv.length/g.length))] });
