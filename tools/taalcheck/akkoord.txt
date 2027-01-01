@@ -154,6 +154,7 @@ MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwar
 MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwart (Z) is dominant. Welke allelen heeft het jong?
 NL_CHECKCASE_HOMO_SAPIENS | Homo sapiens | Hoe heet de wetenschappelijke naam van een soort met twee delen, zoals Homo sapiens?
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
+NL_SIMPLE_REPLACE_ER_OP_IN | er op in | Bij 20 °C lost er 36 gram zout op in 100 gram water. Hoeveel zout lost er op in 250 gram water?
 NL_SIMPLE_REPLACE_IS_GEEN | is GEEN | Welk dier is GEEN zoogdier?
 NL_SIMPLE_REPLACE_IS_NIET | is NIET | Welke grondstof is NIET hernieuwbaar?
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wat doe je NIET bij een proefje?
@@ -169,6 +170,7 @@ NL_SIMPLE_REPLACE_VER_TELLEN | ver tellen | Computers kunnen heel ver tellen, ma
 NL_SIMPLE_REPLACE_VER_TREKKEN | ver trekken | Je moet het touw twee keer zo ver trekken
 NL_SIMPLE_REPLACE_VER_VLIEGT | ver vliegt | Je wilt een vliegtuigje vouwen dat ver vliegt. Wat doe je als hij niet ver vliegt?
 OP_GLAD_IJS | op glad ijs | Er is weinig wrijving op glad ijs
+OP_GLAD_IJS | op glad ijs | Waarom kun je op glad ijs moeilijk lopen?
 T | t | Energie = vermogen x tijd (E = P x t). Met kilowatt en uur krijg je kilowattuur (kWh). Vermogen = spanning x stroomsterkte (P = U x I), in watt.
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
