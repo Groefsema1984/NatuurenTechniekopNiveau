@@ -49,6 +49,7 @@ MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = lan
 MORFOLOGIK_RULE_NL_NL | Humboldtstroom | De Humboldtstroom is een koude zeestroom langs Zuid-Amerika.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is meestal van staal, niet van plastic. Het materiaal boven en onder vangt het meeste op.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet hol. Het materiaal zit boven en onder, waar het moet.
+MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet rond. Het materiaal zit boven en onder.
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
 MORFOLOGIK_RULE_NL_NL | Ilperveld | Het Ilperveld is een oud veenweidegebied vlak bij Amsterdam. Vroeger groeven mensen hier veen af. Tussen de sloten liggen smalle stroken land: legakkers. Veel v
 MORFOLOGIK_RULE_NL_NL | Ilperveld | In het voorjaar komt de grutto naar het Ilperveld.
@@ -115,6 +116,7 @@ MORFOLOGIK_RULE_NL_NL | reducent | Een bacterie die dode resten afbreekt, is een
 MORFOLOGIK_RULE_NL_NL | reducent | Een reducent breekt dode resten af. Hij leeft niet ten koste van een levend organisme.
 MORFOLOGIK_RULE_NL_NL | reducent | Een reducent eet geen levende organismen. Hij ruimt dode resten op.
 MORFOLOGIK_RULE_NL_NL | reducent | Een reducent ruimt dode resten op.
+MORFOLOGIK_RULE_NL_NL | reducenten | In een ecosysteem zijn producenten, consumenten en reducenten van elkaar afhankelijk. Bij elke stap in een voedselketen gaat veel energie verloren als warmte. D
 MORFOLOGIK_RULE_NL_NL | reducenten | Parasieten leven op levende organismen. Dode resten breken reducenten af.
 MORFOLOGIK_RULE_NL_NL | reducenten | Producenten maken voedsel. Afbreken doen reducenten.
 MORFOLOGIK_RULE_NL_NL | reducenten | Wat zijn reducenten?
@@ -169,6 +171,7 @@ T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: we
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+U | U | Weerstand is spanning gedeeld door stroomsterkte, niet keer. De wet van Ohm is U = I x R.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 VLAKBIJ | Dichtbij | Platter wordt de lens als je ver weg kijkt. Dichtbij moet hij het licht sterker breken: dan wordt hij boller.
 ZON_ZO_N | zon | Het sterrenstelsel waarin onze zon een van de miljarden sterren is
