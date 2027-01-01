@@ -11,9 +11,9 @@ const OPN_VAK = {
     return { n: opnSchaal(S.niv), p: d.reduce((a, b) => a + b, 0) / d.length, d, h: this.teHerhalen() };
   },
   // h = hoeveel er klaarstaat om te herhalen: herhalingen die op tijd terug moeten komen + fouten uit de foutenbank
-  teHerhalen() { return onderhoudDue().length + fbDue().length; },
+  teHerhalen() { return onderhoudDue(dagEinde()).length + fbDue(dagEinde()).length; },
   slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
-  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue(dagEinde()).length ? 'herhaal' : fbDue(dagEinde()).length ? 'fouten' : 'slim' }); },
   // Slimme Start: de ronde is klaar, maar het blok van 10 minuten loopt nog (opnapp.js opnSlimNaRonde). Na het herhalen
   // nieuwe stof in het onderdeel dat het meest terugkwam (de motor kiest net boven wat je al kunt); daarna gewoon slim oefenen.
   verder(vorig) {
