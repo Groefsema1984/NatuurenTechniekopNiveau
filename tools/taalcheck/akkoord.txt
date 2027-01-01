@@ -65,6 +65,7 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Reducenten | Planten zijn producenten. Reducenten breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken dode resten af, aan het eind van de kringloop.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken het af en er komt koolstofdioxide vrij
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten maken er koolstofdioxide van
 MORFOLOGIK_RULE_NL_NL | Reducenten | Roofdieren eten andere dieren op. Reducenten breken dode resten af tot stoffen in de bodem.
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap smaakt erg vies
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap verraadt of iets zuur is
