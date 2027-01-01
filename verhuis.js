@@ -13,7 +13,7 @@
   var nieuw = s.getAttribute('data-nieuw'); if (!nieuw) return;
   var N; try { N = new URL(nieuw) } catch (e) { return }
   var NOOIT = { 'gs-master': 1, 'opniveau-bron': 1 };
-  function mee(k) { return !NOOIT[k] && (k.indexOf('opn-') !== 0 || k === 'opn-apparaat') }
+  function mee(k) { return !NOOIT[k] && k.indexOf('opniveau') !== 0 && (k.indexOf('opn-') !== 0 || k === 'opn-apparaat') }  /* nooit opniveau-* (aanmelding ouder), kwaliteitscontrole 1-1 */
   function b64(t) { return btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
   function unb64(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return decodeURIComponent(escape(atob(t))) }
   if (location.host === N.host) {
