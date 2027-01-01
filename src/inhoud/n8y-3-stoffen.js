@@ -122,7 +122,7 @@ KOPPEL.push(...[
  '2|S|eigen|kurk|zit als dop op een fles','2|S|eigen|magneet|trekt ijzer aan','2|S|eigen|katoen|groeit als witte pluizen aan een plant','2|S|eigen|rubber|kun je buigen en rekken','2|S|eigen|aardolie|grondstof voor plastic',
  '1|S|fase|ijsje in de zon|smelt','1|S|fase|plas na een zonnige dag|verdampt','1|S|fase|water in de vriezer|bevriest','1|S|fase|kaarsvet dat afkoelt|wordt weer hard','1|S|fase|spiegel na het douchen|wordt beslagen',
  '3|S|fase|uitzetten|meer ruimte innemen door warmte','3|S|fase|krimpen|minder ruimte innemen door kou','3|S|fase|kookpunt van water|100 graden Celsius','3|S|fase|waterdamp|water als gas','3|S|fase|rijp|ijslaagje op het gras',
- '1|S|reactie|kampvuur|hout wordt as','1|S|reactie|oude appel|gaat rotten','1|S|reactie|cake bakken|beslag wordt cake','1|S|reactie|fiets in de regen|gaat roesten','1|S|reactie|vergiet|giet water van de pasta af',
+ '1|S|reactie|kampvuur|hout wordt as','1|S|reactie|oude appel|gaat rotten','1|S|reactie|cake bakken|beslag wordt cake','1|S|reactie|fiets in de regen|gaat roesten',
  '3|S|reactie|verbranden|reageren met zuurstof en vuur','3|S|reactie|roesten|ijzer reageert met water en zuurstof','3|S|reactie|bruisen|er ontstaat een gas','3|S|reactie|chemische reactie|er ontstaan nieuwe stoffen','3|S|reactie|mengsel|de stoffen blijven dezelfde'
 ].map(x=>{ const d=x.split('|'); return {b:+d[0],dom:d[1],sub:d[2],l:d[3],r:d[4]} }));
 VOLGORDE.push(...[
