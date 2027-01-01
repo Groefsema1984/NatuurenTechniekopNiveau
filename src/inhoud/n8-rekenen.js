@@ -31,27 +31,27 @@ for(let n=9;n<=12;n++){
       if(soort==='m') return {uit:m,eenheden:['g','gram'],vraag:`Een blokje ${stof} heeft een volume van <b>${V} cm³</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is de massa?`,
         formule:'m = ρ x V',invul:`${RK(rho)} x ${V}`,fout:[[rho/V,'Je deelde. Massa = dichtheid x volume.'],[V/rho,'Je deelde het volume door de dichtheid. Vermenigvuldig.'],[rho+V,'Je telde op. Vermenigvuldig.']],
         waaromVraag:'Waarom vermenigvuldig je hier?',waaromOpties:['Uit ρ = m : V volgt m = ρ x V','Omdat de massa altijd groter is','Omdat je altijd vermenigvuldigt']};
-      if(soort==='V') return {uit:V,eenheden:['cm³','cm3'],vraag:`Een blokje ${stof} heeft een massa van <b>${RK(m)} g</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is het volume?`,
+      if(soort==='V') return {uit:V,eenheden:['cm³','cm3','ml','kubieke centimeter'],vraag:`Een blokje ${stof} heeft een massa van <b>${RK(m)} g</b>. De dichtheid van ${stof} is <b>${RK(rho)} g/cm³</b>. Wat is het volume in cm³?`,
         formule:'V = m : ρ',invul:`${RK(m)} : ${RK(rho)}`,fout:[[m*rho,'Je vermenigvuldigde. Volume = massa : dichtheid.'],[rho/m,'Je deelde de dichtheid door de massa. Andersom.'],[m-rho,'Je trok af. Deel de massa door de dichtheid.']],
         waaromVraag:'Waarom deel je de massa door de dichtheid?',waaromOpties:['Uit ρ = m : V volgt V = m : ρ','Omdat volume altijd kleiner is','Omdat delen sneller is']};
       if(n===12&&m>=100){ const kg=m/1000;
-        return {uit:rho,eenheden:['g/cm³','g/cm3'],vraag:`Een blokje heeft een massa van <b>${nl(kg,5)} kg</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid in g/cm³?`,
+        return {uit:rho,eenheden:['g/cm³','g/cm3','gram per kubieke centimeter'],vraag:`Een blokje heeft een massa van <b>${nl(kg,5)} kg</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid in g/cm³?`,
           formule:'ρ = m : V',om:`${nl(kg,5)} kg = ${RK(m)} g`,invul:`${RK(m)} : ${V}`,fout:[[V/m,'Je deelde het volume door de massa. Het is massa : volume.'],[m*V,'Je vermenigvuldigde. Dichtheid = massa : volume.']],
           waaromVraag:'Waarom reken je de kilogram eerst om naar gram?',waaromOpties:['De dichtheid moet in gram per cm³','Omdat gram altijd beter is','Omdat kilogram niet bestaat']} }
-      return {uit:rho,eenheden:['g/cm³','g/cm3'],vraag:`Een blokje heeft een massa van <b>${RK(m)} g</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid?`,
+      return {uit:rho,eenheden:['g/cm³','g/cm3','gram per kubieke centimeter'],vraag:`Een blokje heeft een massa van <b>${RK(m)} g</b> en een volume van <b>${V} cm³</b>. Wat is de dichtheid?`,
         formule:'ρ = m : V',invul:`${RK(m)} : ${V}`,fout:[[V/m,'Je deelde het volume door de massa. Het is massa : volume.'],[m*V,'Je vermenigvuldigde. Dichtheid = massa : volume.'],[m-V,'Je trok af. Deel de massa door het volume.']],
         waaromVraag:'Waarom deel je de massa door het volume?',waaromOpties:['Dichtheid is de massa per cm³','Omdat de massa groter is','Omdat je altijd deelt']} } });
   rekenLD({id:`K${n}.rk-snelheid`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met snelheid',
     uitleg:'Gemiddelde snelheid = afstand : tijd (v = s : t). Afstand in km en tijd in uur geeft km/h; meter en seconde geeft m/s.',
     gen:r=>{ const t=r.pick(n===9?[2,3,4]:n===12?[0.5,1.5,2.5]:n===10?[0.5,1.5,2.5,3.5]:[0.5,1.5,2,2.5,3,4]); /* nooit 1 uur: dan staat de uitkomst al in de som */  const v=r.pick([12,15,20,40,60,80,90,100,120]); const s=v*t; const wie=v<=20?'Een fietser':v<=40?'Een scooter':r.pick(['Een auto','Een trein']);   // voertuig past bij de snelheid
-      if(n===11&&r.ja(.6)||n===12&&r.ja(.3)) return {uit:s,eenheden:['km','kilometer'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
+      if(n===11&&r.ja(.6)||n===12&&r.ja(.3)) return {uit:s,eenheden:['km','kilometer','kilometers'],vraag:`${wie} rijdt <b>${RK(t)} uur</b> met een gemiddelde snelheid van <b>${v} km/h</b>. Hoeveel kilometer legt hij af?`,
         formule:'s = v x t',invul:`${v} x ${RK(t)}`,fout:[[v/t,'Je deelde. Afstand = snelheid x tijd.'],[v+t,'Je telde op. Vermenigvuldig.'],[t/v,'Je deelde de tijd door de snelheid.']],
         waaromVraag:'Waarom vermenigvuldig je de snelheid met de tijd?',waaromOpties:['Elk uur leg je v kilometer af','Omdat afstand altijd groot is','Omdat je altijd vermenigvuldigt']};
       if(n===12&&t%1&&t*60!==v){ const min=t*60; /* uitkomst nooit gelijk aan het aantal minuten */
-        return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${min} minuten</b>. Wat is de gemiddelde snelheid in km/h?`,
+        return {uit:v,eenheden:['km/h','km/u','km per uur','kilometer per uur'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${min} minuten</b>. Wat is de gemiddelde snelheid in km/h?`,
           formule:'v = s : t',om:`${min} minuten = ${RK(t)} uur`,invul:`${RK(s)} : ${RK(t)}`,fout:[[s/min,'Je rekende niet om. Maak eerst van minuten uren (: 60).'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[t/s,'Je deelde de tijd door de afstand.']],
           waaromVraag:'Waarom reken je de minuten eerst om naar uren?',waaromOpties:['Km/h betekent kilometer per uur','Omdat minuten te klein zijn','Omdat je altijd door 60 deelt']} }
-      return {uit:v,eenheden:['km/h','km/u'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${RK(t)} uur</b>. Wat is de gemiddelde snelheid?`,
+      return {uit:v,eenheden:['km/h','km/u','km per uur','kilometer per uur'],vraag:`${wie} legt <b>${RK(s)} km</b> af in <b>${RK(t)} uur</b>. Wat is de gemiddelde snelheid?`,
         formule:'v = s : t',invul:`${RK(s)} : ${RK(t)}`,fout:[[t/s,'Je deelde de tijd door de afstand. Het is afstand : tijd.'],[s*t,'Je vermenigvuldigde. Snelheid = afstand : tijd.'],[s-t,'Je trok af. Deel de afstand door de tijd.']],
         waaromVraag:'Waarom deel je de afstand door de tijd?',waaromOpties:['Snelheid is de afstand per uur','Omdat de afstand groter is','Omdat dat korter is']} } });
   rekenLD({id:`K${n}.rk-energie`,niv:n,dom:'K',sub:'energie',naam:'Rekenen met vermogen en energie',
@@ -65,17 +65,17 @@ for(let n=9;n<=12;n++){
         return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${W} W</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij in kWh?`,
           formule:'E = P x t',om:`${W} W = ${RK(P)} kW`,invul:`${RK(P)} x ${t}`,fout:[[W*t,'Je rekende niet om. Maak eerst van watt kilowatt (: 1000).'],[P/t,'Je deelde. Energie = vermogen x tijd.'],[P+t,'Je telde op. Vermenigvuldig.']],
           waaromVraag:'Waarom reken je de watt eerst om naar kilowatt?',waaromOpties:['Kilowattuur is kilowatt x uur','Omdat watt te klein is','Omdat je altijd door 1000 deelt']} }
-      return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${RK(P)} kW</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij?`,
+      return {uit:P*t,eenheden:['kWh','kilowattuur'],vraag:`${app} met een vermogen van <b>${RK(P)} kW</b> staat <b>${t} uur</b> aan. Hoeveel energie gebruikt hij in kWh?`,
         formule:'E = P x t',invul:`${RK(P)} x ${t}`,fout:[[P/t,'Je deelde. Energie = vermogen x tijd.'],[t/P,'Je deelde de tijd door het vermogen.'],[P+t,'Je telde op. Vermenigvuldig.']],
         waaromVraag:'Waarom vermenigvuldig je vermogen en tijd?',waaromOpties:['Elk uur gebruikt het apparaat P kilowattuur','Omdat energie altijd groot is','Omdat watt en uur hetzelfde zijn']} } });
   if(n>=10) rekenLD({id:`K${n}.rk-druk`,niv:n,dom:'K',sub:'kracht',naam:'Rekenen met druk',
     uitleg:'Druk = kracht : oppervlakte (p = F : A). Met newton en m² krijg je pascal (Pa); met N en cm² krijg je N/cm².',
     gen:r=>{ const A=r.pick([2,4,5,10,20,25,50]); const p=r.pick([2,3,5,8,10,12,20].filter(x=>x!==A)); /* uitkomst nooit gelijk aan een getal uit de som */  const F=p*A; const wat=r.pick(['Een kist','Een tafelpoot','Een schoen','Een blok']);
       if(n===12&&F%10===0&&A!==10){ const kg=F/10;   /* klas 3 havo/vwo: eerst de massa omrekenen naar kracht (1 kg geeft ongeveer 10 N) */
-        return {uit:p,eenheden:['N/cm²','N/cm2'],vraag:`Een kist van <b>${kg} kg</b> staat op een oppervlakte van <b>${A} cm²</b>. Wat is de druk in N/cm²? Reken met 10 N per kg.`,
+        return {uit:p,eenheden:['N/cm²','N/cm2','newton per vierkante centimeter'],vraag:`Een kist van <b>${kg} kg</b> staat op een oppervlakte van <b>${A} cm²</b>. Wat is de druk in N/cm²? Reken met 10 N per kg.`,
           formule:'p = F : A',om:`${kg} kg geeft ${F} N`,invul:`${F} : ${A}`,fout:[[kg/A,'Je rekende niet om. Maak eerst van kilogram newton (x 10).'],[F*A,'Je vermenigvuldigde. Druk = kracht : oppervlakte.'],[A/F,'Je deelde de oppervlakte door de kracht.']],
           waaromVraag:'Waarom reken je de kilogram eerst om naar newton?',waaromOpties:['Druk is kracht per cm², en kracht meet je in newton','Omdat kilogram te zwaar is','Omdat je altijd met 10 vermenigvuldigt']} }
-      return {uit:p,eenheden:['N/cm²','N/cm2'],vraag:`${wat} drukt met een kracht van <b>${F} N</b> op een oppervlakte van <b>${A} cm²</b>. Wat is de druk?`,
+      return {uit:p,eenheden:['N/cm²','N/cm2','newton per vierkante centimeter'],vraag:`${wat} drukt met een kracht van <b>${F} N</b> op een oppervlakte van <b>${A} cm²</b>. Wat is de druk?`,
         formule:'p = F : A',invul:`${F} : ${A}`,fout:[[F*A,'Je vermenigvuldigde. Druk = kracht : oppervlakte.'],[A/F,'Je deelde de oppervlakte door de kracht.'],[F-A,'Je trok af. Deel de kracht door de oppervlakte.']],
         waaromVraag:'Waarom wordt de druk groter als de oppervlakte kleiner wordt?',waaromOpties:['Dezelfde kracht komt op minder cm² terecht','Omdat de kracht groter wordt','Omdat oppervlakte en druk hetzelfde zijn']} } });
 }

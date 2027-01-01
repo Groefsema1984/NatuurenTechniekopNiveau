@@ -70,7 +70,7 @@ const UITLEG1 = {
   samen:'Planten en dieren hebben elkaar nodig. Een konijn eet gras. Een vos eet een konijn. Zo is alles met elkaar verbonden.',
   eigen:'Dingen zijn van verschillend materiaal. Hout, glas, metaal en plastic. Is het hard of zacht? Drijft het of zinkt het?',
   fase:'Water kan ijs worden. Dan is het hard. IJs smelt in de warmte. Heet water gaat koken.',
-  reactie:'Soms verandert iets voor altijd. Hout verbrandt tot as. Een ei wordt hard als je het kookt. Zand haal je met een zeef uit water.',
+  reactie:'Soms verandert iets voor altijd. Hout verbrandt tot as. Een ei wordt hard als je het kookt. Met een zeef haal je pitjes uit sap.',
   kracht:'Je kunt duwen en trekken. Zo gaat iets bewegen. Een bal valt naar beneden. Een magneet trekt ijzer aan.',
   licht:'Licht komt van de zon of een lamp. Houdt iets het licht tegen? Dan zie je een schaduw. Geluid maak je door iets te laten trillen.',
   energie:'Een lamp heeft stroom nodig. Een batterij geeft stroom. Jij krijgt energie uit je eten. Doe het licht uit als je weggaat.',
@@ -81,11 +81,34 @@ const UITLEG1 = {
   ontwerp:'Bedenk eerst wat het moet kunnen. Dan maak je een tekening. Daarna bouw je het. Je test of het werkt.',
   techniek:'Mensen maken dingen die ons helpen. Een schaar knipt. Een fiets brengt je verder. Een koelkast houdt eten koud.',
 };
+// klas 1 tot en met 3 (niveau 9-12): eigen uitleg met de vaktaal van de onderbouw (controle 1-1-2027: klas 3 kreeg de uitleg van groep 5)
+const UITLEG4 = {
+  lichaam:'Je lichaam is opgebouwd uit cellen. Cellen vormen weefsels, weefsels vormen organen en organen werken samen in orgaanstelsels. Bij de vertering breken enzymen voedsel af tot kleine stoffen. Die gaan in de dunne darm naar je bloed. Rode bloedcellen vervoeren zuurstof, witte bloedcellen ruimen ziekteverwekkers op.',
+  zintuig:'Een zintuig vangt een prikkel op, zoals licht of geluid. Gevoelszenuwcellen sturen een impuls naar je hersenen of ruggenmerg. Bewegingszenuwcellen sturen een spier aan. Bij een reflex gaat de impuls via het ruggenmerg, zonder dat je erover nadenkt. Spieren werken in paren: de ene buigt, de andere strekt.',
+  gezond:'Je lichaam houdt zichzelf in evenwicht met hormonen en je afweer. Insuline verlaagt de hoeveelheid suiker in je bloed. Na een infectie of vaccinatie maakt je afweer antistoffen en geheugencellen. Dan ben je immuun. Een antibioticum helpt alleen tegen bacteriën, niet tegen virussen.',
+  dier:'Dieren deel je in op kenmerken: rijk, stam, klasse, orde, familie, geslacht en soort. In elke celkern zitten chromosomen met genen. Van elk gen heb je twee allelen, één van elke ouder. Een dominant allel zie je altijd terug, een recessief allel alleen als je het twee keer hebt.',
+  plant:'Bij fotosynthese maakt een plant glucose en zuurstof uit koolstofdioxide en water, met licht als energie. Dat gebeurt in de bladgroenkorrels. Water gaat door de houtvaten omhoog, suiker door de bastvaten naar de rest van de plant. Een plant verbrandt ook zelf glucose in zijn cellen, dag en nacht.',
+  samen:'In een ecosysteem zijn producenten, consumenten en reducenten van elkaar afhankelijk. Bij elke stap in een voedselketen gaat veel energie verloren als warmte. Daarom zijn er minder roofdieren dan planteneters. Stoffen gaan wel rond in een kringloop. Verandert één soort in aantal, dan merken de andere soorten dat ook.',
+  eigen:'Een stof herken je aan stofeigenschappen, zoals dichtheid, smeltpunt, kookpunt en geleiding. Dichtheid is massa gedeeld door volume. Een stof met een kleinere dichtheid dan water drijft. Een zuivere stof heeft een vast smeltpunt en kookpunt, een mengsel niet.',
+  fase:'Het deeltjesmodel verklaart de fasen. In een vaste stof trillen de deeltjes op hun plek. In een vloeistof schuiven ze langs elkaar, in een gas bewegen ze vrij. Verwarm je een stof, dan bewegen de deeltjes sneller en komen ze verder uit elkaar. De deeltjes zelf veranderen niet.',
+  reactie:'Bij een chemische reactie verdwijnen de beginstoffen en ontstaan reactieproducten. De totale massa blijft gelijk. Bij een verbranding reageert een stof met zuurstof. Een mengsel scheid je door een verschil in eigenschappen te gebruiken, zoals bij filtreren, indampen of destilleren.',
+  kracht:'Een kracht meet je in newton. Op aarde is de zwaartekracht op 1 kg ongeveer 10 N. Zijn de krachten op een voorwerp in evenwicht, dan verandert de beweging niet. Zijn ze niet in evenwicht, dan versnelt of vertraagt het voorwerp. Druk is kracht gedeeld door oppervlakte.',
+  licht:'Licht en geluid zijn golven met een frequentie en een golflengte. Licht kaatst terug met de hoek van inval gelijk aan de hoek van terugkaatsing. Bij de overgang naar een andere stof breekt licht. Een bolle lens bundelt licht in het brandpunt. Geluid heeft een stof nodig om zich te verplaatsen.',
+  energie:'Energie wordt omgezet, maar nooit gemaakt of vernietigd. Het rendement zegt welk deel nuttige energie wordt. Vermogen is energie per seconde: P = U × I, in watt. Energie is vermogen keer tijd, bijvoorbeeld in kilowattuur. Volgens de wet van Ohm is de spanning gelijk aan stroomsterkte keer weerstand.',
+  weer:'Het weer ontstaat door verschillen in temperatuur en luchtdruk. Lucht stroomt van hoge naar lage druk: dat is wind. Warme lucht stijgt op, koelt af en de waterdamp condenseert tot wolken. Het klimaat is het gemiddelde weer over minstens dertig jaar. Meer broeikasgassen houden meer warmte vast.',
+  aarde:'De aarde bestaat uit korst, mantel en kern. De korst is verdeeld in platen die langzaam bewegen. Zo ontstaan aardbevingen, vulkanen en gebergten. Stoffen zoals water en koolstof gaan rond in kringlopen. Duurzaam leven betekent dat je grondstoffen niet sneller gebruikt dan de aarde ze aanvult.',
+  heelal:'De aarde draait in een dag om haar as en in een jaar om de zon. De aardas staat scheef, daardoor heb je seizoenen. De maan laat in een maand steeds een ander deel van zijn verlichte kant zien. De zon is een ster in de Melkweg. Afstanden in het heelal meet je in lichtjaren.',
+  onderzoek:'Bij een onderzoek verander je één variabele: de onafhankelijke variabele. Je meet het effect op de afhankelijke variabele en houdt de rest gelijk. Herhaal je metingen, dan wordt je uitkomst betrouwbaarder. Een grafiek laat het verband zien. Je conclusie gaat alleen over wat je echt gemeten hebt.',
+  ontwerp:'Een ontwerp begint met een programma van eisen. Je bedenkt oplossingen, kiest er één en maakt een prototype. Daarna test je of het aan de eisen voldoet en verbeter je het. Vaak is een ontwerp een compromis tussen eisen, zoals sterk, licht en goedkoop.',
+  techniek:'Een technisch systeem heeft invoer, verwerking en uitvoer. In een regelsysteem meet een sensor de uitvoer en stuurt het systeem bij: dat is terugkoppeling. Tandwielen en hefbomen veranderen een kracht of snelheid. Een computer werkt met binaire getallen, met alleen 0 en 1.'
+};
 for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]){
   const basis=vragenVoor(d.id,s.id,n);
   if(!basis.length) continue;
   let pool=nivPool(VRAGEN[d.id],basis,n);
-  const kp=voorBand(KOPPEL,d.id,s.id,n), vp=voorBand(VOLGORDE,d.id,s.id,n);
+  const kp=voorBand(KOPPEL,d.id,s.id,n), vpAlle=voorBand(VOLGORDE,d.id,s.id,n);
+  // volgorde: eerst reeksen van de eigen band; die van de band eronder alleen als de eigen band er minder dan twee heeft (controle 1-1-2027: groep 5-7 kreeg 43% groep-3-4-reeksen)
+  const vpEigen=vpAlle.filter(x=>x.b===band(n)), vp=vpEigen.length>=2?vpEigen:vpAlle;
   // Werkvormen meten (proef 'beeldvragen3', besluit 25-12, keuring 16 en 19; 28-12 nieuwe naam omdat de dosis veranderde; 28-12 avond beeldvragen3: kans 0,6 + motorsturing, beeldvragen2 afgesloten): heeft dit leerdoel vragen met een schema, grafiek of
   // tabel en genoeg vragen zonder, dan krijgt groep B alleen de vragen zonder plaatje. Groep A (en elke school) krijgt alles.
   // fotobank soortenkennis (29-12, keuring 16): een fotovraag telt niet als plaatje voor de proef of de motorsturing en komt in beide groepen.
@@ -93,7 +116,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   const fotos=pool.filter(q=>q.foto), fotoKans=Math.min(0.2,0.04*fotos.length);
   if(fotos.length&&fotos.length<pool.length) pool=pool.filter(q=>!q.foto);
   const zonder=pool.filter(q=>!q.schema), met=pool.filter(q=>q.schema), metUniek=new Set(met).size, proef=zonder.length>=4&&zonder.length<pool.length;
-  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||UITLEG[s.id],proef:proef?'beeldvragen3':undefined,plaatjes:met.length?true:undefined,
+  const def={id:`${d.id}${n}.${s.id}`,niv:n,dom:d.id,sub:s.id,naam:s.naam,flits:true,uitleg:n<=2&&UITLEG1[s.id]||n>=9&&UITLEG4[s.id]||UITLEG[s.id],proef:proef?'beeldvragen3':undefined,plaatjes:met.length?true:undefined,
     maak:r=>{ const bGroep=proef&&typeof proefGroep==='function'&&proefGroep(`${d.id}${n}.${s.id}`,'beeldvragen3')==='o';
       // ronde 28-12 (panel): maar 4% van een ronde had een plaatje. Heeft het leerdoel vragen met een schema, grafiek of tabel,
       // dan komt bij ongeveer zes op de tien opgaven zo'n vraag (bij weinig verschillende schemavragen minder: 12% per vraag, anders ziet een kind steeds dezelfde) (niet in proefgroep B, die krijgt geen plaatjes).
@@ -106,7 +129,7 @@ for(let n=1;n<=12;n++) for(const d of DOMEINEN) for(const s of SUBDOMEINEN[d.id]
   MC(def);
   // invullen: een eigen leerdoel vanaf groep 5 (Niveau 3), als er genoeg invulvragen zijn
   const ipb=voorBand(INVUL,d.id,s.id,n), ip=nivPool(INVUL,ipb,n,6);
-  if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:UITLEG[s.id],open:true,
+  if(n>=3&&ipb.length>=4) MC({id:`${d.id}${n}.${s.id}.in`,niv:n,dom:d.id,sub:s.id,naam:s.naam+': zelf invullen',uitleg:n>=9&&UITLEG4[s.id]||UITLEG[s.id],open:true,
     maak:r=>{ const q=r.pick(ip); return {vraag:q.vraag,goed:q.antw,fout:q.fout.slice(),uitleg:q.uitleg,open:q.antw,alt:altMetSynoniemen(q.antw,q.alt,q.fout,q.vraag),ofb:q.ofb} } });
 }
 // Een plaatje hoort bij de meerkeuzevraag van het leerdoel. Bij koppelen of volgorde gaat de vraag over iets anders,
