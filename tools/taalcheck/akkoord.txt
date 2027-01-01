@@ -64,6 +64,8 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Reducenten | Planten zijn producenten. Reducenten breken dode resten af.
 MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken dode resten af, aan het eind van de kringloop.
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten breken het af en er komt koolstofdioxide vrij
+MORFOLOGIK_RULE_NL_NL | Reducenten | Reducenten maken er koolstofdioxide van
 MORFOLOGIK_RULE_NL_NL | Reducenten | Roofdieren eten andere dieren op. Reducenten breken dode resten af tot stoffen in de bodem.
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap smaakt erg vies
 MORFOLOGIK_RULE_NL_NL | Rodekoolsap | Rodekoolsap verraadt of iets zuur is
@@ -148,6 +150,8 @@ MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwart (Z) is dominant. Wat is het genotype van het jong?
+MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwart (Z) is dominant. Welke allelen heeft het jong?
 NL_CHECKCASE_HOMO_SAPIENS | Homo sapiens | Hoe heet de wetenschappelijke naam van een soort met twee delen, zoals Homo sapiens?
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
 NL_SIMPLE_REPLACE_IS_GEEN | is GEEN | Welk dier is GEEN zoogdier?
