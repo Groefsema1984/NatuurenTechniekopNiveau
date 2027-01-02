@@ -4,7 +4,7 @@
 const THUISTIP = {
   // Natuur en techniek: samen kijken, vragen stellen en uitproberen werkt thuis het best. [jonger (t/m groep 8), ouder (klas 1-3)]
   lichaam:['Voel samen je hartslag in je pols, voor en na tien keer springen. Waarom gaat hij sneller?','Bekijk samen een kipkluifje of een botje van de slager: waar zat de spier vast, waar het gewricht?'],
-  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proef je het verschil?','Laat uw kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat u hem vangt?'],
+  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proeven jullie het verschil?','Laat uw kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat u hem vangt?'],
   gezond:['Kijk samen bij het boodschappen doen welke producten in de Schijf van Vijf horen.','Vergelijk samen twee etiketten: hoeveel suiker zit er in 100 gram?'],
   dier:['Zoek samen in de tuin of het park een diertje en bekijk het met een loep. Hoeveel poten heeft het?','Kijk een natuurfilm en praat over hoe het dier is aangepast aan waar het leeft.'],
   plant:['Laat samen een boon kiemen op natte watten in een glas. Kijk elke dag wat er gebeurt.','Zet een plantje een week in het donker en vergelijk het met een plantje in het licht.'],
