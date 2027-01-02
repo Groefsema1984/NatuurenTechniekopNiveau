@@ -41,7 +41,8 @@ function docentLokaal(){
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
-const KOLOM=['Lezen %','Woordenschat %','Spelling %','Grammatica en schrijven %'];
+// kolommen van dit vak: de domeinen van Natuur en Techniek (tweede controle 1-1-2027: hier stonden nog de kolommen van Taal)
+const KOLOM=DOMEINEN.map(d=>d.naam+' %');
 SCHERMEN.docent=function(){
   if(!DOC.data) return SCHERMEN.docentLogin();
   const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));

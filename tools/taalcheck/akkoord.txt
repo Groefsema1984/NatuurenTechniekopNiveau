@@ -50,6 +50,7 @@ MORFOLOGIK_RULE_NL_NL | Humboldtstroom | De Humboldtstroom is een koude zeestroo
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is meestal van staal, niet van plastic. Het materiaal boven en onder vangt het meeste op.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet hol. Het materiaal zit boven en onder, waar het moet.
 MORFOLOGIK_RULE_NL_NL | I-balk | Een I-balk is niet rond. Het materiaal zit boven en onder.
+MORFOLOGIK_RULE_NL_NL | I-balk | Een plaat is plat. Een I-balk heeft een profiel met randen.
 MORFOLOGIK_RULE_NL_NL | I-balk | Waarom is een I-balk (in de vorm van een I) zo stevig?
 MORFOLOGIK_RULE_NL_NL | Ilperveld | Het Ilperveld is een oud veenweidegebied vlak bij Amsterdam. Vroeger groeven mensen hier veen af. Tussen de sloten liggen smalle stroken land: legakkers. Veel v
 MORFOLOGIK_RULE_NL_NL | Ilperveld | In het voorjaar komt de grutto naar het Ilperveld.
@@ -153,6 +154,7 @@ MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat
 MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwart (Z) is dominant. Wat is het genotype van het jong?
 MORFOLOGIK_RULE_NL_NL | zz | Een zwarte cavia heeft een bruine moeder (zz). Zwart (Z) is dominant. Welke allelen heeft het jong?
 NL_CHECKCASE_HOMO_SAPIENS | Homo sapiens | Hoe heet de wetenschappelijke naam van een soort met twee delen, zoals Homo sapiens?
+NL_CHECKCASE_HOMO_SAPIENS | Homo sapiens | Hoe noem je een soortnaam met twee delen, zoals Homo sapiens?
 NL_SIMPLE_REPLACE_DE_WAS_HET | de was het | Waar droogt de was het snelst?
 NL_SIMPLE_REPLACE_ER_OP_IN | er op in | Bij 20 °C lost er 36 gram zout op in 100 gram water. Hoeveel zout lost er op in 250 gram water?
 NL_SIMPLE_REPLACE_IS_GEEN | is GEEN | Welk dier is GEEN zoogdier?
