@@ -4,7 +4,7 @@
 const THUISTIP = {
   // Natuur en techniek: samen kijken, vragen stellen en uitproberen werkt thuis het best. [jonger (t/m groep 8), ouder (klas 1-3)]
   lichaam:['Voel samen je hartslag in je pols, voor en na tien keer springen. Waarom gaat hij sneller?','Bekijk samen een kipkluifje of een botje van de slager: waar zat de spier vast, waar het gewricht?'],
-  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proef je het verschil?','Laat je kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat je hem vangt?'],
+  zintuig:['Doe een proefspel: proef met een dichtgeknepen neus een stukje appel en ui. Proeven jullie het verschil?','Laat uw kind een reactietijd meten met een vallende liniaal: hoeveel centimeter valt hij voordat u hem vangt?'],
   gezond:['Kijk samen bij het boodschappen doen welke producten in de Schijf van Vijf horen.','Vergelijk samen twee etiketten: hoeveel suiker zit er in 100 gram?'],
   dier:['Zoek samen in de tuin of het park een diertje en bekijk het met een loep. Hoeveel poten heeft het?','Kijk een natuurfilm en praat over hoe het dier is aangepast aan waar het leeft.'],
   plant:['Laat samen een boon kiemen op natte watten in een glas. Kijk elke dag wat er gebeurt.','Zet een plantje een week in het donker en vergelijk het met een plantje in het licht.'],
@@ -18,8 +18,8 @@ const THUISTIP = {
   weer:['Kijk samen elke dag op een thermometer buiten en schrijf de temperatuur een week op.','Vergelijk het weerbericht met wat er echt gebeurde. Klopte de voorspelling?'],
   aarde:['Ga samen naar een dijk of rivier en praat over hoe Nederland zich tegen water beschermt.','Zoek samen op waar jullie drinkwater vandaan komt en hoe het wordt schoongemaakt.'],
   heelal:['Kijk een maand lang elke avond naar de maan en teken zijn vorm.','Zoek samen met een app met een sterrenkaart een planeet aan de avondhemel.'],
-  onderzoek:['Bedenk samen een vraag en een eerlijk proefje om die te testen: verander maar één ding.','Laat je kind een verwachting opschrijven vóór een proefje, en daarna vergelijken met wat er gebeurde.'],
-  ontwerp:['Bouw samen een brug van papier tussen twee boeken. Hoeveel muntjes houdt hij?','Laat je kind een oplossing ontwerpen voor een klein probleem in huis, en het daarna testen en verbeteren.'],
+  onderzoek:['Bedenk samen een vraag en een eerlijk proefje om die te testen: verander maar één ding.','Laat uw kind een verwachting opschrijven vóór een proefje, en daarna vergelijken met wat er gebeurde.'],
+  ontwerp:['Bouw samen een brug van papier tussen twee boeken. Hoeveel muntjes houdt hij?','Laat uw kind een oplossing ontwerpen voor een klein probleem in huis, en het daarna testen en verbeteren.'],
   techniek:['Kijk samen naar de tandwielen van een fiets: hoe vaak draait het achterwiel bij één keer trappen?','Haal samen een kapot apparaat uit elkaar (stekker eruit!) en zoek de onderdelen.']
 };
 // Wat ouders beter niet doen: één zin per onderdeel.
@@ -35,13 +35,13 @@ const NIET_DOEN = {
   reactie:'Zeg niet dat opgeloste suiker weg is; hij zit er nog, in heel kleine deeltjes.',
   kracht:'Zeg niet dat zware dingen sneller vallen; zonder lucht vallen ze even snel.',
   licht:'Zeg niet dat je ogen licht uitzenden; licht komt van een lamp of de zon in je ogen.',
-  energie:'Zeg niet dat stroom op is in een batterij als in een emmer; leg uit dat de batterij leeg raakt doordat er energie uit gaat.',
+  energie:'Zeg niet dat een batterij een emmer vol stroom is. Leg uit dat hij leegraakt doordat er energie uit gaat.',
   weer:'Haal weer en klimaat niet door elkaar: één koude dag zegt niets over het klimaat.',
   aarde:'Doe niet alsof duurzaamheid alleen de taak van anderen is; begin samen met iets kleins.',
   heelal:'Zeg niet dat het in de zomer warmer is omdat de aarde dichter bij de zon staat.',
-  onderzoek:'Geef niet vooraf het antwoord van een proefje; laat je kind het zelf ontdekken.',
+  onderzoek:'Geef niet vooraf het antwoord van een proefje; laat uw kind het zelf ontdekken.',
   ontwerp:'Maak het ontwerp niet zelf af; een eerste versie die niet werkt, hoort erbij.',
-  techniek:'Laat je kind nooit alleen aan stopcontacten of apparaten met de stekker erin werken.'
+  techniek:'Laat uw kind nooit alleen aan stopcontacten of apparaten met de stekker erin werken.'
 };
 // In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
 const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
@@ -80,7 +80,7 @@ SCHERMEN.ouders=function(){
     <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${stand(x.b)}</b></div>`).join('')}</div></div>
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
-   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?"</p></div>`:''}
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:#2E7D32">Samen naar buiten</span><p>Kies een natuurgebied bij u in de buurt en de leeftijd van uw kind. U krijgt opdrachten, een zoekkaart voor dit seizoen en een natuurdagboek om te printen.</p><button class="knop klein" onclick="go('buiten')">🌳 Natuur buiten</button></div>
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
