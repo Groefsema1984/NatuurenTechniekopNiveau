@@ -196,7 +196,7 @@ vragen('M',[
  '1|gezond|{jHanden}Welke handen moet je nog wassen?|De handen links|De handen rechts § De handen rechts zijn al schoon.|Allebei § De handen rechts hebben geen vlekken. Die zijn schoon.|Geen van beide § De handen links zijn vies. Zie je de vlekken?|Was je handen met zeep. Dan zijn ze weer schoon.'
 ]);
 vragen('S',[
- '1|eigen|{jMagneet}Wat trekt de magneet aan?|De paperclip|Het blokje hout § Het hout ligt er los naast. Hout trekt een magneet niet aan.|De gum § De gum ligt er los naast. Een magneet trekt geen gum aan.|Niets § Kijk goed. De paperclip zit tegen de magneet.|Een magneet trekt ijzer aan. Een paperclip is van ijzer.',
+ '1|eigen|{jMagneet}Wat trekt de magneet aan?|De paperclip|Het blokje hout § Het hout ligt er los naast. Een magneet trekt geen hout aan.|De gum § De gum ligt er los naast. Een magneet trekt geen gum aan.|Niets § Kijk goed. De paperclip zit tegen de magneet.|Een magneet trekt ijzer aan. Een paperclip is van ijzer.',
  '1|eigen|{jBak}Wat ligt er onderin de bak?|De steen|De kurk § De kurk blijft bovenop het water drijven.|Het water § Water ligt niet op de bodem. Het vult de bak.|Niets § Kijk goed. Onderin de bak ligt iets grijs.|Een steen zinkt. Een kurk drijft.',
  '1|fase|{jIjs}Wat gebeurt er met dit ijsblokje?|Het smelt|Het groeit § Het ijsblokje wordt niet groter. Er komt water omheen.|Het bevriest § Het is al ijs. In de zon wordt het water.|Het kookt § Koken doe je in een hete pan.|In de warmte wordt ijs weer water. Dat heet smelten.',
  '1|fase|{jPan}Wat doet het water in de pan?|Het kookt|Het bevriest § Bevriezen gebeurt in de kou. Deze pan staat op het vuur.|Het smelt § Smelten doet ijs. Dit water borrelt.|Niets § Kijk goed. Er komen bellen en damp uit.|Heet water borrelt en dampt. Dat heet koken.',

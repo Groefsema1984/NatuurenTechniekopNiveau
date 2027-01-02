@@ -141,5 +141,8 @@ if(typeof maakItem==='function'){
     // een tekstkeuze zoals "Geen van de drie" komt daarna
     const lt=o=>/^[A-FP-S]$/.test(String(o.t).trim());
     if(it&&Array.isArray(it.opties)&&it.opties.filter(lt).length>=2) it.opties.sort((a,b)=>lt(a)!==lt(b)?(lt(a)?-1:1):lt(a)?String(a.t).trim().localeCompare(String(b.t).trim()):0);
+    // keuzes die allemaal met een getal beginnen, staan van klein naar groot: anders is knop 1 bijvoorbeeld het antwoord 3 (tweede controle 1-1-2027, speel-nt:17)
+    const gt=o=>{ const m=String(o.t).trim().match(/^-?\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(',','.')):NaN };
+    if(it&&Array.isArray(it.opties)&&it.opties.length>1&&it.opties.every(o=>!isNaN(gt(o)))) it.opties.sort((a,b)=>gt(a)-gt(b));
     return it };
 }
