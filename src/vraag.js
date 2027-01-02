@@ -274,11 +274,14 @@ function sabMetStuk(sb){
   if(m){ const voor=weg(sb.fw.slice(0,m.index)); uit.stuk={voor,fout:m[1],inZin:m[2]!=null?m[2].split('/').map(x=>x.trim()).filter(Boolean):[sb.juist]} }
   return uit }
 function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
+/* elk goed antwoord past ook op de plek van het foute stuk, behalve een antwoord dat zelf al met de zin begint */
+function sabPast(sb){const s=sb.stuk,b=normTekst(sb.fw,{}).split(' ')[0];return [...new Set((s.inZin||[]).concat(sb.juist,sb.alt||[]))].filter(a=>a&&!(s.voor&&normTekst(a,{}).split(' ')[0]===b))}
+function sabMiddenGoed(getypt,sb,los){const s=sb&&sb.stuk;if(!s)return false;const W=sabWoorden,T=W(getypt),F=W(sb.fw),a=W(s.voor).length,k=W(s.fout).length,pre=F.slice(0,a),post=F.slice(a+k);if(T.length<=pre.length+post.length||!pre.every((x,i)=>x===T[i])||!post.every((x,i)=>x===T[T.length-post.length+i])||!(pre.length+post.length))return false;return los(T.slice(pre.length,T.length-post.length).join(' '))}
 function sabZinGoed(getypt,sb){
   if(!sb||!sb.stuk) return false;
   const T=sabWoorden(getypt), F=sabWoorden(sb.fw), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
   if(!T.length||!k) return false;
-  return (sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length).some(a=>{
+  return sabPast(sb).map(sabWoorden).filter(a=>a.length).some(a=>{
     /* de rest van de zin blijft gelijk aan de foute zin: staat een woord van het goede antwoord al voor of na het
        gemarkeerde stuk ('de meeste' na 'de'), dan telt dat woord maar één keer (keuring 16: geen 'de de meeste') */
     let pre=F.slice(0,s), post=F.slice(s+k);
@@ -303,7 +306,7 @@ function sabRuim(getypt,sb){
   if(!sb||sabEigen(sb)||!sb.stuk) return false;
   const F=sabWoorden(sb.fw), T=sabWoorden(getypt); if(!T.length||!F.length||F.some(sabIsGetalWoord)) return false;
   const s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length, pre=F.slice(0,s), post=F.slice(s+k);
-  const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length);
+  const A=sabPast(sb).map(sabWoorden).filter(a=>a.length);
   // zinnen uit de uitleg, elk apart (een stuk mag niet over een zinsgrens lopen)
   const Z=String(sb.uitleg||'').replace(/<[^>]+>/g,' ').split(/[.!?:;]+(?:\s|$)/).map(sabWoorden).filter(z=>z.length);
   const eindVanZin=x=>Z.some(z=>z.length>=x.length&&x.every((w,n)=>z[z.length-x.length+n]===w));
@@ -506,12 +509,21 @@ function heeftAntwoord(){
 const zelfde = (a,b) => a===b;
 
 // nakijken → {goed, gegeven, juist, fb (html), mis (denkfout)}
+// Rekenvragen (.rk-): getal en eenheid gelijktrekken. "1,0" is 1, "km/uur", "kmh" en "km p/u" zijn km/h, "g per cm3" is g/cm³.
+// Alleen als het getypte antwoord met een getal begint en na gelijktrekken precies een goed antwoord is (tegencontrole 31, hulp/rk2.js).
+const rkKaal=s=>String(s==null?'':s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!]+$/,'')
+  .replace(/^(-?\d{1,3}(?:\.\d{3})+)(?![\d])/,m=>m.replace(/\./g,'')).replace(/^(-?\d+)[.,](\d+)/,(m,h,d)=>{ d=d.replace(/0+$/,''); return d?h+','+d:h })
+  .replace(/\bkilometers?\b/g,'km').replace(/\bkilogram\b/g,'kg').replace(/\bgram\b/g,'g').replace(/\bnewton\b/g,'n').replace(/\bwatt\b/g,'w').replace(/\bkilowatt ?uur\b/g,'kwh')
+  .replace(/\b(vierkante|kubieke) (?:centimeter|cm)\b/g,(m,w)=>w==='vierkante'?'cm²':'cm³').replace(/cm ?\^? ?2\b/g,'cm²').replace(/cm ?\^? ?3\b/g,'cm³')
+  .replace(/\bkmh\b|\bkmu\b|\bkm ?p\/?u\b/g,'km/h').replace(/ per /g,'/').replace(/\/ ?(?:uur|u)\b/g,'/h').replace(/ /g,'');
+const rkGelijk=(x,alle)=>{ const k=rkKaal(x); return /^-?\d/.test(k)&&alle.some(g=>rkKaal(g)===k) };
 function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
     case 'open': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]), vr=ld.vraag?String(ld.vraag(it.v)):'';
       goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld,vr)||getalGelijk(gegeven,alle,ld,it.vraag)||volkGelijk(gegeven,alle,ld)||(z=>!!z&&(tekstGelijk(z,alle,ld)||vormGelijk(z,alle,ld,vr)||volkGelijk(z,alle,ld)))(zonderInleiding(gegeven,alle)||zonderVoorzetsel(gegeven,alle,it.vraag)); juist=it.antw;
+      if(!goed&&/\.rk-/.test(it.ld)&&rkGelijk(gegeven,alle)) goed=true;   // rekenvragen: 1,0 = 1 en km/uur = km/h (tegencontrole 31, hulp/rk2.js)
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&(ld.tikfout||(VORMEN_SOEPEL&&!isBegrip(alle,ld,vr)&&!alleenVraagWoorden(gegeven,vr)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
@@ -530,7 +542,7 @@ function nakijk(){
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb);
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false})));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
